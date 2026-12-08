@@ -34,16 +34,16 @@ Tap a cover to download the book. The interface and the books are in Arabic.
 
 <table>
 <tr>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/physics-12.qbook"><img src="docs/readme/covers/physics-12.jpg" width="150" alt="Cover of Physics, Grade 12"></a><br><b>Physics</b><br><sub>Grade 12 · 20.5 MB</sub></td>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-12.qbook"><img src="docs/readme/covers/mathematics-12.jpg" width="150" alt="Cover of Mathematics, Grade 12, scientific section"></a><br><b>Mathematics</b><br><sub>Grade 12, scientific · 13.5 MB</sub></td>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/chemistry-12.qbook"><img src="docs/readme/covers/chemistry-12.jpg" width="150" alt="Cover of Chemistry, Grade 12"></a><br><b>Chemistry</b><br><sub>Grade 12 · 15.3 MB</sub></td>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/biology-12.qbook"><img src="docs/readme/covers/biology-12.jpg" width="150" alt="Cover of Biology, Grade 12"></a><br><b>Biology</b><br><sub>Grade 12 · 41.4 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/physics-12.qbook"><img src="docs/readme/covers/physics-12.jpg" width="150" alt="Cover of Physics, Grade 12"></a><br><b>Physics</b><br><sub>Grade 12 · 20.5 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-12.qbook"><img src="docs/readme/covers/mathematics-12.jpg" width="150" alt="Cover of Mathematics, Grade 12, scientific section"></a><br><b>Mathematics</b><br><sub>Grade 12, scientific · 13.5 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/chemistry-12.qbook"><img src="docs/readme/covers/chemistry-12.jpg" width="150" alt="Cover of Chemistry, Grade 12"></a><br><b>Chemistry</b><br><sub>Grade 12 · 15.3 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/biology-12.qbook"><img src="docs/readme/covers/biology-12.jpg" width="150" alt="Cover of Biology, Grade 12"></a><br><b>Biology</b><br><sub>Grade 12 · 41.4 MB</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part1.qbook"><img src="docs/readme/covers/mathematics-9-part1.jpg" width="150" alt="Cover of Mathematics, part 1, Grade 9"></a><br><b>Mathematics, part 1</b><br><sub>Grade 9 · 8.8 MB</sub></td>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part2.qbook"><img src="docs/readme/covers/mathematics-9-part2.jpg" width="150" alt="Cover of Mathematics, part 2, Grade 9"></a><br><b>Mathematics, part 2</b><br><sub>Grade 9 · 4.4 MB</sub></td>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part1.qbook"><img src="docs/readme/covers/science-9-part1.jpg" width="150" alt="Cover of Science, part 1, Grade 9"></a><br><b>Science, part 1</b><br><sub>Grade 9 · 17.2 MB</sub></td>
-<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part2.qbook"><img src="docs/readme/covers/science-9-part2.jpg" width="150" alt="Cover of Science, part 2, Grade 9"></a><br><b>Science, part 2</b><br><sub>Grade 9 · 18.2 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part1.qbook"><img src="docs/readme/covers/mathematics-9-part1.jpg" width="150" alt="Cover of Mathematics, part 1, Grade 9"></a><br><b>Mathematics, part 1</b><br><sub>Grade 9 · 8.8 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part2.qbook"><img src="docs/readme/covers/mathematics-9-part2.jpg" width="150" alt="Cover of Mathematics, part 2, Grade 9"></a><br><b>Mathematics, part 2</b><br><sub>Grade 9 · 4.4 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part1.qbook"><img src="docs/readme/covers/science-9-part1.jpg" width="150" alt="Cover of Science, part 1, Grade 9"></a><br><b>Science, part 1</b><br><sub>Grade 9 · 17.2 MB</sub></td>
+<td align="center" valign="top" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part2.qbook"><img src="docs/readme/covers/science-9-part2.jpg" width="150" alt="Cover of Science, part 2, Grade 9"></a><br><b>Science, part 2</b><br><sub>Grade 9 · 18.2 MB</sub></td>
 </tr>
 </table>
 
