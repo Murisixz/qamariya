@@ -1,86 +1,109 @@
+<div align="center" dir="rtl">
+
+<img src="docs/readme/hero.png" width="100%" alt="قمرية: كتبك المدرسية كاملة في هاتفك، مجاناً ودون إنترنت. ثلاث شاشات من التطبيق: صفحة من كتاب الفيزياء الأصلي، ومكتبة الكتب بأغلفتها، ومشهد ثلاثي الأبعاد عن لون النجم ودرجة حرارته.">
+
+<br>
+
+**تطبيق أندرويد مجاني ومفتوح المصدر للمذاكرة من الكتب المدرسية اليمنية.**<br>
+الكتاب الأصلي كاملاً، وشرح لكل درس، ومشاهد ثلاثية الأبعاد، واختبارات، بلا حساب ولا إنترنت.
+
+[![Release](https://img.shields.io/github/v/release/Murisixz/qamariya?style=flat-square&color=E0A030&label=release)](https://github.com/Murisixz/qamariya/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Murisixz/qamariya/total?style=flat-square&color=2FA39A&label=downloads)](https://github.com/Murisixz/qamariya/releases/latest)
+[![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3E9A5E?style=flat-square&logo=android&logoColor=white)](#التثبيت)
+[![Offline](https://img.shields.io/badge/internet-not%20required-C0453F?style=flat-square)](#التثبيت)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-4C7BD9?style=flat-square)](LICENSE)
+
+<a href="https://github.com/Murisixz/qamariya/releases/latest/download/qamariya.apk"><img src="docs/readme/btn-app.png" height="58" alt="حمّل التطبيق: أندرويد ٧ فأحدث، ٣٫٨ م.ب"></a>&nbsp;&nbsp;<a href="#الكتب"><img src="docs/readme/btn-books.png" height="58" alt="حمّل الكتب: ٨ كتب يمنية مجاناً"></a>
+
+<sub><b>العربية</b> · <a href="README.en.md">English</a></sub>
+
+</div>
+
 <div dir="rtl">
 
-# قمرية — مكتبتك الدراسية، تعمل دون إنترنت
+## جولة في التطبيق
 
-**قمرية** تطبيق أندرويد **مجاني** ومفتوح المصدر للمذاكرة من الكتب المدرسية. لا حساب،
-ولا تسجيل، ولا اشتراك، ولا إنترنت. تستورد ملف كتاب واحداً بامتداد ‎`.qbook`‎ فتحصل على:
+<img src="docs/readme/tour.png" width="100%" alt="أربع شاشات من قمرية: صفحة من كتاب الأحياء الأصلي مربوطة بشرحها ومشهدها، وشرح درس الخلايا الجلفانية بمعادلاته، ومشهد ثلاثي الأبعاد لحلزون DNA المزدوج، واختيار وحدات ودروس لاختبار جديد.">
 
-- **الكتاب الأصلي كاملاً** صفحةً صفحة وبترتيبه، مع التكبير، والانتقال إلى أي صفحة
-  برقمها المطبوع، والصور المصغّرة.
-- **شرح منظّم** لكل درس، بمعادلات عربية من اليمين إلى اليسار، وأشكال الكتاب، وأمثلة
-  محلولة يُخفى حلّها حتى تطلبه، وأنشطة، وتعريفات.
-- **مشاهد ثلاثية الأبعاد تفاعلية** تحرّكها بإصبعك وتغيّر قيمها بالمنزلقات، ولكل منها
-  جولة موجّهة تشرح مثال الكتاب نفسه.
-- **اختبارات مرنة**: من الكتاب كله، أو من وحدات أو دروس تختارها. فيها ثمانية أنواع
-  من الأسئلة، ونمطا تدريب واختبار، وتصحيح فوري مع الإجابة الصحيحة والشرح، وسجل محفوظ
-  لنتائجك، ومراجعة لأخطائك.
-- **انتقال سلس بين الصفحة الأصلية وشرحها ومشاهدها وأسئلتها**، في الاتجاهين.
+كل كتاب ملف واحد بامتداد ‎`.qbook`‎ فيه كل شيء: صفحات الكتاب الأصلي بترتيبها، والشروح، والمشاهد،
+والأسئلة بإجاباتها وشروحها. تستورده مرة واحدة فيعمل كاملاً دون إنترنت، ويُحفظ تقدّمك ونتائجك على هاتفك.
 
-‏<img src="docs/screenshots/library.png" width="200"> <img src="docs/screenshots/pages.png" width="200"> <img src="docs/screenshots/scene.png" width="200"> <img src="docs/screenshots/quiz.png" width="200">
+## الكتب
 
-## مجانية وليست للبيع
+اضغط على غلاف الكتاب لتحميله.
 
-قمرية تطبيق مجاني بالكامل، وكل الكتب التي ننشرها له مجانية أيضاً. نحن لا نبيع التطبيق
-ولا كتبه، ولا نطلب مقابلها مالاً من أحد. **إن طلب منك أحد مالاً مقابل التطبيق أو أي
-كتاب من كتبه فلا تدفع**، وحمّلها مجاناً من
-[صفحة التحميل](https://github.com/Murisixz/qamariya/releases/latest).
+<table dir="rtl">
+<tr>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/physics-12.qbook"><img src="docs/readme/covers/physics-12.jpg" width="150" alt="غلاف كتاب الفيزياء، الثالث الثانوي"></a><br><b>الفيزياء</b><br><sub>الثالث الثانوي<br>٢٠٫٥ م.ب</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-12.qbook"><img src="docs/readme/covers/mathematics-12.jpg" width="150" alt="غلاف كتاب الرياضيات، الثالث الثانوي · القسم العلمي"></a><br><b>الرياضيات</b><br><sub>الثالث الثانوي · القسم العلمي<br>١٣٫٥ م.ب</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/chemistry-12.qbook"><img src="docs/readme/covers/chemistry-12.jpg" width="150" alt="غلاف كتاب الكيمياء، الثالث الثانوي"></a><br><b>الكيمياء</b><br><sub>الثالث الثانوي<br>١٥٫٣ م.ب</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/biology-12.qbook"><img src="docs/readme/covers/biology-12.jpg" width="150" alt="غلاف كتاب الأحياء، الثالث الثانوي"></a><br><b>الأحياء</b><br><sub>الثالث الثانوي<br>٤١٫٤ م.ب</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part1.qbook"><img src="docs/readme/covers/mathematics-9-part1.jpg" width="150" alt="غلاف كتاب الرياضيات، التاسع · الجزء الأول"></a><br><b>الرياضيات</b><br><sub>التاسع · الجزء الأول<br>٨٫٨ م.ب</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part2.qbook"><img src="docs/readme/covers/mathematics-9-part2.jpg" width="150" alt="غلاف كتاب الرياضيات، التاسع · الجزء الثاني"></a><br><b>الرياضيات</b><br><sub>التاسع · الجزء الثاني<br>٤٫٤ م.ب</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part1.qbook"><img src="docs/readme/covers/science-9-part1.jpg" width="150" alt="غلاف كتاب العلوم، التاسع · الجزء الأول"></a><br><b>العلوم</b><br><sub>التاسع · الجزء الأول<br>١٧٫٢ م.ب</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part2.qbook"><img src="docs/readme/covers/science-9-part2.jpg" width="150" alt="غلاف كتاب العلوم، التاسع · الجزء الثاني"></a><br><b>العلوم</b><br><sub>التاسع · الجزء الثاني<br>١٨٫٢ م.ب</sub></td>
+</tr>
+</table>
 
-هذه سياستنا نحن، وليست شرطاً إضافياً في الرخصة: شيفرة قمرية المصدرية مفتوحة بموجب
-رخصة GNU GPL (الإصدار ٣ أو أحدث)، وهي تسمح لأي أحد بإعادة توزيع التطبيق، وتضمن لكل من
-يحصل على نسخة منه الحق في الحصول على شيفرته المصدرية وفي نسخه ومشاركته؛ فلا يحتاج أحد
-أبداً إلى أن يدفع مالاً مقابل قمرية.
+كل الملفات أيضاً في [صفحة الإصدار الأخير](https://github.com/Murisixz/qamariya/releases/latest).
 
-## التحميل
+## التثبيت
 
-كل الملفات في [صفحة الإصدار الأخير](https://github.com/Murisixz/qamariya/releases/latest).
+1. **حمّل التطبيق وثبّته:** افتح [‎`qamariya.apk`‎](https://github.com/Murisixz/qamariya/releases/latest/download/qamariya.apk) من هاتفك، واسمح بتثبيته حين يطلب أندرويد ذلك.
+2. **حمّل كتاباً أو أكثر** من [القائمة أعلاه](#الكتب).
+3. **افتح ملف الكتاب واختر «قمرية»**، أو افتح قمرية واضغط «استيراد كتاب». بعدها يمكنك حذف الملف من «التنزيلات».
 
-**التطبيق:** [‎`qamariya.apk`‎](https://github.com/Murisixz/qamariya/releases/latest/download/qamariya.apk)
-(يعمل على أندرويد ٧٫٠ فأحدث).
+<details dir="rtl">
+<summary><b>ظهرت لك رسالة تحذير أثناء التثبيت؟</b></summary>
+<br>
 
-**الكتب** (مناهج الجمهورية اليمنية):
+- **تحذير المتصفح** بأن الملف قد يكون ضاراً: اختر تنزيله على أي حال.
+- **إذن التثبيت:** لأن التطبيق ليس من متجر Google Play، اضغط «الإعدادات» وفعّل «السماح من هذا المصدر»
+  (في أندرويد ٧: «مصادر غير معروفة»)، ثم ارجع واضغط «تثبيت».
+- **Play Protect:** إن عرض فحص التطبيق فاختر الفحص ثم ثبّته بعد انتهائه، وإن حذّرك من أن التطبيق غير معروف
+  فاضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».
 
-| الكتاب | الصف | الملف | الحجم |
-|---|---|---|---|
-| الفيزياء | الثالث الثانوي | [‎`physics-12.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/physics-12.qbook) | ٢٠٫٥ م.ب |
-| الرياضيات (القسم العلمي) | الثالث الثانوي | [‎`mathematics-12.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-12.qbook) | ١٣٫٥ م.ب |
-| الكيمياء | الثالث الثانوي | [‎`chemistry-12.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/chemistry-12.qbook) | ١٥٫٣ م.ب |
-| الأحياء | الثالث الثانوي | [‎`biology-12.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/biology-12.qbook) | ٤١٫٤ م.ب |
-| الرياضيات — الجزء الأول | التاسع | [‎`mathematics-9-part1.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part1.qbook) | ٨٫٨ م.ب |
-| الرياضيات — الجزء الثاني | التاسع | [‎`mathematics-9-part2.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/mathematics-9-part2.qbook) | ٤٫٤ م.ب |
-| العلوم — الجزء الأول | التاسع | [‎`science-9-part1.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part1.qbook) | ١٧٫٢ م.ب |
-| العلوم — الجزء الثاني | التاسع | [‎`science-9-part2.qbook`‎](https://github.com/Murisixz/qamariya/releases/latest/download/science-9-part2.qbook) | ١٨٫٢ م.ب |
+قمرية لا تطلب منك أي إذن، ولا تملك حتى إذن الإنترنت.
 
-**عدّة الطالب** لصناعة كتابه بنفسه:
-[‎`qamariya-student-kit.zip`‎](https://github.com/Murisixz/qamariya/releases/latest/download/qamariya-student-kit.zip).
+</details>
 
-## طريقة التثبيت
+<details dir="rtl">
+<summary><b>التحديث والتحقق من الملفات</b></summary>
+<br>
 
-1. **حمّل التطبيق:** افتح رابط ‎`qamariya.apk`‎ أعلاه من هاتفك. إن نبّهك المتصفح إلى أن
-   الملف قد يكون ضاراً فاختر تنزيله على أي حال، ثم انتظر حتى يكتمل التحميل.
-2. **ثبّته:** افتح الملف من إشعار التحميل أو من مجلد «التنزيلات». ولأن التطبيق ليس من
-   متجر Google Play، سيطلب أندرويد إذناً بتثبيته: اضغط «الإعدادات»، وفعّل «السماح من هذا
-   المصدر» (في أندرويد ٧: فعّل «مصادر غير معروفة»)، ثم ارجع واضغط «تثبيت».
-3. **إن ظهرت نافذة Play Protect:** إن عرضت فحص التطبيق فاختر الفحص ثم ثبّته بعد انتهائه،
-   وإن حذّرتك من أن التطبيق غير معروف فاضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».
-   قمرية لا تطلب منك أي إذن، ولا تملك حتى إذن الإنترنت.
-4. **حمّل كتاباً أو أكثر** من الجدول أعلاه.
-5. **أضف الكتاب إلى قمرية** بإحدى طريقتين:
-   - افتح ملف ‎`.qbook`‎ من «التنزيلات» أو من مدير الملفات واختر «قمرية»؛ أو
-   - افتح قمرية واضغط «استيراد كتاب»، ثم اختر الملف.
+ثبّت الإصدار الأحدث من ‎`qamariya.apk`‎ فوق القديم، واستورد الكتاب المحدَّث فوق نسخته القديمة؛ يبقى
+تقدّمك ونتائج اختباراتك محفوظة. وفي صفحة الإصدار ملف ‎`SHA256SUMS.txt`‎ فيه بصمة SHA-256 لكل ملف.
 
-بعد الاستيراد يعمل الكتاب كاملاً دون إنترنت، ويمكنك حذف ملف ‎`.qbook`‎ من «التنزيلات».
+</details>
 
-**التحديث:** ثبّت الإصدار الأحدث من ‎`qamariya.apk`‎ فوق القديم، واستورد الكتاب المحدَّث
-فوق نسخته القديمة. يبقى تقدّمك ونتائج اختباراتك محفوظة في الحالتين.
+## مجانية، وليست للبيع
 
-**التحقق من الملفات (اختياري):** في صفحة الإصدار ملف ‎`SHA256SUMS.txt`‎ فيه بصمة
-SHA-256 لكل ملف.
+قمرية وكل الكتب التي ننشرها لها مجانية، ولا نطلب مقابلها مالاً من أحد. **إن طلب منك أحد مالاً مقابل
+التطبيق أو أي كتاب من كتبه فلا تدفع**، وحمّلها مجاناً من [صفحة التحميل](https://github.com/Murisixz/qamariya/releases/latest).
 
-## مصادر الكتب
+<sub>هذه سياستنا نحن، وليست شرطاً إضافياً في الرخصة: رخصة GNU GPL (الإصدار ٣ أو أحدث) تسمح لأي أحد بإعادة
+توزيع التطبيق، وتضمن لكل من يحصل على نسخة منه الحق في الحصول على شيفرته المصدرية وفي نسخه ومشاركته؛ فلا
+يحتاج أحد أبداً إلى أن يدفع مالاً مقابل قمرية.</sub>
 
-الكتب الأصلية من مناهج **وزارة التربية والتعليم في الجمهورية اليمنية، قطاع المناهج
-والتوجيه**، كما هو مطبوع على غلاف كل كتاب مع عبارة «حقوق الطبع محفوظة لوزارة التربية
-والتعليم». يعرض التطبيق مصدر كل كتاب في آخره وفي صفحة «حول الكتاب»:
+## اصنع كتابك بنفسك
+
+تنسيق الكتب مفتوح وموثّق، وصُمّم لكل الصفوف والمواد. أعطِ [الموجّه الجاهز](prompt/) لحساب Claude الخاص بك
+مع كتابك المدرسي، فيصنع لك حزمة قمرية تستوردها مباشرة دون انتظار أحد.
+
+[عدّة الطالب](https://github.com/Murisixz/qamariya/releases/latest/download/qamariya-student-kit.zip) · [الدليل العربي](format/GUIDE.ar.md) · [المواصفات الكاملة](format/SPEC.md)
+
+## المصادر والتراخيص
+
+الكتب الأصلية من مناهج **وزارة التربية والتعليم في الجمهورية اليمنية، قطاع المناهج والتوجيه**، وحقوق طبعها
+محفوظة للوزارة. نعيد نشرها كاملة ودون تعديل، مجاناً ولغرض تعليمي، ويعرض التطبيق مصدر كل كتاب في آخره.
+
+**تطبيق قمرية تطبيق مستقل، ولا يتبع وزارة التربية والتعليم أو أي جهة أخرى، ولا يرتبط بها أو يحظى بتأييدها.**
+
+<details dir="rtl">
+<summary><b>مصدر ملف كل كتاب</b></summary>
+<br>
 
 | الكتاب | مصدر ملف PDF الأصلي |
 |---|---|
@@ -89,127 +112,29 @@ SHA-256 لكل ملف.
 | الرياضيات ٢ (التاسع) | ‎`yemenbooks.com`‎ من اسم الملف كما وصلنا، و‎`e-learning-moe.edu.ye`‎ مطبوع على صفحاته |
 | الأحياء (الثالث الثانوي) | المصدر غير معروف |
 
-نعيد نشر الكتب الأصلية كاملة ودون تعديل، مجاناً ولغرض تعليمي. **تطبيق قمرية تطبيق
-مستقل، ولا يتبع وزارة التربية والتعليم أو أي جهة أخرى، ولا يرتبط بها أو يحظى بتأييدها.**
-
-أما الشروح، وإجابات الأسئلة، والأسئلة الإضافية، والمشاهد فأضفناها نحن، وقد تبقى فيها أخطاء قليلة. ما لم يكتمل
-مذكور بصراحة في ‎[`docs/REPORT.md`](docs/REPORT.md)‎ وفي صفحة «حول الكتاب» داخل
-التطبيق.
-
-## اصنع كتابك بنفسك
-
-تنسيق الكتب مفتوح وموثّق، وصُمّم لكل الصفوف والمواد:
-- دليل عربي مبسّط: ‎[`format/GUIDE.ar.md`](format/GUIDE.ar.md)‎
-- المواصفات الكاملة (بالإنجليزية): ‎[`format/SPEC.md`](format/SPEC.md)‎
-- موجّه جاهز (prompt) يعطيه أي طالب لحساب Claude الخاص به مع كتابه المدرسي، فيصنع له
-  حزمة قمرية يستوردها مباشرة دون انتظار أحد: ‎[`prompt/`](prompt/)‎
-
-## التراخيص
+</details>
 
 | الجزء | الرخصة |
 |---|---|
 | التطبيق ومحرّك المشاهد ثلاثية الأبعاد | [GPL-3.0-or-later](LICENSE) |
-| تنسيق الكتب وأدواته والموجّه الجاهز (prompt) | MIT ([`format/LICENSE`](format/LICENSE)، [`tools/LICENSE`](tools/LICENSE)، [`prompt/LICENSE`](prompt/LICENSE)) |
-| إضافاتنا على الكتب (الشروح، وإجابات الأسئلة، والأسئلة الإضافية، والمشاهد، والأغلفة) | CC BY-SA 4.0 (ملف ‎`LICENSE-ADDITIONS-CC-BY-SA-4.0.txt`‎ في مجلد كل كتاب) |
-| الكتب الأصلية | حقوق الطبع محفوظة لوزارة التربية والتعليم في الجمهورية اليمنية |
+| تنسيق الكتب وأدواته والموجّه الجاهز | MIT |
+| إضافاتنا على الكتب: الشروح، وإجابات الأسئلة، والأسئلة الإضافية، والمشاهد، والأغلفة | CC BY-SA 4.0 |
+| الكتب الأصلية | حقوق الطبع لوزارة التربية والتعليم في الجمهورية اليمنية |
 
-المكوّنات مفتوحة المصدر التي يستخدمها التطبيق (three.js، والخطوط، ومكتبات AndroidX
-وKotlin، وAndroidSVG، وProtocol Buffers) مذكورة مع تراخيصها في
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)، ونصوص تراخيصها داخل التطبيق
-أيضاً: الإعدادات ← «عن قمرية والتراخيص».
+المكوّنات مفتوحة المصدر (three.js، والخطوط، وAndroidX، وKotlin، وAndroidSVG، وProtocol Buffers) مذكورة مع
+تراخيصها في [‎`THIRD_PARTY_NOTICES.md`‎](THIRD_PARTY_NOTICES.md) وداخل التطبيق. وقد تبقى في إضافاتنا أخطاء قليلة؛
+ما لم يكتمل مذكور بصراحة في [تقرير الإنجاز](docs/REPORT.md).
 
-## تواصل معنا
-
-[إنستغرام: instagram.com/5nax](https://instagram.com/5nax)
+للمطوّرين: بنية المستودع وطريقة البناء في [النسخة الإنجليزية](README.en.md#for-developers).
 
 </div>
 
----
+<div align="center">
 
-# Qamariya: a free, offline study library for school textbooks
+<br>
 
-Qamariya (قمرية) is a free, open-source, Arabic-first Android app for studying school
-textbooks. It has no login, no accounts, no payments and no network permission at all.
-Students import one `.qbook` file per book and get:
+<a href="https://instagram.com/5nax"><img src="https://img.shields.io/badge/Instagram-5nax-E4405F?style=for-the-badge&logo=instagram&logoColor=white" height="30" alt="تواصل معنا على إنستغرام: 5nax"></a>
 
-* **The complete original textbook**, page by page, with zoom, thumbnails and
-  "go to printed page".
-* **Structured lessons** with native right-to-left Arabic equations (QMath), figures,
-  worked examples (solutions hidden until asked), activities and definitions.
-* **Interactive 3D scenes** (declarative JSON rendered by a bundled three.js runtime)
-  with sliders, live readouts and guided tours based on the book's own examples.
-* **Flexible quizzes** from the whole book, chosen units or chosen lessons. There are
-  8 question types, practice and exam modes, timed tests, instant checking with
-  explanations, results history and a "review my mistakes" mode. Everything is stored
-  locally.
-* **Two-way links** between every original page and its explanations, 3D scenes and
-  questions.
+<sub>قمرية · مجانية ومفتوحة المصدر</sub>
 
-**Downloads:** the APK, the eight Yemeni textbook packages (four Grade 12, four Grade 9)
-and the student kit are attached to the
-[latest release](https://github.com/Murisixz/qamariya/releases/latest). The Arabic
-section above has step-by-step installation instructions.
-
-**Free, not for sale.** The app and every book we publish are free, and we never sell
-them. This is our policy, not an extra licence term: the licences below allow anyone to
-redistribute the software, and the GPL guarantees every recipient the source code and
-the right to share it, so nobody ever needs to pay for Qamariya.
-
-Qamariya is independent. It does not belong to, is not affiliated with, and is not
-endorsed by the Ministry of Education or any other body.
-
-## Repository layout
-
-| Path | What | Licence |
-|---|---|---|
-| `android/` | The app: Kotlin and Jetpack Compose (`app/`), plus the pure-Kotlin QBook library (`format/`) | GPL-3.0-or-later |
-| `scene-runtime/` | QScene runtime (three.js + esbuild), bundled into the app's assets | GPL-3.0-or-later |
-| `format/` | **QBook format**: `SPEC.md`, `GUIDE.ar.md`, JSON Schemas, examples | MIT |
-| `tools/` | `qbook.py` (validate, pack, info, page map; no dependencies), `build_book.py` (builds a book's package from its sources), `scene_shot.sh`, `gen_schemas.py`, `make_kit.py`, `make_covers.py` (series covers) | MIT |
-| `prompt/` | Reusable prompt and Arabic guide for students who want to convert their own textbook with Claude | MIT |
-| `books/<id>/` | Sources of the eight book packages: lesson and question JSON, QScene files, figure boxes, per-unit `NOTES.md` | original textbooks © Ministry of Education, Yemen; additions CC BY-SA 4.0; build scripts (`books/physics-12/build.py`, `scripts/link_glossary.py`) MIT |
-| `docs/` | `REPORT.md` (what is done and what is not), `ARCHITECTURE.md`, screenshots | — |
-
-The original textbook PDFs are not committed. Each one ships inside its `.qbook` release
-package (a ZIP file) as `original/<id>.pdf`.
-
-## Building
-
-```sh
-# Run everything from the repository root.
-# 3D runtime (only needed if you change scene-runtime/)
-(cd scene-runtime && npm ci && node build.mjs)     # writes android/app/src/main/assets/qscene
-
-# App
-(cd android && JAVA_HOME=/path/to/jdk-21 ./gradlew :format:test :app:assembleDebug)
-# release (needs your own android/keystore.properties, see docs/ARCHITECTURE.md)
-(cd android && JAVA_HOME=/path/to/jdk-21 ./gradlew :app:assembleRelease)
-
-# Book packages (need Python 3 with PyMuPDF and Pillow). First copy the original PDF
-# out of the release package:
-unzip physics-12.qbook original/physics-12.pdf -d books/physics-12/src/
-python3 tools/build_book.py books/physics-12        # → dist/physics-12.qbook (likewise every folder in books/)
-# Series covers (needs Chromium) → books/<id>/src/images/cover.webp
-python3 tools/make_covers.py --export
-python3 tools/qbook.py validate dist/physics-12.qbook
-
-# Student kit (prompt, spec, schemas, validator, example) → dist/qamariya-student-kit.zip
-python3 tools/make_kit.py
-```
-
-Requirements: JDK 21, Android SDK 36, Node 20+ (runtime only), Python 3.9+ (tools).
-minSdk is 24 (Android 7.0).
-
-## Making books
-
-Read `format/SPEC.md` (or `format/GUIDE.ar.md` in Arabic). A package is a ZIP with
-`book.json` at its root, the original PDF, lesson JSON files, QScene files and images.
-`tools/qbook.py validate` checks it. To have Claude do the work, see `prompt/`.
-
-## Licence
-
-App and runtime: GPL-3.0-or-later (`LICENSE`). Format, tools and prompt: MIT. Our
-additions to the books: CC BY-SA 4.0. Original textbooks and third-party components:
-see `THIRD_PARTY_NOTICES.md`.
-
-Contact: [instagram.com/5nax](https://instagram.com/5nax)
+</div>
