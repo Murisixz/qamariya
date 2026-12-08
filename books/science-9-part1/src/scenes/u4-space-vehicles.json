@@ -1,0 +1,887 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "وسائل ارتياد الفضاء",
+ "description": "أربع وسائل لارتياد الفضاء: **القمر الصناعي** (غير مأهول) يدور حول الأرض، و**المختبر الفضائي** (مأهول) يبقى في مداره لإجراء التجارب، و**المجس الفضائي** مركبة آلية غير مأهولة تدور هنا حول القمر، و**المكوك الفضائي** (مأهول) ينطلق كالصاروخ بخزان وقود وصاروخين جانبيين ينفصلان عنه، ثم يدور حول الأرض ويعود فيهبط على المدرج مثل الطائرة. اختر وسيلة لتقرأ صفاتها، وشغّل «التلوين حسب الطاقم» لتميز المأهولة (أخضر) من غير المأهولة (رمادي). الأحجام والمسافات **ليست بمقياس رسم** (القمر يبعد عن الأرض نحو ٣٨٤ ألف كم).",
+ "camera": {
+  "position": [
+   0,
+   -0.6,
+   13.8
+  ],
+  "target": [
+   0,
+   0.35,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#05070F",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "focus",
+   "label": "ركّز على",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "القمر الصناعي",
+     "value": 0
+    },
+    {
+     "label": "المختبر الفضائي",
+     "value": 1
+    },
+    {
+     "label": "المجس الفضائي",
+     "value": 2
+    },
+    {
+     "label": "المكوك الفضائي",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "manned",
+   "label": "التلوين حسب الطاقم: مأهول / غير مأهول",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "names",
+   "label": "إظهار الأسماء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "ph": "mod(t, 20)",
+  "aSat": "1.2 - 6.2832*t/10",
+  "satx": "1.85*sin(aSat)",
+  "saty": "-1.4 + 1.85*cos(aSat)",
+  "aSt": "0.3 - 6.2832*t/8",
+  "stx": "1.42*sin(aSt)",
+  "sty": "-1.4 + 1.42*cos(aSt)",
+  "aPr": "6.2832*t/5",
+  "prx": "0.52*sin(aPr)",
+  "pry": "2.45 + 0.52*cos(aPr)",
+  "sL": "smoothstep(0, 3, ph)",
+  "lx": "(1 - sL)^2*(-0.5850) + 2*(1 - sL)*sL*(-0.8987) + sL^2*(-0.2466)",
+  "ly": "(1 - sL)^2*(-0.5645) + 2*(1 - sL)*sL*(-0.1166) + sL^2*(-0.0016)",
+  "ldx": "2*(1 - sL)*(-0.3136) + 2*sL*(0.6521)",
+  "ldy": "2*(1 - sL)*(0.4479) + 2*sL*(0.1150)",
+  "aO": "(10 - (10 - 75 + 360)*clamp((ph - 3)/8, 0, 1))*0.017453",
+  "ox": "-1.42*sin(aO)",
+  "oy": "-1.4 + 1.42*cos(aO)",
+  "sD": "clamp((ph - 11)/4, 0, 1)",
+  "dx": "(1 - sD)^3*(-1.3716) + 3*(1 - sD)^2*sD*(-1.1387) + 3*(1 - sD)*sD^2*(-0.1251) + sD^3*(0.4929)",
+  "dy": "(1 - sD)^3*(-1.0325) + 3*(1 - sD)^2*sD*(-0.1631) + 3*(1 - sD)*sD^2*(-0.1443) + sD^3*(-0.4729)",
+  "ddx": "3*(1 - sD)^2*(0.2329) + 6*(1 - sD)*sD*(1.0136) + 3*sD^2*(0.6181)",
+  "ddy": "3*(1 - sD)^2*(0.8693) + 6*(1 - sD)*sD*(0.0189) + 3*sD^2*(-0.3286)",
+  "sR": "0.22*smoothstep(15, 16.5, ph)",
+  "shx": "ph < 3 ? lx : (ph < 11 ? ox : (ph < 15 ? dx : (0.4929) + sR*(0.8829)))",
+  "shy": "ph < 3 ? ly : (ph < 11 ? oy : (ph < 15 ? dy : (-0.4729) + sR*(-0.4695)))",
+  "shr": "ph < 3 ? -atan2(ldx, ldy) : (ph < 11 ? -atan2(cos(aO), sin(aO)) : (ph < 15 ? -atan2(ddx, ddy) : -atan2((0.8829), (-0.4695))))",
+  "fx": "focus == 0 ? satx : (focus == 1 ? stx : (focus == 2 ? prx : shx))",
+  "fy": "focus == 0 ? saty : (focus == 1 ? sty : (focus == 2 ? pry : shy))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 40
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "count": 50,
+   "shape": "dot",
+   "size": 0.11,
+   "color": "#FFFFFF",
+   "opacity": 0.7,
+   "position": [
+    "-12 + 24*rand(i + 1)",
+    "-12 + 24*rand(i + 2)",
+    "-7 - 5*rand(i + 3)"
+   ]
+  },
+  {
+   "type": "group",
+   "id": "earth",
+   "position": [
+    0,
+    -1.4,
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 1.0,
+     "color": "#2E86DE",
+     "info": "الأرض."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.18,
+     "scale": [
+      1,
+      1,
+      0.25
+     ],
+     "position": [
+      0.35,
+      -0.25,
+      0.88
+     ],
+     "rotation": [
+      0.25,
+      0.38,
+      0
+     ],
+     "color": "#27AE60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.14,
+     "scale": [
+      1,
+      1,
+      0.25
+     ],
+     "position": [
+      0.62,
+      0.3,
+      0.71
+     ],
+     "rotation": [
+      -0.3,
+      0.7,
+      0
+     ],
+     "color": "#27AE60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.16,
+     "scale": [
+      1,
+      1,
+      0.25
+     ],
+     "position": [
+      -0.45,
+      0.2,
+      0.86
+     ],
+     "rotation": [
+      -0.2,
+      -0.5,
+      0
+     ],
+     "color": "#27AE60"
+    }
+   ]
+  },
+  {
+   "type": "ring",
+   "innerRadius": 0.99,
+   "outerRadius": 1.1,
+   "axis": "z",
+   "position": [
+    0,
+    -1.4,
+    0.15
+   ],
+   "color": "#2F9BEF",
+   "emissive": true,
+   "emissiveIntensity": 1.2,
+   "opacity": 0.45
+  },
+  {
+   "type": "sphere",
+   "id": "moon",
+   "radius": 0.27,
+   "position": [
+    0,
+    2.45,
+    0
+   ],
+   "color": "#BDC3C7",
+   "info": "القمر: يدور حوله المجس الفضائي."
+  },
+  {
+   "type": "torus",
+   "radius": 1.85,
+   "tube": 0.006,
+   "axis": "z",
+   "position": [
+    0,
+    -1.4,
+    0
+   ],
+   "color": "#6F7F99",
+   "opacity": 0.7
+  },
+  {
+   "type": "torus",
+   "radius": 1.42,
+   "tube": 0.006,
+   "axis": "z",
+   "position": [
+    0,
+    -1.4,
+    0
+   ],
+   "color": "#6F7F99",
+   "opacity": 0.7
+  },
+  {
+   "type": "torus",
+   "radius": 0.52,
+   "tube": 0.006,
+   "axis": "z",
+   "position": [
+    0,
+    2.45,
+    0
+   ],
+   "color": "#6F7F99",
+   "opacity": 0.7
+  },
+  {
+   "type": "box",
+   "size": [
+    0.5,
+    0.025,
+    0.12
+   ],
+   "position": [
+    0.5624610376996424,
+    -0.5551700874910728,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    -0.4886921905584123
+   ],
+   "color": "#3A3F47",
+   "info": "مدرج الهبوط: يعود المكوك الفضائي إليه ويهبط كالطائرة."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "position": [
+    -0.573576436351046,
+    -0.5808479557110081,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0.6108652381980153
+   ],
+   "color": "#8A8F98",
+   "info": "منصة الإطلاق."
+  },
+  {
+   "type": "group",
+   "id": "satellite",
+   "position": [
+    "satx",
+    "saty",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "-aSat"
+   ],
+   "scale": 1.35,
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.09,
+      0.09,
+      0.09
+     ],
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#8A8F98"
+      ],
+      "t": "manned"
+     },
+     "info": "قمر صناعي: تابع من صنع الإنسان يدور حول الأرض، **غير مأهول**، يزودنا بمعلومات عن الفضاء والطقس وينقل الصوت والصورة."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.2,
+      0.06,
+      0.012
+     ],
+     "position": [
+      0.15,
+      0,
+      0
+     ],
+     "color": "#1F4E99"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.2,
+      0.06,
+      0.012
+     ],
+     "position": [
+      -0.15,
+      0,
+      0
+     ],
+     "color": "#1F4E99"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "station",
+   "position": [
+    "stx",
+    "sty",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "-aSt"
+   ],
+   "scale": 1.35,
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.035,
+     "height": 0.26,
+     "axis": "x",
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#3E9A5E"
+      ],
+      "t": "manned"
+     },
+     "info": "مختبر فضائي (محطة فضائية): يبقى في مداره حول الأرض لإجراء التجارب، **مأهول** برواد الفضاء."
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.03,
+     "height": 0.16,
+     "axis": "y",
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#3E9A5E"
+      ],
+      "t": "manned"
+     }
+    },
+    {
+     "type": "box",
+     "size": [
+      0.08,
+      0.2,
+      0.01
+     ],
+     "position": [
+      0.17,
+      0,
+      0
+     ],
+     "color": "#1F4E99"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.08,
+      0.2,
+      0.01
+     ],
+     "position": [
+      -0.17,
+      0,
+      0
+     ],
+     "color": "#1F4E99"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.022,
+     "position": [
+      0,
+      0.1,
+      0.02
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "emissiveIntensity": "0.3 + 0.9*step(0.5, fract(t))"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "probe",
+   "position": [
+    "prx",
+    "pry",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "-aPr"
+   ],
+   "scale": 1.35,
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#8A8F98"
+      ],
+      "t": "manned"
+     },
+     "info": "مجس فضائي: مركبة آلية **غير مأهولة** تُرسل إلى القمر والكواكب لجس المجهول والتعرف عليه."
+    },
+    {
+     "type": "cylinder",
+     "radiusTop": 0.06,
+     "radiusBottom": 0.0,
+     "height": 0.04,
+     "position": [
+      0,
+      0.06,
+      0
+     ],
+     "color": "#D5DBDF"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.16,
+      0.04,
+      0.01
+     ],
+     "position": [
+      0.12,
+      0,
+      0
+     ],
+     "color": "#1F4E99"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "shuttle",
+   "position": [
+    "shx",
+    "shy",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "shr"
+   ],
+   "scale": 1.25,
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.05,
+      0.2,
+      0.05
+     ],
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#3E9A5E"
+      ],
+      "t": "manned"
+     },
+     "info": "المكوك الفضائي: مركبة **مأهولة** تنطلق من الأرض كالصاروخ وتعود إليها وتهبط مثل الطائرة."
+    },
+    {
+     "type": "cone",
+     "radius": 0.028,
+     "height": 0.06,
+     "position": [
+      0,
+      0.13,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#3E9A5E"
+      ],
+      "t": "manned"
+     }
+    },
+    {
+     "type": "box",
+     "size": [
+      0.17,
+      0.07,
+      0.012
+     ],
+     "position": [
+      0,
+      -0.06,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#3E9A5E"
+      ],
+      "t": "manned"
+     }
+    },
+    {
+     "type": "box",
+     "size": [
+      0.012,
+      0.06,
+      0.06
+     ],
+     "position": [
+      0,
+      -0.08,
+      -0.04
+     ],
+     "color": {
+      "mix": [
+       "#ECF0F1",
+       "#3E9A5E"
+      ],
+      "t": "manned"
+     }
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.045,
+     "height": 0.28,
+     "position": [
+      0,
+      0.0,
+      -0.075
+     ],
+     "color": "#D9742B",
+     "visible": "ph < 2.6",
+     "info": "خزان الوقود الخارجي: ينفصل بعد أن يفرغ."
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.018,
+     "height": 0.26,
+     "position": [
+      0.065,
+      -0.01,
+      -0.075
+     ],
+     "color": "#ECF0F1",
+     "visible": "ph < 1.5"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.018,
+     "height": 0.26,
+     "position": [
+      -0.065,
+      -0.01,
+      -0.075
+     ],
+     "color": "#ECF0F1",
+     "visible": "ph < 1.5"
+    },
+    {
+     "type": "cone",
+     "radius": 0.04,
+     "height": "0.2 + 0.05*sin(37*t)",
+     "position": [
+      0,
+      -0.25,
+      -0.06
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": "#E67E22",
+     "emissive": true,
+     "visible": "ph < 3"
+    }
+   ]
+  },
+  {
+   "type": "trail",
+   "target": "shuttle",
+   "length": 120,
+   "color": "#E3A33B",
+   "width": 1.5
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.018,
+   "height": 0.26,
+   "color": "#ECF0F1",
+   "visible": "ph >= 1.5 && ph < 3.2",
+   "position": [
+    "(-0.5850) + 0.6*((-0.3136)) + 1*0.08 + 1*0.15*(ph - 1.5)",
+    "(-0.5645) + 0.6*((0.4479)) - 0.25*(ph - 1.5)^2",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "1*0.8*(ph - 1.5)"
+   ]
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.018,
+   "height": 0.26,
+   "color": "#ECF0F1",
+   "visible": "ph >= 1.5 && ph < 3.2",
+   "position": [
+    "(-0.5850) + 0.6*((-0.3136)) + -1*0.08 + -1*0.15*(ph - 1.5)",
+    "(-0.5645) + 0.6*((0.4479)) - 0.25*(ph - 1.5)^2",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "-1*0.8*(ph - 1.5)"
+   ]
+  },
+  {
+   "type": "torus",
+   "radius": 0.24,
+   "tube": 0.012,
+   "axis": "z",
+   "position": [
+    "fx",
+    "fy",
+    0.05
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "emissiveIntensity": "0.4 + 0.4*sin(5*t)"
+  },
+  {
+   "type": "text",
+   "text": "قمر صناعي",
+   "position": [
+    "satx",
+    "saty + 0.24",
+    0
+   ],
+   "size": 0.72,
+   "color": "#ECF0F1",
+   "visible": "names"
+  },
+  {
+   "type": "text",
+   "text": "مختبر فضائي",
+   "position": [
+    "stx",
+    "sty + 0.24",
+    0
+   ],
+   "size": 0.72,
+   "color": "#9FE3B0",
+   "visible": "names"
+  },
+  {
+   "type": "text",
+   "text": "مجس فضائي",
+   "position": [
+    "prx",
+    "pry + 0.2",
+    0
+   ],
+   "size": 0.72,
+   "color": "#ECF0F1",
+   "visible": "names"
+  },
+  {
+   "type": "text",
+   "text": "المكوك الفضائي",
+   "position": [
+    "shx",
+    "shy - 0.28",
+    0
+   ],
+   "size": 0.72,
+   "color": "#E3A33B",
+   "visible": "names"
+  },
+  {
+   "type": "text",
+   "text": "الأرض",
+   "position": [
+    0,
+    -2.5999999999999996,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#7FC4EE"
+  },
+  {
+   "type": "text",
+   "text": "القمر",
+   "position": [
+    -0.85,
+    2.45,
+    0
+   ],
+   "size": 0.8,
+   "color": "#D5DBDF"
+  },
+  {
+   "type": "text",
+   "text": "**القمر الصناعي**: غير مأهول\nيدور حول الأرض، يبقى في مداره",
+   "position": [
+    0,
+    3.62,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "focus == 0",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**المختبر الفضائي**: مأهول (رواد فضاء)\nيدور حول الأرض، يبقى في الفضاء، وينتقل إليه الرواد بمركبات خاصة",
+   "position": [
+    0,
+    3.62,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "focus == 1",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**المجس الفضائي**: غير مأهول (آلي)\nيدور حول القمر أو يتجه إلى الكواكب، لا يعود غالباً",
+   "position": [
+    0,
+    3.62,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "focus == 2",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**المكوك الفضائي**: مأهول\nينطلق إلى مدار حول الأرض، يعود ويهبط مثل الطائرة",
+   "position": [
+    0,
+    3.62,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "focus == 3",
+   "background": "rgba(14,22,38,0.8)"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#3E9A5E",
+   "label": "مأهولة (عند التلوين)"
+  },
+  {
+   "color": "#8A8F98",
+   "label": "غير مأهولة (عند التلوين)"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الوسيلة المختارة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "القمر الصناعي",
+   "text": "القمر الصناعي تابع من صنع الإنسان يدور حول الأرض، **لا يحمل بشراً**، ويزودنا بمعلومات عن الفضاء والطقس وينقل الصوت والصورة.",
+   "params": {
+    "focus": 0,
+    "manned": 0,
+    "names": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "satellite"
+   ]
+  },
+  {
+   "title": "المختبر الفضائي",
+   "text": "المختبر الفضائي محطة فضائية **تبقى في مدارها** حول الأرض لإجراء التجارب العلمية، وينتقل إليها رواد الفضاء من الأرض وإليها بمركبات خاصة (النقطة الوامضة: الرواد على متنها).",
+   "params": {
+    "focus": 1,
+    "manned": 0
+   },
+   "playing": true,
+   "highlight": [
+    "station"
+   ]
+  },
+  {
+   "title": "اختبر نفسك: مركبة حول القمر",
+   "text": "مركبة تدور حول القمر ولا تحمل بشراً: إنها **مجس فضائي**، مركبة آلية غير مأهولة. شغّل التلوين: المأهولة خضراء وغير المأهولة رمادية.",
+   "params": {
+    "focus": 2,
+    "manned": 1
+   },
+   "playing": true,
+   "highlight": [
+    "probe"
+   ]
+  },
+  {
+   "title": "المكوك الفضائي",
+   "text": "شاهد المكوك الفضائي: ينطلق من الأرض **كالصاروخ** ومعه خزان الوقود والصاروخان الجانبيان اللذان ينفصلان عنه، ثم يدور حول الأرض، ويعود إليها فيهبط على المدرج **مثل الطائرة**.",
+   "params": {
+    "focus": 3,
+    "manned": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "shuttle"
+   ]
+  }
+ ]
+}

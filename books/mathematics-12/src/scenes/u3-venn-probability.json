@@ -1,0 +1,822 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "شكل فن والاحتمال",
+ "description": "المستطيل هو فضاء العينة ع، والدائرتان الحادثتان أ (يميناً) و ب (يساراً) كما في شكل (٣ – ١). شكل المناطق ثابت، أما **ارتفاع** كل منطقة فيمثل احتمالها: $أ\\bar{ب}$ (أزرق) و $أب$ (بنفسجي) و $ب\\bar{أ}$ (برتقالي) و $\\bar{أ}\\bar{ب}$ (رمادي، خارج الحادثتين). العمود الجانبي يكدّس الارتفاعات الأربعة فمجموعها ١ دائماً. إذا اخترت حا(أب) أكبر من أصغر الاحتمالين أو أصغر من $حا(أ) + حا(ب) - ١$ يستعمل المشهد أقرب قيمة ممكنة. في وضع الاحتمال الشرطي تصبح ب فضاء العينة الجديد: تُقسم ارتفاعات منطقتيها على حا(ب) فيصير مجموعهما ١، وارتفاع المنطقة البنفسجية عندئذ $حا(أ \\mid ب) = \\frac{حا(أب)}{حا(ب)}$ .",
+ "camera": {
+  "position": [
+   0.5,
+   9.8,
+   10.2
+  ],
+  "target": [
+   0.15,
+   0.55,
+   -0.1
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "pa",
+   "label": "حا(أ)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.3
+  },
+  {
+   "id": "pb",
+   "label": "حا(ب)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.2
+  },
+  {
+   "id": "pab",
+   "label": "حا(أب)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.1
+  },
+  {
+   "id": "comp",
+   "label": "إظهار المتممة (ليس أ)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "cond",
+   "label": "الاحتمال الشرطي بشرط ب",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "ab": "clamp(pab, max(0, pa + pb - 1), min(pa, pb))",
+  "onlyA": "pa - ab",
+  "onlyB": "pb - ab",
+  "uni": "pa + pb - ab",
+  "out": "1 - uni",
+  "cAB": "pb > 0 ? ab/pb : 0",
+  "cBA": "pa > 0 ? ab/pa : 0",
+  "Hs": "2.4",
+  "kb": "cond ? (pb > 0 ? 1/pb : 0) : 1",
+  "hA": "max(0.004, onlyA*Hs)",
+  "hAB": "max(0.004, ab*kb*Hs)",
+  "hB": "max(0.004, onlyB*kb*Hs)",
+  "hO": "max(0.004, out*Hs)",
+  "oA": "cond ? 0.1 : (comp ? 0.18 : 1)",
+  "oAB": "comp && !cond ? 0.18 : 1",
+  "oB": "1",
+  "oO": "cond ? 0.05 : (comp ? 0.55 : 0.25)",
+  "R": "1.05",
+  "c": "0.62",
+  "hh": "sqrt(1.05^2 - 0.62^2)",
+  "ph": "acos(-0.62/1.05)",
+  "ps": "acos(0.62/1.05)",
+  "ee": "0.012"
+ },
+ "objects": [
+  {
+   "type": "surface",
+   "id": "lidAB",
+   "x": "lerp(c - sqrt(max(0, R^2 - (hh*u)^2)), -c + sqrt(max(0, R^2 - (hh*u)^2)), v)",
+   "y": "hAB",
+   "z": "hh*u",
+   "uRange": [
+    -1,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    10
+   ],
+   "color": "#8E44AD",
+   "opacity": "oAB",
+   "info": "المنطقة المشتركة أب: احتمال وقوع الحادثتين معاً $حا(أب)$ ."
+  },
+  {
+   "type": "surface",
+   "id": "lidA",
+   "x": "lerp(max(c - sqrt(max(0, R^2 - (R*sin(u*pi/2))^2)), -c + sqrt(max(0, R^2 - (R*sin(u*pi/2))^2))), c + sqrt(max(0, R^2 - (R*sin(u*pi/2))^2)), v)",
+   "y": "hA",
+   "z": "R*sin(u*pi/2)",
+   "uRange": [
+    -1,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    10
+   ],
+   "color": "#2E86DE",
+   "opacity": "oA",
+   "info": "وقوع أ دون وقوع ب، واحتماله $حا(أ) - حا(أب)$ [مبرهنة (٣ – ٣)]."
+  },
+  {
+   "type": "surface",
+   "id": "lidB",
+   "x": "lerp(-c - sqrt(max(0, R^2 - (R*sin(u*pi/2))^2)), min(-c + sqrt(max(0, R^2 - (R*sin(u*pi/2))^2)), c - sqrt(max(0, R^2 - (R*sin(u*pi/2))^2))), v)",
+   "y": "hB",
+   "z": "R*sin(u*pi/2)",
+   "uRange": [
+    -1,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    10
+   ],
+   "color": "#E67E22",
+   "opacity": "oB",
+   "info": "وقوع ب دون وقوع أ، واحتماله $حا(ب) - حا(أب)$ ."
+  },
+  {
+   "type": "surface",
+   "id": "lidO",
+   "x": "lerp((c*abs(cos((u + 1)*pi)) + sqrt(R^2 - c^2*sin((u + 1)*pi)^2) + ee), min(2.0/max(abs(cos((u + 1)*pi)), 0.0001), 1.5/max(abs(sin((u + 1)*pi)), 0.0001)), v)*cos((u + 1)*pi)",
+   "y": "hO",
+   "z": "lerp((c*abs(cos((u + 1)*pi)) + sqrt(R^2 - c^2*sin((u + 1)*pi)^2) + ee), min(2.0/max(abs(cos((u + 1)*pi)), 0.0001), 1.5/max(abs(sin((u + 1)*pi)), 0.0001)), v)*sin((u + 1)*pi)",
+   "uRange": [
+    -1,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    96,
+    6
+   ],
+   "color": "#BDC3C7",
+   "opacity": "oO",
+   "info": "عدم وقوع أيٍّ من الحادثتين، واحتماله $١ - حا(أ \\cup ب)$ ."
+  },
+  {
+   "type": "surface",
+   "x": "c + (R + ee)*cos(u)",
+   "y": "v*hA",
+   "z": "(R + ee)*sin(u)",
+   "uRange": [
+    "-ph",
+    "ph"
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    1
+   ],
+   "color": "#2E86DE",
+   "opacity": "oA"
+  },
+  {
+   "type": "surface",
+   "x": "-c - (R + ee)*cos(u)",
+   "y": "v*hB",
+   "z": "(R + ee)*sin(u)",
+   "uRange": [
+    "-ph",
+    "ph"
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    1
+   ],
+   "color": "#E67E22",
+   "opacity": "oB"
+  },
+  {
+   "type": "surface",
+   "x": "-c + (R + ee)*cos(u)",
+   "y": "v*hA",
+   "z": "(R + ee)*sin(u)",
+   "uRange": [
+    "-ps",
+    "ps"
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    1
+   ],
+   "color": "#2E86DE",
+   "opacity": "oA"
+  },
+  {
+   "type": "surface",
+   "x": "c - (R + ee)*cos(u)",
+   "y": "v*hB",
+   "z": "(R + ee)*sin(u)",
+   "uRange": [
+    "-ps",
+    "ps"
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    1
+   ],
+   "color": "#E67E22",
+   "opacity": "oB"
+  },
+  {
+   "type": "surface",
+   "x": "-c + (R - ee)*cos(u)",
+   "y": "v*hAB",
+   "z": "(R - ee)*sin(u)",
+   "uRange": [
+    "-ps",
+    "ps"
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    1
+   ],
+   "color": "#8E44AD",
+   "opacity": "oAB"
+  },
+  {
+   "type": "surface",
+   "x": "c - (R - ee)*cos(u)",
+   "y": "v*hAB",
+   "z": "(R - ee)*sin(u)",
+   "uRange": [
+    "-ps",
+    "ps"
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    36,
+    1
+   ],
+   "color": "#8E44AD",
+   "opacity": "oAB"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.0,
+     0,
+     -1.5
+    ],
+    [
+     -2.0,
+     "hO",
+     -1.5
+    ]
+   ],
+   "dashed": true,
+   "color": "#BDC3C7",
+   "width": 1.4,
+   "opacity": 0.8,
+   "visible": "!cond"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.0,
+     0,
+     -1.5
+    ],
+    [
+     2.0,
+     "hO",
+     -1.5
+    ]
+   ],
+   "dashed": true,
+   "color": "#BDC3C7",
+   "width": 1.4,
+   "opacity": 0.8,
+   "visible": "!cond"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.0,
+     0,
+     1.5
+    ],
+    [
+     2.0,
+     "hO",
+     1.5
+    ]
+   ],
+   "dashed": true,
+   "color": "#BDC3C7",
+   "width": 1.4,
+   "opacity": 0.8,
+   "visible": "!cond"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.0,
+     0,
+     1.5
+    ],
+    [
+     -2.0,
+     "hO",
+     1.5
+    ]
+   ],
+   "dashed": true,
+   "color": "#BDC3C7",
+   "width": 1.4,
+   "opacity": 0.8,
+   "visible": "!cond"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.0,
+     "hO",
+     -1.5
+    ],
+    [
+     2.0,
+     "hO",
+     -1.5
+    ],
+    [
+     2.0,
+     "hO",
+     1.5
+    ],
+    [
+     -2.0,
+     "hO",
+     1.5
+    ]
+   ],
+   "closed": true,
+   "color": "#BDC3C7",
+   "width": 1.4,
+   "visible": "!cond"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.0,
+     0.003,
+     -1.5
+    ],
+    [
+     2.0,
+     0.003,
+     -1.5
+    ],
+    [
+     2.0,
+     0.003,
+     1.5
+    ],
+    [
+     -2.0,
+     0.003,
+     1.5
+    ]
+   ],
+   "closed": true,
+   "color": "#FFF6E6",
+   "width": 1.6
+  },
+  {
+   "type": "curve",
+   "x": "c + R*cos(u)",
+   "y": "0.006",
+   "z": "R*sin(u)",
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 90,
+   "color": "#2E86DE",
+   "width": 2
+  },
+  {
+   "type": "curve",
+   "x": "-c + R*cos(u)",
+   "y": "0.006",
+   "z": "R*sin(u)",
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 90,
+   "color": "#E67E22",
+   "width": 2
+  },
+  {
+   "type": "group",
+   "id": "labels",
+   "children": [
+    {
+     "type": "text",
+     "text": "ع",
+     "position": [
+      -1.88,
+      0.1,
+      -1.42
+     ],
+     "size": 1.1,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "أ",
+     "position": [
+      1.5,
+      0.12,
+      -1.0
+     ],
+     "size": 1.15,
+     "color": "#7FB8F0"
+    },
+    {
+     "type": "text",
+     "text": "ب",
+     "position": [
+      -1.5,
+      0.12,
+      -1.0
+     ],
+     "size": 1.15,
+     "color": "#F5B87A"
+    },
+    {
+     "type": "text",
+     "text": "أ فقط",
+     "position": [
+      1.17,
+      "hA + 0.3",
+      0.05
+     ],
+     "size": 0.95,
+     "color": "#FFFFFF",
+     "background": "rgba(14,22,38,0.65)",
+     "visible": "!cond"
+    },
+    {
+     "type": "text",
+     "text": "أب",
+     "position": [
+      0,
+      "hAB + 0.3",
+      0.05
+     ],
+     "size": 0.95,
+     "color": "#FFFFFF",
+     "background": "rgba(14,22,38,0.65)",
+     "visible": "!cond"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\mid ب)$",
+     "position": [
+      0,
+      "hAB + 0.3",
+      0.05
+     ],
+     "size": 0.95,
+     "color": "#FFFFFF",
+     "background": "rgba(142,68,173,0.85)",
+     "visible": "cond"
+    },
+    {
+     "type": "text",
+     "text": "ب فقط",
+     "position": [
+      -1.17,
+      "hB + 0.3",
+      0.05
+     ],
+     "size": 0.95,
+     "color": "#FFFFFF",
+     "background": "rgba(14,22,38,0.65)"
+    },
+    {
+     "type": "text",
+     "text": "خارجهما",
+     "position": [
+      -1.25,
+      "hO + 0.2",
+      -1.15
+     ],
+     "size": 0.95,
+     "color": "#FFFFFF",
+     "background": "rgba(14,22,38,0.65)",
+     "visible": "!cond && !comp"
+    },
+    {
+     "type": "text",
+     "text": "متممة أ: كل ما خارج أ",
+     "position": [
+      -1.0,
+      "max(hB, hO) + 0.9",
+      -0.3
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "comp && !cond"
+    },
+    {
+     "type": "text",
+     "text": "فضاء العينة الجديد: ب",
+     "position": [
+      -0.62,
+      "max(hB, hAB) + 0.85",
+      -0.2
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(230,126,34,0.85)",
+     "visible": "cond"
+    },
+    {
+     "type": "text",
+     "text": "حا(أب) لا تزيد على أصغر الاحتمالين",
+     "position": [
+      0,
+      0.2,
+      2.05
+     ],
+     "size": 0.8,
+     "color": "#FFB3A0",
+     "visible": "pab > min(pa, pb) + 0.001"
+    },
+    {
+     "type": "text",
+     "text": "حا(أب) ≥ حا(أ) + حا(ب) − ١",
+     "position": [
+      0,
+      0.2,
+      2.05
+     ],
+     "size": 0.8,
+     "color": "#FFB3A0",
+     "visible": "pab < pa + pb - 1 - 0.001"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stack",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.42,
+      "hA",
+      0.42
+     ],
+     "position": [
+      1.75,
+      "hA/2",
+      -2.1
+     ],
+     "color": "#2E86DE",
+     "visible": "!cond"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.42,
+      "hAB",
+      0.42
+     ],
+     "position": [
+      1.75,
+      "(cond ? 0 : hA) + hAB/2",
+      -2.1
+     ],
+     "color": "#8E44AD"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.42,
+      "hB",
+      0.42
+     ],
+     "position": [
+      1.75,
+      "(cond ? 0 : hA) + hAB + hB/2",
+      -2.1
+     ],
+     "color": "#E67E22"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.42,
+      "hO",
+      0.42
+     ],
+     "position": [
+      1.75,
+      "hA + hAB + hB + hO/2",
+      -2.1
+     ],
+     "color": "#BDC3C7",
+     "visible": "!cond"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.4,
+       "Hs",
+       -2.1
+      ],
+      [
+       2.1,
+       "Hs",
+       -2.1
+      ]
+     ],
+     "color": "#E3A33B",
+     "width": 2.5
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      2.25,
+      "Hs",
+      -2.1
+     ],
+     "size": 0.95,
+     "color": "#E3A33B"
+    },
+    {
+     "type": "text",
+     "text": "المجموع",
+     "position": [
+      2.5,
+      0.2,
+      -2.1
+     ],
+     "size": 0.75,
+     "color": "#9fb3c8"
+    }
+   ],
+   "info": "عمود يكدّس احتمالات المناطق الأربع فوق بعضها: مجموعها ١ دائماً. في وضع الاحتمال الشرطي يكدّس منطقتي ب فقط بعد قسمتهما على حا(ب)."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "حا(أ ∪ ب)",
+   "expr": "uni",
+   "digits": 3
+  },
+  {
+   "label": "حا(أ دون ب)",
+   "expr": "onlyA",
+   "digits": 3
+  },
+  {
+   "label": "حا(ليس أ)",
+   "expr": "1 - pa",
+   "digits": 3
+  },
+  {
+   "label": "حا(أ | ب)",
+   "expr": "pb > 0 ? cAB : 0/0",
+   "digits": 3
+  },
+  {
+   "label": "حا(ب | أ)",
+   "expr": "pa > 0 ? cBA : 0/0",
+   "digits": 3
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2E86DE",
+   "label": "أ دون ب"
+  },
+  {
+   "color": "#8E44AD",
+   "label": "أب"
+  },
+  {
+   "color": "#E67E22",
+   "label": "ب دون أ"
+  },
+  {
+   "color": "#BDC3C7",
+   "label": "خارجهما"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الارتفاع = الاحتمال",
+   "params": {
+    "pa": 0.3,
+    "pb": 0.2,
+    "pab": 0.1,
+    "comp": 0,
+    "cond": 0
+   },
+   "text": "فضاء العينة ع مستطيل احتماله الكلي ١. ارتفاع كل منطقة يمثل احتمالها، ومجموع المناطق الأربع (العمود الجانبي) يساوي ١ دائماً. حرّك المنزلقات وراقب العمود."
+  },
+  {
+   "title": "المتممة: مبرهنة (٣ – ٢)",
+   "params": {
+    "comp": 1,
+    "cond": 0
+   },
+   "highlight": [
+    "lidB",
+    "lidO"
+   ],
+   "text": "فعّل المتممة: المناطق خارج أ (البرتقالية والرمادية) هي متممة أ (يرمز لها الكتاب بخط فوق أ)، واحتمالها $١ - حا(أ)$ [مبرهنة (٣ – ٢)]. وتبين المنطقة الزرقاء مبرهنة (٣ – ٣): احتمال وقوع أ دون ب $= حا(أ) - حا(أب)$ ."
+  },
+  {
+   "title": "قانون الاحتمال الكلي: مبرهنة (٣ – ٤)",
+   "params": {
+    "comp": 0,
+    "cond": 0
+   },
+   "highlight": [
+    "lidAB"
+   ],
+   "text": "عند جمع $حا(أ) + حا(ب)$ تُحسب المنطقة البنفسجية أب مرتين (مرة مع أ ومرة مع ب)، لذا نطرحها مرة واحدة: $حا(أ \\cup ب) = حا(أ) + حا(ب) - حا(أب)$ ."
+  },
+  {
+   "title": "مثال (٣ – ٧) من الكتاب",
+   "params": {
+    "pa": 0.3,
+    "pb": 0.2,
+    "pab": 0.1,
+    "comp": 0,
+    "cond": 1
+   },
+   "highlight": [
+    "lidAB"
+   ],
+   "text": "$حا(أ \\cup ب) = ٠٫٤$ ، $حا(ب) = ٠٫٢$ ، $حا(أب) = ٠٫١$ ، ومنها $حا(أ) = ٠٫٣$ . بشرط ب تصبح ب فضاء العينة الجديد: $حا(أ \\mid ب) = \\frac{٠٫١}{٠٫٢} = \\frac{١}{٢}$ (ارتفاع البنفسجي الآن نصف العمود)، و $حا(ب \\mid أ) = \\frac{٠٫١}{٠٫٣} = \\frac{١}{٣}$ . قارن بالقراءات."
+  },
+  {
+   "title": "مثال (٣ – ١) من الكتاب",
+   "params": {
+    "pa": 0.4,
+    "pb": 0.2,
+    "pab": 0.1,
+    "comp": 0,
+    "cond": 0
+   },
+   "text": "$حا(أ) = ٠٫٤$ ، $حا(ب) = ٠٫٢$ ، $حا(أب) = ٠٫١$ : تحقق من القراءات: احتمال عدم وقوع أ $= ١ - ٠٫٤ = ٠٫٦$ ، واحتمال وقوع أ دون ب $= ٠٫٤ - ٠٫١ = ٠٫٣$ ، و $حا(أ \\cup ب) = ٠٫٥$ ، فارتفاع المنطقة الرمادية (عدم وقوع أيٍّ منهما) $١ - ٠٫٥ = ٠٫٥$ ."
+  }
+ ]
+}

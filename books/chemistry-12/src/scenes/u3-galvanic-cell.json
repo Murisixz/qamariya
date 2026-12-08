@@ -1,0 +1,3034 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الخلية الجلفانية: من التفاعل إلى التيار",
+ "description": "خلية جلفانية من نصفي خلية تصل بينهما **قنطرة ملحية** وسلك عبر **فولتميتر**. اختر فلز كل نصف خلية من السلسلة الكهروكيميائية (جدول ٣-٢): الفلز الأقل جهد اختزال يتأكسد فيكون **المصعد (الأنود، −)**، والآخر **المهبط (الكاثود، +)**. تسري الإلكترونات في السلك من المصعد إلى المهبط، وتتحرك الأيونات في القنطرة الملحية لتعادل الشحنات. القوة الدافعة الكهربية للخلية = جهد اختزال المهبط − جهد اختزال المصعد. الأيونات والذرات رمزية وليست بمقياس رسم.",
+ "camera": {
+  "position": [
+   0,
+   3.4,
+   15.2
+  ],
+  "target": [
+   0,
+   1.8,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "left",
+   "label": "فلز نصف الخلية الأيسر",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "المغنيسيوم",
+     "value": 0
+    },
+    {
+     "label": "الخارصين",
+     "value": 1
+    },
+    {
+     "label": "الحديد",
+     "value": 2
+    },
+    {
+     "label": "النيكل",
+     "value": 3
+    },
+    {
+     "label": "الهيدروجين القياسي",
+     "value": 4
+    },
+    {
+     "label": "النحاس",
+     "value": 5
+    },
+    {
+     "label": "الفضة",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "right",
+   "label": "فلز نصف الخلية الأيمن",
+   "type": "choice",
+   "value": 5,
+   "options": [
+    {
+     "label": "المغنيسيوم",
+     "value": 0
+    },
+    {
+     "label": "الخارصين",
+     "value": 1
+    },
+    {
+     "label": "الحديد",
+     "value": 2
+    },
+    {
+     "label": "النيكل",
+     "value": 3
+    },
+    {
+     "label": "الهيدروجين القياسي",
+     "value": 4
+    },
+    {
+     "label": "النحاس",
+     "value": 5
+    },
+    {
+     "label": "الفضة",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "label": "القنطرة الملحية",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "EL": "(left == 0 ? -2.37 : (left == 1 ? -0.76 : (left == 2 ? -0.45 : (left == 3 ? -0.25 : (left == 4 ? 0 : (left == 5 ? 0.34 : 0.8))))))",
+  "ER": "(right == 0 ? -2.37 : (right == 1 ? -0.76 : (right == 2 ? -0.45 : (right == 3 ? -0.25 : (right == 4 ? 0 : (right == 5 ? 0.34 : 0.8))))))",
+  "anL": "EL < ER ? 1 : 0",
+  "Ea": "min(EL, ER)",
+  "Ec": "max(EL, ER)",
+  "E": "Ec - Ea",
+  "I": "bridge && E > 0 ? 1 : 0",
+  "xa": "anL ? -1.75 : 1.75",
+  "xc": "-xa"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 24
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "radius": 1.05,
+   "height": 2.4,
+   "position": [
+    -1.75,
+    1.2,
+    0
+   ],
+   "open": true,
+   "color": "#DCEBFA",
+   "opacity": 0.16,
+   "doubleSided": true,
+   "info": "كأس زجاجية: نصف خلية (قطب فلزي مغمور في محلول أيوناته)."
+  },
+  {
+   "type": "disc",
+   "radius": 1.05,
+   "position": [
+    -1.75,
+    0.01,
+    0
+   ],
+   "axis": "y",
+   "color": "#DCEBFA",
+   "opacity": 0.2
+  },
+  {
+   "type": "torus",
+   "radius": 1.05,
+   "tube": 0.025,
+   "position": [
+    -1.75,
+    2.4,
+    0
+   ],
+   "axis": "y",
+   "color": "#DCEBFA",
+   "opacity": 0.5
+  },
+  {
+   "type": "cylinder",
+   "radius": 1.05,
+   "height": 2.4,
+   "position": [
+    1.75,
+    1.2,
+    0
+   ],
+   "open": true,
+   "color": "#DCEBFA",
+   "opacity": 0.16,
+   "doubleSided": true,
+   "info": "كأس زجاجية: نصف خلية (قطب فلزي مغمور في محلول أيوناته)."
+  },
+  {
+   "type": "disc",
+   "radius": 1.05,
+   "position": [
+    1.75,
+    0.01,
+    0
+   ],
+   "axis": "y",
+   "color": "#DCEBFA",
+   "opacity": 0.2
+  },
+  {
+   "type": "torus",
+   "radius": 1.05,
+   "tube": 0.025,
+   "position": [
+    1.75,
+    2.4,
+    0
+   ],
+   "axis": "y",
+   "color": "#DCEBFA",
+   "opacity": 0.5
+  },
+  {
+   "type": "group",
+   "id": "left0",
+   "visible": "left == 0",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      -1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات المغنيسيوم ($Mg^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_left_0",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      -1.75,
+      1.55,
+      0
+     ],
+     "color": "#C9CED6",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*anL*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من المغنيسيوم ($E^{\\circ} = -2.37$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      -1.75,
+      0.97,
+      0
+     ],
+     "color": "#AAAFB5",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - anL)*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - anL)",
+     "info": "طبقة من ذرات المغنيسيوم تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#9BD17A",
+     "position": [
+      "-1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "-1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#9BD17A",
+     "visible": "I*anL",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#9BD17A",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Mg \\to Mg^{2+} + 2e^{-}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && anL"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Mg^{2+} + 2e^{-} \\to Mg$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && anL == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "left1",
+   "visible": "left == 1",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      -1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات الخارصين ($Zn^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_left_1",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      -1.75,
+      1.55,
+      0
+     ],
+     "color": "#9AA4AE",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*anL*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من الخارصين ($E^{\\circ} = -0.76$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      -1.75,
+      0.97,
+      0
+     ],
+     "color": "#828B93",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - anL)*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - anL)",
+     "info": "طبقة من ذرات الخارصين تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#8FA3B8",
+     "position": [
+      "-1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "-1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#8FA3B8",
+     "visible": "I*anL",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#8FA3B8",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Zn \\to Zn^{2+} + 2e^{-}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && anL"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Zn^{2+} + 2e^{-} \\to Zn$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && anL == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "left2",
+   "visible": "left == 2",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      -1.75,
+      0.99,
+      0
+     ],
+     "color": "#BFE3B0",
+     "opacity": 0.28,
+     "info": "محلول أيونات الحديد ($Fe^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_left_2",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      -1.75,
+      1.55,
+      0
+     ],
+     "color": "#6F737A",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*anL*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من الحديد ($E^{\\circ} = -0.45$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      -1.75,
+      0.97,
+      0
+     ],
+     "color": "#5E6167",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - anL)*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - anL)",
+     "info": "طبقة من ذرات الحديد تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#C2702E",
+     "position": [
+      "-1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "-1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#C2702E",
+     "visible": "I*anL",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#C2702E",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Fe \\to Fe^{2+} + 2e^{-}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && anL"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Fe^{2+} + 2e^{-} \\to Fe$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && anL == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "left3",
+   "visible": "left == 3",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      -1.75,
+      0.99,
+      0
+     ],
+     "color": "#6FD3A0",
+     "opacity": 0.32,
+     "info": "محلول أيونات النيكل ($Ni^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_left_3",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      -1.75,
+      1.55,
+      0
+     ],
+     "color": "#B5AE98",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*anL*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من النيكل ($E^{\\circ} = -0.25$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      -1.75,
+      0.97,
+      0
+     ],
+     "color": "#999381",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - anL)*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - anL)",
+     "info": "طبقة من ذرات النيكل تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#3FBF7F",
+     "position": [
+      "-1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "-1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#3FBF7F",
+     "visible": "I*anL",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#3FBF7F",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Ni \\to Ni^{2+} + 2e^{-}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && anL"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Ni^{2+} + 2e^{-} \\to Ni$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && anL == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "left4",
+   "visible": "left == 4",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      -1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات الهيدروجين القياسي ($H^{+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_left_4",
+     "size": [
+      0.5,
+      0.5,
+      0.05
+     ],
+     "position": [
+      -1.75,
+      0.75,
+      0
+     ],
+     "color": "#2E2E2E",
+     "info": "قطب الهيدروجين القياسي: صفيحة بلاتين مغطاة بالبلاتين الأسود يمر عليها غاز $H_{2}$ (ضغط ١ ض.ج) في محلول $H^{+}$ تركيزه ١ مولار. جهد اختزاله صفر."
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.75,
+      1.0,
+      0
+     ],
+     "to": [
+      -1.75,
+      2.75,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#C0C6CF"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 2.5,
+     "position": [
+      -1.75,
+      1.85,
+      0
+     ],
+     "open": true,
+     "color": "#DCEBFA",
+     "opacity": 0.25,
+     "doubleSided": true
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.11,
+      2.75,
+      0
+     ],
+     "to": [
+      -2.6,
+      2.75,
+      0
+     ],
+     "radius": 0.06,
+     "color": "#DCEBFA",
+     "opacity": 0.4
+    },
+    {
+     "type": "text",
+     "text": "غاز $H_{2}$",
+     "position": [
+      -2.5,
+      3.05,
+      0
+     ],
+     "size": 0.62,
+     "color": "#E8EEF6"
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.045,
+     "color": "#F4F8FF",
+     "position": [
+      "-1.75 + 0.28*(rand(i) - 0.5)",
+      "0.55 + 1.2*fract(i/14 + 0.35*t)",
+      "0.25*(rand(i + 9) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#FFFFFF",
+     "position": [
+      "-1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "-1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#FFFFFF",
+     "visible": "I*anL",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.05 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.55 + 0.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#FFFFFF",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.05 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.55 + 0.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $H_{2} \\to 2H^{+} + 2e^{-}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && anL"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $2H^{+} + 2e^{-} \\to H_{2}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && anL == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "left5",
+   "visible": "left == 5",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      -1.75,
+      0.99,
+      0
+     ],
+     "color": "#3D7FE0",
+     "opacity": 0.38,
+     "info": "محلول أيونات النحاس ($Cu^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_left_5",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      -1.75,
+      1.55,
+      0
+     ],
+     "color": "#B87333",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*anL*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من النحاس ($E^{\\circ} = +0.34$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      -1.75,
+      0.97,
+      0
+     ],
+     "color": "#9C612B",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - anL)*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - anL)",
+     "info": "طبقة من ذرات النحاس تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#2F6FD6",
+     "position": [
+      "-1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "-1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#2F6FD6",
+     "visible": "I*anL",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#2F6FD6",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Cu \\to Cu^{2+} + 2e^{-}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && anL"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Cu^{2+} + 2e^{-} \\to Cu$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && anL == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "left6",
+   "visible": "left == 6",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      -1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات الفضة ($Ag^{+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_left_6",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      -1.75,
+      1.55,
+      0
+     ],
+     "color": "#D9D9D9",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*anL*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من الفضة ($E^{\\circ} = +0.80$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      -1.75,
+      0.97,
+      0
+     ],
+     "color": "#B8B8B8",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - anL)*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - anL)",
+     "info": "طبقة من ذرات الفضة تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#E8E8E8",
+     "position": [
+      "-1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#E37BA8",
+     "position": [
+      "-1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#E8E8E8",
+     "visible": "I*anL",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#E8E8E8",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "-1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Ag \\to Ag^{+} + e^{-}$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && anL"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Ag^{+} + e^{-} \\to Ag$",
+     "position": [
+      -1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && anL == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "right0",
+   "visible": "right == 0",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات المغنيسيوم ($Mg^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_right_0",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      1.75,
+      1.55,
+      0
+     ],
+     "color": "#C9CED6",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*(1 - anL)*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من المغنيسيوم ($E^{\\circ} = -2.37$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      1.75,
+      0.97,
+      0
+     ],
+     "color": "#AAAFB5",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - (1 - anL))*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - (1 - anL))",
+     "info": "طبقة من ذرات المغنيسيوم تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#9BD17A",
+     "position": [
+      "1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#9BD17A",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#9BD17A",
+     "visible": "I*(1 - (1 - anL))",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Mg \\to Mg^{2+} + 2e^{-}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && (1 - anL)"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Mg^{2+} + 2e^{-} \\to Mg$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && (1 - anL) == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "right1",
+   "visible": "right == 1",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات الخارصين ($Zn^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_right_1",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      1.75,
+      1.55,
+      0
+     ],
+     "color": "#9AA4AE",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*(1 - anL)*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من الخارصين ($E^{\\circ} = -0.76$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      1.75,
+      0.97,
+      0
+     ],
+     "color": "#828B93",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - (1 - anL))*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - (1 - anL))",
+     "info": "طبقة من ذرات الخارصين تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#8FA3B8",
+     "position": [
+      "1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#8FA3B8",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#8FA3B8",
+     "visible": "I*(1 - (1 - anL))",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Zn \\to Zn^{2+} + 2e^{-}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && (1 - anL)"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Zn^{2+} + 2e^{-} \\to Zn$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && (1 - anL) == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "right2",
+   "visible": "right == 2",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      1.75,
+      0.99,
+      0
+     ],
+     "color": "#BFE3B0",
+     "opacity": 0.28,
+     "info": "محلول أيونات الحديد ($Fe^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_right_2",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      1.75,
+      1.55,
+      0
+     ],
+     "color": "#6F737A",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*(1 - anL)*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من الحديد ($E^{\\circ} = -0.45$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      1.75,
+      0.97,
+      0
+     ],
+     "color": "#5E6167",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - (1 - anL))*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - (1 - anL))",
+     "info": "طبقة من ذرات الحديد تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#C2702E",
+     "position": [
+      "1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#C2702E",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#C2702E",
+     "visible": "I*(1 - (1 - anL))",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Fe \\to Fe^{2+} + 2e^{-}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && (1 - anL)"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Fe^{2+} + 2e^{-} \\to Fe$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && (1 - anL) == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "right3",
+   "visible": "right == 3",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      1.75,
+      0.99,
+      0
+     ],
+     "color": "#6FD3A0",
+     "opacity": 0.32,
+     "info": "محلول أيونات النيكل ($Ni^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_right_3",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      1.75,
+      1.55,
+      0
+     ],
+     "color": "#B5AE98",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*(1 - anL)*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من النيكل ($E^{\\circ} = -0.25$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      1.75,
+      0.97,
+      0
+     ],
+     "color": "#999381",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - (1 - anL))*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - (1 - anL))",
+     "info": "طبقة من ذرات النيكل تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#3FBF7F",
+     "position": [
+      "1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#3FBF7F",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#3FBF7F",
+     "visible": "I*(1 - (1 - anL))",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Ni \\to Ni^{2+} + 2e^{-}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && (1 - anL)"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Ni^{2+} + 2e^{-} \\to Ni$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && (1 - anL) == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "right4",
+   "visible": "right == 4",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات الهيدروجين القياسي ($H^{+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_right_4",
+     "size": [
+      0.5,
+      0.5,
+      0.05
+     ],
+     "position": [
+      1.75,
+      0.75,
+      0
+     ],
+     "color": "#2E2E2E",
+     "info": "قطب الهيدروجين القياسي: صفيحة بلاتين مغطاة بالبلاتين الأسود يمر عليها غاز $H_{2}$ (ضغط ١ ض.ج) في محلول $H^{+}$ تركيزه ١ مولار. جهد اختزاله صفر."
+    },
+    {
+     "type": "rod",
+     "from": [
+      1.75,
+      1.0,
+      0
+     ],
+     "to": [
+      1.75,
+      2.75,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#C0C6CF"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 2.5,
+     "position": [
+      1.75,
+      1.85,
+      0
+     ],
+     "open": true,
+     "color": "#DCEBFA",
+     "opacity": 0.25,
+     "doubleSided": true
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.11,
+      2.75,
+      0
+     ],
+     "to": [
+      2.6,
+      2.75,
+      0
+     ],
+     "radius": 0.06,
+     "color": "#DCEBFA",
+     "opacity": 0.4
+    },
+    {
+     "type": "text",
+     "text": "غاز $H_{2}$",
+     "position": [
+      2.5,
+      3.05,
+      0
+     ],
+     "size": 0.62,
+     "color": "#E8EEF6"
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.045,
+     "color": "#F4F8FF",
+     "position": [
+      "1.75 + 0.28*(rand(i) - 0.5)",
+      "0.55 + 1.2*fract(i/14 + 0.35*t)",
+      "0.25*(rand(i + 9) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#FFFFFF",
+     "position": [
+      "1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#FFFFFF",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.05 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.55 + 0.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#FFFFFF",
+     "visible": "I*(1 - (1 - anL))",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.05 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.55 + 0.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $H_{2} \\to 2H^{+} + 2e^{-}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && (1 - anL)"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $2H^{+} + 2e^{-} \\to H_{2}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && (1 - anL) == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "right5",
+   "visible": "right == 5",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      1.75,
+      0.99,
+      0
+     ],
+     "color": "#3D7FE0",
+     "opacity": 0.38,
+     "info": "محلول أيونات النحاس ($Cu^{2+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_right_5",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      1.75,
+      1.55,
+      0
+     ],
+     "color": "#B87333",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*(1 - anL)*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من النحاس ($E^{\\circ} = +0.34$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      1.75,
+      0.97,
+      0
+     ],
+     "color": "#9C612B",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - (1 - anL))*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - (1 - anL))",
+     "info": "طبقة من ذرات النحاس تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#2F6FD6",
+     "position": [
+      "1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#2F6FD6",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#2F6FD6",
+     "visible": "I*(1 - (1 - anL))",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Cu \\to Cu^{2+} + 2e^{-}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && (1 - anL)"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Cu^{2+} + 2e^{-} \\to Cu$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && (1 - anL) == 0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "right6",
+   "visible": "right == 6",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 1.95,
+     "position": [
+      1.75,
+      0.99,
+      0
+     ],
+     "color": "#CFE3F2",
+     "opacity": 0.18,
+     "info": "محلول أيونات الفضة ($Ag^{+}$) تركيزه ١ مولار."
+    },
+    {
+     "type": "box",
+     "id": "plate_right_6",
+     "size": [
+      0.22,
+      2.4,
+      0.8
+     ],
+     "position": [
+      1.75,
+      1.55,
+      0
+     ],
+     "color": "#D9D9D9",
+     "metalness": 0.55,
+     "roughness": 0.35,
+     "scale": [
+      "(1 - 0.35*I*(1 - anL)*t/24)",
+      1,
+      1
+     ],
+     "info": "لوح من الفضة ($E^{\\circ} = +0.80$ فولت)."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      1.75,
+      0.84
+     ],
+     "position": [
+      1.75,
+      0.97,
+      0
+     ],
+     "color": "#B8B8B8",
+     "roughness": 0.7,
+     "scale": [
+      "(0.22 + 0.16*I*(1 - (1 - anL))*t/24)/0.22",
+      1,
+      1
+     ],
+     "visible": "I*(1 - (1 - anL))",
+     "info": "طبقة من ذرات الفضة تترسب على المهبط."
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#E8E8E8",
+     "position": [
+      "1.75 + (0.35 + 0.45*rand(i))*(mod(i, 2)*2 - 1) + 0.05*sin(2.1*t + 3*i)",
+      "0.25 + 1.5*rand(i + 3) + 0.05*cos(1.7*t + 2*i)",
+      "0.7*(rand(i + 5) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#E37BA8",
+     "position": [
+      "1.75 + (0.3 + 0.5*rand(i + 11))*(mod(i + 1, 2)*2 - 1) + 0.05*sin(1.9*t + 5*i)",
+      "0.25 + 1.5*rand(i + 13) + 0.05*cos(1.5*t + i)",
+      "0.7*(rand(i + 15) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#E8E8E8",
+     "visible": "I*(1 - anL)",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.6*rand(i + 21)*fract(i/8 + 0.22*t))",
+      "0.45 + 1.4*rand(i + 23) + 0.25*fract(i/8 + 0.22*t)",
+      "0.6*(rand(i + 25) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#E8E8E8",
+     "visible": "I*(1 - (1 - anL))",
+     "position": [
+      "1.75 + (mod(i, 2)*2 - 1)*(0.13 + 0.65*rand(i + 31)*(1 - fract(i/8 + 0.22*t)))",
+      "0.45 + 1.4*rand(i + 33) + 0.25*(1 - fract(i/8 + 0.22*t))",
+      "0.6*(rand(i + 35) - 0.5)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**أكسدة:** $Ag \\to Ag^{+} + e^{-}$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFB4AE",
+     "visible": "E > 0 && (1 - anL)"
+    },
+    {
+     "type": "text",
+     "text": "**اختزال:** $Ag^{+} + e^{-} \\to Ag$",
+     "position": [
+      1.75,
+      -0.42,
+      0
+     ],
+     "size": 0.72,
+     "color": "#B9CCFF",
+     "visible": "E > 0 && (1 - anL) == 0"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**المصعد (الأنود) −**",
+   "position": [
+    -1.75,
+    -0.95,
+    0
+   ],
+   "size": 0.74,
+   "color": "#E5534B",
+   "visible": "E > 0 && anL"
+  },
+  {
+   "type": "text",
+   "text": "**المهبط (الكاثود) +**",
+   "position": [
+    -1.75,
+    -0.95,
+    0
+   ],
+   "size": 0.74,
+   "color": "#5B8DEF",
+   "visible": "E > 0 && anL == 0"
+  },
+  {
+   "type": "text",
+   "text": "**+ + +**",
+   "position": [
+    -1.3,
+    1.55,
+    0.6
+   ],
+   "size": 0.9,
+   "color": "#E5534B",
+   "visible": "bridge == 0 && E > 0 && anL"
+  },
+  {
+   "type": "text",
+   "text": "**− − −**",
+   "position": [
+    -1.3,
+    1.55,
+    0.6
+   ],
+   "size": 0.9,
+   "color": "#5B8DEF",
+   "visible": "bridge == 0 && E > 0 && anL == 0"
+  },
+  {
+   "type": "text",
+   "text": "**المصعد (الأنود) −**",
+   "position": [
+    1.75,
+    -0.95,
+    0
+   ],
+   "size": 0.74,
+   "color": "#E5534B",
+   "visible": "E > 0 && (1 - anL)"
+  },
+  {
+   "type": "text",
+   "text": "**المهبط (الكاثود) +**",
+   "position": [
+    1.75,
+    -0.95,
+    0
+   ],
+   "size": 0.74,
+   "color": "#5B8DEF",
+   "visible": "E > 0 && (1 - anL) == 0"
+  },
+  {
+   "type": "text",
+   "text": "**+ + +**",
+   "position": [
+    1.3,
+    1.55,
+    0.6
+   ],
+   "size": 0.9,
+   "color": "#E5534B",
+   "visible": "bridge == 0 && E > 0 && (1 - anL)"
+  },
+  {
+   "type": "text",
+   "text": "**− − −**",
+   "position": [
+    1.3,
+    1.55,
+    0.6
+   ],
+   "size": 0.9,
+   "color": "#5B8DEF",
+   "visible": "bridge == 0 && E > 0 && (1 - anL) == 0"
+  },
+  {
+   "type": "group",
+   "id": "bridgeG",
+   "visible": "bridge",
+   "children": [
+    {
+     "type": "tube",
+     "id": "bridge",
+     "x": "((u) < 1 ? -1.2 : ((u) < 2 ? -1.2*cos(pi*((u) - 1)) : 1.2))",
+     "y": "((u) < 1 ? 0.95 + 1.5*(u) : ((u) < 2 ? 2.45 + 1.2*sin(pi*((u) - 1)) : 2.45 - 1.5*((u) - 2)))",
+     "z": "0",
+     "range": [
+      0,
+      3
+     ],
+     "samples": 90,
+     "radius": 0.2,
+     "color": "#CFE3F7",
+     "opacity": 0.2,
+     "info": "القنطرة الملحية: أنبوبة على شكل حرف U فيها محلول مركز من $K_{2}SO_{4}$، طرفاها مسدودان بالصوف الزجاجي. تتحرك فيها الأيونات فتعادل الشحنات الزائدة في نصفي الخلية فيستمر التيار."
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.19,
+     "height": 0.22,
+     "position": [
+      -1.2,
+      1.05,
+      0
+     ],
+     "color": "#FFFFFF",
+     "opacity": 0.9,
+     "info": "صوف زجاجي يسد طرف القنطرة."
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.19,
+     "height": 0.22,
+     "position": [
+      1.2,
+      1.05,
+      0
+     ],
+     "color": "#FFFFFF",
+     "opacity": 0.9,
+     "info": "صوف زجاجي يسد طرف القنطرة."
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.08,
+     "color": "#7A4FB5",
+     "position": [
+      "(((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) < 1 ? -1.2 : (((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) < 2 ? -1.2*cos(pi*(((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) - 1)) : 1.2))",
+      "(((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) < 1 ? 0.95 + 1.5*((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) : (((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) < 2 ? 2.45 + 1.2*sin(pi*(((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) - 1)) : 2.45 - 1.5*(((anL ? 3*fract(i/8 + 0.1*t*I) : 3 - 3*fract(i/8 + 0.1*t*I))) - 2)))",
+      "0.06"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "(((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) < 1 ? -1.2 : (((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) < 2 ? -1.2*cos(pi*(((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) - 1)) : 1.2))",
+      "(((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) < 1 ? 0.95 + 1.5*((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) : (((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) < 2 ? 2.45 + 1.2*sin(pi*(((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) - 1)) : 2.45 - 1.5*(((anL ? 3 - 3*fract(i/8 + 0.05 + 0.1*t*I) : 3*fract(i/8 + 0.05 + 0.1*t*I))) - 2)))",
+      "-0.06"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rod",
+   "from": [
+    -1.75,
+    2.7,
+    0
+   ],
+   "to": [
+    -1.75,
+    4.3,
+    0
+   ],
+   "radius": 0.035,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -1.75,
+    4.3,
+    0
+   ],
+   "to": [
+    1.75,
+    4.3,
+    0
+   ],
+   "radius": 0.035,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "rod",
+   "from": [
+    1.75,
+    4.3,
+    0
+   ],
+   "to": [
+    1.75,
+    2.7,
+    0
+   ],
+   "radius": 0.035,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "box",
+   "id": "voltmeter",
+   "size": [
+    1.3,
+    0.95,
+    0.3
+   ],
+   "position": [
+    0,
+    4.3,
+    0
+   ],
+   "color": "#20293A",
+   "info": "الفولتميتر يقيس فرق الجهد بين القطبين: القوة الدافعة الكهربية للخلية. إذا أُزيلت القنطرة الملحية انقطعت الدائرة فتعود قراءته إلى الصفر."
+  },
+  {
+   "type": "box",
+   "size": [
+    1.12,
+    0.75,
+    0.02
+   ],
+   "position": [
+    0,
+    4.3,
+    0.16
+   ],
+   "color": "#F3EEDF"
+  },
+  {
+   "type": "torus",
+   "radius": 0.42,
+   "tube": 0.012,
+   "arc": 2.0944,
+   "position": [
+    0,
+    4.05,
+    0.18
+   ],
+   "axis": "z",
+   "rotation": [
+    0,
+    0,
+    0.5236
+   ],
+   "color": "#20293A"
+  },
+  {
+   "type": "group",
+   "position": [
+    0,
+    4.05,
+    0.19
+   ],
+   "rotation": [
+    0,
+    0,
+    "(60 - 120*min(E*bridge, 3.5)/3.5)*deg"
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.025,
+      0.46,
+      0.01
+     ],
+     "position": [
+      0,
+      0.23,
+      0
+     ],
+     "color": "#C0392B"
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.04,
+   "position": [
+    0,
+    4.05,
+    0.2
+   ],
+   "color": "#20293A"
+  },
+  {
+   "type": "text",
+   "text": "**V**",
+   "position": [
+    0,
+    4.22,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#20293A"
+  },
+  {
+   "type": "particles",
+   "id": "electrons",
+   "count": 22,
+   "shape": "sphere",
+   "size": 0.055,
+   "color": "#FFD23F",
+   "emissive": true,
+   "position": [
+    "xa + (xc - xa)*clamp(((6.6*fract(i/22 + 0.11*(0.4 + E)*t*I)) - 1.55)/3.5, 0, 1)",
+    "2.75 + 1.55*clamp((6.6*fract(i/22 + 0.11*(0.4 + E)*t*I))/1.55, 0, 1) - 1.55*clamp(((6.6*fract(i/22 + 0.11*(0.4 + E)*t*I)) - 5.05)/1.55, 0, 1)",
+    "0.05"
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "-0.95*(xc - xa)/3.5 + 0",
+    5.05,
+    0
+   ],
+   "to": [
+    "0.95*(xc - xa)/3.5",
+    5.05,
+    0
+   ],
+   "color": "#FFD23F",
+   "thickness": 0.035,
+   "headSize": 0.13,
+   "visible": "I"
+  },
+  {
+   "type": "text",
+   "text": "**اتجاه الإلكترونات** $e^{-}$",
+   "position": [
+    0,
+    5.35,
+    0
+   ],
+   "size": 0.7,
+   "color": "#FFD23F",
+   "visible": "I"
+  },
+  {
+   "type": "text",
+   "text": "**لا يمر تيار:** تتراكم الشحنات\nلعدم وجود قنطرة ملحية",
+   "position": [
+    0,
+    5.25,
+    0
+   ],
+   "size": 0.72,
+   "color": "#FF9E8F",
+   "visible": "bridge == 0 && E > 0"
+  },
+  {
+   "type": "text",
+   "text": "**القطبان متماثلان:**\nلا فرق في الجهد ولا يمر تيار",
+   "position": [
+    0,
+    5.25,
+    0
+   ],
+   "size": 0.72,
+   "color": "#FF9E8F",
+   "visible": "E == 0"
+  },
+  {
+   "type": "text",
+   "text": "$Mg / Mg^{2+} \\; // \\; Zn^{2+} / Zn$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 0 && right == 1) || (anL == 0 && right == 0 && left == 1))"
+  },
+  {
+   "type": "text",
+   "text": "$Mg / Mg^{2+} \\; // \\; Fe^{2+} / Fe$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 0 && right == 2) || (anL == 0 && right == 0 && left == 2))"
+  },
+  {
+   "type": "text",
+   "text": "$Mg / Mg^{2+} \\; // \\; Ni^{2+} / Ni$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 0 && right == 3) || (anL == 0 && right == 0 && left == 3))"
+  },
+  {
+   "type": "text",
+   "text": "$Mg / Mg^{2+} \\; // \\; H^{+} / H_{2}$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 0 && right == 4) || (anL == 0 && right == 0 && left == 4))"
+  },
+  {
+   "type": "text",
+   "text": "$Mg / Mg^{2+} \\; // \\; Cu^{2+} / Cu$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 0 && right == 5) || (anL == 0 && right == 0 && left == 5))"
+  },
+  {
+   "type": "text",
+   "text": "$Mg / Mg^{2+} \\; // \\; Ag^{+} / Ag$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 0 && right == 6) || (anL == 0 && right == 0 && left == 6))"
+  },
+  {
+   "type": "text",
+   "text": "$Zn / Zn^{2+} \\; // \\; Fe^{2+} / Fe$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 1 && right == 2) || (anL == 0 && right == 1 && left == 2))"
+  },
+  {
+   "type": "text",
+   "text": "$Zn / Zn^{2+} \\; // \\; Ni^{2+} / Ni$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 1 && right == 3) || (anL == 0 && right == 1 && left == 3))"
+  },
+  {
+   "type": "text",
+   "text": "$Zn / Zn^{2+} \\; // \\; H^{+} / H_{2}$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 1 && right == 4) || (anL == 0 && right == 1 && left == 4))"
+  },
+  {
+   "type": "text",
+   "text": "$Zn / Zn^{2+} \\; // \\; Cu^{2+} / Cu$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 1 && right == 5) || (anL == 0 && right == 1 && left == 5))"
+  },
+  {
+   "type": "text",
+   "text": "$Zn / Zn^{2+} \\; // \\; Ag^{+} / Ag$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 1 && right == 6) || (anL == 0 && right == 1 && left == 6))"
+  },
+  {
+   "type": "text",
+   "text": "$Fe / Fe^{2+} \\; // \\; Ni^{2+} / Ni$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 2 && right == 3) || (anL == 0 && right == 2 && left == 3))"
+  },
+  {
+   "type": "text",
+   "text": "$Fe / Fe^{2+} \\; // \\; H^{+} / H_{2}$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 2 && right == 4) || (anL == 0 && right == 2 && left == 4))"
+  },
+  {
+   "type": "text",
+   "text": "$Fe / Fe^{2+} \\; // \\; Cu^{2+} / Cu$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 2 && right == 5) || (anL == 0 && right == 2 && left == 5))"
+  },
+  {
+   "type": "text",
+   "text": "$Fe / Fe^{2+} \\; // \\; Ag^{+} / Ag$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 2 && right == 6) || (anL == 0 && right == 2 && left == 6))"
+  },
+  {
+   "type": "text",
+   "text": "$Ni / Ni^{2+} \\; // \\; H^{+} / H_{2}$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 3 && right == 4) || (anL == 0 && right == 3 && left == 4))"
+  },
+  {
+   "type": "text",
+   "text": "$Ni / Ni^{2+} \\; // \\; Cu^{2+} / Cu$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 3 && right == 5) || (anL == 0 && right == 3 && left == 5))"
+  },
+  {
+   "type": "text",
+   "text": "$Ni / Ni^{2+} \\; // \\; Ag^{+} / Ag$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 3 && right == 6) || (anL == 0 && right == 3 && left == 6))"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2} / H^{+} \\; // \\; Cu^{2+} / Cu$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 4 && right == 5) || (anL == 0 && right == 4 && left == 5))"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2} / H^{+} \\; // \\; Ag^{+} / Ag$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 4 && right == 6) || (anL == 0 && right == 4 && left == 6))"
+  },
+  {
+   "type": "text",
+   "text": "$Cu / Cu^{2+} \\; // \\; Ag^{+} / Ag$",
+   "position": [
+    0,
+    -1.5,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E3A33B",
+   "visible": "((anL && left == 5 && right == 6) || (anL == 0 && right == 5 && left == 6))"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "جهد اختزال المصعد",
+   "expr": "Ea",
+   "unit": "فولت",
+   "digits": 2
+  },
+  {
+   "label": "جهد اختزال المهبط",
+   "expr": "Ec",
+   "unit": "فولت",
+   "digits": 2
+  },
+  {
+   "label": "القوة الدافعة الكهربية",
+   "expr": "E",
+   "unit": "فولت",
+   "digits": 2
+  }
+ ],
+ "legend": [
+  {
+   "color": "#FFD23F",
+   "label": "إلكترون"
+  },
+  {
+   "color": "#7A4FB5",
+   "label": "K⁺"
+  },
+  {
+   "color": "#B5C832",
+   "label": "SO₄²⁻"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مكونات الخلية",
+   "text": "نصف خلية الخارصين: لوح خارصين في محلول كبريتات الخارصين، ونصف خلية النحاس: لوح نحاس في محلول كبريتات النحاس الزرقاء. تصل بينهما **قنطرة ملحية** وسلك عبر **فولتميتر**.",
+   "params": {
+    "left": 1,
+    "right": 5,
+    "bridge": 1
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     3.4,
+     15.2
+    ],
+    "target": [
+     0,
+     1.8,
+     0
+    ]
+   }
+  },
+  {
+   "title": "الأكسدة عند المصعد",
+   "text": "يتأكسد الخارصين: $Zn \\to Zn^{2+} + 2e^{-}$. تخرج أيونات $Zn^{2+}$ إلى المحلول فيتآكل اللوح، وتسري الإلكترونات في السلك من قطب الخارصين إلى قطب النحاس.",
+   "params": {
+    "left": 1,
+    "right": 5,
+    "bridge": 1
+   },
+   "playing": true,
+   "highlight": [
+    "plate_left_1",
+    "electrons"
+   ],
+   "camera": {
+    "position": [
+     -2.6,
+     3.0,
+     10.8
+    ],
+    "target": [
+     -1.5,
+     1.8,
+     0
+    ]
+   }
+  },
+  {
+   "title": "الاختزال عند المهبط",
+   "text": "تكتسب أيونات النحاس الإلكترونات وتترسب ذرات نحاس على اللوح: $Cu^{2+} + 2e^{-} \\to Cu$، فيبهت لون المحلول الأزرق تدريجياً.",
+   "params": {
+    "left": 1,
+    "right": 5,
+    "bridge": 1
+   },
+   "playing": true,
+   "highlight": [
+    "plate_right_5"
+   ],
+   "camera": {
+    "position": [
+     2.6,
+     3.0,
+     10.8
+    ],
+    "target": [
+     1.5,
+     1.8,
+     0
+    ]
+   }
+  },
+  {
+   "title": "لماذا القنطرة الملحية؟",
+   "text": "أزلنا القنطرة: تزداد $Zn^{2+}$ الموجبة عند المصعد و$SO_{4}^{2-}$ السالبة عند المهبط فيتوقف التيار. أعد القنطرة: تتجه $K^{+}$ نحو المهبط و$SO_{4}^{2-}$ نحو المصعد فتتعادل الشحنات ويستمر التيار.",
+   "params": {
+    "left": 1,
+    "right": 5,
+    "bridge": 0
+   },
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     3.4,
+     15.2
+    ],
+    "target": [
+     0,
+     1.8,
+     0
+    ]
+   }
+  },
+  {
+   "title": "مثال الكتاب: ١٫١ فولت",
+   "text": "القوة الدافعة الكهربية = جهد اختزال المهبط − جهد اختزال المصعد = ٠٫٣٤ − (−٠٫٧٦) = **١٫١٠ فولت**. ورمز الخلية: $Zn / Zn^{2+} // Cu^{2+} / Cu$. جرّب تبديل الفلزين: تنعكس الأدوار واتجاه الإلكترونات.",
+   "params": {
+    "left": 1,
+    "right": 5,
+    "bridge": 1
+   },
+   "playing": true,
+   "highlight": [
+    "voltmeter"
+   ],
+   "camera": {
+    "position": [
+     0,
+     3.4,
+     15.2
+    ],
+    "target": [
+     0,
+     1.8,
+     0
+    ]
+   }
+  },
+  {
+   "title": "قطب الهيدروجين القياسي",
+   "text": "جهد اختزال قطب الهيدروجين القياسي صفر، فإذا وُصل بقطب الخارصين قرأ الفولتميتر **٠٫٧٦ فولت** = ٠ − (−٠٫٧٦)، والخارصين هو المصعد. هكذا قيست جهود الاختزال في جدول (٣-٢).",
+   "params": {
+    "left": 1,
+    "right": 4,
+    "bridge": 1
+   },
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     3.4,
+     15.2
+    ],
+    "target": [
+     0,
+     1.8,
+     0
+    ]
+   }
+  }
+ ]
+}

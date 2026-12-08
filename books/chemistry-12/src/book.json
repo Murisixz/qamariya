@@ -1,0 +1,68 @@
+{
+  "format": "qbook",
+  "formatVersion": "1.0",
+  "id": "ye.moe.chemistry.g12",
+  "version": "1.0.0",
+  "language": "ar",
+  "direction": "rtl",
+  "title": "الكيمياء",
+  "subtitle": "للصف الثالث الثانوي",
+  "subject": "chemistry",
+  "grade": {
+    "level": 12,
+    "name": "الصف الثالث الثانوي",
+    "stage": "secondary"
+  },
+  "country": "YE",
+  "edition": "١٤٣٨هـ / ٢٠١٧م",
+  "publisher": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+  "source": {
+    "name": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+    "evidence": "مطبوع على غلاف الكتاب الأصلي: «الجمهورية اليمنية – وزارة التربية والتعليم – قطاع المناهج والتوجيه»، و«حقوق الطبع محفوظة لوزارة التربية والتعليم».",
+    "pdf": "e-learning-moe.edu.ye",
+    "pdfUrl": "http://www.e-learning-moe.edu.ye",
+    "pdfEvidence": "هذا الرابط مطبوع في أسفل صفحات ملف PDF نفسه. لم نتحقق من الموقع الذي نُزِّل منه الملف."
+  },
+  "cover": "images/cover.webp",
+  "accentColor": "#B5383A",
+  "original": {
+    "type": "pdf",
+    "file": "original/chemistry-12.pdf",
+    "pageCount": 195,
+    "pageLabels": {
+      "firstNumberedPage": 3,
+      "firstNumber": 1
+    }
+  },
+  "units": [
+    {
+      "include": "content/u1/unit.json"
+    },
+    {
+      "include": "content/u2/unit.json"
+    },
+    {
+      "include": "content/u3/unit.json"
+    },
+    {
+      "include": "content/u4/unit.json"
+    },
+    {
+      "include": "content/u5/unit.json"
+    },
+    {
+      "include": "content/u6/unit.json"
+    },
+    {
+      "include": "content/u7/unit.json"
+    },
+    {
+      "include": "content/u8/unit.json"
+    },
+    {
+      "include": "content/u9/unit.json"
+    }
+  ],
+  "glossary": "content/glossary.json",
+  "tests": []
+}

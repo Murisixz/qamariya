@@ -1,0 +1,965 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "من الحجر الجيري إلى الماء العسر",
+ "description": "عندما تسقط الأمطار تذوب فيها كميات قليلة من $CO_{2}$ فيتكون محلول حمضي ضعيف جداً (pH حوالي ٦) يذيب **الحجر الجيري** ببطء فتتكون الكهوف، ويصبح الماء **عسراً** لأن فيه أملاح الكالسيوم الذائبة؛ وهو صالح للشرب لكنه لا يكوّن رغوة مع الصابون. **تسخين** الماء العسر يرسّب كربونات الكالسيوم على جدار الإبريق فيصبح الماء **يسراً**، و**الخل** يذيب الرواسب.\nيجري النموذج على مراحل: من ٠ إلى ٨ ث يذوب الحجر ويمتلئ الإبريق، ومن ٨ إلى ١٤ ث يُسخَّن الماء، وبعد ١٥ ث يُضاف الخل.\n**ملاحظة:** رسم تخطيطي ليس بمقياس حقيقي، والقيم (العسر وسمك الرواسب وارتفاع الرغوة) توضيحية؛ والكهوف الحقيقية تحتاج آلاف السنين.",
+ "camera": {
+  "position": [
+   -0.1,
+   4.7,
+   22.8
+  ],
+  "target": [
+   -0.1,
+   2.3,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "co2",
+   "label": "ثاني أكسيد الكربون في المطر",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  },
+  {
+   "id": "heat",
+   "label": "تسخين الماء",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "vin",
+   "label": "إضافة الخل إلى الإبريق",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "tA": "clamp(t/8, 0, 1)",
+  "tB": "heat == 1 ? clamp((t - 8)/6, 0, 1) : 0",
+  "tC": "vin == 1 ? clamp((t - 15)/4, 0, 1) : 0",
+  "pHr": "-log10(0.0000001 + 0.0000024*co2)",
+  "cav": "co2*tA",
+  "hraw": "co2*tA",
+  "h": "hraw*(1 - tB)",
+  "cf": "co2*tB*(1 - tC)",
+  "foam": "1 - 0.8*h",
+  "wl": "0.15 + 0.75*tA"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 22
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    2.4,
+    0.3,
+    1.2
+   ],
+   "position": [
+    -2.3,
+    2.45,
+    0
+   ],
+   "color": "#6B4A2E",
+   "info": "طبقة التربة."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.4,
+    2.2,
+    1.2
+   ],
+   "position": [
+    -2.3,
+    1.2,
+    0
+   ],
+   "color": "#D8CBA8",
+   "id": "limestone",
+   "info": "الحجر الجيري (كربونات الكالسيوم CaCO₃): يذيبه الماء الحمضي الضعيف ببطء."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.4,
+    0.3,
+    1.2
+   ],
+   "position": [
+    -2.3,
+    -0.05,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#3B8FD0",
+     "#7FA7B8"
+    ],
+    "t": "hraw"
+   },
+   "info": "ماء جوفي: تذوب فيه أملاح الكالسيوم فيصبح عسراً."
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    -2.1999999999999997,
+    1.15,
+    0.5
+   ],
+   "scale": [
+    "0.05 + 0.9*cav",
+    "0.04 + 0.68*cav",
+    0.14
+   ],
+   "color": "#1F2633",
+   "visible": "cav > 0.02",
+   "id": "cave",
+   "info": "كهف يتكون ويتسع لأن الماء الحمضي يذيب الحجر الجيري (كما في الشكل ٣)."
+  },
+  {
+   "type": "cone",
+   "radius": 0.06,
+   "height": 0.3,
+   "rotation": [
+    3.14159,
+    0,
+    0
+   ],
+   "position": [
+    -2.65,
+    "1.15 + (0.04 + 0.68*cav)*0.9 - 0.12",
+    0.66
+   ],
+   "color": "#EDE6D2",
+   "visible": "cav > 0.55",
+   "scale": [
+    1,
+    "clamp((cav - 0.55)*3, 0.01, 1)",
+    1
+   ]
+  },
+  {
+   "type": "cone",
+   "radius": 0.06,
+   "height": 0.3,
+   "rotation": [
+    3.14159,
+    0,
+    0
+   ],
+   "position": [
+    -2.3499999999999996,
+    "1.15 + (0.04 + 0.68*cav)*0.8 - 0.12",
+    0.66
+   ],
+   "color": "#EDE6D2",
+   "visible": "cav > 0.55",
+   "scale": [
+    1,
+    "clamp((cav - 0.55)*3, 0.01, 1)",
+    1
+   ]
+  },
+  {
+   "type": "cone",
+   "radius": 0.06,
+   "height": 0.3,
+   "rotation": [
+    3.14159,
+    0,
+    0
+   ],
+   "position": [
+    -2.05,
+    "1.15 + (0.04 + 0.68*cav)*0.9 - 0.12",
+    0.66
+   ],
+   "color": "#EDE6D2",
+   "visible": "cav > 0.55",
+   "scale": [
+    1,
+    "clamp((cav - 0.55)*3, 0.01, 1)",
+    1
+   ]
+  },
+  {
+   "type": "cone",
+   "radius": 0.06,
+   "height": 0.3,
+   "rotation": [
+    3.14159,
+    0,
+    0
+   ],
+   "position": [
+    -1.7799999999999998,
+    "1.15 + (0.04 + 0.68*cav)*0.8 - 0.12",
+    0.66
+   ],
+   "color": "#EDE6D2",
+   "visible": "cav > 0.55",
+   "scale": [
+    1,
+    "clamp((cav - 0.55)*3, 0.01, 1)",
+    1
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "rain",
+   "count": 40,
+   "size": 0.06,
+   "color": {
+    "mix": [
+     "#9FD3FF",
+     "#6FB0F0"
+    ],
+    "t": "co2"
+   },
+   "position": [
+    "-2.3 - 1.15 + 2.3*rand(i)",
+    "4.3 - 1.7*fract(0.8*t + rand(i + 3))",
+    "-0.5 + 1.0*rand(i + 5)"
+   ],
+   "info": "ماء المطر: تذوب فيه كمية قليلة من CO₂ فيكون حمضياً ضعيفاً جداً."
+  },
+  {
+   "type": "particles",
+   "count": 24,
+   "size": 0.05,
+   "color": "#6FB0F0",
+   "visible": "co2 > 0.02",
+   "position": [
+    "-2.3 - 1.0 + 2.0*rand(i + 9) + 0.05*sin(3*t + i)",
+    "2.3 - 2.25*fract(0.25*t + rand(i + 2))",
+    0.63
+   ]
+  },
+  {
+   "type": "text",
+   "text": "مطر + $CO_{2}$",
+   "position": [
+    -3.0,
+    4.1,
+    0.3
+   ],
+   "size": 0.75,
+   "color": "#9FD3FF"
+  },
+  {
+   "type": "text",
+   "text": "حجر جيري",
+   "position": [
+    -2.9,
+    2,
+    0.7
+   ],
+   "size": 0.65,
+   "color": "#4A3A22"
+  },
+  {
+   "type": "text",
+   "text": "كهف",
+   "position": [
+    -2.2,
+    1.15,
+    0.8
+   ],
+   "size": 0.65,
+   "color": "#EDE6D2",
+   "visible": "cav > 0.3"
+  },
+  {
+   "type": "text",
+   "text": "ماء جوفي",
+   "position": [
+    -2.3,
+    -0.45,
+    0.7
+   ],
+   "size": 0.65,
+   "color": "#9FD3FF"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -1.0999999999999999,
+    -0.05,
+    0
+   ],
+   "to": [
+    0.0,
+    -0.05,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.0,
+    -0.05,
+    0
+   ],
+   "to": [
+    0.0,
+    2.75,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.0,
+    2.75,
+    0
+   ],
+   "to": [
+    0.7500000000000001,
+    2.75,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.7500000000000001,
+    2.75,
+    0
+   ],
+   "to": [
+    0.7500000000000001,
+    2.55,
+    0
+   ],
+   "radius": 0.09,
+   "color": "#6E7F96"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.7500000000000001,
+    2.5,
+    0
+   ],
+   "to": [
+    0.7500000000000001,
+    "0.65 + wl",
+    0
+   ],
+   "radius": 0.035,
+   "color": "#6FB0F0",
+   "visible": "t < 8"
+  },
+  {
+   "type": "box",
+   "size": [
+    1.5,
+    0.35,
+    1.1
+   ],
+   "position": [
+    1.1,
+    0.175,
+    0
+   ],
+   "color": "#3A4658"
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    1.55,
+    0.5,
+    0
+   ],
+   "scale": [
+    1,
+    "1 + 0.25*sin(9*t + 0)",
+    1
+   ],
+   "color": {
+    "mix": [
+     "#4C7BD9",
+     "#F29E4C"
+    ],
+    "t": "0.5 + 0.5*sin(5*t + 0)"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "visible": "heat == 1"
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    1.325,
+    0.5,
+    0.3031
+   ],
+   "scale": [
+    1,
+    "1 + 0.25*sin(9*t + 1)",
+    1
+   ],
+   "color": {
+    "mix": [
+     "#4C7BD9",
+     "#F29E4C"
+    ],
+    "t": "0.5 + 0.5*sin(5*t + 1)"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "visible": "heat == 1"
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    0.875,
+    0.5,
+    0.3031
+   ],
+   "scale": [
+    1,
+    "1 + 0.25*sin(9*t + 2)",
+    1
+   ],
+   "color": {
+    "mix": [
+     "#4C7BD9",
+     "#F29E4C"
+    ],
+    "t": "0.5 + 0.5*sin(5*t + 2)"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "visible": "heat == 1"
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    0.65,
+    0.5,
+    0
+   ],
+   "scale": [
+    1,
+    "1 + 0.25*sin(9*t + 3)",
+    1
+   ],
+   "color": {
+    "mix": [
+     "#4C7BD9",
+     "#F29E4C"
+    ],
+    "t": "0.5 + 0.5*sin(5*t + 3)"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "visible": "heat == 1"
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    0.875,
+    0.5,
+    -0.3031
+   ],
+   "scale": [
+    1,
+    "1 + 0.25*sin(9*t + 4)",
+    1
+   ],
+   "color": {
+    "mix": [
+     "#4C7BD9",
+     "#F29E4C"
+    ],
+    "t": "0.5 + 0.5*sin(5*t + 4)"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "visible": "heat == 1"
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    1.325,
+    0.5,
+    -0.3031
+   ],
+   "scale": [
+    1,
+    "1 + 0.25*sin(9*t + 5)",
+    1
+   ],
+   "color": {
+    "mix": [
+     "#4C7BD9",
+     "#F29E4C"
+    ],
+    "t": "0.5 + 0.5*sin(5*t + 5)"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "visible": "heat == 1"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.78,
+   "height": 1.15,
+   "position": [
+    1.1,
+    1.225,
+    0
+   ],
+   "color": "#C9D4E2",
+   "opacity": 0.22,
+   "open": true,
+   "id": "kettle",
+   "info": "إبريق (مقطع شفاف): عند تسخين الماء العسر تترسب كربونات الكالسيوم على جداره."
+  },
+  {
+   "type": "rod",
+   "from": [
+    1.8,
+    1.0,
+    0
+   ],
+   "to": [
+    2.25,
+    1.75,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#C9D4E2",
+   "opacity": 0.5
+  },
+  {
+   "type": "torus",
+   "radius": 0.38,
+   "tube": 0.05,
+   "arc": 3.1416,
+   "position": [
+    0.32000000000000006,
+    1.25,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    1.5708
+   ],
+   "color": "#8A97A8"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.73,
+   "height": 1,
+   "position": [
+    1.1,
+    "0.66 + wl/2",
+    0
+   ],
+   "scale": [
+    1,
+    "wl",
+    1
+   ],
+   "color": "#6FB0F0",
+   "opacity": 0.45
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.72,
+   "height": 1,
+   "position": [
+    1.1,
+    "0.65 + 0.16*cf",
+    0
+   ],
+   "scale": [
+    1,
+    "max(0.001, 0.32*cf)",
+    1
+   ],
+   "color": "#EEE8DA",
+   "id": "crust",
+   "visible": "cf > 0.01",
+   "info": "رواسب جيرية (كربونات الكالسيوم) تتكون عند تسخين الماء العسر."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.76,
+   "height": 1.0,
+   "position": [
+    1.1,
+    1.15,
+    0
+   ],
+   "color": "#EEE8DA",
+   "opacity": "0.85*cf",
+   "open": true,
+   "visible": "cf > 0.01"
+  },
+  {
+   "type": "particles",
+   "id": "co2b",
+   "count": 30,
+   "size": 0.06,
+   "color": "#FFFFFF",
+   "visible": "(tB > 0 && tB < 1) || (tC > 0 && tC < 1)",
+   "position": [
+    "1.1 + 0.6*(2*rand(i) - 1)",
+    "0.75 + (wl - 0.05)*fract(0.9*t + rand(i + 4))",
+    "0.5*(2*rand(i + 7) - 1)"
+   ],
+   "info": "فقاعات غاز ثاني أكسيد الكربون."
+  },
+  {
+   "type": "text",
+   "text": "إبريق",
+   "position": [
+    1.1,
+    -0.25,
+    0.6
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "خل",
+   "position": [
+    1.95,
+    2.75,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#F2B04C",
+   "visible": "vin == 1"
+  },
+  {
+   "type": "group",
+   "visible": "vin == 1",
+   "position": [
+    1.4500000000000002,
+    2.35,
+    0.2
+   ],
+   "rotation": [
+    0,
+    0,
+    2.3
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 0.45,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#F2E8C8",
+     "opacity": 0.8
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.05,
+     "height": 0.15,
+     "position": [
+      0,
+      0.3,
+      0
+     ],
+     "color": "#C0453F"
+    }
+   ]
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.24,
+   "height": 2.2,
+   "position": [
+    3.05,
+    1.2,
+    0
+   ],
+   "color": "#DDEFF8",
+   "opacity": 0.2,
+   "open": true
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.21,
+   "height": 0.9,
+   "position": [
+    3.05,
+    0.55,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#6FB0F0",
+     "#9FB4BF"
+    ],
+    "t": "h"
+   },
+   "opacity": 0.6
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.215,
+   "height": 1,
+   "position": [
+    3.05,
+    "1.0 + 0.55*foam",
+    0
+   ],
+   "scale": [
+    1,
+    "max(0.001, 1.1*foam)",
+    1
+   ],
+   "color": "#FAFAF5",
+   "id": "foam",
+   "info": "رغوة الصابون: عالية في الماء اليسر وقليلة في الماء العسر."
+  },
+  {
+   "type": "particles",
+   "count": 30,
+   "size": 0.09,
+   "color": "#FFFFFF",
+   "opacity": 0.9,
+   "position": [
+    "3.05 + 0.16*(2*rand(i) - 1)",
+    "1.0 + 1.1*foam*rand(i + 3)",
+    "0.16*(2*rand(i + 5) - 1)"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "اختبار الصابون",
+   "position": [
+    3.05,
+    -0.25,
+    0
+   ],
+   "size": 0.62,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "رغوة",
+   "position": [
+    2.45,
+    "1.0 + 1.1*foam",
+    0
+   ],
+   "size": 0.62,
+   "color": "#FAFAF5"
+  },
+  {
+   "type": "text",
+   "text": "$CaCO_{3} + H_{2}O + CO_{2} \\longrightarrow Ca(HCO_{3})_{2}$",
+   "position": [
+    -1.6,
+    5.75,
+    0
+   ],
+   "size": 0.72,
+   "color": "#9FD3FF"
+  },
+  {
+   "type": "text",
+   "text": "بالتسخين: $Ca(HCO_{3})_{2} \\longrightarrow CaCO_{3} + H_{2}O + CO_{2}$",
+   "position": [
+    1.2,
+    5.05,
+    0
+   ],
+   "size": 0.72,
+   "color": "#F2B04C",
+   "visible": "heat == 1"
+  },
+  {
+   "type": "text",
+   "text": "$2CH_{3}COOH + CaCO_{3} \\longrightarrow (CH_{3}COO)_{2}Ca + CO_{2} + H_{2}O$",
+   "position": [
+    0.8,
+    4.6,
+    0
+   ],
+   "size": 0.72,
+   "color": "#E3A33B",
+   "visible": "vin == 1"
+  },
+  {
+   "type": "text",
+   "text": "ماء عسر",
+   "position": [
+    1.1,
+    3.2,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9A8A0",
+   "visible": "h > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "ماء يسر",
+   "position": [
+    1.1,
+    3.2,
+    0
+   ],
+   "size": 0.85,
+   "color": "#9FD3FF",
+   "visible": "h <= 0.5 && t >= 8"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "pH المطر",
+   "expr": "pHr",
+   "digits": 1
+  },
+  {
+   "label": "عسر الماء",
+   "expr": "100*h",
+   "unit": "٪",
+   "digits": 0
+  },
+  {
+   "label": "الرواسب",
+   "expr": "0.5*cf",
+   "unit": "مم",
+   "digits": 2
+  },
+  {
+   "label": "الرغوة",
+   "expr": "4*foam",
+   "unit": "سم",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#D8CBA8",
+   "label": "حجر جيري"
+  },
+  {
+   "color": "#EEE8DA",
+   "label": "رواسب جيرية"
+  },
+  {
+   "color": "#6FB0F0",
+   "label": "ماء"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مطر حمضي ضعيف",
+   "text": "عندما تسقط الأمطار تذوب فيها كميات قليلة من غاز ثاني أكسيد الكربون، فيتكون محلول **حمضي ضعيف جداً** قيمة pH له حوالي ٦ (٥٫٦ في النموذج). يتسرب هذا الماء خلال الحجر الجيري.",
+   "params": {
+    "co2": 1,
+    "heat": 0,
+    "vin": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "rain"
+   ]
+  },
+  {
+   "title": "إذابة الحجر الجيري",
+   "text": "الماء الحمضي الضعيف يذيب الحجر الجيري $(CaCO_{3})$ فيتكون **كهف** يتسع، وتذوب أملاح الكالسيوم في الماء:\n$CaCO_{3} + H_{2}O + CO_{2} \\longrightarrow Ca(HCO_{3})_{2}$",
+   "params": {
+    "co2": 1,
+    "heat": 0,
+    "vin": 0
+   },
+   "time": 2,
+   "playing": true,
+   "highlight": [
+    "cave"
+   ]
+  },
+  {
+   "title": "ماء عسر",
+   "text": "وصل الماء إلى الإبريق وفيه أملاح الكالسيوم الذائبة: إنه **ماء عسر**. اختبر الصابون: الرغوة قليلة (٠٫٨ سم)، لذلك لا يصلح للغسيل مع أنه صالح للشرب.",
+   "params": {
+    "co2": 1,
+    "heat": 0,
+    "vin": 0
+   },
+   "time": 8.5,
+   "playing": false,
+   "highlight": [
+    "foam"
+   ]
+  },
+  {
+   "title": "تسخين الماء العسر",
+   "text": "عند التسخين تتحول أملاح الكالسيوم الذائبة إلى **كربونات كالسيوم غير ذائبة** تظهر طبقةً صلبة على جدار الإبريق، ويتصاعد $CO_{2}$، فيصبح الماء **يسراً** وترتفع الرغوة إلى ٤ سم.",
+   "params": {
+    "co2": 1,
+    "heat": 1,
+    "vin": 0
+   },
+   "time": 8,
+   "playing": true,
+   "highlight": [
+    "crust"
+   ]
+  },
+  {
+   "title": "التخلص من الرواسب",
+   "text": "نصب الخل (حمض الأسيتيك المخفف) في الإبريق: يحدث **فوران** ويتصاعد $CO_{2}$ وتذوب الرواسب الجيرية، ثم نشطف الإبريق بالماء. وهذا أفضل من حكّها بالمشرط الذي يخدش الإبريق.",
+   "params": {
+    "co2": 1,
+    "heat": 1,
+    "vin": 1
+   },
+   "time": 14,
+   "playing": true,
+   "highlight": [
+    "crust",
+    "co2b"
+   ]
+  }
+ ]
+}

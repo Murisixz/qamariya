@@ -1,0 +1,2925 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "قانون هس: طريق مباشر أم عدة خطوات؟",
+ "description": "**قانون هس**: التغير في المحتوى الحراري لأي تفاعل مقدار ثابت سواء تم التفاعل في خطوة واحدة أو في عدة خطوات، لأن $\\Delta H$ يعتمد على الحالة الابتدائية والنهائية فقط. كل لوح مستوى للمحتوى الحراري لمجموعة المواد المكتوبة فوقه، والأسهم الحمراء خطوات طاردة والزرقاء خطوات ماصة، والسهم الذهبي على اليسار هو الطريق المباشر. اجمع المعادلات كأنها معادلات جبرية: ما يظهر في الطرفين يُحذف، وعكس المعادلة يعكس إشارة $\\Delta H$. الأمثلة: احتراق الإيثانول (معادلات الكتاب ١–٥)، واحتراق الميثان (سؤال ١١ في تقويم الوحدة، وفيه كُتب $C_{(g)}$ والصحيح $C_{(s)}$)، وتكوين أول أكسيد الكربون. أطوال الأسهم تتناسب مع $\\Delta H$ داخل المثال الواحد، والجزيئات رمزية (جزيء من كل مادة رئيسية) وليست بمقياس رسم.",
+ "camera": {
+  "position": [
+   0,
+   3.0,
+   20.5
+  ],
+  "target": [
+   0,
+   1.7,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "ex",
+   "label": "المثال",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "الإيثانول (مثال الكتاب)",
+     "value": 0
+    },
+    {
+     "label": "الميثان (سؤال ١١)",
+     "value": 1
+    },
+    {
+     "label": "أول أكسيد الكربون",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "path",
+   "label": "الطريق",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "عدة خطوات",
+     "value": 0
+    },
+    {
+     "label": "مباشر",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "sumOn",
+   "label": "اجمع المعادلات",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "rev2",
+   "label": "اعكس المعادلة (٢) (مثال أول أكسيد الكربون)",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "bx": "(ex == 0 ? (path == 1 ? (t < 1.8 ? lerp(-2.5, -3.7, smoothstep(0.8, 1.8, t)) : (t < 4 ? -3.7 : (t < 5.4 ? lerp(-3.7, 3.05, smoothstep(4, 5.4, t)) : 3.05))) : (t < 1.3 ? lerp(-2.5, -1.575, smoothstep(0.8, 1.3, t)) : (t < 2.3 ? -1.575 : (t < 2.8 ? lerp(-1.575, -0.65, smoothstep(2.3, 2.8, t)) : (t < 3.3 ? lerp(-0.65, 0.275, smoothstep(2.8, 3.3, t)) : (t < 4.3 ? 0.275 : (t < 4.8 ? lerp(0.275, 1.2, smoothstep(4.3, 4.8, t)) : (t < 5.3 ? lerp(1.2, 2.125, smoothstep(4.8, 5.3, t)) : (t < 6.3 ? 2.125 : (t < 6.8 ? lerp(2.125, 3.05, smoothstep(6.3, 6.8, t)) : 3.05)))))))))) : (ex == 1 ? (path == 1 ? (t < 1.8 ? lerp(-2.5, -3.7, smoothstep(0.8, 1.8, t)) : (t < 4 ? -3.7 : (t < 5.4 ? lerp(-3.7, 3.05, smoothstep(4, 5.4, t)) : 3.05))) : (t < 1.3 ? lerp(-2.5, -1.575, smoothstep(0.8, 1.3, t)) : (t < 2.3 ? -1.575 : (t < 2.8 ? lerp(-1.575, -0.65, smoothstep(2.3, 2.8, t)) : (t < 3.3 ? lerp(-0.65, 0.275, smoothstep(2.8, 3.3, t)) : (t < 4.3 ? 0.275 : (t < 4.8 ? lerp(0.275, 1.2, smoothstep(4.3, 4.8, t)) : (t < 5.3 ? lerp(1.2, 2.125, smoothstep(4.8, 5.3, t)) : (t < 6.3 ? 2.125 : (t < 6.8 ? lerp(2.125, 3.05, smoothstep(6.3, 6.8, t)) : 3.05)))))))))) : (path == 1 ? (t < 1.8 ? lerp(-1.575, -2.775, smoothstep(0.8, 1.8, t)) : (t < 4 ? -2.775 : (t < 5.4 ? lerp(-2.775, 2.125, smoothstep(4, 5.4, t)) : 2.125))) : (rev2 ? (t < 1.3 ? lerp(-1.575, -0.65, smoothstep(0.8, 1.3, t)) : (t < 2.3 ? -0.65 : (t < 2.8 ? lerp(-0.65, 0.275, smoothstep(2.3, 2.8, t)) : (t < 3.3 ? lerp(0.275, 1.2, smoothstep(2.8, 3.3, t)) : (t < 4.3 ? 1.2 : (t < 4.8 ? lerp(1.2, 2.125, smoothstep(4.3, 4.8, t)) : 2.125)))))) : (t < 1.3 ? lerp(-1.575, -0.65, smoothstep(0.8, 1.3, t)) : (t < 2.3 ? -0.65 : (t < 2.8 ? lerp(-0.65, 0.275, smoothstep(2.3, 2.8, t)) : (t < 3.3 ? lerp(0.275, 1.2, smoothstep(2.8, 3.3, t)) : (t < 4.3 ? 1.2 : (t < 4.8 ? lerp(1.2, 2.125, smoothstep(4.3, 4.8, t)) : 2.125))))))))))",
+  "by": "(ex == 0 ? (path == 1 ? (t < 1.8 ? 2.31 : (t < 4 ? lerp(2.31, -2.39, smoothstep(1.8, 4, t)) : (t < 5.4 ? -2.39 : -2.39))) : (t < 1.3 ? 2.31 : (t < 2.3 ? lerp(2.31, 1.7083, smoothstep(1.3, 2.3, t)) : (t < 2.8 ? 1.7083 : (t < 3.3 ? 1.7083 : (t < 4.3 ? lerp(1.7083, 0.6081, smoothstep(3.3, 4.3, t)) : (t < 4.8 ? 0.6081 : (t < 5.3 ? 0.6081 : (t < 6.3 ? lerp(0.6081, -2.39, smoothstep(5.3, 6.3, t)) : (t < 6.8 ? -2.39 : -2.39)))))))))) : (ex == 1 ? (path == 1 ? (t < 1.8 ? 1.9482 : (t < 4 ? lerp(1.9482, -2.39, smoothstep(1.8, 4, t)) : (t < 5.4 ? -2.39 : -2.39))) : (t < 1.3 ? 1.9482 : (t < 2.3 ? lerp(1.9482, 2.31, smoothstep(1.3, 2.3, t)) : (t < 2.8 ? 2.31 : (t < 3.3 ? 2.31 : (t < 4.3 ? lerp(2.31, 0.3937, smoothstep(3.3, 4.3, t)) : (t < 4.8 ? 0.3937 : (t < 5.3 ? 0.3937 : (t < 6.3 ? lerp(0.3937, -2.39, smoothstep(5.3, 6.3, t)) : (t < 6.8 ? -2.39 : -2.39)))))))))) : (path == 1 ? (t < 1.8 ? 2.31 : (t < 4 ? lerp(2.31, 1.5423, smoothstep(1.8, 4, t)) : (t < 5.4 ? 1.5423 : 1.5423))) : (rev2 ? (t < 1.3 ? 2.31 : (t < 2.3 ? lerp(2.31, -0.4239, smoothstep(1.3, 2.3, t)) : (t < 2.8 ? -0.4239 : (t < 3.3 ? -0.4239 : (t < 4.3 ? lerp(-0.4239, 1.5423, smoothstep(3.3, 4.3, t)) : (t < 4.8 ? 1.5423 : 1.5423)))))) : (t < 1.3 ? 2.31 : (t < 2.3 ? lerp(2.31, -0.4239, smoothstep(1.3, 2.3, t)) : (t < 2.8 ? -0.4239 : (t < 3.3 ? -0.4239 : (t < 4.3 ? lerp(-0.4239, -2.39, smoothstep(3.3, 4.3, t)) : (t < 4.8 ? -2.39 : -2.39))))))))))",
+  "run": "(ex == 0 ? (path == 1 ? -1367*smoothstep(1.8, 4, t) : -175*smoothstep(1.3, 2.3, t) + -320*smoothstep(3.3, 4.3, t) + -872*smoothstep(5.3, 6.3, t)) : (ex == 1 ? (path == 1 ? -890.8*smoothstep(1.8, 4, t) : 74.3*smoothstep(1.3, 2.3, t) + -393.5*smoothstep(3.3, 4.3, t) + -571.6*smoothstep(5.3, 6.3, t)) : (path == 1 ? -110.5*smoothstep(1.8, 4, t) : (rev2 ? -393.5*smoothstep(1.3, 2.3, t) + 283*smoothstep(3.3, 4.3, t) : -393.5*smoothstep(1.3, 2.3, t) + -283*smoothstep(3.3, 4.3, t)))))",
+  "dHd": "(ex == 0 ? -1367 : ex == 1 ? -890.8 : -110.5)",
+  "ssum": "(ex == 0 ? -1367 : ex == 1 ? -890.8 : (rev2 ? -110.5 : -676.5))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 9
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "ex0",
+   "visible": "ex == 0",
+   "children": [
+    {
+     "type": "box",
+     "id": "lv0_0",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      -2.5,
+      2.15,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CH_{3}CH_{2}OH + 3O_{2}$: H = ٠ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m000_C1",
+     "radius": 0.09,
+     "position": [
+      -2.758,
+      2.459,
+      -0.013
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_C2",
+     "radius": 0.09,
+     "position": [
+      -2.489,
+      2.649,
+      -0.013
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_O",
+     "radius": 0.084,
+     "position": [
+      -2.244,
+      2.476,
+      -0.013
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_HO",
+     "radius": 0.051,
+     "position": [
+      -2.077,
+      2.594,
+      -0.013
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_Ha0",
+     "radius": 0.051,
+     "position": [
+      -2.72,
+      2.28,
+      -0.128
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_Ha1",
+     "radius": 0.051,
+     "position": [
+      -2.923,
+      2.567,
+      -0.101
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_Ha2",
+     "radius": 0.051,
+     "position": [
+      -2.808,
+      2.405,
+      0.19
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_Hb0",
+     "radius": 0.051,
+     "position": [
+      -2.489,
+      2.774,
+      0.163
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m000_Hb1",
+     "radius": 0.051,
+     "position": [
+      -2.489,
+      2.774,
+      -0.19
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m000_C1",
+     "to": "m000_C2",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m000_C2",
+     "to": "m000_O",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m000_O",
+     "to": "m000_HO",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m000_C1",
+     "to": "m000_Ha0",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m000_C1",
+     "to": "m000_Ha1",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m000_C1",
+     "to": "m000_Ha2",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m000_C2",
+     "to": "m000_Hb0",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m000_C2",
+     "to": "m000_Hb1",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "text",
+     "text": "$+ 3O_{2}$",
+     "position": [
+      -2.5,
+      3.134,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$CH_{3}CH_{2}OH$",
+     "position": [
+      -2.5,
+      3.494,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "box",
+     "id": "lv0_1",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      -0.65,
+      1.5483,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CH_{3}CHO + H_{2}O + 2\\frac{1}{2}O_{2}$: H = −١٧٥ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m010_C1",
+     "radius": 0.09,
+     "position": [
+      -1.145,
+      1.857,
+      -0.044
+     ],
+     "color": "#3a3a3a",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m010_C2",
+     "radius": 0.09,
+     "position": [
+      -0.876,
+      2.048,
+      -0.044
+     ],
+     "color": "#3a3a3a",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m010_O",
+     "radius": 0.084,
+     "position": [
+      -0.631,
+      1.935,
+      -0.044
+     ],
+     "color": "#C0453F",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m010_H",
+     "radius": 0.051,
+     "position": [
+      -0.896,
+      2.263,
+      -0.044
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m010_Ha0",
+     "radius": 0.051,
+     "position": [
+      -1.107,
+      1.678,
+      -0.159
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m010_Ha1",
+     "radius": 0.051,
+     "position": [
+      -1.31,
+      1.965,
+      -0.132
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m010_Ha2",
+     "radius": 0.051,
+     "position": [
+      -1.195,
+      1.803,
+      0.159
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m010_C1",
+     "to": "m010_C2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m010_C2",
+     "to": "m010_O",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m010_C2",
+     "to": "m010_H",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m010_C1",
+     "to": "m010_Ha0",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m010_C1",
+     "to": "m010_Ha1",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m010_C1",
+     "to": "m010_Ha2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m011_O",
+     "radius": 0.084,
+     "position": [
+      -0.145,
+      1.797,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m011_H1",
+     "radius": 0.051,
+     "position": [
+      -0.307,
+      1.672,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m011_H2",
+     "radius": 0.051,
+     "position": [
+      0.016,
+      1.672,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m011_O",
+     "to": "m011_H1",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m011_O",
+     "to": "m011_H2",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "text",
+     "text": "$+ H_{2}O + 2\\frac{1}{2}O_{2}$",
+     "position": [
+      -0.65,
+      2.6227,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$CH_{3}CHO$",
+     "position": [
+      -0.65,
+      3.0427,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "visible": "sumOn == 0"
+    },
+    {
+     "type": "text",
+     "text": "**يُحذف** $CH_{3}CHO$",
+     "position": [
+      -0.65,
+      3.0427,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FF8A8A",
+     "visible": "sumOn"
+    },
+    {
+     "type": "box",
+     "id": "lv0_2",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      1.2,
+      0.4481,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CH_{3}COOH + H_{2}O + 2O_{2}$: H = −٤٩٥ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m020_C1",
+     "radius": 0.09,
+     "position": [
+      0.705,
+      0.757,
+      -0.044
+     ],
+     "color": "#3a3a3a",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m020_C2",
+     "radius": 0.09,
+     "position": [
+      0.974,
+      0.947,
+      -0.044
+     ],
+     "color": "#3a3a3a",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m020_O1",
+     "radius": 0.084,
+     "position": [
+      1.219,
+      0.834,
+      -0.044
+     ],
+     "color": "#C0453F",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m020_O2",
+     "radius": 0.084,
+     "position": [
+      0.947,
+      1.246,
+      -0.044
+     ],
+     "color": "#C0453F",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m020_HO",
+     "radius": 0.051,
+     "position": [
+      0.749,
+      1.295,
+      -0.044
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m020_Ha0",
+     "radius": 0.051,
+     "position": [
+      0.743,
+      0.578,
+      -0.159
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m020_Ha1",
+     "radius": 0.051,
+     "position": [
+      0.54,
+      0.865,
+      -0.132
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m020_Ha2",
+     "radius": 0.051,
+     "position": [
+      0.655,
+      0.703,
+      0.159
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m020_C1",
+     "to": "m020_C2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m020_C2",
+     "to": "m020_O1",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m020_C2",
+     "to": "m020_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m020_O2",
+     "to": "m020_HO",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m020_C1",
+     "to": "m020_Ha0",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m020_C1",
+     "to": "m020_Ha1",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m020_C1",
+     "to": "m020_Ha2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m021_O",
+     "radius": 0.084,
+     "position": [
+      1.705,
+      0.697,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m021_H1",
+     "radius": 0.051,
+     "position": [
+      1.543,
+      0.572,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m021_H2",
+     "radius": 0.051,
+     "position": [
+      1.866,
+      0.572,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m021_O",
+     "to": "m021_H1",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m021_O",
+     "to": "m021_H2",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "text",
+     "text": "$+ H_{2}O + 2O_{2}$",
+     "position": [
+      1.2,
+      1.6546,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$CH_{3}COOH$",
+     "position": [
+      1.2,
+      2.0146,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "visible": "sumOn == 0"
+    },
+    {
+     "type": "text",
+     "text": "**يُحذف** $CH_{3}COOH$",
+     "position": [
+      1.2,
+      2.0146,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FF8A8A",
+     "visible": "sumOn"
+    },
+    {
+     "type": "box",
+     "id": "lv0_3",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      3.05,
+      -2.55,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $2CO_{2} + 3H_{2}O$: H = −١٣٦٧ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m030_O1",
+     "radius": 0.084,
+     "position": [
+      2.46,
+      -2.42,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m030_C",
+     "radius": 0.09,
+     "position": [
+      2.73,
+      -2.42,
+      0.0
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m030_O2",
+     "radius": 0.084,
+     "position": [
+      3.0,
+      -2.42,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m030_C",
+     "to": "m030_O1",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "m030_C",
+     "to": "m030_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "sphere",
+     "id": "m031_O",
+     "radius": 0.084,
+     "position": [
+      3.485,
+      -2.301,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m031_H1",
+     "radius": 0.051,
+     "position": [
+      3.324,
+      -2.426,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m031_H2",
+     "radius": 0.051,
+     "position": [
+      3.646,
+      -2.426,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m031_O",
+     "to": "m031_H1",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m031_O",
+     "to": "m031_H2",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "text",
+     "text": "$+ 3H_{2}O$",
+     "position": [
+      3.05,
+      -1.9471,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$2CO_{2}$",
+     "position": [
+      3.05,
+      -1.5871,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "arrow",
+     "id": "st0_0",
+     "from": [
+      -1.575,
+      2.15,
+      0.3
+     ],
+     "to": [
+      -1.575,
+      1.5483,
+      0.3
+     ],
+     "color": "#E8562A",
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (٢): ΔH = −١٧٥ كيلوجول (طاردة: ينخفض المحتوى الحراري)."
+    },
+    {
+     "type": "text",
+     "text": "**(٢) −١٧٥**",
+     "position": [
+      -1.825,
+      1.8492,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFD2BF",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -1.575,
+       1.5483,
+       0
+      ],
+      [
+       -1.45,
+       1.5483,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -1.7,
+       2.15,
+       0
+      ],
+      [
+       -1.575,
+       2.15,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "arrow",
+     "id": "st0_1",
+     "from": [
+      0.275,
+      1.5483,
+      0.3
+     ],
+     "to": [
+      0.275,
+      0.4481,
+      0.3
+     ],
+     "color": "#E8562A",
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (٣): ΔH = −٣٢٠ كيلوجول (طاردة: ينخفض المحتوى الحراري)."
+    },
+    {
+     "type": "text",
+     "text": "**(٣) −٣٢٠**",
+     "position": [
+      0.025,
+      0.9982,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFD2BF",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0.275,
+       0.4481,
+       0
+      ],
+      [
+       0.4,
+       0.4481,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0.15,
+       1.5483,
+       0
+      ],
+      [
+       0.275,
+       1.5483,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "arrow",
+     "id": "st0_2",
+     "from": [
+      2.125,
+      0.4481,
+      0.3
+     ],
+     "to": [
+      2.125,
+      -2.55,
+      0.3
+     ],
+     "color": "#E8562A",
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (٤): ΔH = −٨٧٢ كيلوجول (طاردة: ينخفض المحتوى الحراري)."
+    },
+    {
+     "type": "text",
+     "text": "**(٤) −٨٧٢**",
+     "position": [
+      1.875,
+      -1.051,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFD2BF",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       2.125,
+       -2.55,
+       0
+      ],
+      [
+       2.25,
+       -2.55,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       2.0,
+       0.4481,
+       0
+      ],
+      [
+       2.125,
+       0.4481,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.3,
+       2.15,
+       0
+      ],
+      [
+       -3.7,
+       2.15,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#E3A33B",
+     "width": 1.4
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.7,
+       -2.55,
+       0
+      ],
+      [
+       2.25,
+       -2.55,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#E3A33B",
+     "width": 1.4
+    },
+    {
+     "type": "arrow",
+     "id": "direct0",
+     "from": [
+      -3.7,
+      2.15,
+      0.3
+     ],
+     "to": [
+      -3.7,
+      -2.55,
+      0.3
+     ],
+     "color": "#E3A33B",
+     "thickness": 0.075,
+     "headSize": 0.2,
+     "info": "الطريق المباشر: التفاعل في خطوة واحدة (يُقاس بمسعر القنبلة). طوله يساوي مجموع أسهم الخطوات."
+    },
+    {
+     "type": "text",
+     "text": "**مباشرة (١)**\n**−١٣٦٧**",
+     "position": [
+      -2.98,
+      -0.2,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "text": "(٢) $CH_{3}CH_{2}OH_{(l)} + \\frac{1}{2}O_{2(g)} \\to CH_{3}CHO_{(l)} + H_{2}O_{(l)} \\quad \\Delta H = -175$",
+     "color": "#FFD2BF",
+     "type": "text",
+     "position": [
+      0,
+      6.05,
+      0
+     ],
+     "size": 0.7
+    },
+    {
+     "text": "(٣) $CH_{3}CHO_{(l)} + \\frac{1}{2}O_{2(g)} \\to CH_{3}COOH_{(l)} \\quad \\Delta H = -320$",
+     "color": "#FFD2BF",
+     "type": "text",
+     "position": [
+      0,
+      5.53,
+      0
+     ],
+     "size": 0.7
+    },
+    {
+     "text": "(٤) $CH_{3}COOH_{(l)} + 2O_{2(g)} \\to 2CO_{2(g)} + 2H_{2}O_{(l)} \\quad \\Delta H = -872$",
+     "color": "#FFD2BF",
+     "type": "text",
+     "position": [
+      0,
+      5.01,
+      0
+     ],
+     "size": 0.7
+    },
+    {
+     "type": "text",
+     "text": "**(٥)** $CH_{3}CH_{2}OH_{(l)} + 3O_{2(g)} \\to 2CO_{2(g)} + 3H_{2}O_{(l)} \\quad \\Delta H = -1367$\nيُحذف $CH_{3}CHO$ و$CH_{3}COOH$ من الطرفين",
+     "position": [
+      0,
+      4.19,
+      0
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "background": "rgba(14,22,38,0.85)",
+     "visible": "sumOn"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "ex1",
+   "visible": "ex == 1",
+   "children": [
+    {
+     "type": "box",
+     "id": "lv1_0",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      -2.5,
+      1.7882,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CH_{4} + 2O_{2}$: H = ٠ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m100_C",
+     "radius": 0.09,
+     "position": [
+      -2.787,
+      1.99,
+      -0.049
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m100_H0",
+     "radius": 0.051,
+     "position": [
+      -2.787,
+      2.206,
+      -0.049
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m100_H1",
+     "radius": 0.051,
+     "position": [
+      -2.609,
+      1.918,
+      -0.146
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m100_H2",
+     "radius": 0.051,
+     "position": [
+      -2.961,
+      1.918,
+      -0.155
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m100_H3",
+     "radius": 0.051,
+     "position": [
+      -2.792,
+      1.918,
+      0.155
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m100_C",
+     "to": "m100_H0",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m100_C",
+     "to": "m100_H1",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m100_C",
+     "to": "m100_H2",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m100_C",
+     "to": "m100_H3",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "sphere",
+     "id": "m101_O1",
+     "radius": 0.084,
+     "position": [
+      -2.285,
+      1.912,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m101_O2",
+     "radius": 0.084,
+     "position": [
+      -2.033,
+      1.912,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m101_O1",
+     "to": "m101_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "text",
+     "text": "$+ 2O_{2}$",
+     "position": [
+      -2.5,
+      2.5662,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$CH_{4}$",
+     "position": [
+      -2.5,
+      2.9262,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "box",
+     "id": "lv1_1",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      -0.65,
+      2.15,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $C + 2H_{2} + 2O_{2}$: H = +٧٤٫٣ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m110_C",
+     "radius": 0.09,
+     "position": [
+      -1.151,
+      2.28,
+      0.0
+     ],
+     "color": "#3a3a3a",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m111_H1",
+     "radius": 0.051,
+     "position": [
+      -0.86,
+      2.241,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m111_H2",
+     "radius": 0.051,
+     "position": [
+      -0.68,
+      2.241,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m111_H1",
+     "to": "m111_H2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m112_O1",
+     "radius": 0.084,
+     "position": [
+      -0.395,
+      2.274,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m112_O2",
+     "radius": 0.084,
+     "position": [
+      -0.143,
+      2.274,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m112_O1",
+     "to": "m112_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "text",
+     "text": "$+ 2O_{2}$",
+     "position": [
+      -0.65,
+      2.64,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$C + 2H_{2}$",
+     "position": [
+      -0.65,
+      3.0,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "visible": "sumOn == 0"
+    },
+    {
+     "type": "text",
+     "text": "**يُحذف** $C + 2H_{2}$",
+     "position": [
+      -0.65,
+      3.0,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FF8A8A",
+     "visible": "sumOn"
+    },
+    {
+     "type": "box",
+     "id": "lv1_2",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      1.2,
+      0.2337,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CO_{2} + O_{2} + 2H_{2}$: H = −٣١٩٫٢ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m120_O1",
+     "radius": 0.084,
+     "position": [
+      0.429,
+      0.364,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m120_C",
+     "radius": 0.09,
+     "position": [
+      0.699,
+      0.364,
+      0.0
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m120_O2",
+     "radius": 0.084,
+     "position": [
+      0.969,
+      0.364,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m120_C",
+     "to": "m120_O1",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "m120_C",
+     "to": "m120_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "sphere",
+     "id": "m121_H1",
+     "radius": 0.051,
+     "position": [
+      1.26,
+      0.325,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m121_H2",
+     "radius": 0.051,
+     "position": [
+      1.44,
+      0.325,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m121_H1",
+     "to": "m121_H2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m122_O1",
+     "radius": 0.084,
+     "position": [
+      1.725,
+      0.358,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m122_O2",
+     "radius": 0.084,
+     "position": [
+      1.977,
+      0.358,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m122_O1",
+     "to": "m122_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "text",
+     "text": "$+ 2H_{2}$",
+     "position": [
+      1.2,
+      0.7237,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "visible": "sumOn == 0"
+    },
+    {
+     "type": "text",
+     "text": "**يُحذف** $2H_{2}$",
+     "position": [
+      1.2,
+      0.7237,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FF8A8A",
+     "visible": "sumOn"
+    },
+    {
+     "type": "text",
+     "text": "$CO_{2} + O_{2}$",
+     "position": [
+      1.2,
+      1.0837,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "box",
+     "id": "lv1_3",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      3.05,
+      -2.55,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CO_{2} + 2H_{2}O$: H = −٨٩٠٫٨ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m130_O1",
+     "radius": 0.084,
+     "position": [
+      2.46,
+      -2.42,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m130_C",
+     "radius": 0.09,
+     "position": [
+      2.73,
+      -2.42,
+      0.0
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m130_O2",
+     "radius": 0.084,
+     "position": [
+      3.0,
+      -2.42,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m130_C",
+     "to": "m130_O1",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "m130_C",
+     "to": "m130_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "sphere",
+     "id": "m131_O",
+     "radius": 0.084,
+     "position": [
+      3.485,
+      -2.301,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m131_H1",
+     "radius": 0.051,
+     "position": [
+      3.324,
+      -2.426,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m131_H2",
+     "radius": 0.051,
+     "position": [
+      3.646,
+      -2.426,
+      0.0
+     ],
+     "color": "#F2F2F2",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m131_O",
+     "to": "m131_H1",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "m131_O",
+     "to": "m131_H2",
+     "radius": 0.021,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "text",
+     "text": "$+ 2H_{2}O$",
+     "position": [
+      3.05,
+      -1.9471,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$CO_{2}$",
+     "position": [
+      3.05,
+      -1.5871,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "arrow",
+     "id": "st1_0",
+     "from": [
+      -1.575,
+      1.7882,
+      0.3
+     ],
+     "to": [
+      -1.575,
+      2.15,
+      0.3
+     ],
+     "color": "#2D6CDF",
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (أ): ΔH = +٧٤٫٣ كيلوجول (ماصة: يرتفع المحتوى الحراري)."
+    },
+    {
+     "type": "text",
+     "text": "**(أ) +٧٤٫٣**",
+     "position": [
+      -1.375,
+      1.4882,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#C9D9FF",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -1.575,
+       2.15,
+       0
+      ],
+      [
+       -1.45,
+       2.15,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -1.7,
+       1.7882,
+       0
+      ],
+      [
+       -1.575,
+       1.7882,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "arrow",
+     "id": "st1_1",
+     "from": [
+      0.275,
+      2.15,
+      0.3
+     ],
+     "to": [
+      0.275,
+      0.2337,
+      0.3
+     ],
+     "color": "#E8562A",
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (ب): ΔH = −٣٩٣٫٥ كيلوجول (طاردة: ينخفض المحتوى الحراري)."
+    },
+    {
+     "type": "text",
+     "text": "**(ب) −٣٩٣٫٥**",
+     "position": [
+      0.025,
+      1.1918,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFD2BF",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0.275,
+       0.2337,
+       0
+      ],
+      [
+       0.4,
+       0.2337,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0.15,
+       2.15,
+       0
+      ],
+      [
+       0.275,
+       2.15,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "arrow",
+     "id": "st1_2",
+     "from": [
+      2.125,
+      0.2337,
+      0.3
+     ],
+     "to": [
+      2.125,
+      -2.55,
+      0.3
+     ],
+     "color": "#E8562A",
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (ج): ΔH = −٥٧١٫٦ كيلوجول (طاردة: ينخفض المحتوى الحراري)."
+    },
+    {
+     "type": "text",
+     "text": "**(ج) −٥٧١٫٦**",
+     "position": [
+      1.875,
+      -1.1582,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFD2BF",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       2.125,
+       -2.55,
+       0
+      ],
+      [
+       2.25,
+       -2.55,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       2.0,
+       0.2337,
+       0
+      ],
+      [
+       2.125,
+       0.2337,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.3,
+       1.7882,
+       0
+      ],
+      [
+       -3.7,
+       1.7882,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#E3A33B",
+     "width": 1.4
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.7,
+       -2.55,
+       0
+      ],
+      [
+       2.25,
+       -2.55,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#E3A33B",
+     "width": 1.4
+    },
+    {
+     "type": "arrow",
+     "id": "direct1",
+     "from": [
+      -3.7,
+      1.7882,
+      0.3
+     ],
+     "to": [
+      -3.7,
+      -2.55,
+      0.3
+     ],
+     "color": "#E3A33B",
+     "thickness": 0.075,
+     "headSize": 0.2,
+     "info": "الطريق المباشر: التفاعل في خطوة واحدة (يُقاس بمسعر القنبلة). طوله يساوي مجموع أسهم الخطوات."
+    },
+    {
+     "type": "text",
+     "text": "**مباشرة**\n**−٨٩٠٫٨**",
+     "position": [
+      -2.98,
+      -0.3809,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "text": "(أ) $CH_{4(g)} \\to C_{(s)} + 2H_{2(g)} \\quad \\Delta H = +74.3$",
+     "color": "#C9D9FF",
+     "type": "text",
+     "position": [
+      0,
+      6.05,
+      0
+     ],
+     "size": 0.7
+    },
+    {
+     "text": "(ب) $C_{(s)} + O_{2(g)} \\to CO_{2(g)} \\quad \\Delta H = -393.5$",
+     "color": "#FFD2BF",
+     "type": "text",
+     "position": [
+      0,
+      5.53,
+      0
+     ],
+     "size": 0.7
+    },
+    {
+     "text": "(ج) $2H_{2(g)} + O_{2(g)} \\to 2H_{2}O_{(l)} \\quad \\Delta H = -571.6$",
+     "color": "#FFD2BF",
+     "type": "text",
+     "position": [
+      0,
+      5.01,
+      0
+     ],
+     "size": 0.7
+    },
+    {
+     "type": "text",
+     "text": "**المجموع** $CH_{4(g)} + 2O_{2(g)} \\to CO_{2(g)} + 2H_{2}O_{(l)} \\quad \\Delta H = -890.8$\nيُحذف $C$ و$2H_{2}$ من الطرفين",
+     "position": [
+      0,
+      4.19,
+      0
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "background": "rgba(14,22,38,0.85)",
+     "visible": "sumOn"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "ex2",
+   "visible": "ex == 2",
+   "children": [
+    {
+     "type": "box",
+     "id": "lv2_0",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      -1.575,
+      2.15,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $C + O_{2}$: H = ٠ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m200_C",
+     "radius": 0.09,
+     "position": [
+      -1.86,
+      2.28,
+      0.0
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m201_O1",
+     "radius": 0.084,
+     "position": [
+      -1.536,
+      2.274,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m201_O2",
+     "radius": 0.084,
+     "position": [
+      -1.284,
+      2.274,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m201_O1",
+     "to": "m201_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "text",
+     "text": "$+ O_{2}$",
+     "position": [
+      -1.575,
+      2.64,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$C$",
+     "position": [
+      -1.575,
+      3.0,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "box",
+     "id": "lv2_1",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      0.275,
+      -0.5839,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CO_{2}$: H = −٣٩٣٫٥ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m210_O1",
+     "radius": 0.084,
+     "position": [
+      0.005,
+      -0.454,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m210_C",
+     "radius": 0.09,
+     "position": [
+      0.275,
+      -0.454,
+      0.0
+     ],
+     "color": "#3a3a3a",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m210_O2",
+     "radius": 0.084,
+     "position": [
+      0.545,
+      -0.454,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m210_C",
+     "to": "m210_O1",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "rod",
+     "from": "m210_C",
+     "to": "m210_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2,
+     "opacity": "sumOn ? 0.15 : 1"
+    },
+    {
+     "type": "text",
+     "text": "$CO_{2}$",
+     "position": [
+      0.275,
+      -0.0939,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "visible": "sumOn == 0"
+    },
+    {
+     "type": "text",
+     "text": "**يُحذف** $CO_{2}$",
+     "position": [
+      0.275,
+      -0.0939,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FF8A8A",
+     "visible": "sumOn"
+    },
+    {
+     "type": "box",
+     "id": "lv2_2",
+     "size": [
+      1.6,
+      0.07,
+      1.3
+     ],
+     "position": [
+      2.125,
+      1.3823,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "info": "مستوى المحتوى الحراري لـ $CO + \\frac{1}{2}O_{2}$: H = −١١٠٫٥ كيلوجول (نسبةً إلى المواد الابتدائية)."
+    },
+    {
+     "type": "sphere",
+     "id": "m220_C",
+     "radius": 0.09,
+     "position": [
+      1.714,
+      1.512,
+      0.0
+     ],
+     "color": "#3a3a3a",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m220_O",
+     "radius": 0.084,
+     "position": [
+      1.966,
+      1.512,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m220_C",
+     "to": "m220_O",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 3
+    },
+    {
+     "type": "sphere",
+     "id": "m221_O1",
+     "radius": 0.084,
+     "position": [
+      2.29,
+      1.506,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "sphere",
+     "id": "m221_O2",
+     "radius": 0.084,
+     "position": [
+      2.542,
+      1.506,
+      0.0
+     ],
+     "color": "#C0453F",
+     "segments": 16
+    },
+    {
+     "type": "rod",
+     "from": "m221_O1",
+     "to": "m221_O2",
+     "radius": 0.021,
+     "color": "#C9D3DE",
+     "order": 2
+    },
+    {
+     "type": "text",
+     "text": "$+ \\frac{1}{2}O_{2}$",
+     "position": [
+      2.125,
+      1.8723,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "$CO$",
+     "position": [
+      2.125,
+      2.2923,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "arrow",
+     "id": "st2_0",
+     "from": [
+      -0.65,
+      2.15,
+      0.3
+     ],
+     "to": [
+      -0.65,
+      -0.5839,
+      0.3
+     ],
+     "color": "#E8562A",
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (١): ΔH = −٣٩٣٫٥ كيلوجول (طاردة: ينخفض المحتوى الحراري)."
+    },
+    {
+     "type": "text",
+     "text": "**(١) −٣٩٣٫٥**",
+     "position": [
+      -0.9,
+      0.7831,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFD2BF",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -0.65,
+       -0.5839,
+       0
+      ],
+      [
+       -0.525,
+       -0.5839,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -0.775,
+       2.15,
+       0
+      ],
+      [
+       -0.65,
+       2.15,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "arrow",
+     "id": "st2_1",
+     "from": [
+      1.2,
+      -0.5839,
+      0.3
+     ],
+     "to": [
+      1.2,
+      "-0.5839 + (rev2 ? 1 : -1)*1.9661",
+      0.3
+     ],
+     "color": {
+      "mix": [
+       "#E8562A",
+       "#2D6CDF"
+      ],
+      "t": "rev2"
+     },
+     "thickness": 0.05,
+     "headSize": 0.16,
+     "info": "الخطوة (٢): عكس المعادلة يعكس إشارة ΔH."
+    },
+    {
+     "type": "text",
+     "text": "**(٢) +٢٨٣**",
+     "position": [
+      1.2,
+      0.3992,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#C9D9FF",
+     "background": "rgba(14,22,38,0.85)",
+     "visible": "rev2"
+    },
+    {
+     "type": "text",
+     "text": "**(٢) −٢٨٣**",
+     "position": [
+      1.2,
+      -1.5669,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFD2BF",
+     "background": "rgba(14,22,38,0.85)",
+     "visible": "rev2 == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      1.6,
+      0.05,
+      1.3
+     ],
+     "position": [
+      2.125,
+      -2.55,
+      0
+     ],
+     "color": "#FF8A8A",
+     "opacity": 0.4,
+     "visible": "rev2 == 0"
+    },
+    {
+     "type": "text",
+     "text": "**−٦٧٦٫٥**\n**ليس الناتج المطلوب!**",
+     "position": [
+      2.325,
+      -1.93,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FF8A8A",
+     "visible": "rev2 == 0"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.2,
+       -2.55,
+       0
+      ],
+      [
+       1.325,
+       -2.55,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#FF8A8A",
+     "width": 1.2,
+     "visible": "rev2 == 0"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.2,
+       1.3823,
+       0
+      ],
+      [
+       1.325,
+       1.3823,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1,
+     "visible": "rev2"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.075,
+       -0.5839,
+       0
+      ],
+      [
+       1.2,
+       -0.5839,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#9FB3C8",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -2.375,
+       2.15,
+       0
+      ],
+      [
+       -2.775,
+       2.15,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#E3A33B",
+     "width": 1.4
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -2.775,
+       1.3823,
+       0
+      ],
+      [
+       1.325,
+       1.3823,
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#E3A33B",
+     "width": 1.4
+    },
+    {
+     "type": "arrow",
+     "id": "direct2",
+     "from": [
+      -2.775,
+      2.15,
+      0.3
+     ],
+     "to": [
+      -2.775,
+      1.3823,
+      0.3
+     ],
+     "color": "#E3A33B",
+     "thickness": 0.075,
+     "headSize": 0.2,
+     "info": "الطريق المباشر: التفاعل في خطوة واحدة (يُقاس بمسعر القنبلة). طوله يساوي مجموع أسهم الخطوات."
+    },
+    {
+     "type": "text",
+     "text": "**مباشرة**\n**−١١٠٫٥**",
+     "position": [
+      -2.055,
+      0.9323,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "background": "rgba(14,22,38,0.85)"
+    },
+    {
+     "text": "(١) $C_{(s)} + O_{2(g)} \\to CO_{2(g)} \\quad \\Delta H = -393.5$",
+     "color": "#FFD2BF",
+     "type": "text",
+     "position": [
+      0,
+      6.05,
+      0
+     ],
+     "size": 0.7
+    },
+    {
+     "text": "(٢) $CO_{(g)} + \\frac{1}{2}O_{2(g)} \\to CO_{2(g)} \\quad \\Delta H = -283.0$",
+     "color": "#FFD2BF",
+     "type": "text",
+     "position": [
+      0,
+      5.53,
+      0
+     ],
+     "size": 0.7,
+     "visible": "rev2 == 0"
+    },
+    {
+     "text": "(٢) $CO_{2(g)} \\to CO_{(g)} + \\frac{1}{2}O_{2(g)} \\quad \\Delta H = +283.0$",
+     "color": "#C9D9FF",
+     "type": "text",
+     "position": [
+      0,
+      5.53,
+      0
+     ],
+     "size": 0.7,
+     "visible": "rev2"
+    },
+    {
+     "type": "text",
+     "text": "**المجموع** $C_{(s)} + \\frac{1}{2}O_{2(g)} \\to CO_{(g)} \\quad \\Delta H = -110.5$\nيُحذف $CO_{2}$ و$\\frac{1}{2}O_{2}$ من الطرفين",
+     "position": [
+      0,
+      4.19,
+      0
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "background": "rgba(14,22,38,0.85)",
+     "visible": "sumOn && rev2"
+    },
+    {
+     "type": "text",
+     "text": "**لا يُحذف** $CO_{2}$ **عند الجمع:**\n**اعكس المعادلة (٢) أولاً**",
+     "position": [
+      0,
+      4.19,
+      0
+     ],
+     "size": 0.72,
+     "color": "#FF8A8A",
+     "background": "rgba(14,22,38,0.85)",
+     "visible": "sumOn && rev2 == 0"
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "ball",
+   "radius": 0.13,
+   "position": [
+    "bx",
+    "by",
+    0.62
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "الكرة تسير على الطريق المختار، والعداد «مجموع ΔH» يجمع قيم الأسهم التي تمر بها."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "مجموع ΔH حتى الآن",
+   "expr": "run",
+   "unit": "كيلوجول",
+   "digits": 1
+  },
+  {
+   "label": "ΔH المباشر",
+   "expr": "dHd",
+   "unit": "كيلوجول",
+   "digits": 1
+  },
+  {
+   "label": "الفرق بين الطريقين",
+   "expr": "dHd - ssum",
+   "unit": "كيلوجول",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E8562A",
+   "label": "خطوة طاردة"
+  },
+  {
+   "color": "#2D6CDF",
+   "label": "خطوة ماصة"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الطريق المباشر"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الطريق المباشر",
+   "text": "يحترق الإيثانول في خطوة واحدة في مسعر القنبلة (المعادلة ١): تنزل الكرة على السهم الذهبي مباشرة من مستوى المتفاعلات (الإيثانول والأكسجين) إلى مستوى النواتج (ثاني أكسيد الكربون والماء). حرارة الاحتراق:\n$\\Delta H = -1367$ كيلوجول/مول.",
+   "params": {
+    "ex": 0,
+    "path": 1,
+    "sumOn": 0,
+    "rev2": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "direct0"
+   ]
+  },
+  {
+   "title": "الخطوة الأولى",
+   "text": "اسلك الآن طريق الخطوات: يتأكسد الإيثانول إلى أسيتالدهيد $CH_{3}CHO$ (المعادلة ٢)، فتنزل الكرة ١٧٥ كيلوجول. المجموع حتى الآن **−١٧٥**.",
+   "params": {
+    "ex": 0,
+    "path": 0,
+    "sumOn": 0,
+    "rev2": 0
+   },
+   "time": 2.8,
+   "playing": false,
+   "highlight": [
+    "st0_0"
+   ]
+  },
+  {
+   "title": "الخطوة الثانية",
+   "text": "يتأكسد الأسيتالدهيد إلى حمض الأسيتيك $CH_{3}COOH$ (المعادلة ٣، −٣٢٠). المجموع حتى الآن: −١٧٥ + (−٣٢٠) = **−٤٩٥** كيلوجول.",
+   "params": {
+    "ex": 0,
+    "path": 0,
+    "sumOn": 0,
+    "rev2": 0
+   },
+   "time": 4.8,
+   "playing": false,
+   "highlight": [
+    "st0_1"
+   ]
+  },
+  {
+   "title": "مثال الكتاب: اجمع المعادلات",
+   "text": "يتأكسد حمض الأسيتيك إلى $CO_{2}$ والماء (٤، −٨٧٢). المجموع: −١٧٥ − ٣٢٠ − ٨٧٢ = **−١٣٦٧** كيلوجول = $\\Delta H$ المباشر، والفرق صفر. وبجمع المعادلات يُحذف $CH_{3}CHO$ و$CH_{3}COOH$ فتنتج المعادلة (٥).",
+   "params": {
+    "ex": 0,
+    "path": 0,
+    "sumOn": 1,
+    "rev2": 0
+   },
+   "time": 7,
+   "playing": false
+  },
+  {
+   "title": "الميثان: خطوة ماصة في الطريق",
+   "text": "في مثال الميثان (سؤال ١١) الخطوة (أ) تفكك $CH_{4}$ إلى عناصره، وهي **ماصة** (+٧٤٫٣) فتصعد الكرة. ومع ذلك: ٧٤٫٣ − ٣٩٣٫٥ − ٥٧١٫٦ = **−٨٩٠٫٨** كيلوجول، وهي حرارة الاحتراق المباشر نفسها.",
+   "params": {
+    "ex": 1,
+    "path": 0,
+    "sumOn": 0,
+    "rev2": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "st1_0"
+   ]
+  },
+  {
+   "title": "اعكس المعادلة لتجمعها",
+   "text": "المطلوب $\\Delta H$ لتكوين $CO$ من عناصره، ولدينا المعادلتان (١) و(٢) في اللوحة. جمعهما كما هما يوصل إلى مستوى خاطئ (−٦٧٦٫٥). شغّل «اعكس المعادلة (٢)»: تصبح +٢٨٣٫٠ ويصبح المجموع **−١١٠٫٥** كيلوجول.",
+   "params": {
+    "ex": 2,
+    "path": 0,
+    "sumOn": 0,
+    "rev2": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "st2_1"
+   ]
+  }
+ ]
+}

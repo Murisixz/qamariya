@@ -1,0 +1,300 @@
+{
+ "id": "u1l1",
+ "title": "الحركة في خط مستقيم",
+ "titleEn": "Motion in a Straight Line",
+ "pages": [
+  2,
+  3
+ ],
+ "keyTerms": [
+  "السرعة",
+  "المسافة",
+  "الزمن"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "السرعة",
+   "level": 2,
+   "page": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "عندما يتحرك جسم فإنه يقطع **مسافة** في **زمن** معيّن. نسمي المسافة المقطوعة في وحدة الزمن ==السرعة==.",
+   "page": 2
+  },
+  {
+   "type": "definition",
+   "term": "السرعة",
+   "termEn": "Speed",
+   "text": "المسافة التي يقطعها الجسم في وحدة الزمن.",
+   "page": 2
+  },
+  {
+   "type": "equation",
+   "tex": "ع = \\frac{ف}{ز}",
+   "label": "(١)",
+   "caption": "ع: السرعة، ف: المسافة، ز: الزمن",
+   "page": 2
+  },
+  {
+   "type": "list",
+   "style": "abjad",
+   "items": [
+    "المسافة $ف$ بالمتر (م).",
+    "الزمن $ز$ بالثانية (ث).",
+    "السرعة $ع$ بالمتر لكل ثانية (م/ث)."
+   ],
+   "page": 2
+  },
+  {
+   "type": "callout",
+   "variant": "tip",
+   "title": "تذكّر",
+   "text": "إذا تضاعفت المسافة في الزمن نفسه تضاعفت السرعة.",
+   "origin": "added"
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/uniform-motion.json",
+   "title": "سيارة تسير بسرعة ثابتة",
+   "caption": "غيّر السرعة وشاهد المسافة المقطوعة كل ثانية.",
+   "origin": "added",
+   "page": 2
+  },
+  {
+   "type": "example",
+   "title": "مثال (١)",
+   "page": 3,
+   "problem": "قطع جسم مسافة ١٠٠ م في ٢٠ ث. احسب سرعته.",
+   "given": [
+    "$ف = ١٠٠$ م",
+    "$ز = ٢٠$ ث"
+   ],
+   "solution": [
+    {
+     "type": "equation",
+     "tex": "ع = \\frac{ف}{ز} = \\frac{١٠٠}{٢٠} = ٥"
+    }
+   ],
+   "answer": "السرعة = ٥ م/ث"
+  },
+  {
+   "type": "table",
+   "caption": "مسافات مقطوعة بسرعة ٥ م/ث",
+   "header": [
+    "الزمن (ث)",
+    "المسافة (م)"
+   ],
+   "rows": [
+    [
+     "١",
+     "٥"
+    ],
+    [
+     "٢",
+     "١٠"
+    ],
+    [
+     "٤",
+     "٢٠"
+    ]
+   ],
+   "origin": "added"
+  },
+  {
+   "type": "check",
+   "question": {
+    "id": "l1-chk",
+    "type": "truefalse",
+    "stem": "وحدة قياس السرعة هي الثانية.",
+    "answer": false,
+    "correction": "وحدة قياس السرعة هي م/ث.",
+    "explanation": "الثانية وحدة الزمن لا السرعة.",
+    "source": {
+     "kind": "author"
+    }
+   }
+  },
+  {
+   "type": "heading",
+   "id": "notation-demo",
+   "text": "ملحق: أمثلة على كتابة الرموز",
+   "level": 3,
+   "origin": "added"
+  },
+  {
+   "type": "paragraph",
+   "text": "أمثلة توضّح كتابة الرموز الرياضية والكيميائية في الصيغة: الدالة المتعددة القاعدة، والنهاية، والتوافيق، والمصفوفة، والمجموعات، والمعادلة الكيميائية بشروطها.",
+   "origin": "added"
+  },
+  {
+   "type": "equation",
+   "tex": "د(س) = \\begin{cases} س^{٢} & س \\geq ٠ \\\\ -س & س < ٠ \\end{cases}",
+   "origin": "added"
+  },
+  {
+   "type": "equation",
+   "tex": "\\underset{س \\to ٢}{نها} \\frac{س^{٢} - ٤}{س - ٢} = ٤",
+   "origin": "added"
+  },
+  {
+   "type": "equation",
+   "tex": "\\binom{٥}{٢} = \\frac{٥!}{٢! \\, ٣!} = ١٠",
+   "origin": "added"
+  },
+  {
+   "type": "equation",
+   "tex": "{}^{ن}ل_{ر} = \\frac{\\fact{ن}}{\\fact{ن - ر}} \\quad ، \\quad {}^{٥}ل_{٢} = \\frac{\\fact{٥}}{\\fact{٣}} = ٢٠",
+   "origin": "added"
+  },
+  {
+   "type": "equation",
+   "tex": "أ = \\begin{pmatrix} ١ & ٢ \\\\ ٣ & ٤ \\end{pmatrix}",
+   "origin": "added"
+  },
+  {
+   "type": "paragraph",
+   "text": "تُكتب العلاقات بمعناها: $ن \\in ص$ و $س < ٢$ و $أ \\subset ب$، ويعرضها التطبيق معكوسة في السطر العربي كما تُطبع في الكتب.",
+   "origin": "added"
+  },
+  {
+   "type": "equation",
+   "tex": "N_{2(g)} + 3H_{2(g)} \\xrightleftharpoons[\\text{ضغط}]{\\text{حرارة}} 2NH_{3(g)}",
+   "dir": "ltr",
+   "origin": "added"
+  },
+  {
+   "type": "equation",
+   "tex": "CaCO_{3(s)} \\xrightarrow{\\Delta} CaO_{(s)} + CO_{2(g)} \\uparrow",
+   "origin": "added"
+  }
+ ],
+ "questions": [
+  {
+   "id": "l1-q1",
+   "type": "mcq",
+   "stem": "وحدة قياس السرعة هي:",
+   "choices": [
+    "م",
+    "ث",
+    "م/ث",
+    "م×ث"
+   ],
+   "answer": 2,
+   "explanation": "السرعة = المسافة ÷ الزمن، فوحدتها م/ث.",
+   "page": 2,
+   "source": {
+    "kind": "author"
+   }
+  },
+  {
+   "id": "l1-q2",
+   "type": "numeric",
+   "stem": "احسب سرعة جسم قطع ١٠٠ م في ٢٠ ث.",
+   "value": 5,
+   "unit": "م/ث",
+   "explanation": "$ع = \\frac{١٠٠}{٢٠} = ٥$ م/ث",
+   "page": 3,
+   "source": {
+    "kind": "book",
+    "ref": "أسئلة الدرس — س٢"
+   }
+  },
+  {
+   "id": "l1-q3",
+   "type": "open",
+   "stem": "عرّف السرعة.",
+   "modelAnswer": "السرعة هي المسافة التي يقطعها الجسم في وحدة الزمن.",
+   "page": 3,
+   "source": {
+    "kind": "book",
+    "ref": "أسئلة الدرس — س١"
+   }
+  },
+  {
+   "id": "l1-q4",
+   "type": "fill",
+   "stem": "السرعة = ____ ÷ ____",
+   "accept": [
+    [
+     "المسافة"
+    ],
+    [
+     "الزمن"
+    ]
+   ],
+   "explanation": "من العلاقة (١).",
+   "source": {
+    "kind": "author"
+   }
+  },
+  {
+   "id": "l1-q5",
+   "type": "truefalse",
+   "stem": "إذا قطع جسمان المسافة نفسها فالأسرع هو الذي يستغرق زمناً أقل.",
+   "answer": true,
+   "explanation": "السرعة تتناسب عكسياً مع الزمن عند ثبات المسافة.",
+   "source": {
+    "kind": "author"
+   }
+  },
+  {
+   "id": "l1-q6",
+   "type": "multi",
+   "stem": "أيّ مما يلي وحدات صحيحة للسرعة؟",
+   "choices": [
+    "م/ث",
+    "كم/ساعة",
+    "كجم",
+    "ث/م"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "كل وحدة مسافة مقسومة على وحدة زمن تصلح للسرعة.",
+   "source": {
+    "kind": "author"
+   }
+  },
+  {
+   "id": "l1-q7",
+   "type": "order",
+   "stem": "رتّب خطوات حساب السرعة:",
+   "items": [
+    "اقرأ المسافة والزمن من المسألة",
+    "حوّل الوحدات إلى م و ث",
+    "اقسم المسافة على الزمن",
+    "اكتب الناتج مع الوحدة"
+   ],
+   "explanation": "نبدأ بالمعطيات ثم الوحدات ثم القسمة ثم الوحدة.",
+   "source": {
+    "kind": "author"
+   }
+  },
+  {
+   "id": "l1-q8",
+   "type": "match",
+   "stem": "صِل كل كمية بوحدتها:",
+   "pairs": [
+    {
+     "left": "المسافة",
+     "right": "م"
+    },
+    {
+     "left": "الزمن",
+     "right": "ث"
+    },
+    {
+     "left": "السرعة",
+     "right": "م/ث"
+    }
+   ],
+   "explanation": "انظر العلاقة (١).",
+   "source": {
+    "kind": "author"
+   }
+  }
+ ]
+}

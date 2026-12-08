@@ -1,0 +1,29 @@
+{
+ "id": "u10",
+ "number": 10,
+ "title": "الهالوجينات",
+ "titleEn": "The Halogens",
+ "color": "#2B5BA8",
+ "pages": [
+  32,
+  41
+ ],
+ "objectives": [
+  "ما الهالوجينات؟ وما خصائصها؟",
+  "ما أهمية الهالوجينات في حياتك؟",
+  "كيف يمكن الحصول على الهالوجينات؟"
+ ],
+ "image": "fig:p032-3",
+ "lessons": [
+  {
+   "include": "content/u10/l1.json"
+  },
+  {
+   "include": "content/u10/l2.json"
+  },
+  {
+   "include": "content/u10/l3.json"
+  }
+ ],
+ "questions": "content/u10/review.json"
+}

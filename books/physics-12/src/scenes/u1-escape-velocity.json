@@ -1,0 +1,501 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "سرعة الإفلات",
+ "description": "أطلق مسباراً رأسياً من سطح كوكب. يفلت المسبار من جاذبية الكوكب إذا كانت طاقة حركته لكل كيلوجرام $\\frac{١}{٢} ع^{٢}$ مساوية للطاقة اللازمة $ء نق$ أو أكبر منها، أي إذا كانت سرعته $ع \\geq \\sqrt{٢ ء نق}$. العمودان بجانب الكوكب يقارنان الطاقتين. الكواكب مرسومة بالحجم نفسه، والزمن مختصر جداً، فالرسم ليس بمقياس حقيقي.",
+ "camera": {
+  "position": [
+   1.1,
+   6.0,
+   14.8
+  ],
+  "target": [
+   -1.0,
+   4.5,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0B1120",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "planet",
+   "label": "الكوكب",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "الأرض",
+     "value": 1
+    },
+    {
+     "label": "القمر",
+     "value": 2
+    },
+    {
+     "label": "المريخ",
+     "value": 3
+    },
+    {
+     "label": "المشتري",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "v0",
+   "label": "سرعة الإطلاق ع",
+   "min": 0,
+   "max": 70,
+   "step": 0.1,
+   "value": 8,
+   "unit": "كم/ث"
+  }
+ ],
+ "vars": {
+  "g": "planet == 1 ? 9.8 : (planet == 2 ? 1.6 : (planet == 3 ? 3.7 : 24.8))",
+  "Rp": "planet == 1 ? 6.4e6 : (planet == 2 ? 1.74e6 : (planet == 3 ? 3.4e6 : 7.15e7))",
+  "ve": "sqrt(2*g*Rp)/1000",
+  "w2": "(v0*1000)^2/(g*Rp)",
+  "En": "w2/2 - 1",
+  "bnd": "En < -1e-9 ? 1 : 0",
+  "ab": "-1/(2*min(En, -1e-6))",
+  "rmax": "2*ab",
+  "eta0": "acos(clamp(1 - 1/ab, -1, 1))",
+  "M0": "eta0 - sin(eta0)",
+  "Tb": "ab^1.5*(2*pi - 2*M0)",
+  "Sb": "max(1, Tb/8)",
+  "Mb": "min(M0 + t*Sb/ab^1.5, 2*pi - M0)",
+  "Ms": "Mb <= pi ? Mb : 2*pi - Mb",
+  "h0": "min(cbrt(6*Ms), pi)",
+  "h1": "h0 - (h0 - sin(h0) - Ms)/(1 - cos(h0) + 1e-12)",
+  "h2": "h1 - (h1 - sin(h1) - Ms)/(1 - cos(h1) + 1e-12)",
+  "h3": "h2 - (h2 - sin(h2) - Ms)/(1 - cos(h2) + 1e-12)",
+  "h4": "h3 - (h3 - sin(h3) - Ms)/(1 - cos(h3) + 1e-12)",
+  "rb": "max(1, ab*(1 - cos(h4)))",
+  "au": "1/(2*max(En, 1e-6))",
+  "xu": "1 + 1/au",
+  "H0": "ln(xu + sqrt(xu^2 - 1))",
+  "N": "sinh(H0) - H0 + t/au^1.5",
+  "q0": "N < 6 ? cbrt(6*N) : ln(2*N + 2*ln(2*N))",
+  "q1": "q0 - (sinh(q0) - q0 - N)/(cosh(q0) - 1 + 1e-12)",
+  "q2": "q1 - (sinh(q1) - q1 - N)/(cosh(q1) - 1 + 1e-12)",
+  "q3": "q2 - (sinh(q2) - q2 - N)/(cosh(q2) - 1 + 1e-12)",
+  "q4": "q3 - (sinh(q3) - q3 - N)/(cosh(q3) - 1 + 1e-12)",
+  "q5": "q4 - (sinh(q4) - q4 - N)/(cosh(q4) - 1 + 1e-12)",
+  "ru": "min(au*(cosh(q5) - 1), 1000)",
+  "r": "bnd ? rb : ru",
+  "vr": "sqrt(max(0, w2 - 2 + 2/r))*(bnd && Mb > pi ? -1 : 1)",
+  "hK": "min(2.4*w2/2, 5.4)",
+  "py": "1.6*r"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "bnd ? Tb/Sb + 1.5 : 8",
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "count": 160,
+   "size": 0.06,
+   "color": {
+    "mix": [
+     "#FFF6E6",
+     "#AFC3E0"
+    ],
+    "t": "rand(i + 17)"
+   },
+   "opacity": 0.7,
+   "position": [
+    "(rand(i) - 0.5)*60",
+    "(rand(i + 200) - 0.3)*40",
+    "-12 - rand(i + 400)*20"
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "earth",
+   "radius": 1.6,
+   "segments": 48,
+   "color": "#2E6FD0",
+   "visible": "planet == 1",
+   "info": "الأرض: $ء = ٩٫٨$ م/ث² ، $نق = ٦٫٤ \\times ١٠^{٦}$ م."
+  },
+  {
+   "type": "sphere",
+   "radius": 1.65,
+   "segments": 48,
+   "color": "#7FB2FF",
+   "opacity": 0.18,
+   "visible": "planet == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.55,
+   "position": [
+    0.75,
+    0.85,
+    1.0
+   ],
+   "color": "#3E9A5E",
+   "visible": "planet == 1",
+   "scale": [
+    1,
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.5,
+   "position": [
+    -0.95,
+    -0.15,
+    1.15
+   ],
+   "color": "#3E9A5E",
+   "visible": "planet == 1",
+   "scale": [
+    0.6,
+    1,
+    0.4
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "moon",
+   "radius": 1.6,
+   "segments": 48,
+   "color": "#B0B0B0",
+   "visible": "planet == 2",
+   "info": "القمر: $ء = ١٫٦$ م/ث² ، $نق = ١٫٧٤ \\times ١٠^{٦}$ م."
+  },
+  {
+   "type": "sphere",
+   "id": "mars",
+   "radius": 1.6,
+   "segments": 48,
+   "color": "#C1440E",
+   "visible": "planet == 3",
+   "info": "المريخ: $ء = ٣٫٧$ م/ث² ، $نق = ٣٫٤ \\times ١٠^{٦}$ م."
+  },
+  {
+   "type": "sphere",
+   "id": "jupiter",
+   "radius": 1.6,
+   "segments": 48,
+   "color": "#D8A26B",
+   "visible": "planet == 4",
+   "info": "المشتري: $ء = ٢٤٫٨$ م/ث² ، $نق = ٧٫١٥ \\times ١٠^{٧}$ م."
+  },
+  {
+   "type": "torus",
+   "radius": 1.6,
+   "tube": 0.07,
+   "position": [
+    0,
+    0.4,
+    0
+   ],
+   "color": "#A86E3C",
+   "visible": "planet == 4",
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "torus",
+   "radius": 1.48,
+   "tube": 0.07,
+   "position": [
+    0,
+    -0.6,
+    0
+   ],
+   "color": "#A86E3C",
+   "visible": "planet == 4"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     1.6,
+     0
+    ],
+    [
+     0,
+     7.6,
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#5d6f86",
+   "width": 1.2
+  },
+  {
+   "type": "sphere",
+   "id": "probe",
+   "radius": 0.15,
+   "color": "#FFF6E6",
+   "emissive": "#FFF6E6",
+   "emissiveIntensity": 0.4,
+   "position": [
+    0,
+    "py",
+    0
+   ],
+   "info": "المسبار المنطلق رأسياً. كتلته لا تؤثر في سرعة الإفلات لأنها تُختصر من طرفي المعادلة."
+  },
+  {
+   "type": "trail",
+   "target": "probe",
+   "length": 300,
+   "color": "#E0A030",
+   "width": 2
+  },
+  {
+   "type": "arrow",
+   "id": "vel",
+   "from": "probe",
+   "to": [
+    0,
+    "1.2*clamp(vr/sqrt(2), -2.5, 2.5)",
+    0
+   ],
+   "relative": true,
+   "color": "#E0A030",
+   "thickness": 0.05,
+   "headSize": 0.15,
+   "label": "ع",
+   "info": "سرعة المسبار: تتناقص كلما ابتعد عن الكوكب."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.8,
+     "1.6*rmax",
+     0
+    ],
+    [
+     0.8,
+     "1.6*rmax",
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "bnd && rmax < 4.6"
+  },
+  {
+   "type": "text",
+   "text": "أقصى بُعد",
+   "position": [
+    1.55,
+    "1.6*rmax",
+    0
+   ],
+   "size": 0.9,
+   "color": "#2FA39A",
+   "visible": "bnd && rmax < 4.6"
+  },
+  {
+   "type": "text",
+   "text": "يفلت ولا يعود",
+   "position": [
+    0,
+    7.9,
+    0
+   ],
+   "size": 1.15,
+   "color": "#E0A030",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "!bnd"
+  },
+  {
+   "type": "text",
+   "text": "يرتفع ثم يعود",
+   "position": [
+    0,
+    7.9,
+    0
+   ],
+   "size": 1.15,
+   "color": "#2FA39A",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "bnd"
+  },
+  {
+   "type": "box",
+   "size": [
+    2.0,
+    0.12,
+    0.9
+   ],
+   "position": [
+    -2.55,
+    1.54,
+    0
+   ],
+   "color": "#2B3A55"
+  },
+  {
+   "type": "box",
+   "id": "barK",
+   "size": [
+    0.65,
+    1,
+    0.65
+   ],
+   "position": [
+    -2.1,
+    "1.6 + hK/2",
+    0
+   ],
+   "scale": [
+    1,
+    "max(hK, 0.001)",
+    1
+   ],
+   "color": "#E0A030",
+   "info": "طاقة الحركة لكل كيلوجرام عند الإطلاق: $\\frac{١}{٢} ع^{٢}$."
+  },
+  {
+   "type": "box",
+   "id": "barU",
+   "size": [
+    0.65,
+    1,
+    0.65
+   ],
+   "position": [
+    -3.0,
+    2.8,
+    0
+   ],
+   "scale": [
+    1,
+    2.4,
+    1
+   ],
+   "color": "#2FA39A",
+   "info": "الطاقة اللازمة لكل كيلوجرام ليفلت الجسم: $ء نق$ (للأرض ٦٢٫٧٢ مليون جول لكل كيلوجرام)."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.5,
+     4.0,
+     0
+    ],
+    [
+     -1.6,
+     4.0,
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#FFF6E6",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "text": "$\\frac{١}{٢} ع^{٢}$",
+   "position": [
+    -2.1,
+    "1.6 + hK + 0.45",
+    0
+   ],
+   "size": 1,
+   "color": "#F0C060"
+  },
+  {
+   "type": "text",
+   "text": "$ء نق$",
+   "position": [
+    -3.0,
+    4.45,
+    0
+   ],
+   "size": 1,
+   "color": "#5FD0C5"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "سرعة الإفلات",
+   "expr": "ve",
+   "unit": "كم/ث",
+   "digits": 1
+  },
+  {
+   "label": "½ع² لكل كجم",
+   "expr": "0.5*(v0*1000)^2/1e6",
+   "unit": "مليون جول",
+   "digits": 2
+  },
+  {
+   "label": "ء نق لكل كجم",
+   "expr": "g*Rp/1e6",
+   "unit": "مليون جول",
+   "digits": 2
+  },
+  {
+   "label": "أقصى بُعد ÷ نق",
+   "expr": "bnd ? rmax : 1/0",
+   "unit": "",
+   "digits": 2
+  }
+ ],
+ "steps": [
+  {
+   "title": "٨ كم/ث لا تكفي",
+   "text": "أطلقنا المسبار رأسياً من الأرض بسرعة ٨ كم/ث. هذه السرعة تكفي لوضع جسم في مدار إذا أُطلق أفقياً، لكنها لا تكفي للإفلات إذا أُطلق رأسياً: يرتفع المسبار وتتناقص سرعته حتى تنعدم، ثم يعود. عمود $\\frac{١}{٢} ع^{٢}$ أقصر من عمود $ء نق$.",
+   "params": {
+    "planet": 1,
+    "v0": 8
+   },
+   "time": 0
+  },
+  {
+   "title": "مثال (٤) من الكتاب",
+   "text": "سرعة الإفلات من الأرض $ع = \\sqrt{٢ ء نق}$ ، وبالتعويض بـ $ء$ = ٩٫٨ م/ث² و $نق$ = $٦٫٤ \\times ١٠^{٦}$ م نجد $ع$ = ١١٢٠٠ م/ث = ١١٫٢ كم/ث. عندها تساوي طاقة الحركة الطاقة اللازمة (٦٢٫٧٢ مليون جول لكل كيلوجرام)، فيتساوى العمودان ويفلت المسبار.",
+   "params": {
+    "planet": 1,
+    "v0": 11.2
+   },
+   "time": 0,
+   "highlight": [
+    "barK",
+    "barU"
+   ]
+  },
+  {
+   "title": "أقل قليلاً من سرعة الإفلات",
+   "text": "عند ١١ كم/ث يرتفع المسبار مسافة كبيرة جداً (نحو ٢٨ ضعف نصف قطر الأرض) لكنه يعود في النهاية. لا بد أن تبلغ السرعة ١١٫٢ كم/ث على الأقل.",
+   "params": {
+    "planet": 1,
+    "v0": 11
+   },
+   "time": 0
+  },
+  {
+   "title": "القمر والمشتري",
+   "text": "سرعة الإفلات تعتمد على عجلة الجاذبية ونصف القطر فقط: من القمر نحو ٢٫٤ كم/ث فقط، فهذه السرعة تكفي لتفلت من القمر. اختر المشتري: سرعة الإفلات منه نحو ٦٠ كم/ث.",
+   "params": {
+    "planet": 2,
+    "v0": 2.4
+   },
+   "time": 0
+  }
+ ]
+}

@@ -1,0 +1,1048 @@
+{
+ "id": "u4l1",
+ "title": "العلاقات العددية في مثلث قائم الزاوية",
+ "pages": [
+  167,
+  175
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "تذكر أن « مجموع طولي أي ضلعين في مثلث أكبر من طول الضلع الثالث » وتُعدُّ هذه المتباينة شرطاً أساسياً لرسم أي مثلث مهما كان نوعه .",
+   "page": 167
+  },
+  {
+   "type": "image",
+   "src": "crop:167:0.12,0.49,0.48,0.628",
+   "alt": "مثلث أ ب جـ قائم الزاوية في أ، والقطعة أ ء عمودية على الوتر ب جـ عند النقطة ء",
+   "page": 167,
+   "caption": "شكل ( ٤ – ١ )",
+   "width": 0.5
+  },
+  {
+   "type": "list",
+   "style": "bullet",
+   "items": [
+    "تأمل المثلث أ ب جـ القائم الزاوية في أ ، $\\overline{أ ء} \\perp \\overline{ب جـ}$ . [ انظر الشكل ( ٤ – ١ ) ] .",
+    "تُسمّى النقطة ء مسقط الرأس أ على الوتر ب جـ .",
+    "القطعة المستقيمة ب ء تُسمّى مسقط الضلع أ ب على الوتر ب جـ .",
+    "بالمثل تُسمّى القطعة المستقيمة ء جـ مسقط الضلع أ جـ على الوتر ب جـ ."
+   ],
+   "page": 167
+  },
+  {
+   "type": "paragraph",
+   "text": "توجد علاقات عددية في المثلث قائم الزاوية ، يمكننا أن نستنتجها ونبرهن عليها في المبرهنات التالية :",
+   "page": 167
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "page": 168,
+   "title": "مبرهنة ( ١ )",
+   "text": "**مربع ضلع قائم في مثلث يساوي حاصل ضرب الوتر في مسقط هذا الضلع على الوتر .**"
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة ( ١ )",
+   "problem": "**المعطيات :** أ ب جـ مثلث قائم الزاوية في أ ، $\\overline{أ ء} \\perp \\overline{ب جـ}$ . [ انظر الشكل ( ٤ – ٢ ) ] .\n**المطلوب :** إثبات أن :\n١) $\\lvert أ ب \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ب ء \\rvert$\n٢) $\\lvert أ جـ \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert جـ ء \\rvert$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:168:0.11,0.255,0.48,0.392",
+     "alt": "المثلث أ ب جـ القائم في أ والارتفاع أ ء على الوتر ب جـ",
+     "page": 168,
+     "caption": "شكل ( ٤ – ٢ )",
+     "width": 0.5
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 168
+    },
+    {
+     "type": "equation",
+     "tex": "١) \\quad \\triangle\\triangle \\; ب أ جـ ، ب ء أ",
+     "page": 168
+    },
+    {
+     "type": "paragraph",
+     "text": "فيهما : $\\measuredangle$ ب مشتركة ، $ق(\\measuredangle ب أ جـ) = ق(\\measuredangle ب ء أ)$ ( كل منهما قائمة )",
+     "page": 168
+    },
+    {
+     "type": "paragraph",
+     "text": "يتشابه المثلثان وينتج من التشابه أن :",
+     "page": 168
+    },
+    {
+     "type": "equation",
+     "tex": "\\frac{\\lvert أ ب \\rvert}{\\lvert ب جـ \\rvert} = \\frac{\\lvert ء ب \\rvert}{\\lvert أ ب \\rvert}",
+     "page": 168
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ومنه} \\quad \\lvert أ ب \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ب ء \\rvert .",
+     "page": 168
+    },
+    {
+     "type": "paragraph",
+     "text": "٢) بالمثل يتشابه المثلثان جـ أ ب ، جـ ء أ ، وينتج أن :",
+     "page": 168
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert أ جـ \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert جـ ء \\rvert",
+     "page": 168
+    }
+   ],
+   "page": 168
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "page": 169,
+   "title": "ملاحظة",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "في شكل ( ٤ – ٢ ) المثلثان ب أ ء ، أ جـ ء متشابهان ( لماذا؟ )",
+     "page": 169
+    },
+    {
+     "type": "equation",
+     "tex": "\\frac{\\lvert أ ء \\rvert}{\\lvert ء جـ \\rvert} = \\frac{\\lvert ب ء \\rvert}{\\lvert أ ء \\rvert}",
+     "page": 169
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ومنه} \\quad \\lvert أ ء \\rvert^{٢} = \\lvert ب ء \\rvert \\times \\lvert ء جـ \\rvert .",
+     "page": 169
+    },
+    {
+     "type": "paragraph",
+     "text": "ومن ذلك نحصل على المبرهنة التالية :",
+     "page": 169
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "page": 169,
+   "title": "مبرهنة ( ٢ )",
+   "text": "**مربع الارتفاع في مثلث قائم يساوي حاصل ضرب جزأي الوتر المحددين بهذا الارتفاع .**"
+  },
+  {
+   "type": "example",
+   "title": "مثال ( ١ )",
+   "problem": "في الشكل ( ٤–٣ ) المثلث س ص ع قائم الزاوية في س ، $\\overline{س ل} \\perp \\overline{ع ص}$\nإذا كان $\\lvert ع ص \\rvert = ٢٥$سم ، $\\lvert ص ل \\rvert = ١٦$سم ، $\\lvert ع ل \\rvert = ٩$سم\nأوجد : $\\lvert س ص \\rvert$ ، $\\lvert س ل \\rvert$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:169:0.12,0.493,0.445,0.637",
+     "alt": "المثلث س ص ع القائم في س والارتفاع س ل على الوتر ع ص",
+     "page": 169,
+     "caption": "شكل ( ٤ – ٣ )",
+     "width": 0.45
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\triangle \\, س ص ع \\text{ قائم في } س \\text{ ، } \\overline{س ل} \\perp \\overline{ع ص}",
+     "page": 169
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert س ص \\rvert^{٢} = \\lvert ع ص \\rvert \\times \\lvert ص ل \\rvert \\quad \\text{( مبرهنة ١ )}",
+     "page": 169
+    },
+    {
+     "type": "equation",
+     "tex": "= ٢٥ \\times ١٦",
+     "page": 169
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert س ص \\rvert = \\sqrt{٢٥ \\times ١٦} = ٥ \\times ٤ = ٢٠ \\text{ سم}",
+     "page": 169
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert س ل \\rvert^{٢} = \\lvert ص ل \\rvert \\times \\lvert ل ع \\rvert \\quad \\text{( مبرهنة ٢ )}",
+     "page": 170
+    },
+    {
+     "type": "equation",
+     "tex": "= ١٦ \\times ٩",
+     "page": 170
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert س ل \\rvert = \\sqrt{١٦ \\times ٩} = ٤ \\times ٣",
+     "page": 170
+    },
+    {
+     "type": "equation",
+     "tex": "= ١٢ \\text{سم}",
+     "page": 170
+    }
+   ],
+   "page": 169,
+   "answer": "$\\lvert س ص \\rvert = ٢٠$ سم ، $\\lvert س ل \\rvert = ١٢$ سم"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "page": 170,
+   "title": "مبرهنة ( ٣ ) ( مبرهنة فيثاغورث )",
+   "text": "**في المثلث القائم الزاوية ، مربع الوتر يساوي مجموع مربعي الضلعين الآخرين .**"
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة ( ٣ )",
+   "problem": "**المعطيات :** أ ب جـ مثلث قائم الزاوية في أ ، شكل ( ٤ – ٤ )\n**المطلوب :** إثبات أن : $\\lvert ب جـ \\rvert^{٢} = \\lvert أ ب \\rvert^{٢} + \\lvert أ جـ \\rvert^{٢}$\n**العمل :** ننشىء $\\overline{أ ء} \\perp \\overline{ب جـ}$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:170:0.115,0.405,0.455,0.538",
+     "alt": "المثلث أ ب جـ القائم في أ والعمود المنشأ أ ء على ب جـ (خط متقطع)",
+     "page": 170,
+     "caption": "شكل ( ٤ – ٤ )",
+     "width": 0.5
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :** $\\measuredangle$ أ قائمة ، $\\overline{أ ء} \\perp \\overline{ب جـ}$",
+     "page": 170
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ ب \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ب ء \\rvert",
+     "page": 170,
+     "label": "(١)"
+    },
+    {
+     "type": "equation",
+     "tex": "، \\quad \\lvert أ جـ \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ء جـ \\rvert \\quad \\text{( مبرهنة ١ )}",
+     "page": 170,
+     "label": "(٢)"
+    },
+    {
+     "type": "paragraph",
+     "text": "بجمع ( ١ ) ، ( ٢ ) نحصل على",
+     "page": 170
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert أ ب \\rvert^{٢} + \\lvert أ جـ \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ب ء \\rvert + \\lvert ب جـ \\rvert \\times \\lvert ء جـ \\rvert",
+     "page": 170
+    },
+    {
+     "type": "equation",
+     "tex": "= \\lvert ب جـ \\rvert \\left( \\lvert ب ء \\rvert + \\lvert ء جـ \\rvert \\right)",
+     "page": 170
+    },
+    {
+     "type": "equation",
+     "tex": "= \\lvert ب جـ \\rvert \\times \\lvert ب جـ \\rvert \\quad \\text{لماذا ؟}",
+     "page": 171
+    },
+    {
+     "type": "equation",
+     "tex": "= \\lvert ب جـ \\rvert^{٢} \\quad \\text{وهو المطلوب .}",
+     "page": 171
+    }
+   ],
+   "page": 170
+  },
+  {
+   "type": "example",
+   "title": "مثال ( ٢ )",
+   "problem": "في الشكل ( ٤–٥ ) المثلث س ص ع قائم الزاوية في ص ، $\\lvert س ص \\rvert = ٦$سم ، $\\lvert ص ع \\rvert = ٨$سم .\nأوجد $\\lvert س ع \\rvert$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:171:0.11,0.255,0.35,0.372",
+     "alt": "المثلث س ص ع القائم الزاوية في ص",
+     "page": 171,
+     "caption": "شكل ( ٤ – ٥ )",
+     "width": 0.4
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert س ع \\rvert^{٢} = \\lvert س ص \\rvert^{٢} + \\lvert ص ع \\rvert^{٢}",
+     "page": 171
+    },
+    {
+     "type": "equation",
+     "tex": "= ٦^{٢} + ٨^{٢}",
+     "page": 171
+    },
+    {
+     "type": "equation",
+     "tex": "= ٣٦ + ٦٤ = ١٠٠",
+     "page": 171
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert س ع \\rvert = \\sqrt{١٠٠} = ١٠ \\text{سم} .",
+     "page": 171
+    }
+   ],
+   "page": 171,
+   "answer": "$\\lvert س ع \\rvert = ١٠$ سم"
+  },
+  {
+   "type": "example",
+   "title": "مثال ( ٣ )",
+   "problem": "في الشكل ( ٤–٦ ) المثلث أ ب جـ قائم الزاوية في ب ، $\\lvert أ ب \\rvert = \\sqrt{٧}$ سم ، $\\lvert أ جـ \\rvert = ٤$سم .\nأوجد $\\lvert ب جـ \\rvert$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:171:0.115,0.678,0.37,0.805",
+     "alt": "المثلث أ ب جـ القائم الزاوية في ب",
+     "page": 171,
+     "caption": "شكل ( ٤ – ٦ )",
+     "width": 0.4
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert أ جـ \\rvert^{٢} = \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ \\rvert^{٢}",
+     "page": 171
+    },
+    {
+     "type": "equation",
+     "tex": "١٦ = ٧ + \\lvert ب جـ \\rvert^{٢}",
+     "page": 171
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ب جـ \\rvert^{٢} = ١٦ - ٧ = ٩",
+     "page": 172
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert ب جـ \\rvert = \\sqrt{٩} = ٣ \\text{سم} .",
+     "page": 172
+    }
+   ],
+   "page": 171,
+   "answer": "$\\lvert ب جـ \\rvert = ٣$ سم"
+  },
+  {
+   "type": "activity",
+   "title": "نشاط",
+   "page": 172,
+   "steps": [
+    "ارسم مثلث أطوال أضلاعه ٣سم ، ٤سم ، ٥سم .",
+    "احسب مربعات أطوال أضلاعه . ماذا تلاحظ ؟",
+    "باستخدام المنقلة أوجد قياس الزاوية المقابلة للضلع الذي طوله ٥سم ."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "ستلاحظ أن : $(٥)^{٢} = (٤)^{٢} + (٣)^{٢}$ ، قياس الزاوية المقابلة للضلع الذي طوله ٥سم هو $٩٠^\\circ$ .",
+   "page": 172
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "page": 172,
+   "title": "ماذا يُتوقَّع أن تلاحظ؟",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "مربعات الأطوال: $٣^{٢} = ٩$ ، $٤^{٢} = ١٦$ ، $٥^{٢} = ٢٥$ ، و $٩ + ١٦ = ٢٥$ : مربع أطول الأضلاع يساوي مجموع مربعي الضلعين الآخرين.",
+     "page": 172
+    },
+    {
+     "type": "paragraph",
+     "text": "بالمنقلة تقرأ للزاوية المقابلة للضلع ٥سم قياساً قريباً جداً من $٩٠^\\circ$ (قد يختلف درجة أو درجتين بسبب دقة الرسم)، بينما تكون الزاويتان الأخريان حادتين (نحو $٣٧^\\circ$ و $٥٣^\\circ$).",
+     "page": 172
+    }
+   ],
+   "origin": "added"
+  },
+  {
+   "type": "paragraph",
+   "text": "من النشاط السابق نستنتج عكس المبرهنه ( ٣ ) :",
+   "page": 172
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "page": 172,
+   "title": "عكس مبرهنة فيثاغورث :",
+   "text": "**في أي مثلث ، إذا كان مربع أحد أضلاعه يساوي مجموع مربعي الضلعين الآخرين فإن المثلث قائم الزاوية .**"
+  },
+  {
+   "type": "example",
+   "title": "مثال ( ٤ )",
+   "problem": "الأعداد المعطاة فيما يلي تمثل أطوال أضلاع مثلث . بيّن أياً من هذه المثلثات قائم الزاوية ؟\nأ) ٨ ، ١٥ ، ١٧\nب) ٣ ، ٥ ، ٦\nجـ) $\\sqrt{١٣}$ ، ٦ ، ٧ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "أ) مربعات أطوال الأضلاع هي ٦٤ ، ٢٢٥ ، ٢٨٩ :",
+     "page": 172
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ٢٨٩ = ٦٤ + ٢٢٥ \\quad \\text{، أي أن} \\quad (١٧)^{٢} = (١٥)^{٢} + (٨)^{٢}",
+     "page": 172
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{المثلث قائم الزاوية .}",
+     "page": 172
+    },
+    {
+     "type": "paragraph",
+     "text": "ب) مربعات أطوال الأضلاع هي ٩ ، ٢٥ ، ٣٦ :",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ٣٦ \\neq ٩ + ٢٥",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{المثلث ليس قائم الزاوية .}",
+     "page": 173
+    },
+    {
+     "type": "paragraph",
+     "text": "جـ) مربعات أطوال الأضلاع هي ١٣ ، ٣٦ ، ٤٩ :",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ٤٩ = ١٣ + ٣٦ \\quad \\text{إي أن} \\quad (٧)^{٢} = (٦)^{٢} + (\\sqrt{١٣})^{٢}",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{المثلث قائم الزاوية .}",
+     "page": 173
+    }
+   ],
+   "page": 172,
+   "answer": "أ) قائم الزاوية ؛ ب) ليس قائم الزاوية ؛ جـ) قائم الزاوية"
+  },
+  {
+   "type": "example",
+   "title": "مثال ( ٥ )",
+   "problem": "بيّن أن : ٣ ، ٤ ، ٥ هي أطوال أضلاع مثلث قائم ، ثم أثبت أن ٣س ، ٤س ، ٥س هي أيضاً أطوال أضلاع مثلث قائم ، حيث $س \\in ح^{+}$ ( الأعداد الحقيقية الموجبة ) .",
+   "solution": [
+    {
+     "type": "equation",
+     "tex": "\\because (٥)^{٢} = (٤)^{٢} + (٣)^{٢} .",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ٣ \\text{ ، } ٤ \\text{ ، } ٥ \\text{ هي أطوال أضلاع مثلث قائم .}",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "\\because س \\in ح^{+} \\text{ ، فإن } ٣س \\text{ ، } ٤س \\text{ ، } ٥س \\text{ هي أطوال أضلاع مثلث .}",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "(٣س)^{٢} + (٤س)^{٢} = ٩س^{٢} + ١٦س^{٢}",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "= (٩ + ١٦)س^{٢}",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "= ٢٥س^{٢}",
+     "page": 173
+    },
+    {
+     "type": "equation",
+     "tex": "= (٥س)^{٢}",
+     "page": 173
+    },
+    {
+     "type": "paragraph",
+     "text": "وبحسب عكس نظرية فيثاغورث ، نجد أن ٣س ، ٤س ، ٥س هي أطوال أضلاع مثلث قائم .",
+     "page": 173
+    }
+   ],
+   "page": 173
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u4-right-triangle-altitude.json",
+   "title": "العلاقات العددية في المثلث القائم",
+   "caption": "حرّك مسقط الرأس ء على الوتر ب جـ (٢٥ سم) فتتحرك أ على نصف الدائرة، واعرض المربعات والمستطيلات لترى بالمساحات المبرهنتين (١) و(٢) ومبرهنة فيثاغورث، وتحقق من أرقام المثال (١).",
+   "page": 173,
+   "origin": "added",
+   "poster": "images/posters/u4-right-triangle-altitude.webp"
+  }
+ ],
+ "questions": [
+  {
+   "id": "u4l1-q01",
+   "type": "truefalse",
+   "stem": "الأطوال ٢دسم ، ٣دسم ، ٤دسم يمكن أن تشكل أطوال مثلث.",
+   "answer": true,
+   "explanation": "شرط رسم المثلث: مجموع طولي أي ضلعين أكبر من طول الضلع الثالث (يكفي فحص مجموع الضلعين الأصغرين). $٢ + ٣ = ٥ > ٤$ ، $٢ + ٤ > ٣$ ، $٣ + ٤ > ٢$ ؛ فالشرط متحقق لكل ضلعين.",
+   "difficulty": 1,
+   "page": 167,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب — (أ)"
+   }
+  },
+  {
+   "id": "u4l1-q02",
+   "type": "truefalse",
+   "stem": "الأطوال ١٢ سم ، ٦ سم ، ١٩ سم يمكن أن تشكل أطوال مثلث.",
+   "answer": false,
+   "correction": "لا تشكل مثلثاً لأن $١٢ + ٦ = ١٨$ وهو أصغر من ١٩.",
+   "explanation": "شرط رسم المثلث: مجموع طولي أي ضلعين أكبر من طول الضلع الثالث (يكفي فحص مجموع الضلعين الأصغرين). $١٢ + ٦ = ١٨ < ١٩$ ؛ مجموع الضلعين الأصغرين أقل من الثالث.",
+   "difficulty": 1,
+   "page": 167,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب — (ب)"
+   }
+  },
+  {
+   "id": "u4l1-q03",
+   "type": "truefalse",
+   "stem": "الأطوال ٤٫٣ سم ، ٤٫٧ سم ، ٩سم يمكن أن تشكل أطوال مثلث.",
+   "answer": false,
+   "correction": "لا تشكل مثلثاً لأن $٤٫٣ + ٤٫٧ = ٩$ ، والمطلوب أن يكون المجموع أكبر من الضلع الثالث.",
+   "explanation": "شرط رسم المثلث: مجموع طولي أي ضلعين أكبر من طول الضلع الثالث (يكفي فحص مجموع الضلعين الأصغرين). $٤٫٣ + ٤٫٧ = ٩$ وهو يساوي الضلع الثالث ولا يزيد عليه، فالنقاط تقع على استقامة واحدة.",
+   "difficulty": 1,
+   "page": 167,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب — (جـ)"
+   }
+  },
+  {
+   "id": "u4l1-q04",
+   "type": "truefalse",
+   "stem": "الأطوال ١٫٤ م ، ٤٫٧ م ، ٢٫٣ م يمكن أن تشكل أطوال مثلث.",
+   "answer": false,
+   "correction": "لا تشكل مثلثاً لأن $١٫٤ + ٢٫٣ = ٣٫٧$ وهو أصغر من ٤٫٧.",
+   "explanation": "شرط رسم المثلث: مجموع طولي أي ضلعين أكبر من طول الضلع الثالث (يكفي فحص مجموع الضلعين الأصغرين). $١٫٤ + ٢٫٣ = ٣٫٧ < ٤٫٧$ .",
+   "difficulty": 1,
+   "page": 167,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب — (د)"
+   }
+  },
+  {
+   "id": "u4l1-q05",
+   "type": "open",
+   "stem": "في الملاحظة بعد برهان المبرهنة ( ١ ): لماذا المثلثان ب أ ء ، أ جـ ء متشابهان؟",
+   "modelAnswer": "كل منهما قائم الزاوية في ء ، و $ق(\\measuredangle ب أ ء) = ٩٠^\\circ - ق(\\measuredangle ب) = ق(\\measuredangle جـ)$ (لأن مجموع زوايا المثلث أ ب جـ $١٨٠^\\circ$ و $\\measuredangle$ أ قائمة) ، فتتساوى زاويتان في المثلثين ب أ ء ، أ جـ ء فيتشابهان ، ومنه $\\frac{|أ ء|}{|ء جـ|} = \\frac{|ب ء|}{|أ ء|}$ .",
+   "explanation": "مثلثان متشابهان إذا تساوت زاويتان من أحدهما مع زاويتين من الآخر.",
+   "difficulty": 2,
+   "page": 169,
+   "source": {
+    "kind": "book",
+    "ref": "سؤال في متن الدرس (الملاحظة بعد المبرهنة ١)"
+   }
+  },
+  {
+   "id": "u4l1-q06",
+   "type": "open",
+   "stem": "في برهان مبرهنة فيثاغورث: لماذا $\\lvert ب جـ \\rvert \\left( \\lvert ب ء \\rvert + \\lvert ء جـ \\rvert \\right) = \\lvert ب جـ \\rvert \\times \\lvert ب جـ \\rvert$ ؟",
+   "modelAnswer": "لأن النقطة ء تقع على القطعة $\\overline{ب جـ}$ ، فيكون $\\lvert ب ء \\rvert + \\lvert ء جـ \\rvert = \\lvert ب جـ \\rvert$ .",
+   "explanation": "النقطة ء تقع على الوتر ب جـ بين ب و جـ.",
+   "difficulty": 1,
+   "page": 171,
+   "source": {
+    "kind": "book",
+    "ref": "سؤال في متن الدرس (برهان المبرهنة ٣)"
+   }
+  },
+  {
+   "id": "u4l1-q07",
+   "type": "open",
+   "stem": "تدريب: ارسم قطعة مستقيمة طولها $\\sqrt{٢}$ سم .",
+   "modelAnswer": "نرسم قطعة $\\overline{أ ب}$ طولها ١سم ، ثم نقيم من ب عموداً $\\overline{ب جـ}$ طوله ١سم ، فيكون الوتر $\\overline{أ جـ}$ هو القطعة المطلوبة: $\\lvert أ جـ \\rvert^{٢} = ١^{٢} + ١^{٢} = ٢$ ، أي $\\lvert أ جـ \\rvert = \\sqrt{٢}$ سم.",
+   "explanation": "نستخدم مبرهنة فيثاغورث: وتر المثلث القائم الذي ضلعاه القائمان ١سم و١سم طوله $\\sqrt{١ + ١} = \\sqrt{٢}$ سم.",
+   "difficulty": 2,
+   "page": 173,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب (بعد المثال ٤)"
+   }
+  },
+  {
+   "id": "u4l1-q08",
+   "type": "fill",
+   "stem": "أ ب جـ مثلث قائم الزاوية في أ . معطى طولي ضلعين ، أوجد طول الضلع الثالث :\n$\\lvert أ ب \\rvert = ٣$سم ، $\\lvert أ جـ \\rvert = ٤$سم\n$\\lvert ب جـ \\rvert = $ ____ سم",
+   "accept": [
+    [
+     "5",
+     "٥"
+    ]
+   ],
+   "explanation": "الزاوية القائمة في أ فالوتر $\\overline{ب جـ}$ : $\\lvert ب جـ \\rvert^{٢} = ٣^{٢} + ٤^{٢} = ٢٥$ ⇐ $\\lvert ب جـ \\rvert = ٥$سم .",
+   "difficulty": 1,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (أ)"
+   }
+  },
+  {
+   "id": "u4l1-q09",
+   "type": "fill",
+   "stem": "أ ب جـ مثلث قائم الزاوية في أ . معطى طولي ضلعين ، أوجد طول الضلع الثالث :\n$\\lvert أ ب \\rvert = ٨$سم ، $\\lvert ب جـ \\rvert = ١٠$سم\n$\\lvert أ جـ \\rvert = $ ____ سم",
+   "accept": [
+    [
+     "6",
+     "٦"
+    ]
+   ],
+   "explanation": "$\\overline{ب جـ}$ هو الوتر: $\\lvert أ جـ \\rvert^{٢} = ١٠^{٢} - ٨^{٢} = ٣٦$ ⇐ $\\lvert أ جـ \\rvert = ٦$سم .",
+   "difficulty": 1,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (ب)"
+   }
+  },
+  {
+   "id": "u4l1-q10",
+   "type": "fill",
+   "stem": "أ ب جـ مثلث قائم الزاوية في أ . معطى طولي ضلعين ، أوجد طول الضلع الثالث :\n$\\lvert أ جـ \\rvert = ٦٫٥$سم ، $\\lvert ب جـ \\rvert = ٩٫٥$سم\n$\\lvert أ ب \\rvert = $ ____ سم (اكتبه بصورة جذر أو قرّبه لأقرب جزء من مئة)",
+   "accept": [
+    [
+     "√48",
+     "√٤٨",
+     "4√3",
+     "٤√٣",
+     "6.9",
+     "٦٫٩",
+     "6,9",
+     "٦,٩",
+     "6.93",
+     "٦٫٩٣",
+     "6,93",
+     "٦,٩٣",
+     "6.928",
+     "٦٫٩٢٨",
+     "6,928",
+     "٦,٩٢٨"
+    ]
+   ],
+   "explanation": "$\\lvert أ ب \\rvert^{٢} = ٩٫٥^{٢} - ٦٫٥^{٢} = ٩٠٫٢٥ - ٤٢٫٢٥ = ٤٨$ ⇐ $\\lvert أ ب \\rvert = \\sqrt{٤٨} = ٤\\sqrt{٣} \\approx ٦٫٩٣$سم .",
+   "difficulty": 2,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (جـ)"
+   }
+  },
+  {
+   "id": "u4l1-q11",
+   "type": "multi",
+   "stem": "أي من الثلاثيات الطولية التالية تمثل أضلاع مثلث قائم الزاوية؟ (اختر كل الإجابات الصحيحة)",
+   "choices": [
+    "أ) ٦سم ، ٦سم ، ٦سم",
+    "ب) ٣سم ، ٤سم ، ٥سم",
+    "جـ) ٥سم ، ٥سم ، ٥٫٧سم",
+    "د) ٦سم ، ٣سم ، $٣\\sqrt{٣}$ سم",
+    "هـ) ٣سم ، ٥سم ، ٧سم"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "shuffle": false,
+   "explanation": "نقارن مربع أطول الأضلاع بمجموع مربعي الآخرين: أ) $٣٦ \\neq ٧٢$ ؛ ب) $٢٥ = ٩ + ١٦$ ✓ ؛ جـ) $٢٥ + ٢٥ = ٥٠ \\neq ٣٢٫٤٩$ (أطول الأضلاع هنا ٥٫٧ ومربعه ٣٢٫٤٩ أصغر من ٥٠) ؛ د) $٣٦ = ٩ + ٢٧$ ✓ ؛ هـ) $٤٩ \\neq ٩ + ٢٥ = ٣٤$ .",
+   "difficulty": 2,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢"
+   }
+  },
+  {
+   "id": "u4l1-q12",
+   "type": "fill",
+   "stem": "المثلث أ ب جـ قائم في جـ ، $\\overline{جـ ء} \\perp \\overline{أ ب}$ ، فيه :\n$\\lvert ب ء \\rvert = ٤$سم ، $\\lvert أ ب \\rvert = ١٦$سم ، احسب $\\lvert ب جـ \\rvert$ .\n$\\lvert ب جـ \\rvert = $ ____ سم",
+   "accept": [
+    [
+     "8",
+     "٨"
+    ]
+   ],
+   "explanation": "مبرهنة (١): $\\lvert ب جـ \\rvert^{٢} = \\lvert أ ب \\rvert \\times \\lvert ب ء \\rvert = ١٦ \\times ٤ = ٦٤$ ⇐ $\\lvert ب جـ \\rvert = ٨$سم .",
+   "difficulty": 2,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣ (أ)"
+   }
+  },
+  {
+   "id": "u4l1-q13",
+   "type": "fill",
+   "stem": "المثلث أ ب جـ قائم في جـ ، $\\overline{جـ ء} \\perp \\overline{أ ب}$ ، فيه :\n$\\lvert جـ ء \\rvert = ١٠$سم ، $\\lvert ب ء \\rvert = ٥$سم ، احسب $\\lvert أ ء \\rvert$ .\n$\\lvert أ ء \\rvert = $ ____ سم",
+   "accept": [
+    [
+     "20",
+     "٢٠"
+    ]
+   ],
+   "explanation": "مبرهنة (٢): $\\lvert جـ ء \\rvert^{٢} = \\lvert أ ء \\rvert \\times \\lvert ء ب \\rvert$ ⇐ $١٠٠ = ٥ \\lvert أ ء \\rvert$ ⇐ $\\lvert أ ء \\rvert = ٢٠$سم .",
+   "difficulty": 2,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣ (ب)"
+   }
+  },
+  {
+   "id": "u4l1-q14",
+   "type": "fill",
+   "stem": "المثلث أ ب جـ قائم في جـ ، $\\overline{جـ ء} \\perp \\overline{أ ب}$ ، فيه :\n$\\lvert ب ء \\rvert = ٦$سم ، $\\lvert أ ء \\rvert = ٨$سم ، احسب $\\lvert ب جـ \\rvert$ .\n$\\lvert ب جـ \\rvert = $ ____ سم (اكتبه بصورة جذر أو قرّبه لأقرب جزء من مئة)",
+   "accept": [
+    [
+     "√84",
+     "√٨٤",
+     "2√21",
+     "٢√٢١",
+     "9.2",
+     "٩٫٢",
+     "9,2",
+     "٩,٢",
+     "9.17",
+     "٩٫١٧",
+     "9,17",
+     "٩,١٧",
+     "9.165",
+     "٩٫١٦٥",
+     "9,165",
+     "٩,١٦٥"
+    ]
+   ],
+   "explanation": "$\\lvert أ ب \\rvert = ٦ + ٨ = ١٤$ ؛ مبرهنة (١): $\\lvert ب جـ \\rvert^{٢} = ١٤ \\times ٦ = ٨٤$ ⇐ $\\lvert ب جـ \\rvert = \\sqrt{٨٤} = ٢\\sqrt{٢١} \\approx ٩٫١٧$سم .",
+   "difficulty": 2,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣ (جـ)"
+   }
+  },
+  {
+   "id": "u4l1-q15",
+   "type": "fill",
+   "stem": "المثلث أ ب جـ قائم في جـ ، $\\overline{جـ ء} \\perp \\overline{أ ب}$ ، فيه :\n$\\lvert أ ب \\rvert = ١٨$سم ، $\\lvert ب ء \\rvert = ١٢$سم ، احسب $\\lvert أ جـ \\rvert$ .\n$\\lvert أ جـ \\rvert = $ ____ سم (اكتبه بصورة جذر أو قرّبه لأقرب جزء من مئة)",
+   "accept": [
+    [
+     "√108",
+     "√١٠٨",
+     "6√3",
+     "٦√٣",
+     "10.4",
+     "١٠٫٤",
+     "10,4",
+     "١٠,٤",
+     "10.39",
+     "١٠٫٣٩",
+     "10,39",
+     "١٠,٣٩",
+     "10.392",
+     "١٠٫٣٩٢",
+     "10,392",
+     "١٠,٣٩٢"
+    ]
+   ],
+   "explanation": "$\\lvert أ ء \\rvert = ١٨ - ١٢ = ٦$ ؛ مبرهنة (١): $\\lvert أ جـ \\rvert^{٢} = \\lvert أ ب \\rvert \\times \\lvert أ ء \\rvert = ١٨ \\times ٦ = ١٠٨$ ⇐ $\\lvert أ جـ \\rvert = \\sqrt{١٠٨} = ٦\\sqrt{٣} \\approx ١٠٫٣٩$سم .",
+   "difficulty": 2,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣ (د)"
+   }
+  },
+  {
+   "id": "u4l1-q16",
+   "type": "fill",
+   "stem": "أ ب جـ مثلث قائم الزاوية في أ ، $\\overline{أ ء} \\perp \\overline{ب جـ}$ . إذا كان $\\lvert أ ب \\rvert = ٣$سم ، $\\lvert ب ء \\rvert = ١٫٨$سم ، أوجد كلاً من :\n$\\lvert ب جـ \\rvert = $ ____ ، $\\lvert جـ ء \\rvert = $ ____ ، $\\lvert أ جـ \\rvert = $ ____ ، $\\lvert أ ء \\rvert = $ ____ (بالسنتيمتر)",
+   "accept": [
+    [
+     "5",
+     "٥"
+    ],
+    [
+     "16/5",
+     "١٦/٥",
+     "3.2",
+     "٣٫٢",
+     "3,2",
+     "٣,٢",
+     "3.20",
+     "٣٫٢٠"
+    ],
+    [
+     "4",
+     "٤"
+    ],
+    [
+     "12/5",
+     "١٢/٥",
+     "2.4",
+     "٢٫٤",
+     "2,4",
+     "٢,٤",
+     "2.40",
+     "٢٫٤٠"
+    ]
+   ],
+   "explanation": "مبرهنة (١): $٩ = \\lvert ب جـ \\rvert \\times ١٫٨$ ⇐ $\\lvert ب جـ \\rvert = ٥$ ؛ $\\lvert جـ ء \\rvert = ٥ - ١٫٨ = ٣٫٢$ ؛ $\\lvert أ جـ \\rvert^{٢} = ٥ \\times ٣٫٢ = ١٦$ ⇐ $\\lvert أ جـ \\rvert = ٤$ ؛ مبرهنة (٢): $\\lvert أ ء \\rvert^{٢} = ١٫٨ \\times ٣٫٢ = ٥٫٧٦$ ⇐ $\\lvert أ ء \\rvert = ٢٫٤$ .",
+   "difficulty": 2,
+   "page": 174,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u4l1-q17",
+   "type": "open",
+   "stem": "س ، ص ، ع هي أطوال أضلاع مثلث قائم الزاوية ، مقاسه بالوحدة نفسها، إذا كان ع هو أكبر الأضلاع ، أثبت أن حاصل ضرب هذه الأطوال بأي عدد موجب هي أيضاً أطوال أضلاع مثلث قائم الزاوية .",
+   "modelAnswer": "المثلث قائم و ع أكبر الأضلاع (الوتر) ⇐ $ع^{٢} = س^{٢} + ص^{٢}$ . ليكن ك عدداً موجباً؛ الأطوال ك س ، ك ص ، ك ع موجبة و: $(ك س)^{٢} + (ك ص)^{٢} = ك^{٢}(س^{٢} + ص^{٢}) = ك^{٢} ع^{٢} = (ك ع)^{٢}$ . وبحسب عكس مبرهنة فيثاغورث فإن ك س ، ك ص ، ك ع أطوال أضلاع مثلث قائم الزاوية (ووتره ك ع).",
+   "explanation": "مثل المثال (٥): نستخدم مبرهنة فيثاغورث ثم عكسها.",
+   "difficulty": 2,
+   "page": 175,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥"
+   }
+  },
+  {
+   "id": "u4l1-q18",
+   "type": "mcq",
+   "stem": "أ ب جـ مثلث قائم الزاوية في أ ومتساوي الساقين ، فيه $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert = س$ . أوجد بدلالة س طول الوتر في هذا المثلث .",
+   "choices": [
+    "$س\\sqrt{٢}$",
+    "$٢س$",
+    "$س^{٢}$",
+    "$\\frac{س}{\\sqrt{٢}}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\lvert ب جـ \\rvert^{٢} = س^{٢} + س^{٢} = ٢س^{٢}$ ⇐ $\\lvert ب جـ \\rvert = س\\sqrt{٢}$ .",
+   "difficulty": 2,
+   "page": 175,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٦"
+   }
+  },
+  {
+   "id": "u4l1-q19",
+   "type": "mcq",
+   "stem": "مثلث متساوي الأضلاع طول ضلعه ل . أحسب ارتفاعه بدلالة ل .",
+   "choices": [
+    "$\\frac{\\sqrt{٣}}{٢} ل$",
+    "$\\frac{ل}{٢}$",
+    "$\\frac{\\sqrt{٢}}{٢} ل$",
+    "$\\frac{٣}{٤} ل$"
+   ],
+   "answer": 0,
+   "explanation": "الارتفاع ينصف القاعدة، فهو ضلع قائم في مثلث قائم وتره ل وضلعه الآخر $\\frac{ل}{٢}$ : $ع^{٢} = ل^{٢} - \\frac{ل^{٢}}{٤} = \\frac{٣ل^{٢}}{٤}$ ⇐ $ع = \\frac{\\sqrt{٣}}{٢} ل$ .",
+   "difficulty": 2,
+   "page": 175,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٧"
+   }
+  },
+  {
+   "id": "u4l1-q20",
+   "type": "open",
+   "stem": "أ ب جـ مثلث حاد الزاوية ، $\\lvert أ ب \\rvert > \\lvert أ جـ \\rvert$ ، $\\overline{أ ء}$ أحد ارتفاعاته ، النقطة ن منتصف $\\overline{ب جـ}$ . أثبت أن : $\\lvert أ ب \\rvert^{٢} - \\lvert أ جـ \\rvert^{٢} = \\lvert ء ب \\rvert^{٢} - \\lvert ء جـ \\rvert^{٢}$ .",
+   "modelAnswer": "في المثلث أ ء ب القائم في ء: $\\lvert أ ب \\rvert^{٢} = \\lvert أ ء \\rvert^{٢} + \\lvert ء ب \\rvert^{٢}$ ، وفي المثلث أ ء جـ: $\\lvert أ جـ \\rvert^{٢} = \\lvert أ ء \\rvert^{٢} + \\lvert ء جـ \\rvert^{٢}$ . بالطرح: $\\lvert أ ب \\rvert^{٢} - \\lvert أ جـ \\rvert^{٢} = \\lvert ء ب \\rvert^{٢} - \\lvert ء جـ \\rvert^{٢}$ .",
+   "explanation": "نطبق مبرهنة فيثاغورث في المثلثين القائمين أ ء ب ، أ ء جـ (القائمين في ء).",
+   "difficulty": 3,
+   "page": 175,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٨ (أ)"
+   }
+  },
+  {
+   "id": "u4l1-q21",
+   "type": "open",
+   "stem": "أ ب جـ مثلث حاد الزاوية ، $\\lvert أ ب \\rvert > \\lvert أ جـ \\rvert$ ، $\\overline{أ ء}$ أحد ارتفاعاته ، النقطة ن منتصف $\\overline{ب جـ}$ . أثبت أن : $\\lvert ء ب \\rvert - \\lvert ء جـ \\rvert = ٢ \\lvert ن ء \\rvert$ .",
+   "modelAnswer": "من (أ) و $\\lvert أ ب \\rvert > \\lvert أ جـ \\rvert$ نجد $\\lvert ء ب \\rvert > \\lvert ء جـ \\rvert$ ، فالنقطة ء أقرب إلى جـ من ن ، أي تقع بين ن و جـ . عندئذ: $\\lvert ء ب \\rvert = \\lvert ب ن \\rvert + \\lvert ن ء \\rvert$ ، $\\lvert ء جـ \\rvert = \\lvert ن جـ \\rvert - \\lvert ن ء \\rvert$ ، و $\\lvert ب ن \\rvert = \\lvert ن جـ \\rvert$ (ن منتصف ب جـ). بالطرح: $\\lvert ء ب \\rvert - \\lvert ء جـ \\rvert = ٢ \\lvert ن ء \\rvert$ .",
+   "explanation": "لأن $\\lvert أ ب \\rvert > \\lvert أ جـ \\rvert$ فإن $\\lvert ء ب \\rvert > \\lvert ء جـ \\rvert$ (من الفقرة أ)، فتقع ء بين ن و جـ.",
+   "difficulty": 3,
+   "page": 175,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٨ (ب)"
+   }
+  },
+  {
+   "id": "u4l1-q22",
+   "type": "open",
+   "stem": "أ ب جـ مثلث حاد الزاوية ، $\\lvert أ ب \\rvert > \\lvert أ جـ \\rvert$ ، $\\overline{أ ء}$ أحد ارتفاعاته ، النقطة ن منتصف $\\overline{ب جـ}$ . أثبت أن : $\\lvert أ ب \\rvert^{٢} - \\lvert أ جـ \\rvert^{٢} = ٢ \\times \\lvert ن ء \\rvert \\times \\lvert ب جـ \\rvert$ .",
+   "modelAnswer": "من (أ): $\\lvert أ ب \\rvert^{٢} - \\lvert أ جـ \\rvert^{٢} = \\lvert ء ب \\rvert^{٢} - \\lvert ء جـ \\rvert^{٢} = (\\lvert ء ب \\rvert - \\lvert ء جـ \\rvert)(\\lvert ء ب \\rvert + \\lvert ء جـ \\rvert)$ . ومن (ب) العامل الأول $= ٢\\lvert ن ء \\rvert$ ، والعامل الثاني $= \\lvert ب جـ \\rvert$ لأن ء تقع على $\\overline{ب جـ}$ . إذن $\\lvert أ ب \\rvert^{٢} - \\lvert أ جـ \\rvert^{٢} = ٢ \\times \\lvert ن ء \\rvert \\times \\lvert ب جـ \\rvert$ .",
+   "explanation": "نحلل الفرق بين مربعين ثم نستخدم الفقرتين (أ) و (ب).",
+   "difficulty": 3,
+   "page": 175,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٨ (جـ)"
+   }
+  },
+  {
+   "id": "u4l1-g01",
+   "type": "mcq",
+   "stem": "في المثلث أ ب جـ القائم في أ ، $\\overline{أ ء} \\perp \\overline{ب جـ}$ . أي العلاقات التالية صحيحة؟",
+   "choices": [
+    "$\\lvert أ ب \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ب ء \\rvert$",
+    "$\\lvert أ ب \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ء جـ \\rvert$",
+    "$\\lvert أ ب \\rvert^{٢} = \\lvert ب ء \\rvert \\times \\lvert ء جـ \\rvert$",
+    "$\\lvert أ ء \\rvert^{٢} = \\lvert ب جـ \\rvert \\times \\lvert ب ء \\rvert$"
+   ],
+   "answer": 0,
+   "explanation": "مبرهنة (١): مربع الضلع القائم = الوتر × مسقط هذا الضلع على الوتر؛ ومسقط أ ب على الوتر هو ب ء.",
+   "difficulty": 1,
+   "page": 168,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g02",
+   "type": "numeric",
+   "stem": "في مثلث قائم الزاوية، قسم الارتفاع النازل على الوتر الوتر إلى جزأين طولاهما ٤سم و٩سم. ما طول هذا الارتفاع؟",
+   "value": 6,
+   "absTolerance": 0.01,
+   "unit": "سم",
+   "explanation": "مبرهنة (٢): $ع^{٢} = ٤ \\times ٩ = ٣٦$ ⇐ $ع = ٦$سم.",
+   "difficulty": 1,
+   "page": 169,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g03",
+   "type": "numeric",
+   "stem": "مثلث قائم الزاوية طولا ضلعيه القائمين ٥سم و١٢سم. ما طول وتره؟",
+   "value": 13,
+   "absTolerance": 0.01,
+   "unit": "سم",
+   "explanation": "$\\sqrt{٢٥ + ١٤٤} = \\sqrt{١٦٩} = ١٣$ سم.",
+   "difficulty": 1,
+   "page": 170,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g04",
+   "type": "truefalse",
+   "stem": "الأطوال ٩سم ، ١٢سم ، ١٥سم هي أطوال أضلاع مثلث قائم الزاوية.",
+   "answer": true,
+   "explanation": "$٨١ + ١٤٤ = ٢٢٥ = ١٥^{٢}$ ؛ فهي ثلاثة أمثال ٣ ، ٤ ، ٥ (كما في المثال ٥).",
+   "difficulty": 1,
+   "page": 172,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g05",
+   "type": "mcq",
+   "stem": "في المثلث القائم، ما الضلع الذي يقابل الزاوية القائمة؟",
+   "choices": [
+    "الوتر",
+    "مسقط الضلع على الوتر",
+    "الارتفاع",
+    "أقصر الأضلاع"
+   ],
+   "answer": 0,
+   "explanation": "الضلع المقابل للزاوية القائمة هو الوتر، وهو أطول أضلاع المثلث القائم.",
+   "difficulty": 1,
+   "page": 167,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g06",
+   "type": "fill",
+   "stem": "سلم طوله ١٣م يستند طرفه الأعلى إلى حائط رأسي، وطرفه الأسفل على بعد ٥م من الحائط على أرض أفقية. ارتفاع الطرف الأعلى عن الأرض = ____ م",
+   "accept": [
+    [
+     "12",
+     "١٢"
+    ]
+   ],
+   "explanation": "الحائط والأرض متعامدان، والسلم وتر: $ع^{٢} = ١٣^{٢} - ٥^{٢} = ١٦٩ - ٢٥ = ١٤٤$ ⇐ $ع = ١٢$م.",
+   "difficulty": 2,
+   "page": 171,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g07",
+   "type": "truefalse",
+   "stem": "إذا كانت أطوال أضلاع مثلث ٦ ، ٨ ، ١١ فإنه قائم الزاوية.",
+   "answer": false,
+   "correction": "ليس قائم الزاوية لأن $٦^{٢} + ٨^{٢} = ١٠٠ \\neq ١١^{٢}$ .",
+   "explanation": "$٦^{٢} + ٨^{٢} = ١٠٠ \\neq ١٢١ = ١١^{٢}$ ، فبحسب مبرهنة فيثاغورث لا يكون قائماً (لو كان قائماً لكان وتره ١٠).",
+   "difficulty": 2,
+   "page": 172,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g08",
+   "type": "numeric",
+   "stem": "في المثلث أ ب جـ القائم في أ ، $\\overline{أ ء} \\perp \\overline{ب جـ}$ ، $\\lvert ب ء \\rvert = ٩$سم ، $\\lvert ب جـ \\rvert = ٢٥$سم . أوجد $\\lvert أ ب \\rvert$ .",
+   "value": 15,
+   "absTolerance": 0.01,
+   "unit": "سم",
+   "explanation": "مبرهنة (١): $\\lvert أ ب \\rvert^{٢} = ٢٥ \\times ٩ = ٢٢٥$ ⇐ $\\lvert أ ب \\rvert = ١٥$سم.",
+   "difficulty": 2,
+   "page": 168,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l1-g09",
+   "type": "mcq",
+   "stem": "مربع طول قطره ٨سم. ما طول ضلعه؟",
+   "choices": [
+    "$٤\\sqrt{٢}$ سم",
+    "٤ سم",
+    "$٨\\sqrt{٢}$ سم",
+    "٦٤ سم"
+   ],
+   "answer": 0,
+   "explanation": "القطر وتر في مثلث قائم متساوي الساقين ضلعاه طول الضلع س: $س\\sqrt{٢} = ٨$ ⇐ $س = \\frac{٨}{\\sqrt{٢}} = ٤\\sqrt{٢} \\approx ٥٫٦٦$سم (انظر التمرين ٦).",
+   "difficulty": 2,
+   "page": 175,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "u1",
+ "number": 1,
+ "title": "المجموعات والعلاقات",
+ "titleEn": "Sets and Relations",
+ "color": "#2B5BA8",
+ "pages": [
+  9,
+  60
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u1/l1.json"
+  },
+  {
+   "include": "content/u1/l2.json"
+  },
+  {
+   "include": "content/u1/l3.json"
+  },
+  {
+   "include": "content/u1/l4.json"
+  },
+  {
+   "include": "content/u1/l5.json"
+  },
+  {
+   "include": "content/u1/l6.json"
+  },
+  {
+   "include": "content/u1/l7.json"
+  }
+ ],
+ "questions": "content/u1/review.json"
+}

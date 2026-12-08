@@ -1,0 +1,3177 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "المخطط الشجري ومبدأ العد",
+ "description": "عملية من خطوات متتالية: لكل طريقة لإجراء الخطوة الأولى فرع يخرج من «البداية»، ومن نهاية كل فرع تخرج فروع الخطوة الثانية كلها، ثم الثالثة. كل مسار من البداية إلى نهاية الشجرة ناتج واحد (زوج مرتب أو ثلاثي مرتب)، فعدد النواتج = $ن_{١} \\times ن_{٢} \\times ن_{٣}$ وليس مجموعها. رموز الخطوة الأولى أ ، ب ، ج … (مثل الجاكتات في شكل (٢ – ١))، والثانية ١ ، ٢ ، ٣ … (البنطلونات)، والثالثة و ، ز ، ح ، ط (خطوة ثالثة إضافية مثل اختيار حذاء). اضغط زر الإعادة لترى الشجرة تنمو من جديد.",
+ "camera": {
+  "position": [
+   -3.2,
+   1.2,
+   24.5
+  ],
+  "target": [
+   -0.95,
+   0.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "عدد طرق الخطوة الأولى ن١",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "value": 2
+  },
+  {
+   "id": "b",
+   "label": "عدد طرق الخطوة الثانية ن٢",
+   "min": 1,
+   "max": 5,
+   "step": 1,
+   "value": 3
+  },
+  {
+   "id": "three",
+   "label": "إضافة خطوة ثالثة",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "c",
+   "label": "عدد طرق الخطوة الثالثة ن٣",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "value": 2
+  }
+ ],
+ "vars": {
+  "c3": "three ? c : 1",
+  "lev": "three ? 3 : 2",
+  "total": "a*b*c3",
+  "s": "min(1.0, 8.6/max(total - 1, 1))",
+  "dl": "min(0.8, 6/total)",
+  "gw": "dl/lev",
+  "t0": "0.4",
+  "dx": "2.0",
+  "xs": "three ? 0.5*dx : 0",
+  "X0": "dx + xs",
+  "X1": "xs",
+  "X2": "xs - dx",
+  "X3": "xs - 2*dx",
+  "XL": "(three ? X3 : X2) - 1.4",
+  "hy": "(total - 1)/2",
+  "top": "hy*s",
+  "shown": "clamp(floor((t - t0)/dl + 0.000001), 0, total)",
+  "rl": "min(0.2, 0.42*s)",
+  "lab": "total <= 24 ? 1 : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 7,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "root",
+   "radius": 0.3,
+   "position": [
+    "X0",
+    0,
+    0
+   ],
+   "color": "#BDC3C7",
+   "label": {
+    "text": "البداية",
+    "offset": [
+     0.0,
+     0.62,
+     0
+    ]
+   },
+   "info": "البداية: من هنا تخرج فروع الخطوة الأولى، فرع لكل طريقة."
+  },
+  {
+   "type": "group",
+   "id": "lvl1",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      "X0",
+      0,
+      0
+     ],
+     "to": [
+      "lerp(X0, X1, clamp((t - (t0 + 0*b*c3*dl))/gw, 0, 1))",
+      "lerp(0, ((a - 1)/2 - 0)*b*c3*s, clamp((t - (t0 + 0*b*c3*dl))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#2E86DE",
+     "visible": "0 < a && t > (t0 + 0*b*c3*dl)"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.26,
+     "position": [
+      "X1",
+      "((a - 1)/2 - 0)*b*c3*s",
+      0
+     ],
+     "color": "#2E86DE",
+     "scale": "clamp((t - (t0 + 0*b*c3*dl))/gw, 0, 1)",
+     "visible": "0 < a && clamp((t - (t0 + 0*b*c3*dl))/gw, 0, 1) > 0.6",
+     "label": {
+      "text": "أ",
+      "offset": [
+       0,
+       0.55,
+       0
+      ]
+     },
+     "info": "الطريقة «أ» من طرق الخطوة الأولى (مثل اختيار الجاكت أ)."
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X0",
+      0,
+      0
+     ],
+     "to": [
+      "lerp(X0, X1, clamp((t - (t0 + 1*b*c3*dl))/gw, 0, 1))",
+      "lerp(0, ((a - 1)/2 - 1)*b*c3*s, clamp((t - (t0 + 1*b*c3*dl))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#2E86DE",
+     "visible": "1 < a && t > (t0 + 1*b*c3*dl)"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.26,
+     "position": [
+      "X1",
+      "((a - 1)/2 - 1)*b*c3*s",
+      0
+     ],
+     "color": "#2E86DE",
+     "scale": "clamp((t - (t0 + 1*b*c3*dl))/gw, 0, 1)",
+     "visible": "1 < a && clamp((t - (t0 + 1*b*c3*dl))/gw, 0, 1) > 0.6",
+     "label": {
+      "text": "ب",
+      "offset": [
+       0,
+       0.55,
+       0
+      ]
+     },
+     "info": "الطريقة «ب» من طرق الخطوة الأولى (مثل اختيار الجاكت ب)."
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X0",
+      0,
+      0
+     ],
+     "to": [
+      "lerp(X0, X1, clamp((t - (t0 + 2*b*c3*dl))/gw, 0, 1))",
+      "lerp(0, ((a - 1)/2 - 2)*b*c3*s, clamp((t - (t0 + 2*b*c3*dl))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#2E86DE",
+     "visible": "2 < a && t > (t0 + 2*b*c3*dl)"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.26,
+     "position": [
+      "X1",
+      "((a - 1)/2 - 2)*b*c3*s",
+      0
+     ],
+     "color": "#2E86DE",
+     "scale": "clamp((t - (t0 + 2*b*c3*dl))/gw, 0, 1)",
+     "visible": "2 < a && clamp((t - (t0 + 2*b*c3*dl))/gw, 0, 1) > 0.6",
+     "label": {
+      "text": "ج",
+      "offset": [
+       0,
+       0.55,
+       0
+      ]
+     },
+     "info": "الطريقة «ج» من طرق الخطوة الأولى (مثل اختيار الجاكت ج)."
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X0",
+      0,
+      0
+     ],
+     "to": [
+      "lerp(X0, X1, clamp((t - (t0 + 3*b*c3*dl))/gw, 0, 1))",
+      "lerp(0, ((a - 1)/2 - 3)*b*c3*s, clamp((t - (t0 + 3*b*c3*dl))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#2E86DE",
+     "visible": "3 < a && t > (t0 + 3*b*c3*dl)"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.26,
+     "position": [
+      "X1",
+      "((a - 1)/2 - 3)*b*c3*s",
+      0
+     ],
+     "color": "#2E86DE",
+     "scale": "clamp((t - (t0 + 3*b*c3*dl))/gw, 0, 1)",
+     "visible": "3 < a && clamp((t - (t0 + 3*b*c3*dl))/gw, 0, 1) > 0.6",
+     "label": {
+      "text": "د",
+      "offset": [
+       0,
+       0.55,
+       0
+      ]
+     },
+     "info": "الطريقة «د» من طرق الخطوة الأولى (مثل اختيار الجاكت د)."
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X0",
+      0,
+      0
+     ],
+     "to": [
+      "lerp(X0, X1, clamp((t - (t0 + 4*b*c3*dl))/gw, 0, 1))",
+      "lerp(0, ((a - 1)/2 - 4)*b*c3*s, clamp((t - (t0 + 4*b*c3*dl))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#2E86DE",
+     "visible": "4 < a && t > (t0 + 4*b*c3*dl)"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.26,
+     "position": [
+      "X1",
+      "((a - 1)/2 - 4)*b*c3*s",
+      0
+     ],
+     "color": "#2E86DE",
+     "scale": "clamp((t - (t0 + 4*b*c3*dl))/gw, 0, 1)",
+     "visible": "4 < a && clamp((t - (t0 + 4*b*c3*dl))/gw, 0, 1) > 0.6",
+     "label": {
+      "text": "هـ",
+      "offset": [
+       0,
+       0.55,
+       0
+      ]
+     },
+     "info": "الطريقة «هـ» من طرق الخطوة الأولى (مثل اختيار الجاكت هـ)."
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "lvl2",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 0)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (0*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 0)*b*c3*s, (hy - (0*b + 0)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (0*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "0 < a && 0 < b && t > (t0 + (0*b + 0)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (0*b + 0)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (0*b + 0)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "0 < a && 0 < b",
+     "info": "الطريقة ١ من طرق الخطوة الثانية تأتي بعد الطريقة أ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (0*b + 0)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "0 < a && 0 < b && c3*s >= 0.6 && clamp((t - (t0 + (0*b + 0)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 0)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (0*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 0)*b*c3*s, (hy - (0*b + 1)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (0*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "0 < a && 1 < b && t > (t0 + (0*b + 1)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (0*b + 1)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (0*b + 1)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "0 < a && 1 < b",
+     "info": "الطريقة ٢ من طرق الخطوة الثانية تأتي بعد الطريقة أ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٢",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (0*b + 1)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "0 < a && 1 < b && c3*s >= 0.6 && clamp((t - (t0 + (0*b + 1)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 0)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (0*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 0)*b*c3*s, (hy - (0*b + 2)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (0*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "0 < a && 2 < b && t > (t0 + (0*b + 2)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (0*b + 2)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (0*b + 2)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "0 < a && 2 < b",
+     "info": "الطريقة ٣ من طرق الخطوة الثانية تأتي بعد الطريقة أ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٣",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (0*b + 2)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "0 < a && 2 < b && c3*s >= 0.6 && clamp((t - (t0 + (0*b + 2)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 0)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (0*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 0)*b*c3*s, (hy - (0*b + 3)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (0*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "0 < a && 3 < b && t > (t0 + (0*b + 3)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (0*b + 3)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (0*b + 3)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "0 < a && 3 < b",
+     "info": "الطريقة ٤ من طرق الخطوة الثانية تأتي بعد الطريقة أ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٤",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (0*b + 3)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "0 < a && 3 < b && c3*s >= 0.6 && clamp((t - (t0 + (0*b + 3)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 0)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (0*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 0)*b*c3*s, (hy - (0*b + 4)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (0*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "0 < a && 4 < b && t > (t0 + (0*b + 4)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (0*b + 4)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (0*b + 4)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "0 < a && 4 < b",
+     "info": "الطريقة ٥ من طرق الخطوة الثانية تأتي بعد الطريقة أ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٥",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (0*b + 4)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "0 < a && 4 < b && c3*s >= 0.6 && clamp((t - (t0 + (0*b + 4)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 1)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (1*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 1)*b*c3*s, (hy - (1*b + 0)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (1*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "1 < a && 0 < b && t > (t0 + (1*b + 0)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (1*b + 0)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (1*b + 0)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "1 < a && 0 < b",
+     "info": "الطريقة ١ من طرق الخطوة الثانية تأتي بعد الطريقة ب من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (1*b + 0)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "1 < a && 0 < b && c3*s >= 0.6 && clamp((t - (t0 + (1*b + 0)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 1)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (1*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 1)*b*c3*s, (hy - (1*b + 1)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (1*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "1 < a && 1 < b && t > (t0 + (1*b + 1)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (1*b + 1)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (1*b + 1)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "1 < a && 1 < b",
+     "info": "الطريقة ٢ من طرق الخطوة الثانية تأتي بعد الطريقة ب من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٢",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (1*b + 1)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "1 < a && 1 < b && c3*s >= 0.6 && clamp((t - (t0 + (1*b + 1)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 1)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (1*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 1)*b*c3*s, (hy - (1*b + 2)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (1*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "1 < a && 2 < b && t > (t0 + (1*b + 2)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (1*b + 2)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (1*b + 2)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "1 < a && 2 < b",
+     "info": "الطريقة ٣ من طرق الخطوة الثانية تأتي بعد الطريقة ب من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٣",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (1*b + 2)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "1 < a && 2 < b && c3*s >= 0.6 && clamp((t - (t0 + (1*b + 2)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 1)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (1*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 1)*b*c3*s, (hy - (1*b + 3)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (1*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "1 < a && 3 < b && t > (t0 + (1*b + 3)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (1*b + 3)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (1*b + 3)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "1 < a && 3 < b",
+     "info": "الطريقة ٤ من طرق الخطوة الثانية تأتي بعد الطريقة ب من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٤",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (1*b + 3)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "1 < a && 3 < b && c3*s >= 0.6 && clamp((t - (t0 + (1*b + 3)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 1)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (1*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 1)*b*c3*s, (hy - (1*b + 4)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (1*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "1 < a && 4 < b && t > (t0 + (1*b + 4)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (1*b + 4)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (1*b + 4)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "1 < a && 4 < b",
+     "info": "الطريقة ٥ من طرق الخطوة الثانية تأتي بعد الطريقة ب من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٥",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (1*b + 4)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "1 < a && 4 < b && c3*s >= 0.6 && clamp((t - (t0 + (1*b + 4)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 2)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (2*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 2)*b*c3*s, (hy - (2*b + 0)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (2*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "2 < a && 0 < b && t > (t0 + (2*b + 0)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (2*b + 0)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (2*b + 0)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "2 < a && 0 < b",
+     "info": "الطريقة ١ من طرق الخطوة الثانية تأتي بعد الطريقة ج من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (2*b + 0)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "2 < a && 0 < b && c3*s >= 0.6 && clamp((t - (t0 + (2*b + 0)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 2)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (2*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 2)*b*c3*s, (hy - (2*b + 1)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (2*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "2 < a && 1 < b && t > (t0 + (2*b + 1)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (2*b + 1)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (2*b + 1)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "2 < a && 1 < b",
+     "info": "الطريقة ٢ من طرق الخطوة الثانية تأتي بعد الطريقة ج من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٢",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (2*b + 1)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "2 < a && 1 < b && c3*s >= 0.6 && clamp((t - (t0 + (2*b + 1)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 2)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (2*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 2)*b*c3*s, (hy - (2*b + 2)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (2*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "2 < a && 2 < b && t > (t0 + (2*b + 2)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (2*b + 2)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (2*b + 2)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "2 < a && 2 < b",
+     "info": "الطريقة ٣ من طرق الخطوة الثانية تأتي بعد الطريقة ج من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٣",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (2*b + 2)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "2 < a && 2 < b && c3*s >= 0.6 && clamp((t - (t0 + (2*b + 2)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 2)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (2*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 2)*b*c3*s, (hy - (2*b + 3)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (2*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "2 < a && 3 < b && t > (t0 + (2*b + 3)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (2*b + 3)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (2*b + 3)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "2 < a && 3 < b",
+     "info": "الطريقة ٤ من طرق الخطوة الثانية تأتي بعد الطريقة ج من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٤",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (2*b + 3)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "2 < a && 3 < b && c3*s >= 0.6 && clamp((t - (t0 + (2*b + 3)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 2)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (2*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 2)*b*c3*s, (hy - (2*b + 4)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (2*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "2 < a && 4 < b && t > (t0 + (2*b + 4)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (2*b + 4)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (2*b + 4)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "2 < a && 4 < b",
+     "info": "الطريقة ٥ من طرق الخطوة الثانية تأتي بعد الطريقة ج من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٥",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (2*b + 4)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "2 < a && 4 < b && c3*s >= 0.6 && clamp((t - (t0 + (2*b + 4)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 3)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (3*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 3)*b*c3*s, (hy - (3*b + 0)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (3*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "3 < a && 0 < b && t > (t0 + (3*b + 0)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (3*b + 0)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (3*b + 0)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "3 < a && 0 < b",
+     "info": "الطريقة ١ من طرق الخطوة الثانية تأتي بعد الطريقة د من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (3*b + 0)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "3 < a && 0 < b && c3*s >= 0.6 && clamp((t - (t0 + (3*b + 0)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 3)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (3*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 3)*b*c3*s, (hy - (3*b + 1)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (3*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "3 < a && 1 < b && t > (t0 + (3*b + 1)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (3*b + 1)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (3*b + 1)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "3 < a && 1 < b",
+     "info": "الطريقة ٢ من طرق الخطوة الثانية تأتي بعد الطريقة د من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٢",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (3*b + 1)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "3 < a && 1 < b && c3*s >= 0.6 && clamp((t - (t0 + (3*b + 1)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 3)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (3*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 3)*b*c3*s, (hy - (3*b + 2)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (3*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "3 < a && 2 < b && t > (t0 + (3*b + 2)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (3*b + 2)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (3*b + 2)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "3 < a && 2 < b",
+     "info": "الطريقة ٣ من طرق الخطوة الثانية تأتي بعد الطريقة د من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٣",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (3*b + 2)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "3 < a && 2 < b && c3*s >= 0.6 && clamp((t - (t0 + (3*b + 2)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 3)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (3*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 3)*b*c3*s, (hy - (3*b + 3)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (3*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "3 < a && 3 < b && t > (t0 + (3*b + 3)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (3*b + 3)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (3*b + 3)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "3 < a && 3 < b",
+     "info": "الطريقة ٤ من طرق الخطوة الثانية تأتي بعد الطريقة د من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٤",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (3*b + 3)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "3 < a && 3 < b && c3*s >= 0.6 && clamp((t - (t0 + (3*b + 3)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 3)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (3*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 3)*b*c3*s, (hy - (3*b + 4)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (3*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "3 < a && 4 < b && t > (t0 + (3*b + 4)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (3*b + 4)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (3*b + 4)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "3 < a && 4 < b",
+     "info": "الطريقة ٥ من طرق الخطوة الثانية تأتي بعد الطريقة د من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٥",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (3*b + 4)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "3 < a && 4 < b && c3*s >= 0.6 && clamp((t - (t0 + (3*b + 4)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 4)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (4*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 4)*b*c3*s, (hy - (4*b + 0)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (4*b + 0)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "4 < a && 0 < b && t > (t0 + (4*b + 0)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (4*b + 0)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (4*b + 0)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "4 < a && 0 < b",
+     "info": "الطريقة ١ من طرق الخطوة الثانية تأتي بعد الطريقة هـ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (4*b + 0)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "4 < a && 0 < b && c3*s >= 0.6 && clamp((t - (t0 + (4*b + 0)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 4)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (4*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 4)*b*c3*s, (hy - (4*b + 1)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (4*b + 1)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "4 < a && 1 < b && t > (t0 + (4*b + 1)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (4*b + 1)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (4*b + 1)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "4 < a && 1 < b",
+     "info": "الطريقة ٢ من طرق الخطوة الثانية تأتي بعد الطريقة هـ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٢",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (4*b + 1)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "4 < a && 1 < b && c3*s >= 0.6 && clamp((t - (t0 + (4*b + 1)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 4)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (4*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 4)*b*c3*s, (hy - (4*b + 2)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (4*b + 2)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "4 < a && 2 < b && t > (t0 + (4*b + 2)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (4*b + 2)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (4*b + 2)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "4 < a && 2 < b",
+     "info": "الطريقة ٣ من طرق الخطوة الثانية تأتي بعد الطريقة هـ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٣",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (4*b + 2)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "4 < a && 2 < b && c3*s >= 0.6 && clamp((t - (t0 + (4*b + 2)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 4)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (4*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 4)*b*c3*s, (hy - (4*b + 3)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (4*b + 3)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "4 < a && 3 < b && t > (t0 + (4*b + 3)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (4*b + 3)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (4*b + 3)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "4 < a && 3 < b",
+     "info": "الطريقة ٤ من طرق الخطوة الثانية تأتي بعد الطريقة هـ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٤",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (4*b + 3)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "4 < a && 3 < b && c3*s >= 0.6 && clamp((t - (t0 + (4*b + 3)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "X1",
+      "((a - 1)/2 - 4)*b*c3*s",
+      0
+     ],
+     "to": [
+      "lerp(X1, X2, clamp((t - (t0 + (4*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      "lerp(((a - 1)/2 - 4)*b*c3*s, (hy - (4*b + 4)*c3 - (c3 - 1)/2)*s, clamp((t - (t0 + (4*b + 4)*c3*dl + gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E67E22",
+     "visible": "4 < a && 4 < b && t > (t0 + (4*b + 4)*c3*dl + gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "three ? min(0.22, 0.45*c3*s) : rl",
+     "position": [
+      "X2",
+      "(hy - (4*b + 4)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "color": "#E67E22",
+     "scale": "clamp((t - (t0 + (4*b + 4)*c3*dl + gw))/gw, 0, 1)",
+     "visible": "4 < a && 4 < b",
+     "info": "الطريقة ٥ من طرق الخطوة الثانية تأتي بعد الطريقة هـ من الخطوة الأولى."
+    },
+    {
+     "type": "text",
+     "text": "٥",
+     "position": [
+      "X2 + 0.05",
+      "(hy - (4*b + 4)*c3 - (c3 - 1)/2)*s + 0.42",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "background": "rgba(14,22,38,0.75)",
+     "visible": "4 < a && 4 < b && c3*s >= 0.6 && clamp((t - (t0 + (4*b + 4)*c3*dl + gw))/gw, 0, 1) > 0.99"
+    }
+   ]
+  },
+  {
+   "type": "repeat",
+   "id": "lvl3",
+   "count": "three ? total : 0",
+   "var": "q",
+   "template": [
+    {
+     "type": "rod",
+     "from": [
+      "X2",
+      "(hy - floor(q/c3)*c3 - (c3 - 1)/2)*s",
+      0
+     ],
+     "to": [
+      "lerp(X2, X3, clamp((t - (t0 + q*dl + 2*gw))/gw, 0, 1))",
+      "lerp((hy - floor(q/c3)*c3 - (c3 - 1)/2)*s, (hy - q)*s, clamp((t - (t0 + q*dl + 2*gw))/gw, 0, 1))",
+      0
+     ],
+     "radius": 0.026,
+     "color": "#27AE60",
+     "visible": "t > (t0 + q*dl + 2*gw)"
+    },
+    {
+     "type": "sphere",
+     "radius": "rl",
+     "position": [
+      "X3",
+      "(hy - q)*s",
+      0
+     ],
+     "color": "#27AE60",
+     "scale": "clamp((t - (t0 + q*dl + 2*gw))/gw, 0, 1)",
+     "info": "طريقة من طرق الخطوة الثالثة (و ، ز ، ح ، ط). كل مسار من البداية إلى هنا ناتج واحد."
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "leaves",
+   "children": [
+    {
+     "type": "text",
+     "text": "(أ ، ١)",
+     "position": [
+      "XL",
+      "(hy - (0*b + 0))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 0 < a && 0 < b && shown > 0*b + 0"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ١ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 0)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 0 < b && 0 < c && shown > ((0*b + 0)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ١ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 0)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 0 < b && 1 < c && shown > ((0*b + 0)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ١ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 0)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 0 < b && 2 < c && shown > ((0*b + 0)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ١ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 0)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 0 < b && 3 < c && shown > ((0*b + 0)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٢)",
+     "position": [
+      "XL",
+      "(hy - (0*b + 1))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 0 < a && 1 < b && shown > 0*b + 1"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٢ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 1)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 1 < b && 0 < c && shown > ((0*b + 1)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٢ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 1)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 1 < b && 1 < c && shown > ((0*b + 1)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٢ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 1)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 1 < b && 2 < c && shown > ((0*b + 1)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٢ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 1)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 1 < b && 3 < c && shown > ((0*b + 1)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٣)",
+     "position": [
+      "XL",
+      "(hy - (0*b + 2))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 0 < a && 2 < b && shown > 0*b + 2"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٣ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 2)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 2 < b && 0 < c && shown > ((0*b + 2)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٣ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 2)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 2 < b && 1 < c && shown > ((0*b + 2)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٣ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 2)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 2 < b && 2 < c && shown > ((0*b + 2)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٣ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 2)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 2 < b && 3 < c && shown > ((0*b + 2)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٤)",
+     "position": [
+      "XL",
+      "(hy - (0*b + 3))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 0 < a && 3 < b && shown > 0*b + 3"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٤ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 3)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 3 < b && 0 < c && shown > ((0*b + 3)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٤ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 3)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 3 < b && 1 < c && shown > ((0*b + 3)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٤ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 3)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 3 < b && 2 < c && shown > ((0*b + 3)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٤ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 3)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 3 < b && 3 < c && shown > ((0*b + 3)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٥)",
+     "position": [
+      "XL",
+      "(hy - (0*b + 4))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 0 < a && 4 < b && shown > 0*b + 4"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٥ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 4)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 4 < b && 0 < c && shown > ((0*b + 4)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٥ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 4)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 4 < b && 1 < c && shown > ((0*b + 4)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٥ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 4)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 4 < b && 2 < c && shown > ((0*b + 4)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(أ ، ٥ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((0*b + 4)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 0 < a && 4 < b && 3 < c && shown > ((0*b + 4)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ١)",
+     "position": [
+      "XL",
+      "(hy - (1*b + 0))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 1 < a && 0 < b && shown > 1*b + 0"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ١ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 0)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 0 < b && 0 < c && shown > ((1*b + 0)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ١ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 0)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 0 < b && 1 < c && shown > ((1*b + 0)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ١ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 0)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 0 < b && 2 < c && shown > ((1*b + 0)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ١ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 0)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 0 < b && 3 < c && shown > ((1*b + 0)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٢)",
+     "position": [
+      "XL",
+      "(hy - (1*b + 1))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 1 < a && 1 < b && shown > 1*b + 1"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٢ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 1)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 1 < b && 0 < c && shown > ((1*b + 1)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٢ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 1)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 1 < b && 1 < c && shown > ((1*b + 1)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٢ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 1)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 1 < b && 2 < c && shown > ((1*b + 1)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٢ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 1)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 1 < b && 3 < c && shown > ((1*b + 1)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٣)",
+     "position": [
+      "XL",
+      "(hy - (1*b + 2))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 1 < a && 2 < b && shown > 1*b + 2"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٣ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 2)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 2 < b && 0 < c && shown > ((1*b + 2)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٣ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 2)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 2 < b && 1 < c && shown > ((1*b + 2)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٣ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 2)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 2 < b && 2 < c && shown > ((1*b + 2)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٣ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 2)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 2 < b && 3 < c && shown > ((1*b + 2)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٤)",
+     "position": [
+      "XL",
+      "(hy - (1*b + 3))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 1 < a && 3 < b && shown > 1*b + 3"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٤ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 3)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 3 < b && 0 < c && shown > ((1*b + 3)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٤ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 3)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 3 < b && 1 < c && shown > ((1*b + 3)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٤ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 3)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 3 < b && 2 < c && shown > ((1*b + 3)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٤ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 3)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 3 < b && 3 < c && shown > ((1*b + 3)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٥)",
+     "position": [
+      "XL",
+      "(hy - (1*b + 4))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 1 < a && 4 < b && shown > 1*b + 4"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٥ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 4)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 4 < b && 0 < c && shown > ((1*b + 4)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٥ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 4)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 4 < b && 1 < c && shown > ((1*b + 4)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٥ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 4)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 4 < b && 2 < c && shown > ((1*b + 4)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ب ، ٥ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((1*b + 4)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 1 < a && 4 < b && 3 < c && shown > ((1*b + 4)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ١)",
+     "position": [
+      "XL",
+      "(hy - (2*b + 0))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 2 < a && 0 < b && shown > 2*b + 0"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ١ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 0)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 0 < b && 0 < c && shown > ((2*b + 0)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ١ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 0)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 0 < b && 1 < c && shown > ((2*b + 0)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ١ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 0)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 0 < b && 2 < c && shown > ((2*b + 0)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ١ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 0)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 0 < b && 3 < c && shown > ((2*b + 0)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٢)",
+     "position": [
+      "XL",
+      "(hy - (2*b + 1))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 2 < a && 1 < b && shown > 2*b + 1"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٢ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 1)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 1 < b && 0 < c && shown > ((2*b + 1)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٢ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 1)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 1 < b && 1 < c && shown > ((2*b + 1)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٢ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 1)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 1 < b && 2 < c && shown > ((2*b + 1)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٢ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 1)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 1 < b && 3 < c && shown > ((2*b + 1)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٣)",
+     "position": [
+      "XL",
+      "(hy - (2*b + 2))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 2 < a && 2 < b && shown > 2*b + 2"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٣ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 2)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 2 < b && 0 < c && shown > ((2*b + 2)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٣ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 2)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 2 < b && 1 < c && shown > ((2*b + 2)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٣ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 2)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 2 < b && 2 < c && shown > ((2*b + 2)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٣ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 2)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 2 < b && 3 < c && shown > ((2*b + 2)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٤)",
+     "position": [
+      "XL",
+      "(hy - (2*b + 3))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 2 < a && 3 < b && shown > 2*b + 3"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٤ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 3)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 3 < b && 0 < c && shown > ((2*b + 3)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٤ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 3)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 3 < b && 1 < c && shown > ((2*b + 3)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٤ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 3)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 3 < b && 2 < c && shown > ((2*b + 3)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٤ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 3)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 3 < b && 3 < c && shown > ((2*b + 3)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٥)",
+     "position": [
+      "XL",
+      "(hy - (2*b + 4))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 2 < a && 4 < b && shown > 2*b + 4"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٥ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 4)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 4 < b && 0 < c && shown > ((2*b + 4)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٥ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 4)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 4 < b && 1 < c && shown > ((2*b + 4)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٥ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 4)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 4 < b && 2 < c && shown > ((2*b + 4)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(ج ، ٥ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((2*b + 4)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 2 < a && 4 < b && 3 < c && shown > ((2*b + 4)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ١)",
+     "position": [
+      "XL",
+      "(hy - (3*b + 0))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 3 < a && 0 < b && shown > 3*b + 0"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ١ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 0)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 0 < b && 0 < c && shown > ((3*b + 0)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ١ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 0)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 0 < b && 1 < c && shown > ((3*b + 0)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ١ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 0)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 0 < b && 2 < c && shown > ((3*b + 0)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ١ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 0)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 0 < b && 3 < c && shown > ((3*b + 0)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٢)",
+     "position": [
+      "XL",
+      "(hy - (3*b + 1))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 3 < a && 1 < b && shown > 3*b + 1"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٢ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 1)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 1 < b && 0 < c && shown > ((3*b + 1)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٢ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 1)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 1 < b && 1 < c && shown > ((3*b + 1)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٢ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 1)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 1 < b && 2 < c && shown > ((3*b + 1)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٢ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 1)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 1 < b && 3 < c && shown > ((3*b + 1)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٣)",
+     "position": [
+      "XL",
+      "(hy - (3*b + 2))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 3 < a && 2 < b && shown > 3*b + 2"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٣ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 2)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 2 < b && 0 < c && shown > ((3*b + 2)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٣ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 2)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 2 < b && 1 < c && shown > ((3*b + 2)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٣ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 2)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 2 < b && 2 < c && shown > ((3*b + 2)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٣ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 2)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 2 < b && 3 < c && shown > ((3*b + 2)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٤)",
+     "position": [
+      "XL",
+      "(hy - (3*b + 3))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 3 < a && 3 < b && shown > 3*b + 3"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٤ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 3)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 3 < b && 0 < c && shown > ((3*b + 3)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٤ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 3)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 3 < b && 1 < c && shown > ((3*b + 3)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٤ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 3)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 3 < b && 2 < c && shown > ((3*b + 3)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٤ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 3)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 3 < b && 3 < c && shown > ((3*b + 3)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٥)",
+     "position": [
+      "XL",
+      "(hy - (3*b + 4))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 3 < a && 4 < b && shown > 3*b + 4"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٥ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 4)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 4 < b && 0 < c && shown > ((3*b + 4)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٥ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 4)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 4 < b && 1 < c && shown > ((3*b + 4)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٥ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 4)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 4 < b && 2 < c && shown > ((3*b + 4)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(د ، ٥ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((3*b + 4)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 3 < a && 4 < b && 3 < c && shown > ((3*b + 4)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ١)",
+     "position": [
+      "XL",
+      "(hy - (4*b + 0))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 4 < a && 0 < b && shown > 4*b + 0"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ١ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 0)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 0 < b && 0 < c && shown > ((4*b + 0)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ١ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 0)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 0 < b && 1 < c && shown > ((4*b + 0)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ١ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 0)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 0 < b && 2 < c && shown > ((4*b + 0)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ١ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 0)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 0 < b && 3 < c && shown > ((4*b + 0)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٢)",
+     "position": [
+      "XL",
+      "(hy - (4*b + 1))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 4 < a && 1 < b && shown > 4*b + 1"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٢ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 1)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 1 < b && 0 < c && shown > ((4*b + 1)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٢ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 1)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 1 < b && 1 < c && shown > ((4*b + 1)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٢ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 1)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 1 < b && 2 < c && shown > ((4*b + 1)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٢ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 1)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 1 < b && 3 < c && shown > ((4*b + 1)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٣)",
+     "position": [
+      "XL",
+      "(hy - (4*b + 2))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 4 < a && 2 < b && shown > 4*b + 2"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٣ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 2)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 2 < b && 0 < c && shown > ((4*b + 2)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٣ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 2)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 2 < b && 1 < c && shown > ((4*b + 2)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٣ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 2)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 2 < b && 2 < c && shown > ((4*b + 2)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٣ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 2)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 2 < b && 3 < c && shown > ((4*b + 2)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٤)",
+     "position": [
+      "XL",
+      "(hy - (4*b + 3))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 4 < a && 3 < b && shown > 4*b + 3"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٤ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 3)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 3 < b && 0 < c && shown > ((4*b + 3)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٤ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 3)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 3 < b && 1 < c && shown > ((4*b + 3)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٤ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 3)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 3 < b && 2 < c && shown > ((4*b + 3)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٤ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 3)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 3 < b && 3 < c && shown > ((4*b + 3)*c3 + 3)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٥)",
+     "position": [
+      "XL",
+      "(hy - (4*b + 4))*s",
+      0
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "!three && lab && 4 < a && 4 < b && shown > 4*b + 4"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٥ ، و)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 4)*c3 + 0))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 4 < b && 0 < c && shown > ((4*b + 4)*c3 + 0)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٥ ، ز)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 4)*c3 + 1))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 4 < b && 1 < c && shown > ((4*b + 4)*c3 + 1)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٥ ، ح)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 4)*c3 + 2))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 4 < b && 2 < c && shown > ((4*b + 4)*c3 + 2)"
+    },
+    {
+     "type": "text",
+     "text": "(هـ ، ٥ ، ط)",
+     "position": [
+      "XL - 0.25",
+      "(hy - ((4*b + 4)*c3 + 3))*s",
+      0
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "three && lab && 4 < a && 4 < b && 3 < c && shown > ((4*b + 4)*c3 + 3)"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "heads",
+   "children": [
+    {
+     "type": "text",
+     "text": "$ن_{١} = ١$",
+     "position": [
+      "X1",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#2E86DE",
+     "visible": "(1) && a == 1"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{١} = ٢$",
+     "position": [
+      "X1",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#2E86DE",
+     "visible": "(1) && a == 2"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{١} = ٣$",
+     "position": [
+      "X1",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#2E86DE",
+     "visible": "(1) && a == 3"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{١} = ٤$",
+     "position": [
+      "X1",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#2E86DE",
+     "visible": "(1) && a == 4"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{١} = ٥$",
+     "position": [
+      "X1",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#2E86DE",
+     "visible": "(1) && a == 5"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٢} = ١$",
+     "position": [
+      "X2",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#E67E22",
+     "visible": "(1) && b == 1"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٢} = ٢$",
+     "position": [
+      "X2",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#E67E22",
+     "visible": "(1) && b == 2"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٢} = ٣$",
+     "position": [
+      "X2",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#E67E22",
+     "visible": "(1) && b == 3"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٢} = ٤$",
+     "position": [
+      "X2",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#E67E22",
+     "visible": "(1) && b == 4"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٢} = ٥$",
+     "position": [
+      "X2",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#E67E22",
+     "visible": "(1) && b == 5"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٣} = ١$",
+     "position": [
+      "X3",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#27AE60",
+     "visible": "(three) && c == 1"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٣} = ٢$",
+     "position": [
+      "X3",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#27AE60",
+     "visible": "(three) && c == 2"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٣} = ٣$",
+     "position": [
+      "X3",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#27AE60",
+     "visible": "(three) && c == 3"
+    },
+    {
+     "type": "text",
+     "text": "$ن_{٣} = ٤$",
+     "position": [
+      "X3",
+      "top + 0.95",
+      0
+     ],
+     "size": 1.0,
+     "color": "#27AE60",
+     "visible": "(three) && c == 4"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "الأوراق كثيرة: انظر العدد في القراءات",
+   "position": [
+    "X2",
+    "-top - 0.9",
+    0
+   ],
+   "size": 0.8,
+   "color": "#9fb3c8",
+   "visible": "!lab"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "النواتج التي ظهرت",
+   "expr": "shown",
+   "digits": 0
+  },
+  {
+   "label": "حاصل ضرب عدد الطرق",
+   "expr": "total",
+   "digits": 0
+  },
+  {
+   "label": "مجموع عدد الطرق (خطأ شائع)",
+   "expr": "a + b + (three ? c : 0)",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2E86DE",
+   "label": "الخطوة الأولى"
+  },
+  {
+   "color": "#E67E22",
+   "label": "الخطوة الثانية"
+  },
+  {
+   "color": "#27AE60",
+   "label": "الخطوة الثالثة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "فروع الخطوة الأولى",
+   "params": {
+    "a": 2,
+    "b": 3,
+    "three": 0,
+    "c": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "lvl1"
+   ],
+   "text": "من «البداية» يخرج فرع لكل طريقة لإجراء الخطوة الأولى (الجاكت أ أو الجاكت ب)، ومن نهاية كل فرع تخرج فروع الخطوة الثانية كلها (البنطلونات ١ ، ٢ ، ٣). راقب الشجرة وهي تنمو فرعاً فرعاً."
+  },
+  {
+   "title": "شكل (٢ – ١) من الكتاب",
+   "params": {
+    "a": 2,
+    "b": 3,
+    "three": 0,
+    "c": 2
+   },
+   "highlight": [
+    "leaves"
+   ],
+   "text": "جاكتان وثلاثة بنطلونات: نهايات الشجرة هي الأزواج المرتبة (أ ، ١) ، (أ ، ٢) ، (أ ، ٣) ، (ب ، ١) ، (ب ، ٢) ، (ب ، ٣)، وعددها $٢ \\times ٣ = ٦$ طرق. قارن بالقراءة «حاصل ضرب عدد الطرق»."
+  },
+  {
+   "title": "تدريب (٢ – ١)",
+   "params": {
+    "a": 4,
+    "b": 3,
+    "three": 0
+   },
+   "time": 0,
+   "playing": true,
+   "text": "عدد من رقمين مختلفين من المجموعة $\\{١ ، ٢ ، ٣ ، ٤\\}$: أربعة فروع لرقم الآحاد، ومن كل منها ثلاثة فروع للأرقام الثلاثة الباقية للعشرات، فعدد الأعداد $٤ \\times ٣ = ١٢$ عدداً. الرموز على الشجرة عامة: الفروع أ ، ب ، ج ، د تمثل أرقام الآحاد ١ ، ٢ ، ٣ ، ٤، والفروع ١ ، ٢ ، ٣ تحت كل منها تمثل الأرقام الثلاثة الباقية. حرّك المنزلقين وجرّب أعداداً أخرى."
+  },
+  {
+   "title": "خطوة ثالثة",
+   "params": {
+    "a": 2,
+    "b": 3,
+    "three": 1,
+    "c": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "lvl3"
+   ],
+   "text": "فعّل الخطوة الثالثة: كل نهاية من النهايات الست تتفرع من جديد إلى $ن_{٣} = ٢$ فرعين، فيُضرب العدد مرة أخرى: $٢ \\times ٣ \\times ٢ = ١٢$. هذا هو المبدأ الأساسي للعد $ن_{١} \\times ن_{٢} \\times ن_{٣}$."
+  },
+  {
+   "title": "مثال (٢ – ٣) من الكتاب",
+   "params": {
+    "a": 5,
+    "b": 4,
+    "three": 1,
+    "c": 3
+   },
+   "time": 0,
+   "playing": true,
+   "text": "اختيار رئيس ثم نائب ثم أمين سر من خمسة أعضاء: $٥ \\times ٤ \\times ٣ = ٦٠$ طريقة. لاحظ أن المجموع $٥ + ٤ + ٣ = ١٢$ فقط: عدد النواتج حاصل ضرب لا مجموع، لأن كل فرع يتكرر تحته كل فروع الخطوة التالية."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": "qbook",
+  "formatVersion": "1.0",
+  "id": "ye.moe.mathematics.g9.part1",
+  "version": "1.0.0",
+  "language": "ar",
+  "direction": "rtl",
+  "title": "الرياضيات",
+  "subtitle": "للصف التاسع — الجزء الأول",
+  "subject": "mathematics",
+  "grade": {
+    "level": 9,
+    "name": "الصف التاسع",
+    "stage": "basic"
+  },
+  "country": "YE",
+  "edition": "١٤٣٨هـ / ٢٠١٧م",
+  "publisher": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+  "source": {
+    "name": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+    "evidence": "مطبوع على غلاف الكتاب الأصلي: «الجمهورية اليمنية – وزارة التربية والتعليم – قطاع المناهج والتوجيه»، و«حقوق الطبع محفوظة لوزارة التربية والتعليم».",
+    "pdf": "e-learning-moe.edu.ye",
+    "pdfUrl": "http://www.e-learning-moe.edu.ye",
+    "pdfEvidence": "هذا الرابط مطبوع في أسفل صفحات ملف PDF نفسه. لم نتحقق من الموقع الذي نُزِّل منه الملف."
+  },
+  "cover": "images/cover.webp",
+  "accentColor": "#2B5BA8",
+  "original": {
+    "type": "pdf",
+    "file": "original/mathematics-9-part1.pdf",
+    "pageCount": 195,
+    "pageLabels": {
+      "firstNumberedPage": 3,
+      "firstNumber": 1
+    }
+  },
+  "units": [
+    {
+      "include": "content/u1/unit.json"
+    },
+    {
+      "include": "content/u2/unit.json"
+    },
+    {
+      "include": "content/u3/unit.json"
+    },
+    {
+      "include": "content/u4/unit.json"
+    }
+  ],
+  "tests": []
+}

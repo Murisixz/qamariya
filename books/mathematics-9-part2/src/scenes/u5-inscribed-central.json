@@ -1,0 +1,567 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الزاوية المحيطية والزاوية المركزية",
+ "description": "الزاوية ==المركزية== أ م ب رأسها مركز الدائرة، والزاوية ==المحيطية== أ جـ ب رأسها على المحيط، وكلتاهما تقابل القوس أ ب. مبرهنة (٥ – ٥): ==قياس الزاوية المحيطية يساوي نصف قياس الزاوية المركزية المشتركة معها في القوس==.",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   22
+  ],
+  "target": [
+   0,
+   0.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "al",
+   "label": "قياس القوس أ ب",
+   "min": 10,
+   "max": 340,
+   "step": 1,
+   "value": 80,
+   "unit": "°"
+  },
+  {
+   "id": "gc",
+   "label": "موضع الرأس جـ على المحيط",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "value": 110,
+   "unit": "°"
+  },
+  {
+   "id": "three",
+   "label": "أظهر ء ، هـ (ثلاث زوايا على القوس نفسه)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "semi",
+   "label": "أ ب قطر (نصف دائرة)",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "RR": "3.4",
+  "aa": "semi == 1 ? 180 : al",
+  "aB": "(-90 - aa/2)*deg",
+  "aA": "(-90 + aa/2)*deg",
+  "Ax": "RR*cos(aA)",
+  "Ay": "RR*sin(aA)",
+  "Bx": "RR*cos(aB)",
+  "By": "RR*sin(aB)",
+  "gC": "gc*deg",
+  "Cx": "RR*cos(gC)",
+  "Cy": "RR*sin(gC)",
+  "dg": "abs(atan2(sin(gC + pi/2), cos(gC + pi/2)))/deg",
+  "onAB": "dg < aa/2 ? 1 : 0",
+  "gD": "(90 + 0.62*(180 - aa/2))*deg",
+  "gH": "(90 - 0.62*(180 - aa/2))*deg",
+  "aCA": "atan2(Ay - Cy, Ax - Cx)",
+  "aCB": "atan2(By - Cy, Bx - Cx)",
+  "dC": "atan2(sin(aCB - aCA), cos(aCB - aCA))",
+  "ins": "acos(((Ax) - (Cx))*((Bx) - (Cx))/(hypot((Ax) - (Cx), (Ay) - (Cy))*hypot((Bx) - (Cx), (By) - (Cy))) + ((Ay) - (Cy))*((By) - (Cy))/(hypot((Ax) - (Cx), (Ay) - (Cy))*hypot((Bx) - (Cx), (By) - (Cy))))/deg"
+ },
+ "time": {
+  "autoplay": false
+ },
+ "objects": [
+  {
+   "type": "curve",
+   "x": "0 + RR*cos(u)",
+   "y": "0 + RR*sin(u)",
+   "z": "0",
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 160,
+   "color": "#FFF6E6",
+   "width": 2.2,
+   "id": "circ",
+   "info": "**الدائرة م**."
+  },
+  {
+   "type": "curve",
+   "id": "arcAB",
+   "x": "RR*cos(aB + u*aa*deg)",
+   "y": "RR*sin(aB + u*aa*deg)",
+   "z": "0.02",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 120,
+   "color": "#E0A030",
+   "width": 6,
+   "info": "**القوس أ ب** الذي تقابله الزاويتان."
+  },
+  {
+   "type": "surface",
+   "id": "sector",
+   "x": "u*RR*cos(aB + v*aa*deg)",
+   "y": "u*RR*sin(aB + v*aa*deg)",
+   "z": "-0.02",
+   "segments": [
+    2,
+    48
+   ],
+   "color": "#E0A030",
+   "opacity": 0.16,
+   "info": "**الزاوية المركزية أ م ب**: قياسها يساوي قياس القوس أ ب."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0",
+     "0",
+     0.0
+    ],
+    [
+     "Ax",
+     "Ay",
+     0.0
+    ]
+   ],
+   "color": "#E0A030",
+   "width": 2.5
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0",
+     "0",
+     0.0
+    ],
+    [
+     "Bx",
+     "By",
+     0.0
+    ]
+   ],
+   "color": "#E0A030",
+   "width": 2.5
+  },
+  {
+   "type": "curve",
+   "x": "0 + 0.55*cos(aB + u*(aa*deg))",
+   "y": "0 + 0.55*sin(aB + u*(aa*deg))",
+   "z": "0.01",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 40,
+   "color": "#E0A030",
+   "width": 3
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Cx",
+     "Cy",
+     0.0
+    ],
+    [
+     "Ax",
+     "Ay",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 3,
+   "id": "CA"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Cx",
+     "Cy",
+     0.0
+    ],
+    [
+     "Bx",
+     "By",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 3,
+   "id": "CB"
+  },
+  {
+   "type": "curve",
+   "x": "Cx + 0.6*cos(aCA + u*(dC))",
+   "y": "Cy + 0.6*sin(aCA + u*(dC))",
+   "z": "0.01",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 40,
+   "color": "#2FA39A",
+   "width": 3
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    "Cx",
+    "Cy",
+    0.02
+   ],
+   "color": "#2FA39A",
+   "id": "C",
+   "info": "**الرأس جـ**: حرّكه بالمنزلق على المحيط."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "RR*cos(gD)",
+     "RR*sin(gD)",
+     0.0
+    ],
+    [
+     "Ax",
+     "Ay",
+     0.0
+    ]
+   ],
+   "color": "#8FB0FF",
+   "width": 2,
+   "visible": "three == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "RR*cos(gD)",
+     "RR*sin(gD)",
+     0.0
+    ],
+    [
+     "Bx",
+     "By",
+     0.0
+    ]
+   ],
+   "color": "#8FB0FF",
+   "width": 2,
+   "visible": "three == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "RR*cos(gD)",
+    "RR*sin(gD)",
+    0.02
+   ],
+   "color": "#8FB0FF",
+   "visible": "three == 1"
+  },
+  {
+   "type": "text",
+   "text": "ء",
+   "position": [
+    "RR*cos(gD) + 0.42*cos(gD)",
+    "RR*sin(gD) + 0.42*sin(gD)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#8FB0FF",
+   "visible": "three == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "RR*cos(gH)",
+     "RR*sin(gH)",
+     0.0
+    ],
+    [
+     "Ax",
+     "Ay",
+     0.0
+    ]
+   ],
+   "color": "#8FB0FF",
+   "width": 2,
+   "visible": "three == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "RR*cos(gH)",
+     "RR*sin(gH)",
+     0.0
+    ],
+    [
+     "Bx",
+     "By",
+     0.0
+    ]
+   ],
+   "color": "#8FB0FF",
+   "width": 2,
+   "visible": "three == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "RR*cos(gH)",
+    "RR*sin(gH)",
+    0.02
+   ],
+   "color": "#8FB0FF",
+   "visible": "three == 1"
+  },
+  {
+   "type": "text",
+   "text": "هـ",
+   "position": [
+    "RR*cos(gH) + 0.42*cos(gH)",
+    "RR*sin(gH) + 0.42*sin(gH)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#8FB0FF",
+   "visible": "three == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "0",
+    "0",
+    0.02
+   ],
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "م",
+   "position": [
+    "0 + 0",
+    "0 + 0.38",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "Ax",
+    "Ay",
+    0.02
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "Bx",
+    "By",
+    0.02
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    "Ax + 0.42*cos(aA)",
+    "Ay + 0.42*sin(aA)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "Bx + 0.42*cos(aB)",
+    "By + 0.42*sin(aB)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    "Cx + 0.45*cos(gC)",
+    "Cy + 0.45*sin(gC)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#2FA39A"
+  },
+  {
+   "type": "text",
+   "text": "جـ على القوس الآخر: الزاوية المحيطية = نصف الزاوية المركزية",
+   "position": [
+    0,
+    -4.3,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "onAB == 0 && semi == 0"
+  },
+  {
+   "type": "text",
+   "text": "جـ على القوس أ ب نفسه: الزاوية = ١٨٠° − نصف القوس",
+   "position": [
+    0,
+    -4.3,
+    0
+   ],
+   "size": 0.85,
+   "color": "#F0B54A",
+   "background": "#1A2A45",
+   "visible": "onAB == 1 && semi == 0"
+  },
+  {
+   "type": "text",
+   "text": "زاوية محيطية في نصف دائرة: قائمة",
+   "position": [
+    0,
+    -4.3,
+    0
+   ],
+   "size": 0.85,
+   "color": "#5CC48A",
+   "background": "#1A2A45",
+   "visible": "semi == 1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "قياس القوس أ ب",
+   "expr": "aa",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "ق(∡ أ م ب)",
+   "expr": "aa",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "ق(∡ أ جـ ب)",
+   "expr": "abs(dg - aa/2) < 0.3 ? 0 : ins",
+   "unit": "°",
+   "digits": 1
+  },
+  {
+   "label": "ق(∡ أ ء ب) = ق(∡ أ هـ ب)",
+   "expr": "aa/2",
+   "unit": "°",
+   "digits": 1,
+   "visible": "three == 1"
+  },
+  {
+   "label": "المحيطية ÷ المركزية",
+   "expr": "ins/aa",
+   "unit": "",
+   "digits": 2,
+   "visible": "onAB == 0"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0A030",
+   "label": "القوس أ ب والزاوية المركزية"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "الزاوية المحيطية أ جـ ب"
+  },
+  {
+   "color": "#8FB0FF",
+   "label": "ء ، هـ"
+  }
+ ],
+ "steps": [
+  {
+   "title": "حرّك الرأس جـ",
+   "text": "قياس القوس أ ب = ٨٠°. حرّك الرأس جـ على المحيط: ==القياس لا يتغير== ما دام جـ على القوس الآخر، ويساوي دائماً ==نصف== الزاوية المركزية.",
+   "params": {
+    "al": 80,
+    "gc": 110,
+    "three": 0,
+    "semi": 0
+   },
+   "highlight": [
+    "C"
+   ]
+  },
+  {
+   "title": "مثال الكتاب",
+   "text": "ق(∡ أ م ب) = ٨٠°: $ق(\\measuredangle أ جـ ب) = \\frac{١}{٢} \\times ٨٠^\\circ = ٤٠^\\circ$ ، وكذلك $ق(\\measuredangle أ ء ب) = ٤٠^\\circ$ لأنهما تقابلان القوس نفسه.",
+   "params": {
+    "al": 80,
+    "gc": 60,
+    "three": 1,
+    "semi": 0
+   }
+  },
+  {
+   "title": "النشاط (٤): زوايا على القوس نفسه",
+   "text": "الزوايا المحيطية أ جـ ب ، أ ء ب ، أ هـ ب تشترك في القوس أ ب، فهي ==متطابقة== (مبرهنة ٥ – ٦). غيّر قياس القوس ولاحظ أنها تتغير معاً.",
+   "params": {
+    "al": 120,
+    "gc": 90,
+    "three": 1,
+    "semi": 0
+   }
+  },
+  {
+   "title": "النشاط (٦): في نصف دائرة",
+   "text": "إذا كان أ ب قطراً فالقوس نصف دائرة قياسه ١٨٠°، والزاوية المحيطية = $\\frac{١}{٢} \\times ١٨٠^\\circ = ٩٠^\\circ$: ==الزاوية المحيطية المرسومة في نصف دائرة قائمة== (مبرهنة ٥ – ٧).",
+   "params": {
+    "semi": 1,
+    "three": 0,
+    "gc": 130
+   }
+  },
+  {
+   "title": "على القوس الآخر",
+   "text": "حرّك جـ إلى القوس أ ب نفسه: تصبح الزاوية $١٨٠^\\circ - ٤٠^\\circ = ١٤٠^\\circ$. الزاويتان المحيطيتان على جانبي الوتر أ ب ==متكاملتان== (انظر الشكل الرباعي الدائري، الدرس ٥ – ٧).",
+   "params": {
+    "al": 80,
+    "semi": 0,
+    "three": 0,
+    "gc": 285
+   }
+  }
+ ]
+}

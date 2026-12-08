@@ -1,0 +1,1193 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "آلة التطبيق",
+ "description": "**التطبيق** علاقة من س إلى ص تربط **كل عنصر** من س بعنصر **واحد فقط** من ص. اختر صورة كل عنصر من المجال (يمين) في المجال المقابل (يسار)، أو اتركه بلا سهم، أو أضف للعنصر ب سهماً ثانياً، وشاهد الحكم. العناصر الذهبية في المجال المقابل هي **المدى** (مجموعة الصور). في التمثيل البياني: الخط الرأسي عند كل عنصر يجب أن يقطع **نقطة واحدة فقط** (أخضر)، وإلا صار أحمر. وفي وضع القاعدة: $ت(أ) = ٢أ + ١$ من ك إلى ل كما في مثال (٤).",
+ "camera": {
+  "position": [
+   0,
+   0.45,
+   23
+  ],
+  "target": [
+   0,
+   0.45,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "الوضع",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "اختر الأسهم",
+     "value": 1
+    },
+    {
+     "label": "القاعدة أ ↦ ٢أ + ١",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "imgA",
+   "label": "صورة أ",
+   "type": "choice",
+   "value": 2,
+   "options": [
+    {
+     "label": "بلا سهم",
+     "value": 0
+    },
+    {
+     "label": "٣",
+     "value": 1
+    },
+    {
+     "label": "٤",
+     "value": 2
+    },
+    {
+     "label": "٥",
+     "value": 3
+    },
+    {
+     "label": "٦",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "imgB",
+   "label": "صورة ب",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "بلا سهم",
+     "value": 0
+    },
+    {
+     "label": "٣",
+     "value": 1
+    },
+    {
+     "label": "٤",
+     "value": 2
+    },
+    {
+     "label": "٥",
+     "value": 3
+    },
+    {
+     "label": "٦",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "imgC",
+   "label": "صورة جـ",
+   "type": "choice",
+   "value": 4,
+   "options": [
+    {
+     "label": "بلا سهم",
+     "value": 0
+    },
+    {
+     "label": "٣",
+     "value": 1
+    },
+    {
+     "label": "٤",
+     "value": 2
+    },
+    {
+     "label": "٥",
+     "value": 3
+    },
+    {
+     "label": "٦",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "extraB",
+   "label": "سهم ثانٍ من ب إلى ٥",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "eA": "mode == 2 ? 2 : imgA",
+  "eB": "mode == 2 ? 3 : imgB",
+  "eC": "mode == 2 ? 4 : imgC",
+  "eX": "mode == 2 ? 0 : extraB*(imgB != 3 ? 1 : 0)",
+  "cA": "eA > 0 ? 1 : 0",
+  "cB": "(eB > 0 ? 1 : 0) + eX",
+  "cC": "eC > 0 ? 1 : 0",
+  "isMap": "cA == 1 && cB == 1 && cC == 1 ? 1 : 0",
+  "h1": "eA == 1 || eB == 1 || eC == 1 ? 1 : 0",
+  "h2": "eA == 2 || eB == 2 || eC == 2 ? 1 : 0",
+  "h3": "eA == 3 || eB == 3 || eC == 3 || eX == 1 ? 1 : 0",
+  "h4": "eA == 4 || eB == 4 || eC == 4 ? 1 : 0",
+  "nrange": "h1 + h2 + h3 + h4",
+  "narrows": "cA + cB + cC"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": 10
+ },
+ "objects": [
+  {
+   "type": "line",
+   "points": [
+    [
+     1.4999999999999998,
+     0.3,
+     0
+    ],
+    [
+     3.0999999999999996,
+     0.3,
+     0
+    ],
+    [
+     3.0999999999999996,
+     3.4,
+     0
+    ],
+    [
+     1.4999999999999998,
+     3.4,
+     0
+    ]
+   ],
+   "closed": true,
+   "color": "#FFF6E6",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.0999999999999996,
+     0.3,
+     0
+    ],
+    [
+     -1.4999999999999998,
+     0.3,
+     0
+    ],
+    [
+     -1.4999999999999998,
+     3.4,
+     0
+    ],
+    [
+     -3.0999999999999996,
+     3.4,
+     0
+    ]
+   ],
+   "closed": true,
+   "color": "#FFF6E6",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "**س (المجال)**",
+   "position": [
+    2.3,
+    3.72,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**ص (المجال المقابل)**",
+   "position": [
+    -2.3,
+    3.72,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**ك (المجال)**",
+   "position": [
+    2.3,
+    3.72,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "text",
+   "text": "**ل (المجال المقابل)**",
+   "position": [
+    -2.3,
+    3.72,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "d0",
+   "radius": 0.11,
+   "position": [
+    2.3,
+    2.95,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#E05A4F",
+     "#FFF6E6"
+    ],
+    "t": "cA == 1 ? 1 : 0"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "عنصر من المجال: يجب أن يخرج منه سهم واحد فقط."
+  },
+  {
+   "type": "text",
+   "text": "**أ**",
+   "position": [
+    2.7199999999999998,
+    2.95,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**١**",
+   "position": [
+    2.7199999999999998,
+    2.95,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "d1",
+   "radius": 0.11,
+   "position": [
+    2.3,
+    1.9,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#E05A4F",
+     "#FFF6E6"
+    ],
+    "t": "cB == 1 ? 1 : 0"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "عنصر من المجال: يجب أن يخرج منه سهم واحد فقط."
+  },
+  {
+   "type": "text",
+   "text": "**ب**",
+   "position": [
+    2.7199999999999998,
+    1.9,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**٢**",
+   "position": [
+    2.7199999999999998,
+    1.9,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "d2",
+   "radius": 0.11,
+   "position": [
+    2.3,
+    0.85,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#E05A4F",
+     "#FFF6E6"
+    ],
+    "t": "cC == 1 ? 1 : 0"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "عنصر من المجال: يجب أن يخرج منه سهم واحد فقط."
+  },
+  {
+   "type": "text",
+   "text": "**جـ**",
+   "position": [
+    2.7199999999999998,
+    0.85,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**٣**",
+   "position": [
+    2.7199999999999998,
+    0.85,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "c0",
+   "radius": 0.11,
+   "position": [
+    -2.3,
+    3.05,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#8A94A6",
+     "#E3A33B"
+    ],
+    "t": "h1"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.15 + 0.5*h1",
+   "info": "عنصر من المجال المقابل: يكون ذهبياً إذا كان صورة لعنصر من المجال (من المدى)."
+  },
+  {
+   "type": "text",
+   "text": "**٣**",
+   "position": [
+    -2.7199999999999998,
+    3.05,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**١**",
+   "position": [
+    -2.7199999999999998,
+    3.05,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "c1",
+   "radius": 0.11,
+   "position": [
+    -2.3,
+    2.25,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#8A94A6",
+     "#E3A33B"
+    ],
+    "t": "h2"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.15 + 0.5*h2",
+   "info": "عنصر من المجال المقابل: يكون ذهبياً إذا كان صورة لعنصر من المجال (من المدى)."
+  },
+  {
+   "type": "text",
+   "text": "**٤**",
+   "position": [
+    -2.7199999999999998,
+    2.25,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**٣**",
+   "position": [
+    -2.7199999999999998,
+    2.25,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "c2",
+   "radius": 0.11,
+   "position": [
+    -2.3,
+    1.45,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#8A94A6",
+     "#E3A33B"
+    ],
+    "t": "h3"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.15 + 0.5*h3",
+   "info": "عنصر من المجال المقابل: يكون ذهبياً إذا كان صورة لعنصر من المجال (من المدى)."
+  },
+  {
+   "type": "text",
+   "text": "**٥**",
+   "position": [
+    -2.7199999999999998,
+    1.45,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**٥**",
+   "position": [
+    -2.7199999999999998,
+    1.45,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "c3",
+   "radius": 0.11,
+   "position": [
+    -2.3,
+    0.65,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#8A94A6",
+     "#E3A33B"
+    ],
+    "t": "h4"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.15 + 0.5*h4",
+   "info": "عنصر من المجال المقابل: يكون ذهبياً إذا كان صورة لعنصر من المجال (من المدى)."
+  },
+  {
+   "type": "text",
+   "text": "**٦**",
+   "position": [
+    -2.7199999999999998,
+    0.65,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**٧**",
+   "position": [
+    -2.7199999999999998,
+    0.65,
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "arrow",
+   "id": "ar0",
+   "from": [
+    2.15,
+    2.95,
+    0
+   ],
+   "to": [
+    -2.13,
+    "(eA == 1 ? 3.05 : (eA == 2 ? 2.25 : (eA == 3 ? 1.45 : 0.65)))",
+    0
+   ],
+   "color": "#2FA39A",
+   "thickness": 0.03,
+   "headSize": 0.2,
+   "visible": "eA > 0",
+   "info": "سهم: يربط عنصراً من المجال بصورته."
+  },
+  {
+   "type": "arrow",
+   "id": "ar1",
+   "from": [
+    2.15,
+    1.9,
+    0
+   ],
+   "to": [
+    -2.13,
+    "(eB == 1 ? 3.05 : (eB == 2 ? 2.25 : (eB == 3 ? 1.45 : 0.65)))",
+    0
+   ],
+   "color": "#2FA39A",
+   "thickness": 0.03,
+   "headSize": 0.2,
+   "visible": "eB > 0",
+   "info": "سهم: يربط عنصراً من المجال بصورته."
+  },
+  {
+   "type": "arrow",
+   "id": "ar2",
+   "from": [
+    2.15,
+    0.85,
+    0
+   ],
+   "to": [
+    -2.13,
+    "(eC == 1 ? 3.05 : (eC == 2 ? 2.25 : (eC == 3 ? 1.45 : 0.65)))",
+    0
+   ],
+   "color": "#2FA39A",
+   "thickness": 0.03,
+   "headSize": 0.2,
+   "visible": "eC > 0",
+   "info": "سهم: يربط عنصراً من المجال بصورته."
+  },
+  {
+   "type": "arrow",
+   "id": "arX",
+   "from": [
+    2.15,
+    1.9,
+    0
+   ],
+   "to": [
+    -2.13,
+    1.45,
+    0
+   ],
+   "color": "#F0B860",
+   "thickness": 0.03,
+   "headSize": 0.2,
+   "visible": "eX",
+   "info": "سهم ثانٍ من ب: أصبح للعنصر ب صورتان."
+  },
+  {
+   "type": "text",
+   "text": "**تطبيق ✓**",
+   "position": [
+    0,
+    4.5,
+    0
+   ],
+   "size": 1.15,
+   "color": "#7FD69A",
+   "visible": "isMap",
+   "id": "verdict"
+  },
+  {
+   "type": "text",
+   "text": "**ليست تطبيقاً ✗: عنصر بلا صورة**",
+   "position": [
+    0,
+    4.5,
+    0
+   ],
+   "size": 1.0,
+   "color": "#F28B82",
+   "visible": "cA == 0 || cB == 0 || cC == 0"
+  },
+  {
+   "type": "text",
+   "text": "**ليست تطبيقاً ✗: عنصر له صورتان**",
+   "position": [
+    0,
+    4.5,
+    0
+   ],
+   "size": 1.0,
+   "color": "#F28B82",
+   "visible": "cB == 2 && cA == 1 && cC == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.7,
+     -3.2,
+     0
+    ],
+    [
+     1.9000000000000001,
+     -3.2,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.7,
+     -3.2,
+     0
+    ],
+    [
+     -1.7,
+     -0.25,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "cone",
+   "radius": 0.07,
+   "height": 0.2,
+   "axis": "x",
+   "position": [
+    1.95,
+    -3.2,
+    0
+   ],
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "cone",
+   "radius": 0.07,
+   "height": 0.2,
+   "position": [
+    -1.7,
+    -0.20000000000000018,
+    0
+   ],
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.7,
+     -3.2,
+     0
+    ],
+    [
+     -0.7,
+     -0.40000000000000036,
+     0
+    ]
+   ],
+   "color": {
+    "mix": [
+     "#E05A4F",
+     "#3E9A5E"
+    ],
+    "t": "cA == 1 ? 1 : 0"
+   },
+   "dashed": true,
+   "width": 1.6
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    -0.7,
+    -3.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -0.7,
+    -3.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.30000000000000004,
+     -3.2,
+     0
+    ],
+    [
+     0.30000000000000004,
+     -0.40000000000000036,
+     0
+    ]
+   ],
+   "color": {
+    "mix": [
+     "#E05A4F",
+     "#3E9A5E"
+    ],
+    "t": "cB == 1 ? 1 : 0"
+   },
+   "dashed": true,
+   "width": 1.6
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    0.30000000000000004,
+    -3.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    0.30000000000000004,
+    -3.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.3,
+     -3.2,
+     0
+    ],
+    [
+     1.3,
+     -0.40000000000000036,
+     0
+    ]
+   ],
+   "color": {
+    "mix": [
+     "#E05A4F",
+     "#3E9A5E"
+    ],
+    "t": "cC == 1 ? 1 : 0"
+   },
+   "dashed": true,
+   "width": 1.6
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    1.3,
+    -3.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    1.3,
+    -3.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.7,
+     -2.5500000000000003,
+     0
+    ],
+    [
+     1.5999999999999999,
+     -2.5500000000000003,
+     0
+    ]
+   ],
+   "color": "#3A4458",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -2.05,
+    -2.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -2.05,
+    -2.5500000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.7,
+     -1.9000000000000001,
+     0
+    ],
+    [
+     1.5999999999999999,
+     -1.9000000000000001,
+     0
+    ]
+   ],
+   "color": "#3A4458",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -2.05,
+    -1.9000000000000001,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -2.05,
+    -1.9000000000000001,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.7,
+     -1.25,
+     0
+    ],
+    [
+     1.5999999999999999,
+     -1.25,
+     0
+    ]
+   ],
+   "color": "#3A4458",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    -2.05,
+    -1.25,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    -2.05,
+    -1.25,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.7,
+     -0.6000000000000001,
+     0
+    ],
+    [
+     1.5999999999999999,
+     -0.6000000000000001,
+     0
+    ]
+   ],
+   "color": "#3A4458",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -2.05,
+    -0.6000000000000001,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "٧",
+   "position": [
+    -2.05,
+    -0.6000000000000001,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    -0.7,
+    "(-3.2 + 0.65*eA)",
+    0.02
+   ],
+   "color": "#2FA39A",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "eA > 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    0.30000000000000004,
+    "(-3.2 + 0.65*eB)",
+    0.02
+   ],
+   "color": "#2FA39A",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "eB > 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    1.3,
+    "(-3.2 + 0.65*eC)",
+    0.02
+   ],
+   "color": "#2FA39A",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "eC > 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    0.30000000000000004,
+    -1.25,
+    0.02
+   ],
+   "color": "#F0B860",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "eX"
+  },
+  {
+   "type": "text",
+   "text": "التمثيل البياني",
+   "position": [
+    0.19999999999999996,
+    0.0,
+    0
+   ],
+   "size": 0.8,
+   "color": "#C9D1D9"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "عدد الأسهم",
+   "expr": "narrows",
+   "digits": 0
+  },
+  {
+   "label": "عدد عناصر المدى",
+   "expr": "nrange",
+   "digits": 0
+  },
+  {
+   "label": "ت(٢)",
+   "expr": "2*2 + 1",
+   "digits": 0,
+   "visible": "mode == 2"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2FA39A",
+   "label": "سهم (زوج مرتب)"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "المدى"
+  },
+  {
+   "color": "#E05A4F",
+   "label": "عنصر مخالف"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الشكل (١ – ٢٢ أ)",
+   "text": "ع١: أ ← ٤ ، ب ← ٣ و ب ← ٥ ، جـ ← ٦. العنصر **ب له صورتان**، فالعلاقة **ليست تطبيقاً**. لاحظ الخط الرأسي الأحمر عند ب في التمثيل البياني: يقطع نقطتين.",
+   "params": {
+    "mode": 1,
+    "imgA": 2,
+    "imgB": 1,
+    "imgC": 4,
+    "extraB": 1
+   },
+   "highlight": [
+    "arX",
+    "ar1"
+   ]
+  },
+  {
+   "title": "الشكل (١ – ٢٢ ب)",
+   "text": "ع٢: أ ← ٤ ، ب ← ٥ ، والعنصر **جـ بلا سهم**، فهي أيضاً **ليست تطبيقاً**.",
+   "params": {
+    "mode": 1,
+    "imgA": 2,
+    "imgB": 3,
+    "imgC": 0,
+    "extraB": 0
+   }
+  },
+  {
+   "title": "الشكل (١ – ٢٢ جـ)",
+   "text": "ع٣: أ ← ٣ ، ب ← ٤ ، جـ ← ٤. **كل عنصر** من س له سهم **واحد فقط** (ولا يضر وصول سهمين إلى ٤)، فهي **تطبيق**، ومداه {٣ ، ٤}.",
+   "params": {
+    "mode": 1,
+    "imgA": 1,
+    "imgB": 2,
+    "imgC": 2,
+    "extraB": 0
+   },
+   "highlight": [
+    "c0",
+    "c1"
+   ]
+  },
+  {
+   "title": "مثال (٤): القاعدة",
+   "text": "ت : ك ← ل بالقاعدة $أ \\mapsto ٢أ + ١$: ت(١) = ٣ ، ت(٢) = ٥ ، ت(٣) = ٧. المدى {٣ ، ٥ ، ٧}، والعدد ١ من المجال المقابل ليس صورة لأي عنصر. النقاط (١ ، ٣) و(٢ ، ٥) و(٣ ، ٧) في التمثيل البياني.",
+   "params": {
+    "mode": 2
+   },
+   "highlight": [
+    "c1",
+    "c2",
+    "c3"
+   ]
+  }
+ ]
+}

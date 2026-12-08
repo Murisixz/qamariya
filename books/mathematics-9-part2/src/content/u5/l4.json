@@ -1,0 +1,726 @@
+{
+ "id": "u5l4",
+ "title": "الزاوية المركزية والأقواس",
+ "titleEn": "Central Angles and Arcs",
+ "pages": [
+  24,
+  29
+ ],
+ "keyTerms": [
+  "الزاوية المركزية",
+  "القوس الصغير",
+  "القوس الكبير",
+  "درجة قياس القوس",
+  "الزاوية المنعكسة"
+ ],
+ "blocks": [
+  {
+   "type": "image",
+   "src": "crop:24:0.112,0.131,0.344,0.297",
+   "caption": "شكل (٥ – ٢٤)",
+   "alt": "دائرة مركزها هـ يخرج منه شعاعان إلى أ وب، والقوس الصغير أ ب في الأعلى، والقوس الكبير أ جـ ب يمر بالنقطة جـ في الأسفل.",
+   "width": 0.45,
+   "page": 24
+  },
+  {
+   "type": "paragraph",
+   "text": "في الشكل (٥ – ٢٤): الشعاعان $\\overrightarrow{هـ أ}$ ، $\\overrightarrow{هـ ب}$ الخارجان من مركز الدائرة هـ ، يشكلان زاوية تُسمى زاوية مركزية، وعليه فإن:",
+   "page": 24
+  },
+  {
+   "type": "definition",
+   "term": "الزاوية المركزية",
+   "text": "هي زاوية رأسها مركز الدائرة.",
+   "page": 24
+  },
+  {
+   "type": "paragraph",
+   "text": "إذا تأملنا في الشكل أعلاه نلاحظ أن الزاوية المركزية أ هـ ب تقسم الدائرة إلى قوسين: القوس أ ب ويسمى القوس الصغير أو القوس المقطوع ويرمز له بالرمز $\\overarc{أ ب}$ . القوس أ جـ ب ويسمى بالقوس الكبير ويقرأ بثلاثة أحرف تمييزاً له عن القوس الصغير، ويرمز له بالرمز $\\overarc{أ جـ ب}$ .",
+   "page": 24
+  },
+  {
+   "type": "image",
+   "src": "crop:24:0.127,0.568,0.413,0.745",
+   "caption": "شكل (٥ – ٢٥)",
+   "alt": "دائرة مركزها م يخرج منه الشعاعان م أ وم ب، والقوس الصغير أ ب بينهما، والنقطة جـ على القوس الكبير.",
+   "width": 0.5,
+   "page": 24
+  },
+  {
+   "type": "paragraph",
+   "text": "في الشكل (٥ – ٢٥): نلاحظ أن النقطتين أ ، ب قد قسمت الدائرة إلى قوسين صغيراً وكبيراً، وعند رسم الشعاعين $\\overrightarrow{م أ}$ ، $\\overrightarrow{م ب}$ نحصل على زاويتين مركزيتين هما $\\measuredangle$ أ م ب وقوسها $\\overarc{أ ب}$ ، $\\measuredangle$ أ م ب المنعكسة وقوسها $\\overarc{أ جـ ب}$ .",
+   "page": 24
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "درجة قياس القوس:",
+   "page": 24
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "text": "درجة قياس القوس الصغير تساوي قياس زاويته المركزية المقابلة له.",
+   "page": 24
+  },
+  {
+   "type": "image",
+   "src": "crop:25:0.127,0.099,0.304,0.251",
+   "caption": "شكل (٥ – ٢٦)",
+   "alt": "دائرة مركزها م فيها الزاوية المركزية أ م ب وقياسها ٦٠°، والنقطة جـ على القوس الكبير في الأعلى.",
+   "width": 0.35,
+   "page": 25
+  },
+  {
+   "type": "paragraph",
+   "text": "في الشكل (٥ – ٢٦): إذا كانت أ م ب زاوية مركزية قياسها = ٦٠°، فإننا نقول أن درجة قياس قوسها ٦٠° ،",
+   "page": 25
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\text{درجة قياس القوس الكبير} = ٣٦٠^\\circ - \\text{درجة قياس القوس الصغير}",
+   "page": 25
+  },
+  {
+   "type": "equation",
+   "tex": "\\text{فمثلاً درجة قياس } \\overarc{أ جـ ب} \\text{ في الشكل (٥ – ٢٦)} = ٣٦٠^\\circ - ٦٠^\\circ = ٣٠٠^\\circ",
+   "page": 25
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٣)",
+   "text": "إذا تطابقت زاويتان مركزيتان تساوى قياسا قوسيهما الصغيرين.",
+   "page": 25
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ٣)",
+   "problem": "**المعطيات:** $\\measuredangle أ م ب \\cong \\measuredangle جـ م ء$ [انظر الشكل (٥ – ٢٧)].\n**المطلوب:** إثبات أن: قياس $\\overarc{أ ب}$ = قياس $\\overarc{جـ ء}$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:25:0.124,0.526,0.393,0.7398",
+     "caption": "شكل (٥ – ٢٧)",
+     "alt": "دائرة مركزها م فيها زاويتان مركزيتان متطابقتان: أ م ب في الأعلى وجـ م ء في الأسفل.",
+     "width": 0.45,
+     "page": 25
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 25
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{قياس } \\overarc{أ ب} = ق(\\measuredangle أ م ب) \\quad \\text{(تعريف)}",
+     "page": 25
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{قياس } \\overarc{جـ ء} = ق(\\measuredangle جـ م ء) \\quad \\text{(تعريف)}",
+     "page": 25
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ولكن } \\measuredangle أ م ب \\cong \\measuredangle جـ م ء \\quad \\text{(معطى)}",
+     "page": 25
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{قياس } \\overarc{أ ب} = \\text{قياس } \\overarc{جـ ء} \\qquad \\text{وهو المطلوب}",
+     "page": 25
+    }
+   ],
+   "page": 25
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "عكس مبرهنة (٥ – ٣)",
+   "text": "إذا تساوى قياسا قوسين في دائرة تطابقت زاويتاهما المركزيتان.",
+   "page": 26
+  },
+  {
+   "type": "example",
+   "title": "مثال (١)",
+   "problem": "في الشكل (٥ – ٢٨): م مركز الدائرة، أوجد ما يلي:\nأ) قياس $\\overarc{ل ن}$ ب) قياس $\\overarc{ل ن ص}$\nجـ) قياس $\\overarc{س ع}$ ء) قياس $\\overarc{س ن ع}$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:26:0.11,0.222,0.4,0.457",
+     "caption": "شكل (٥ – ٢٨)",
+     "alt": "دائرة مركزها م فيها القطر الرأسي ص ل والقطر س ن، والزاوية بين م ص وم س ٣٨°، والزاوية بين م ل وم ع ٣٨°.",
+     "width": 0.45,
+     "page": 26
+    },
+    {
+     "type": "paragraph",
+     "text": "**الحل:**",
+     "page": 26
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{أ) قياس } \\overarc{ل ن} = ٣٨^\\circ \\text{ لأن } ق(\\measuredangle س م ص) = ق(\\measuredangle ل م ن) \\quad \\text{(بالتقابل بالرأس)}",
+     "page": 26
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ب) قياس } \\overarc{ل ن ص} = ١٨٠^\\circ \\quad \\text{(نصف دائرة)}",
+     "page": 26
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{جـ) قياس } \\overarc{س ع} = ١٨٠^\\circ - ٧٦^\\circ = ١٠٤^\\circ",
+     "page": 26
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ء) قياس } \\overarc{س ن ع} = ١٨٠^\\circ + ٧٦^\\circ = ٢٥٦^\\circ",
+     "page": 26
+    },
+    {
+     "type": "callout",
+     "variant": "think",
+     "origin": "added",
+     "text": "من أين جاء العدد ٧٦°؟ نصف الدائرة ص س ع ل قياسه ١٨٠° ويتكون من ثلاثة أقواس: $\\overarc{ص س}$ (٣٨°) و $\\overarc{س ع}$ و $\\overarc{ع ل}$ (٣٨°)، فـ ٣٨° + ٣٨° = ٧٦°. والقوس $\\overarc{س ن ع}$ هو القوس الكبير المقابل لـ $\\overarc{س ع}$ ، أي ٣٦٠° − ١٠٤° = ٢٥٦°.",
+     "page": 26
+    }
+   ],
+   "page": 26
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٤)",
+   "text": "إذا تطابقت الأوتار في دائرة تساوت قياسات أقواسها المتناظرة.",
+   "page": 26
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ٤)",
+   "problem": "**المعطيات:** م دائرة فيها: $\\overline{أ ب} \\cong \\overline{جـ ء}$ [انظر الشكل (٥ – ٢٩)]\n**المطلوب:** إثبات أن: قياس $\\overarc{أ ب}$ = قياس $\\overarc{جـ ء}$\n**العمل:** نرسم $\\overline{م أ}$ ، $\\overline{م ب}$ ، $\\overline{م جـ}$ ، $\\overline{م ء}$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:26:0.154,0.741,0.456,0.889",
+     "caption": "شكل (٥ – ٢٩)",
+     "alt": "دائرة مركزها م فيها وتران متطابقان أ ب وجـ ء، وأنصاف أقطار منقطة من م إلى أ وب وجـ وء.",
+     "width": 0.45,
+     "page": 26
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 27
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert م ب \\rvert = \\lvert م جـ \\rvert \\text{ ، } \\lvert م أ \\rvert = \\lvert م ء \\rvert \\text{ ، } \\lvert أ ب \\rvert = \\lvert جـ ء \\rvert \\quad \\text{(لماذا؟)}",
+     "page": 27
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle أ م ب \\cong \\triangle جـ م ء \\quad \\text{(لماذا؟)}",
+     "page": 27
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ م ب) = ق(\\measuredangle جـ م ء)",
+     "page": 27
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{قياس } \\overarc{أ ب} = \\text{قياس } \\overarc{جـ ء} \\qquad \\text{وهو المطلوب.}",
+     "page": 27
+    }
+   ],
+   "page": 26
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "عكس المبرهنة (٥ – ٤)",
+   "text": "إذا تساوت قياسات الأقواس في دائرة تطابقت أوتارها المتناظرة.",
+   "page": 27
+  },
+  {
+   "type": "paragraph",
+   "text": "[انظر الشكل (٥ – ٣٠)].",
+   "page": 27
+  },
+  {
+   "type": "image",
+   "src": "crop:27:0.197,0.519,0.433,0.685",
+   "caption": "شكل (٥ – ٣٠)",
+   "alt": "دائرة مركزها م فيها وتران متطابقان (عليهما علامة التطابق) يقابلان قوسين متساويين في القياس.",
+   "width": 0.4,
+   "page": 27
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l4-q01",
+   "type": "numeric",
+   "stem": "ما درجة قياس قوس نصف الدائرة؟",
+   "value": 180,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "قوس نصف الدائرة تقابله زاوية مركزية مستقيمة (يحدها قطر)، وقياسها ١٨٠°؛ أو: نصف قياس الدائرة كلها $٣٦٠^\\circ \\div ٢ = ١٨٠^\\circ$.",
+   "difficulty": 1,
+   "page": 25,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب (١)"
+   }
+  },
+  {
+   "id": "u5l4-q02",
+   "type": "open",
+   "stem": "برهن عكس المبرهنة (٥ – ٣): إذا تساوى قياسا قوسين في دائرة تطابقت زاويتاهما المركزيتان.",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** في الدائرة م: قياس $\\overarc{أ ب}$ = قياس $\\overarc{جـ ء}$ .\n**المطلوب:** إثبات أن $\\measuredangle أ م ب \\cong \\measuredangle جـ م ء$ .\n**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle أ م ب) = \\text{قياس } \\overarc{أ ب} \\quad \\text{(تعريف)}"
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle جـ م ء) = \\text{قياس } \\overarc{جـ ء} \\quad \\text{(تعريف)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ولكن قياس } \\overarc{أ ب} = \\text{قياس } \\overarc{جـ ء} \\quad \\text{(معطى)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ م ب) = ق(\\measuredangle جـ م ء) \\quad \\therefore \\measuredangle أ م ب \\cong \\measuredangle جـ م ء \\qquad \\text{وهو المطلوب.}"
+    }
+   ],
+   "explanation": "البرهان هو برهان المبرهنة (٥ – ٣) بترتيب معكوس، باستخدام تعريف درجة قياس القوس.",
+   "difficulty": 2,
+   "page": 26,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب (٢)"
+   }
+  },
+  {
+   "id": "u5l4-q03",
+   "type": "open",
+   "stem": "في برهان المبرهنة (٥ – ٤) ورد السؤال «(لماذا؟)» مرتين: لماذا $\\lvert م ب \\rvert = \\lvert م جـ \\rvert$ و $\\lvert م أ \\rvert = \\lvert م ء \\rvert$ ؟ ولماذا $\\triangle أ م ب \\cong \\triangle جـ م ء$ ؟",
+   "modelAnswer": "لأن م أ ، م ب ، م جـ ، م ء أنصاف أقطار في الدائرة نفسها فهي متساوية، و $\\lvert أ ب \\rvert = \\lvert جـ ء \\rvert$ معطى. والمثلثان متطابقان لتساوي الأضلاع الثلاثة المتناظرة (ضلع، ضلع، ضلع).",
+   "explanation": "حالة التطابق بثلاثة أضلاع.",
+   "difficulty": 1,
+   "page": 27,
+   "source": {
+    "kind": "book",
+    "ref": "سؤال في متن الدرس"
+   }
+  },
+  {
+   "id": "u5l4-q04",
+   "type": "open",
+   "stem": "برهن عكس المبرهنة (٥ – ٤): إذا تساوت قياسات الأقواس في دائرة تطابقت أوتارها المتناظرة. [انظر الشكل (٥ – ٣٠)]",
+   "image": "crop:27:0.197,0.519,0.433,0.685",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** في الدائرة م: قياس $\\overarc{أ ب}$ = قياس $\\overarc{جـ ء}$ .\n**المطلوب:** إثبات أن $\\lvert أ ب \\rvert = \\lvert جـ ء \\rvert$ .\n**العمل:** نرسم $\\overline{م أ}$ ، $\\overline{م ب}$ ، $\\overline{م جـ}$ ، $\\overline{م ء}$ .\n**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{قياس } \\overarc{أ ب} = \\text{قياس } \\overarc{جـ ء} \\quad \\therefore ق(\\measuredangle أ م ب) = ق(\\measuredangle جـ م ء) \\quad \\text{(عكس مبرهنة ٥ – ٣)}"
+    },
+    {
+     "type": "paragraph",
+     "text": "$\\triangle\\triangle$ أ م ب ، جـ م ء فيهما: $\\lvert م أ \\rvert = \\lvert م جـ \\rvert = نق$ ، $\\lvert م ب \\rvert = \\lvert م ء \\rvert = نق$ ، $ق(\\measuredangle أ م ب) = ق(\\measuredangle جـ م ء)$ (برهاناً)."
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle أ م ب \\cong \\triangle جـ م ء \\quad \\text{(ضلعان وزاوية محصورة)} \\qquad \\therefore \\lvert أ ب \\rvert = \\lvert جـ ء \\rvert \\qquad \\text{وهو المطلوب.}"
+    }
+   ],
+   "explanation": "تساوي القوسين يعطي تساوي الزاويتين المركزيتين، ثم تطابق المثلثين بضلعين والزاوية المحصورة بينهما.",
+   "difficulty": 2,
+   "page": 27,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب (٣)"
+   }
+  },
+  {
+   "id": "u5l4-q05",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٣١): دائرتان متحدتا المركز، $\\overline{ء و}$ قطر الدائرة الكبرى، $\\measuredangle$ ء م هـ حادة. سمِّ القوس الصغير للدائرة الكبرى.",
+   "image": "crop:28:0.11,0.138,0.426,0.34",
+   "modelAnswer": "$\\overarc{ء هـ}$ (تقابله الزاوية المركزية الحادة ء م هـ). ويقبل أيضاً $\\overarc{هـ و}$ لأن زاويته المركزية هـ م و أقل من ١٨٠°.",
+   "explanation": "القوس الصغير هو القوس الذي تقابله زاوية مركزية قياسها أقل من ١٨٠°.",
+   "difficulty": 1,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (أ)"
+   }
+  },
+  {
+   "id": "u5l4-q06",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٣١): سمِّ قوسين كبيرين للدائرة الصغرى.",
+   "image": "crop:28:0.11,0.138,0.426,0.34",
+   "modelAnswer": "$\\overarc{أ جـ ب}$ (القوس الكبير المقابل لـ $\\overarc{أ ب}$) و $\\overarc{جـ أ ب}$ (القوس الكبير المقابل لـ $\\overarc{جـ ب}$).",
+   "explanation": "نقاط الدائرة الصغرى هي أ ، ب ، جـ ، و $\\overline{أ جـ}$ قطر فيها. القوس الكبير يُقرأ بثلاثة أحرف، والحرف الأوسط نقطة على القوس الكبير.",
+   "difficulty": 2,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (ب)"
+   }
+  },
+  {
+   "id": "u5l4-q07",
+   "type": "mcq",
+   "stem": "في الشكل (٥ – ٣١): أيهما أكبر في القياس $\\overarc{ء هـ}$ أم $\\overarc{ب جـ}$ ؟",
+   "image": "crop:28:0.11,0.138,0.426,0.34",
+   "choices": [
+    "$\\overarc{ب جـ}$",
+    "$\\overarc{ء هـ}$",
+    "متساويان"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "explanation": "قياس $\\overarc{ء هـ}$ = ق(∡ ء م هـ) وهي حادة (أقل من ٩٠°). أما قياس $\\overarc{ب جـ}$ = ق(∡ ب م جـ) = ١٨٠° − ق(∡ ء م هـ) فهي منفرجة (أكبر من ٩٠°)، لأن ء و قطر و ب على م هـ ، جـ على م و . إذن $\\overarc{ب جـ}$ أكبر.",
+   "difficulty": 2,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (جـ)"
+   }
+  },
+  {
+   "id": "u5l4-q08",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٣٢): ن دائرة، فيها $\\overline{أ ن} \\perp \\overline{ء هـ}$ ، وقياس $\\overarc{ء س} = ٣٠^\\circ$ ، أوجد: قياس $\\overarc{ء أ}$ .",
+   "image": "crop:28:0.11,0.418,0.334,0.601",
+   "value": 90,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "$\\overline{أ ن} \\perp \\overline{ء هـ}$ ، فالزاوية المركزية ء ن أ قائمة، وقياس $\\overarc{ء أ}$ = ٩٠°.",
+   "difficulty": 1,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢ (أ)"
+   }
+  },
+  {
+   "id": "u5l4-q09",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٣٢): أوجد قياس $\\overarc{س أ}$ .",
+   "image": "crop:28:0.11,0.418,0.334,0.601",
+   "value": 120,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "قياس $\\overarc{س أ}$ = قياس $\\overarc{س ء}$ + قياس $\\overarc{ء أ}$ = ٣٠° + ٩٠° = ١٢٠°.",
+   "difficulty": 2,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢ (ب)"
+   }
+  },
+  {
+   "id": "u5l4-q10",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٣٢): أوجد قياس $\\overarc{س هـ أ}$ .",
+   "image": "crop:28:0.11,0.418,0.334,0.601",
+   "value": 240,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "$\\overarc{س هـ أ}$ هو القوس الكبير المقابل لـ $\\overarc{س أ}$ : ٣٦٠° − ١٢٠° = ٢٤٠°.",
+   "difficulty": 2,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢ (جـ)"
+   }
+  },
+  {
+   "id": "u5l4-q11",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٣٢): أوجد قياس $\\overarc{س هـ ء}$ .",
+   "image": "crop:28:0.11,0.418,0.334,0.601",
+   "value": 330,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "$\\overarc{س هـ ء}$ هو القوس الكبير المقابل لـ $\\overarc{س ء}$ : ٣٦٠° − ٣٠° = ٣٣٠°.",
+   "difficulty": 2,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢ (ء)"
+   }
+  },
+  {
+   "id": "u5l4-q12",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٣٣): م مركز الدائرة، $\\lvert ب ء \\rvert = \\lvert أ جـ \\rvert$ ، برهن أن: $\\lvert أ ء \\rvert = \\lvert جـ ب \\rvert$ .",
+   "image": "crop:28:0.124,0.604,0.476,0.741",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert ب ء \\rvert = \\lvert أ جـ \\rvert \\quad \\text{(معطى)} \\qquad \\therefore \\text{قياس } \\overarc{ب ء} = \\text{قياس } \\overarc{أ جـ} \\quad \\text{(مبرهنة ٥ – ٤)}"
+    },
+    {
+     "type": "paragraph",
+     "text": "نضيف قياس $\\overarc{أ ب}$ إلى الطرفين:"
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{قياس } \\overarc{ء ب} + \\text{قياس } \\overarc{ب أ} = \\text{قياس } \\overarc{جـ أ} + \\text{قياس } \\overarc{أ ب}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{قياس } \\overarc{ء ب أ} = \\text{قياس } \\overarc{جـ أ ب}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ ء \\rvert = \\lvert جـ ب \\rvert \\quad \\text{(عكس المبرهنة ٥ – ٤)} \\qquad \\text{وهو المطلوب.}"
+    }
+   ],
+   "explanation": "الوتران المتساويان يقابلان قوسين متساويين؛ وبإضافة القوس المشترك أ ب نحصل على قوسين متساويين يقابلان الوترين أ ء ، جـ ب.",
+   "difficulty": 3,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5l4-q13",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٣٤): $\\overline{ء ب}$ قطر الدائرة م ، $\\overline{أ ب} \\parallel \\overline{جـ م}$ ، أثبت أن: جـ منتصف $\\overarc{أ ء}$ .",
+   "image": "crop:28:0.12,0.759,0.329,0.888",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**العمل:** نرسم $\\overline{م أ}$ .\n**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert م أ \\rvert = \\lvert م ب \\rvert = نق \\qquad \\therefore ق(\\measuredangle م أ ب) = ق(\\measuredangle م ب أ) \\quad \\text{(زاويتا القاعدة في مثلث متساوي الساقين)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{أ ب} \\parallel \\overline{جـ م} \\qquad \\therefore ق(\\measuredangle جـ م أ) = ق(\\measuredangle م أ ب) \\quad \\text{(بالتبادل)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{و } ق(\\measuredangle جـ م ء) = ق(\\measuredangle أ ب م) \\quad \\text{(بالتناظر، لأن ب ، م ، ء على استقامة واحدة)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ م أ) = ق(\\measuredangle جـ م ء)"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{قياس } \\overarc{أ جـ} = \\text{قياس } \\overarc{جـ ء} \\quad \\text{(مبرهنة ٥ – ٣)}"
+    },
+    {
+     "type": "paragraph",
+     "text": "أي أن جـ منتصف $\\overarc{أ ء}$ . وهو المطلوب."
+    }
+   ],
+   "explanation": "الزاويتان المركزيتان جـ م أ و جـ م ء متساويتان، فقوساهما متساويان.",
+   "difficulty": 3,
+   "page": 28,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l4-q14",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٣٥): $\\overarc{ب أ ء} \\cong \\overarc{جـ ء أ}$ . أثبت أن: $\\overline{أ ب} \\cong \\overline{جـ ء}$ .",
+   "image": "crop:29:0.115,0.099,0.324,0.22",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{قياس } \\overarc{ب أ ء} = \\text{قياس } \\overarc{جـ ء أ} \\quad \\text{(معطى)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{أي: قياس } \\overarc{ب أ} + \\text{قياس } \\overarc{أ ء} = \\text{قياس } \\overarc{جـ ء} + \\text{قياس } \\overarc{ء أ}"
+    },
+    {
+     "type": "paragraph",
+     "text": "وبطرح قياس القوس المشترك $\\overarc{أ ء}$ من الطرفين:"
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{قياس } \\overarc{أ ب} = \\text{قياس } \\overarc{جـ ء}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{أ ب} \\cong \\overline{جـ ء} \\quad \\text{(عكس المبرهنة ٥ – ٤)} \\qquad \\text{وهو المطلوب.}"
+    }
+   ],
+   "explanation": "القوسان المعطيان يشتركان في القوس أ ء؛ بطرحه يبقى قوسان متساويان، فوتراهما متطابقان.",
+   "difficulty": 2,
+   "page": 29,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5l4-g15",
+   "type": "numeric",
+   "stem": "زاوية مركزية قياسها ٧٥°. ما درجة قياس القوس الكبير المقابل لقوسها الصغير؟",
+   "value": 285,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "القوس الصغير ٧٥°، والقوس الكبير = ٣٦٠° − ٧٥° = ٢٨٥°.",
+   "difficulty": 1,
+   "page": 25,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l4-g16",
+   "type": "mcq",
+   "stem": "الزاوية المركزية هي زاوية:",
+   "choices": [
+    "رأسها مركز الدائرة",
+    "رأسها على محيط الدائرة",
+    "يمسّ ضلعاها الدائرة",
+    "رأسها خارج الدائرة"
+   ],
+   "answer": 0,
+   "explanation": "تعريف الزاوية المركزية: زاوية رأسها مركز الدائرة.",
+   "difficulty": 1,
+   "page": 24,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l4-g17",
+   "type": "truefalse",
+   "stem": "يُقرأ القوس الكبير بحرفين فقط مثل القوس الصغير.",
+   "answer": false,
+   "correction": "يُقرأ القوس الكبير بثلاثة أحرف (مثل $\\overarc{أ جـ ب}$) تمييزاً له عن القوس الصغير.",
+   "explanation": "الحرف الأوسط نقطة على القوس الكبير.",
+   "difficulty": 1,
+   "page": 24,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l4-g18",
+   "type": "numeric",
+   "stem": "قُسمت دائرة إلى ٦ أقواس متساوية في القياس. ما قياس كل قوس؟",
+   "value": 60,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "مجموع قياسات أقواس الدائرة ٣٦٠°، و ٣٦٠° ÷ ٦ = ٦٠°.",
+   "difficulty": 1,
+   "page": 25,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l4-g19",
+   "type": "truefalse",
+   "stem": "إذا تساوى وتران في دائرة فإن قوسيهما الصغيرين متساويان في القياس.",
+   "answer": true,
+   "explanation": "مبرهنة (٥ – ٤).",
+   "difficulty": 1,
+   "page": 26,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l4-g20",
+   "type": "numeric",
+   "stem": "في دائرة مركزها م ، $\\overline{أ ب}$ قطر، والنقطة جـ على الدائرة بحيث $ق(\\measuredangle أ م جـ) = ٤٠^\\circ$ . أوجد قياس $\\overarc{جـ ب}$ الذي لا يحوي أ.",
+   "value": 140,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاويتان أ م جـ ، جـ م ب متجاورتان على مستقيم (القطر)، فـ ق(∡ جـ م ب) = ١٨٠° − ٤٠° = ١٤٠°، وقياس القوس = قياس زاويته المركزية.",
+   "difficulty": 2,
+   "page": 26,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l4-g21",
+   "type": "match",
+   "stem": "في دائرة، الزاوية المركزية أ م ب قياسها ١١٠°. صِل كل قوس بقياسه:",
+   "pairs": [
+    {
+     "left": "$\\overarc{أ ب}$",
+     "right": "١١٠°"
+    },
+    {
+     "left": "$\\overarc{أ جـ ب}$ (القوس الكبير)",
+     "right": "٢٥٠°"
+    },
+    {
+     "left": "قوس نصف الدائرة",
+     "right": "١٨٠°"
+    },
+    {
+     "left": "الدائرة كاملة",
+     "right": "٣٦٠°"
+    }
+   ],
+   "explanation": "القوس الصغير = الزاوية المركزية = ١١٠°، والكبير = ٣٦٠° − ١١٠° = ٢٥٠°.",
+   "difficulty": 1,
+   "page": 25,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l4-g22",
+   "type": "fill",
+   "stem": "النقاط أ ، ب ، جـ ، ء على دائرة مركزها م بهذا الترتيب، وقياس $\\overarc{أ ب} = ٧٠^\\circ$ ، قياس $\\overarc{ب جـ} = ١١٠^\\circ$ ، قياس $\\overarc{جـ ء} = ٧٠^\\circ$ . إذن قياس $\\overarc{ء أ}$ (الذي لا يحوي ب) = ____° ، والوتر الذي يساوي $\\overline{أ ب}$ في الطول هو $\\overline{____}$ .",
+   "accept": [
+    [
+     "١١٠",
+     "110"
+    ],
+    [
+     "جـ ء",
+     "جء",
+     "ء جـ",
+     "جـء"
+    ]
+   ],
+   "explanation": "٣٦٠ − (٧٠ + ١١٠ + ٧٠) = ١١٠°. والقوسان أ ب ، جـ ء متساويان (٧٠°) فوتراهما متطابقان (عكس المبرهنة ٥ – ٤).",
+   "difficulty": 2,
+   "page": 27,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

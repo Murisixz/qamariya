@@ -1,0 +1,843 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "التطبيق الخطي ت(س) = أ س + ب",
+ "description": "المخطط البياني للتطبيق $ت(س) = أ س + ب$ كما في مثال (٣): نختار ثلاثة أعداد من المجال (-٢ ، ٠ ، ٢)، نوجد صورها، نعيّن النقاط ثم نصل بينها. حرّك **أ** فيدور المستقيم (أ هو ميله)، وحرّك **ب** فينتقل إلى الأعلى أو الأسفل (يقطع محور الصادات في (٠ ، ب)). غيّر المجال إلى ص أو ط لترى أن المخطط يصبح نقاطاً منفصلة على استقامة واحدة، فلا يُعدّ تطبيقاً خطياً.",
+ "camera": {
+  "position": [
+   0,
+   0.2,
+   23
+  ],
+  "target": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "أ (معامل س)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "value": 1
+  },
+  {
+   "id": "b",
+   "label": "ب (الحد الثابت)",
+   "min": -5,
+   "max": 5,
+   "step": 0.5,
+   "value": 3.5
+  },
+  {
+   "id": "dom",
+   "label": "المجال",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "ح",
+     "value": 1
+    },
+    {
+     "label": "ص",
+     "value": 2
+    },
+    {
+     "label": "ط",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "x0",
+   "label": "العنصر س",
+   "min": -4,
+   "max": 4,
+   "step": 0.5,
+   "value": -2
+  }
+ ],
+ "vars": {
+  "u1": "a != 0 ? (6 - b)/a : 99",
+  "u2": "a != 0 ? (-7 - b)/a : -99",
+  "ulo": "max(-5, min(u1, u2))",
+  "uhi": "min(5, max(u1, u2))",
+  "dr": "clamp((t - 1.9)/1.4, 0, 1)",
+  "uend": "lerp(ulo, uhi, dr)",
+  "glo": "dom == 3 ? max(0, ulo) : ulo",
+  "xr": "dom == 1 ? x0 : (dom == 3 ? max(0, round(x0)) : round(x0))",
+  "yr": "a*xr + b",
+  "inr": "yr >= -7 && yr <= 6 ? 1 : 0",
+  "xi": "a != 0 ? -b/a : 0",
+  "hasxi": "a != 0 && abs(xi) <= 5 ? 1 : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 3.6
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 11,
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      "(-5 + i)*0.58",
+      -4.06,
+      0
+     ],
+     [
+      "(-5 + i)*0.58",
+      3.4799999999999995,
+      0
+     ]
+    ],
+    "color": "#1E2A40",
+    "width": 1
+   }
+  },
+  {
+   "type": "repeat",
+   "count": 14,
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      -2.9,
+      "(-7 + i)*0.58",
+      0
+     ],
+     [
+      2.9,
+      "(-7 + i)*0.58",
+      0
+     ]
+    ],
+    "color": "#1E2A40",
+    "width": 1
+   }
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.132,
+     0,
+     0
+    ],
+    [
+     3.132,
+     0,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2.2
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     -4.292,
+     0
+    ],
+    [
+     0,
+     3.7119999999999997,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2.2
+  },
+  {
+   "type": "cone",
+   "radius": 0.07,
+   "height": 0.22,
+   "axis": "x",
+   "position": [
+    3.19,
+    0,
+    0
+   ],
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "cone",
+   "radius": 0.07,
+   "height": 0.22,
+   "position": [
+    0,
+    3.7699999999999996,
+    0
+   ],
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "**س**",
+   "position": [
+    3.306,
+    -0.35,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "**ص**",
+   "position": [
+    0.35,
+    3.9149999999999996,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "-٥",
+   "position": [
+    -2.9,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٤",
+   "position": [
+    -2.32,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٣",
+   "position": [
+    -1.7399999999999998,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٢",
+   "position": [
+    -1.16,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -0.58,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    0.58,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    1.16,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    1.7399999999999998,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    2.32,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    2.9,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٧",
+   "position": [
+    -0.3,
+    -4.06,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٦",
+   "position": [
+    -0.3,
+    -3.4799999999999995,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٥",
+   "position": [
+    -0.3,
+    -2.9,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٤",
+   "position": [
+    -0.3,
+    -2.32,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٣",
+   "position": [
+    -0.3,
+    -1.7399999999999998,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-٢",
+   "position": [
+    -0.3,
+    -1.16,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -0.3,
+    -0.58,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -0.3,
+    0.58,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.3,
+    1.16,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -0.3,
+    1.7399999999999998,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.3,
+    2.32,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    -0.3,
+    2.9,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -0.3,
+    3.4799999999999995,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "٠",
+   "position": [
+    -0.25,
+    -0.28,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "curve",
+   "id": "line",
+   "x": "0.58*lerp(ulo, uend, u)",
+   "y": "0.58*(a*lerp(ulo, uend, u) + b)",
+   "z": "0.02",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 24,
+   "color": "#2FA39A",
+   "width": 4,
+   "visible": "dom == 1 && uhi > ulo && dr > 0"
+  },
+  {
+   "type": "curve",
+   "x": "0.58*lerp(glo, uhi, u)",
+   "y": "0.58*(a*lerp(glo, uhi, u) + b)",
+   "z": "0.01",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 24,
+   "color": "#2FA39A",
+   "width": 1.5,
+   "dashed": true,
+   "opacity": 0.45,
+   "visible": "dom != 1 && uhi > glo"
+  },
+  {
+   "type": "particles",
+   "id": "dots",
+   "count": 11,
+   "position": [
+    "0.58*(dom == 3 ? i : i - 5)",
+    "(dom == 3 && i > 5) || abs(a*(dom == 3 ? i : i - 5) + b - -0.5) > 6.5 ? 1000 : 0.58*(a*(dom == 3 ? i : i - 5) + b)",
+    "0.03"
+   ],
+   "size": 0.11,
+   "shape": "sphere",
+   "color": "#2FA39A",
+   "visible": "dom != 1",
+   "info": "مجال التطبيق ص أو ط: المخطط البياني نقاط منفصلة."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.16,
+     0,
+     0.01
+    ],
+    [
+     -1.16,
+     "0.58*(a*(-2) + b)",
+     0.01
+    ]
+   ],
+   "color": "#E3A33B",
+   "dashed": true,
+   "width": 1.5,
+   "opacity": 0.8,
+   "visible": "dom == 1 && t > 0.40 && abs(a*(-2) + b - -0.5) <= 6.5"
+  },
+  {
+   "type": "sphere",
+   "id": "s0",
+   "radius": 0.11,
+   "position": [
+    -1.16,
+    "0.58*(a*(-2) + b)",
+    0.04
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "dom == 1 && t > 0.40 && abs(a*(-2) + b - -0.5) <= 6.5",
+   "info": "نقطة مختارة: العنصر -٢ وصورته بالقاعدة."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.0,
+     0,
+     0.01
+    ],
+    [
+     0.0,
+     "0.58*(a*(0) + b)",
+     0.01
+    ]
+   ],
+   "color": "#E3A33B",
+   "dashed": true,
+   "width": 1.5,
+   "opacity": 0.8,
+   "visible": "dom == 1 && t > 0.85 && abs(a*(0) + b - -0.5) <= 6.5"
+  },
+  {
+   "type": "sphere",
+   "id": "s1",
+   "radius": 0.11,
+   "position": [
+    0.0,
+    "0.58*(a*(0) + b)",
+    0.04
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "dom == 1 && t > 0.85 && abs(a*(0) + b - -0.5) <= 6.5",
+   "info": "نقطة مختارة: العنصر ٠ وصورته بالقاعدة."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.16,
+     0,
+     0.01
+    ],
+    [
+     1.16,
+     "0.58*(a*(2) + b)",
+     0.01
+    ]
+   ],
+   "color": "#E3A33B",
+   "dashed": true,
+   "width": 1.5,
+   "opacity": 0.8,
+   "visible": "dom == 1 && t > 1.30 && abs(a*(2) + b - -0.5) <= 6.5"
+  },
+  {
+   "type": "sphere",
+   "id": "s2",
+   "radius": 0.11,
+   "position": [
+    1.16,
+    "0.58*(a*(2) + b)",
+    0.04
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "dom == 1 && t > 1.30 && abs(a*(2) + b - -0.5) <= 6.5",
+   "info": "نقطة مختارة: العنصر ٢ وصورته بالقاعدة."
+  },
+  {
+   "type": "sphere",
+   "id": "yint",
+   "radius": 0.13,
+   "position": [
+    0,
+    "0.58*b",
+    0.05
+   ],
+   "color": "#E05A4F",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "dom == 1",
+   "info": "نقطة التقاطع مع محور الصادات (٠ ، ب): مسقطها الأول صفر."
+  },
+  {
+   "type": "sphere",
+   "id": "xint",
+   "radius": 0.13,
+   "position": [
+    "0.58*xi",
+    0,
+    0.05
+   ],
+   "color": "#F08A3C",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "dom == 1 && hasxi",
+   "info": "نقطة التقاطع مع محور السينات: مسقطها الثاني صفر."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.58*xr",
+     0,
+     0.02
+    ],
+    [
+     "0.58*xr",
+     "0.58*yr",
+     0.02
+    ]
+   ],
+   "color": "#4C7BD9",
+   "dashed": true,
+   "width": 2,
+   "visible": "inr"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     "0.58*yr",
+     0.02
+    ],
+    [
+     "0.58*xr",
+     "0.58*yr",
+     0.02
+    ]
+   ],
+   "color": "#4C7BD9",
+   "dashed": true,
+   "width": 2,
+   "visible": "inr"
+  },
+  {
+   "type": "sphere",
+   "id": "P",
+   "radius": 0.15,
+   "position": [
+    "0.58*xr",
+    "0.58*yr",
+    0.06
+   ],
+   "color": "#FFF6E6",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "inr",
+   "info": "العنصر س وصورته ت(س): النقطة (س ، ت(س)) على المخطط البياني."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.07,
+   "position": [
+    "0.58*xr",
+    0,
+    0.05
+   ],
+   "color": "#8FB0F0",
+   "visible": "inr"
+  },
+  {
+   "type": "text",
+   "text": "**تطبيق خطي**: المجال ح والمخطط خط مستقيم متصل",
+   "position": [
+    0,
+    4.495,
+    0
+   ],
+   "size": 0.85,
+   "color": "#7FD69A",
+   "visible": "dom == 1",
+   "id": "verdict"
+  },
+  {
+   "type": "text",
+   "text": "نقاط منفصلة على استقامة واحدة: **ليس تطبيقاً خطياً**",
+   "position": [
+    0,
+    4.495,
+    0
+   ],
+   "size": 0.85,
+   "color": "#F28B82",
+   "visible": "dom != 1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "العنصر س",
+   "expr": "xr",
+   "digits": 1
+  },
+  {
+   "label": "صورته ت(س)",
+   "expr": "yr",
+   "digits": 1
+  },
+  {
+   "label": "ت(٠) = ب",
+   "expr": "b",
+   "digits": 1
+  },
+  {
+   "label": "يقطع محور السينات عند",
+   "expr": "xi",
+   "digits": 2,
+   "visible": "a != 0 && dom == 1"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E3A33B",
+   "label": "النقاط المختارة"
+  },
+  {
+   "color": "#E05A4F",
+   "label": "(٠ ، ب)"
+  },
+  {
+   "color": "#F08A3C",
+   "label": "التقاطع مع محور السينات"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مثال (٣): ت(أ) = أ + ٣½",
+   "text": "نختار من المجال ح الأعداد -٢ ، ٠ ، ٢ ونوجد صورها: ت(-٢) = ١½ ، ت(٠) = ٣½ ، ت(٢) = ٥½. نعيّن النقاط (-٢ ، ١½) و(٠ ، ٣½) و(٢ ، ٥½) ثم نصل بينها فيتكوّن **خط مستقيم**: تطبيق خطي.",
+   "params": {
+    "a": 1,
+    "b": 3.5,
+    "dom": 1,
+    "x0": -2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "s0",
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "مثال (٢): المجال ص",
+   "text": "ت(أ) = ٢أ - ٣ على ص: النقاط (-٢ ، -٧) ، (-١ ، -٥) ، (٠ ، -٣) ، (١ ، -١) ، (٢ ، ١) تقع على استقامة واحدة لكنها **منفصلة**، فلا يعدّه الكتاب تطبيقاً خطياً.",
+   "params": {
+    "a": 2,
+    "b": -3,
+    "dom": 2,
+    "x0": -2
+   }
+  },
+  {
+   "title": "مثال (١): المجال ط",
+   "text": "ت(أ) = أ + ٢ على ط: الأزواج (٠ ، ٢) ، (١ ، ٣) ، (٢ ، ٤) ، (٣ ، ٥) ... نقاط منفصلة تبدأ من الصفر.",
+   "params": {
+    "a": 1,
+    "b": 2,
+    "dom": 3,
+    "x0": 3
+   }
+  },
+  {
+   "title": "عندما أ = ٠",
+   "text": "**أ** هو ميل المستقيم. عندما أ = ٠ يصبح المستقيم أفقياً كالتطبيق ت(أ) = ٢ في التمرين (٧): صورة كل عنصر هي ٢، فالنقطة (-١ ، ٢) تنتمي إليه.",
+   "params": {
+    "a": 0,
+    "b": 2,
+    "dom": 1,
+    "x0": -1
+   },
+   "highlight": [
+    "P"
+   ]
+  },
+  {
+   "title": "التمرين (٨)",
+   "text": "المستقيم يقطع محور السينات في (-١ ، ٠) ومحور الصادات في (٠ ، ١)، فقاعدته ت(أ) = أ + ١: ت(٠) = ١ و ت(-١) = ٠.",
+   "params": {
+    "a": 1,
+    "b": 1,
+    "dom": 1,
+    "x0": -1
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{"scenes": [
+  {"scene": "scenes/u1-mixture-vs-solution.json", "title": "مخلوط غير متجانس أم محلول؟",
+   "caption": "حرّك كأس الرمل وكأس السكر ثم اتركهما يسكنان، واختر الثقب (أ) أو (ب) أو (جـ) لتعدّ حبيبات المادة في عينته: الرمل يتجمع في القاع، والسكر موزع بالتساوي في كل الأجزاء.",
+   "poster": "images/posters/u1-mixture-vs-solution.webp"},
+  {"scene": "scenes/u1-dissolving-particles.json", "title": "كيف يذوب الملح في الماء؟",
+   "caption": "شاهد دقائق الملح تنفصل عن البلورة وتنتشر بين دقائق الماء، وغيّر كمية الملح والماء وسرعة التحريك، واقرأ نسبة الماء لتعرف أيهما المذيب وأيهما المذاب.",
+   "poster": "images/posters/u1-dissolving-particles.webp"},
+  {"scene": "scenes/u1-copper-sulfate-solution.json", "title": "تحضير محلول كبريتات النحاس",
+   "caption": "اسكب كبريتات النحاس البيضاء في الماء وحرّكها بالساق الزجاجية، وغيّر كتلة المذاب وحجم الماء لترى لون المحلول وكتلته وتركيزه، ثم جرّب هيدروكسيد الصوديوم.",
+   "poster": "images/posters/u1-copper-sulfate-solution.webp"},
+  {"scene": "scenes/u1-fizzy-drink.json", "title": "الغاز المذاب في المشروب الغازي",
+   "caption": "غيّر الضغط داخل القارورة ودرجة الحرارة، ثم افتحها مع الرجّ أو دونه، وقارن عدد جزيئات ثاني أكسيد الكربون المذابة بما يمكن أن يبقى مذاباً بعد انخفاض الضغط.",
+   "poster": "images/posters/u1-fizzy-drink.webp"}
+]}

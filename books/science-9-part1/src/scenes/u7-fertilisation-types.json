@@ -1,0 +1,1233 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "أين يحدث الإخصاب؟ وأين ينمو الجنين؟",
+ "description": "مقارنة تخطيطية (رسوم مبسطة ليست بمقياس رسم) بين ثلاث طرق للتكاثر التزاوجي في الحيوانات الفقارية: في **الضفدع** الإخصاب ==خارجي== في الماء؛ وفي **الطيور والزواحف** الإخصاب ==داخلي== لكن الجنين ينمو داخل البيضة ==خارج جسم الأم==؛ وفي **الثدييات** ومنها الإنسان الإخصاب داخلي وينمو الجنين في ==الرحم== حتى يكتمل نموه، وخروجه من جسم أمه يسمى ==الولادة==.",
+ "camera": {
+  "position": [
+   0.6,
+   3.6,
+   20
+  ],
+  "target": [
+   0,
+   1.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "grp",
+   "label": "الحيوان",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "الضفدع",
+     "value": 0
+    },
+    {
+     "label": "الدجاجة",
+     "value": 1
+    },
+    {
+     "label": "الثدييات",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "label": "الأسماء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "tdays": "clamp(1.3*(t - 1), 0, 25)",
+  "day": "min(21, tdays)",
+  "prog": "clamp((t - 1)/14, 0, 1)",
+  "birth": "smoothstep(15.6, 17.4, t)",
+  "fert": "round(150*clamp((t - 4)/3, 0, 1))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 21,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "lane-frog",
+   "visible": "grp == 0",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      9,
+      3,
+      4
+     ],
+     "position": [
+      0,
+      -1.5,
+      0
+     ],
+     "color": "#2E86C1",
+     "opacity": 0.22,
+     "info": "**الماء**: تضع أنثى الضفدع بيضها فيه، ويحدث الإخصاب في الماء."
+    },
+    {
+     "type": "plane",
+     "size": [
+      9,
+      4
+     ],
+     "axis": "y",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#5DADE2",
+     "opacity": 0.18
+    },
+    {
+     "type": "disc",
+     "radius": 1.1,
+     "position": [
+      -2.7,
+      0.02,
+      0.3
+     ],
+     "color": "#239B56"
+    },
+    {
+     "type": "disc",
+     "radius": 0.85,
+     "position": [
+      2.9,
+      0.02,
+      -0.4
+     ],
+     "color": "#239B56"
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.7,
+      0.45,
+      0.3
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.85,
+        0.45,
+        0.65
+       ],
+       "color": "#58D68D",
+       "info": "**أنثى الضفدع**: تضع عدداً كبيراً من البيض في الماء."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.42,
+       "position": [
+        0.75,
+        0.18,
+        0
+       ],
+       "color": "#58D68D",
+       "info": "**أنثى الضفدع**: تضع عدداً كبيراً من البيض في الماء."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.13,
+       "position": [
+        0.95,
+        0.48,
+        0.2
+       ],
+       "color": "#F4F6F7"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.13,
+       "position": [
+        0.95,
+        0.48,
+        -0.2
+       ],
+       "color": "#F4F6F7"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "position": [
+        1.02,
+        0.52,
+        0.24
+       ],
+       "color": "#1C1C1C"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "position": [
+        1.02,
+        0.52,
+        -0.24
+       ],
+       "color": "#1C1C1C"
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.45,
+        0.18,
+        0.25
+       ],
+       "position": [
+        -0.45,
+        -0.25,
+        0.5
+       ],
+       "color": "#58D68D"
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.45,
+        0.18,
+        0.25
+       ],
+       "position": [
+        -0.45,
+        -0.25,
+        -0.5
+       ],
+       "color": "#58D68D"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      2.9,
+      0.36,
+      -0.4
+     ],
+     "scale": 0.75,
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.85,
+        0.45,
+        0.65
+       ],
+       "color": "#45B39D",
+       "info": "**ذكر الضفدع**: يلقي حيواناته المنوية على البيض في الماء."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.42,
+       "position": [
+        0.75,
+        0.18,
+        0
+       ],
+       "color": "#45B39D",
+       "info": "**ذكر الضفدع**: يلقي حيواناته المنوية على البيض في الماء."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.13,
+       "position": [
+        0.95,
+        0.48,
+        0.2
+       ],
+       "color": "#F4F6F7"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.13,
+       "position": [
+        0.95,
+        0.48,
+        -0.2
+       ],
+       "color": "#F4F6F7"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "position": [
+        1.02,
+        0.52,
+        0.24
+       ],
+       "color": "#1C1C1C"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "position": [
+        1.02,
+        0.52,
+        -0.24
+       ],
+       "color": "#1C1C1C"
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.45,
+        0.18,
+        0.25
+       ],
+       "position": [
+        -0.45,
+        -0.25,
+        0.5
+       ],
+       "color": "#45B39D"
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.45,
+        0.18,
+        0.25
+       ],
+       "position": [
+        -0.45,
+        -0.25,
+        -0.5
+       ],
+       "color": "#45B39D"
+      }
+     ],
+     "rotation": [
+      0,
+      3.1416,
+      0
+     ]
+    },
+    {
+     "type": "particles",
+     "id": "jelly",
+     "count": 150,
+     "size": 0.17,
+     "color": "#D6EAF8",
+     "opacity": 0.35,
+     "position": [
+      "0.3 + 1.25*cbrt(rand(i))*cos(tau*rand(i + 300))*sqrt(1 - (2*rand(i + 600) - 1)^2)",
+      "t < 11.5 ? -0.75 + 0.55*cbrt(rand(i))*(2*rand(i + 600) - 1) : 200",
+      "0.4 + 0.9*cbrt(rand(i))*sin(tau*rand(i + 300))*sqrt(1 - (2*rand(i + 600) - 1)^2)"
+     ]
+    },
+    {
+     "type": "particles",
+     "id": "eggs",
+     "count": 150,
+     "size": 0.085,
+     "shape": "sphere",
+     "color": {
+      "mix": [
+       "#1C2833",
+       "#F7DC6F"
+      ],
+      "t": "exp(-((t - 4 - 3*i/150)/0.25)^2)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 0.25,
+     "position": [
+      "0.3 + 1.25*cbrt(rand(i))*cos(tau*rand(i + 300))*sqrt(1 - (2*rand(i + 600) - 1)^2)",
+      "t < 11.5 ? -0.75 + 0.55*cbrt(rand(i))*(2*rand(i + 600) - 1) : 200",
+      "0.4 + 0.9*cbrt(rand(i))*sin(tau*rand(i + 300))*sqrt(1 - (2*rand(i + 600) - 1)^2)"
+     ],
+     "info": "**البيض**: عدد كبير جداً، تحيط بكل بيضة مادة هلامية."
+    },
+    {
+     "type": "particles",
+     "id": "sperm",
+     "count": 40,
+     "size": 0.07,
+     "color": "#FDFEFE",
+     "position": [
+      "lerp(2.6, 0.3 + 1.1*cos(tau*i/40), clamp((t - 1.5 - 0.06*i)/3, 0, 1)) + 0.12*sin(9*t + i)*(1 - clamp((t - 1.5 - 0.06*i)/3, 0, 1))",
+      "t > 1.5 && t < 8 ? lerp(-0.1, -0.75 + 0.3*sin(i), clamp((t - 1.5 - 0.06*i)/3, 0, 1)) : 200",
+      "lerp(-0.4, 0.4 + 0.8*sin(tau*i/40), clamp((t - 1.5 - 0.06*i)/3, 0, 1))"
+     ]
+    },
+    {
+     "type": "repeat",
+     "id": "tadpoles",
+     "count": 16,
+     "var": "j",
+     "template": {
+      "type": "group",
+      "position": [
+       "-3.6 + 7.2*fract(0.03*t + j/16)",
+       "-0.4 - 1.6*rand(j + 5) + 0.15*sin(t + j)",
+       "-1.2 + 2.6*rand(j + 9)"
+      ],
+      "visible": "t > 11.5",
+      "children": [
+       {
+        "type": "sphere",
+        "radius": 1,
+        "scale": [
+         0.16,
+         0.12,
+         0.12
+        ],
+        "color": "#1C2833"
+       },
+       {
+        "type": "curve",
+        "x": "-0.12 - 0.42*u",
+        "y": "0.07*sin(7*u - 12*t)*u",
+        "z": "0",
+        "range": [
+         0,
+         1
+        ],
+        "samples": 16,
+        "color": "#566573",
+        "width": 3
+       }
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "text": "أنثى",
+     "position": [
+      -2.7,
+      1.35,
+      0.3
+     ],
+     "size": 0.85,
+     "color": "#A9DFBF",
+     "visible": "lab"
+    },
+    {
+     "type": "text",
+     "text": "ذكر",
+     "position": [
+      2.9,
+      1.1,
+      -0.4
+     ],
+     "size": 0.85,
+     "color": "#A9DFBF",
+     "visible": "lab"
+    },
+    {
+     "type": "text",
+     "text": "بيض في الماء",
+     "position": [
+      0.3,
+      -2.0,
+      1.4
+     ],
+     "size": 0.85,
+     "color": "#D6EAF8",
+     "visible": "lab && t < 11.5"
+    },
+    {
+     "type": "text",
+     "text": "حيوانات منوية",
+     "position": [
+      2.5,
+      -0.55,
+      1.3
+     ],
+     "size": 0.8,
+     "color": "#FDFEFE",
+     "visible": "lab && t > 1.5 && t < 7"
+    },
+    {
+     "type": "text",
+     "text": "أبو ذنيبة (بعد الفقس)",
+     "position": [
+      0.3,
+      0.75,
+      0.4
+     ],
+     "size": 0.85,
+     "color": "#D6EAF8",
+     "visible": "lab && t > 11.5"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "lane-hen",
+   "visible": "grp == 1",
+   "children": [
+    {
+     "type": "group",
+     "id": "hen",
+     "position": [
+      -2.3,
+      0.75,
+      0
+     ],
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        1.05,
+        0.78,
+        0.75
+       ],
+       "color": "#F4F6F7",
+       "info": "**أنثى الدجاج** ترقد على البيض لتدفئته حتى يفقس."
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.6,
+        0.4,
+        0.15
+       ],
+       "position": [
+        -0.05,
+        0.05,
+        0.65
+       ],
+       "color": "#E5E8E8"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.36,
+       "position": [
+        0.95,
+        0.75,
+        0
+       ],
+       "color": "#F4F6F7"
+      },
+      {
+       "type": "cone",
+       "radius": 0.1,
+       "height": 0.28,
+       "position": [
+        1.36,
+        0.72,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        -1.5708
+       ],
+       "color": "#E0A030"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        1.15,
+        0.85,
+        0.25
+       ],
+       "color": "#1C1C1C"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.11,
+       "position": [
+        0.88,
+        1.12,
+        0
+       ],
+       "color": "#C0392B"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.1,
+       "position": [
+        1.03,
+        1.08,
+        0
+       ],
+       "color": "#C0392B"
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.07,
+        0.12,
+        0.06
+       ],
+       "position": [
+        1.2,
+        0.5,
+        0
+       ],
+       "color": "#C0392B"
+      },
+      {
+       "type": "cone",
+       "radius": 0.35,
+       "height": 0.7,
+       "position": [
+        -1.05,
+        0.45,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        0.9
+       ],
+       "color": "#E5E8E8"
+      }
+     ]
+    },
+    {
+     "type": "torus",
+     "radius": 1.05,
+     "tube": 0.28,
+     "position": [
+      -2.3,
+      0.05,
+      0
+     ],
+     "color": "#9C640C",
+     "info": "العش."
+    },
+    {
+     "type": "surface",
+     "x": "1.7 + 1.45*cos(u)",
+     "y": "1.0 + 1.05*sin(u)*cos(v)",
+     "z": "0.3 + 1.05*sin(u)*sin(v)",
+     "uRange": [
+      0,
+      "pi"
+     ],
+     "vRange": [
+      "pi",
+      "tau"
+     ],
+     "segments": [
+      28,
+      16
+     ],
+     "color": "#F6E7D2",
+     "info": "**قشرة البيضة** (مقطع مكبَّر)."
+    },
+    {
+     "type": "curve",
+     "x": "1.7 + 1.45*cos(u)",
+     "y": "1.0 + 1.05*sin(u)",
+     "z": "0.3",
+     "range": [
+      0,
+      "tau"
+     ],
+     "samples": 80,
+     "color": "#FDFEFE",
+     "width": 3
+    },
+    {
+     "type": "surface",
+     "x": "1.7 + 1.45*0.97*u*cos(v)",
+     "y": "1.0 + 1.05*0.97*u*sin(v)",
+     "z": "0.3",
+     "uRange": [
+      0,
+      1
+     ],
+     "vRange": [
+      0,
+      "tau"
+     ],
+     "segments": [
+      6,
+      40
+     ],
+     "color": "#FDFEFE",
+     "opacity": 0.22,
+     "info": "**بياض البيضة**: غذاء وماء للجنين."
+    },
+    {
+     "type": "sphere",
+     "id": "yolk",
+     "radius": 1,
+     "scale": "max(0.05, 0.55*(1 - 0.75*(day/21)))",
+     "position": [
+      "1.7 + 0.3",
+      1.0,
+      0.3
+     ],
+     "color": "#F0A030",
+     "info": "**الصفار**: غذاء الجنين، يتناقص كلما نما."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.07,
+     "position": [
+      "1.7 + 0.3",
+      "1.0 + 0.5",
+      "0.3 + 0.25"
+     ],
+     "color": "#C0392B",
+     "visible": "day < 3",
+     "emissive": true,
+     "emissiveIntensity": 0.4,
+     "info": "**الجنين** في أيامه الأولى."
+    },
+    {
+     "type": "group",
+     "id": "chick",
+     "position": [
+      "1.7 - 0.25 + 0.6*smoothstep(21.5, 23, tdays)",
+      "1.0 + 0.05 - 2.2*smoothstep(21.5, 23, tdays)",
+      "0.3 + 0.15 + 1.2*smoothstep(21.5, 23, tdays)"
+     ],
+     "scale": "0.15 + 0.85*smoothstep(2, 20, day)",
+     "visible": "day >= 2.5",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.55,
+        0.45,
+        0.42
+       ],
+       "color": {
+        "mix": [
+         "#F5B7B1",
+         "#F7DC6F"
+        ],
+        "t": "smoothstep(14, 21, day)"
+       },
+       "info": "**الجنين** ينمو داخل البيضة خارج جسم الأم، ثم يفقس كتكوتاً."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.3,
+       "position": [
+        0.45,
+        0.38,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#F5B7B1",
+         "#F7DC6F"
+        ],
+        "t": "smoothstep(14, 21, day)"
+       }
+      },
+      {
+       "type": "cone",
+       "radius": 0.07,
+       "height": 0.18,
+       "position": [
+        0.78,
+        0.36,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        -1.5708
+       ],
+       "color": "#E67E22"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.05,
+       "position": [
+        0.6,
+        0.47,
+        0.2
+       ],
+       "color": "#1C1C1C"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.5,
+       2.0,
+       0.4
+      ],
+      [
+       1.65,
+       1.75,
+       0.4
+      ],
+      [
+       1.8199999999999998,
+       1.95,
+       0.4
+      ],
+      [
+       2.0,
+       1.7,
+       0.4
+      ],
+      [
+       2.15,
+       1.98,
+       0.4
+      ]
+     ],
+     "color": "#5D4037",
+     "width": 3,
+     "visible": "tdays > 21"
+    },
+    {
+     "type": "text",
+     "text": "بيضة (مقطع مكبَّر)",
+     "position": [
+      1.7,
+      2.55,
+      0.3
+     ],
+     "size": 0.85,
+     "color": "#F6E7D2",
+     "visible": "lab"
+    },
+    {
+     "type": "text",
+     "text": "جنين",
+     "position": [
+      1.0,
+      0.35,
+      1.45
+     ],
+     "size": 0.85,
+     "color": "#F5CBA7",
+     "visible": "lab && tdays < 21.5",
+     "background": "rgba(14,22,38,0.8)"
+    },
+    {
+     "type": "text",
+     "text": "صفار",
+     "position": [
+      2.55,
+      0.35,
+      1.45
+     ],
+     "size": 0.85,
+     "color": "#F5B041",
+     "visible": "lab && tdays < 21.5",
+     "background": "rgba(14,22,38,0.8)"
+    },
+    {
+     "type": "text",
+     "text": "الفقس: خرج الكتكوت",
+     "position": [
+      2.0,
+      -2.0,
+      1.5
+     ],
+     "size": 0.95,
+     "color": "#F7DC6F",
+     "visible": "tdays > 22"
+    },
+    {
+     "type": "text",
+     "text": "عش",
+     "position": [
+      -2.3,
+      -0.55,
+      1.3
+     ],
+     "size": 0.85,
+     "color": "#D4AC0D",
+     "visible": "lab"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "lane-mammal",
+   "visible": "grp == 2",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 1,
+     "scale": [
+      2.3,
+      3.1,
+      1.2
+     ],
+     "position": [
+      0,
+      0.7,
+      -0.3
+     ],
+     "color": "#FADBD8",
+     "opacity": 0.1,
+     "info": "جسم الأم (رسم تخطيطي)."
+    },
+    {
+     "type": "curve",
+     "x": "2.3*cos(u)",
+     "y": "0.7 + 3.1*sin(u)",
+     "z": "0",
+     "range": [
+      0,
+      "tau"
+     ],
+     "samples": 80,
+     "color": "#F5B7B1",
+     "width": 2,
+     "opacity": 0.7
+    },
+    {
+     "type": "sphere",
+     "id": "uterus",
+     "radius": 1,
+     "scale": [
+      "0.8*(1 + 0.75*prog)",
+      "0.95*(1 + 0.75*prog)",
+      "0.6*(1 + 0.6*prog)"
+     ],
+     "position": [
+      0,
+      0.2,
+      0
+     ],
+     "color": "#F1948A",
+     "opacity": 0.3,
+     "info": "**الرحم**: يتكون فيه الجنين وينمو خلال فترة الحمل حتى يكتمل نموه."
+    },
+    {
+     "position": [
+      "0.72*(1 + 0.75*prog)",
+      "0.45*(1 + 0.75*prog)",
+      0
+     ],
+     "color": "#A93226",
+     "visible": "prog > 0.25 && birth < 0.5",
+     "info": "المشيمة: يصل منها الغذاء والأكسجين إلى الجنين عبر الحبل السري.",
+     "type": "sphere",
+     "radius": 1,
+     "scale": [
+      0.1,
+      "0.3*(1 + 0.6*prog)",
+      "0.3*(1 + 0.6*prog)"
+     ]
+    },
+    {
+     "type": "repeat",
+     "id": "cells",
+     "count": "pow(2, min(3, floor(prog*16)))",
+     "template": {
+      "type": "sphere",
+      "radius": "0.2/cbrt(n)",
+      "position": [
+       "0.16*sqrt(i)*cos(2.4*i)",
+       "0.2 + 0.16*sqrt(i)*sin(2.4*i)",
+       "0.08*sin(3*i)"
+      ],
+      "color": "#FDEDEC",
+      "emissive": "#F5B7B1",
+      "emissiveIntensity": 0.3,
+      "visible": "prog < 0.25",
+      "info": "**البويضة المخصبة** تنقسم: ١ ← ٢ ← ٤ ← ٨ خلايا."
+     }
+    },
+    {
+     "type": "group",
+     "id": "embryo",
+     "position": [
+      "-0.1 + 2.75*birth",
+      "0.05 - 1.3*birth",
+      "0.6*birth + 0.1"
+     ],
+     "scale": "(0.12 + 0.88*smoothstep(0.25, 0.95, prog))*(1 - 0.3*birth)",
+     "visible": "prog >= 0.25",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.62,
+        0.82,
+        0.55
+       ],
+       "color": "#F5CBA7",
+       "info": "**الجنين** ينمو داخل الرحم حتى يكتمل نموه."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.5,
+       "position": [
+        0.12,
+        0.95,
+        0.05
+       ],
+       "color": "#F5CBA7"
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.18,
+        0.42,
+        0.18
+       ],
+       "position": [
+        0.38,
+        -0.15,
+        0.3
+       ],
+       "rotation": [
+        0,
+        0,
+        0.6
+       ],
+       "color": "#F0B27A"
+      },
+      {
+       "type": "sphere",
+       "radius": 1,
+       "scale": [
+        0.2,
+        0.45,
+        0.2
+       ],
+       "position": [
+        0.2,
+        -0.75,
+        0.25
+       ],
+       "rotation": [
+        0,
+        0,
+        1.2
+       ],
+       "color": "#F0B27A"
+      }
+     ]
+    },
+    {
+     "type": "tube",
+     "x": "lerp(0.2*(0.12 + 0.88*smoothstep(0.25, 0.95, prog)) - 0.1, 0.72*(1 + 0.75*prog), u)",
+     "y": "lerp(0.05, 0.45*(1 + 0.75*prog), u) + 0.12*sin(pi*u)",
+     "z": "0.12",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 24,
+     "radius": 0.035,
+     "color": "#E6B0AA",
+     "visible": "prog > 0.3 && birth < 0.05"
+    },
+    {
+     "type": "text",
+     "text": "الرحم",
+     "position": [
+      -1.9,
+      -0.9,
+      0.6
+     ],
+     "size": 0.9,
+     "color": "#F5B7B1",
+     "visible": "lab"
+    },
+    {
+     "type": "text",
+     "text": "بويضة مخصبة تنقسم",
+     "position": [
+      0,
+      1.6,
+      0.6
+     ],
+     "size": 0.85,
+     "color": "#FDEDEC",
+     "visible": "lab && prog < 0.25"
+    },
+    {
+     "type": "text",
+     "text": "جنين",
+     "position": [
+      1.25,
+      -1.4,
+      0.6
+     ],
+     "size": 0.9,
+     "color": "#F5CBA7",
+     "visible": "lab && prog >= 0.25 && birth < 0.3"
+    },
+    {
+     "type": "text",
+     "text": "جسم الأم (تخطيطي)",
+     "position": [
+      0,
+      4.1,
+      0.2
+     ],
+     "size": 0.85,
+     "color": "#FADBD8",
+     "visible": "lab"
+    },
+    {
+     "type": "text",
+     "text": "الولادة",
+     "position": [
+      2.7,
+      -2.45,
+      0.8
+     ],
+     "size": 1.0,
+     "color": "#F5CBA7",
+     "visible": "birth > 0.6"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**الإخصاب:** خارجي في الماء\n**نمو الجنين:** داخل البيضة في الماء",
+   "position": [
+    0,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "grp == 0"
+  },
+  {
+   "type": "text",
+   "text": "**الإخصاب:** داخلي (داخل جسم الأنثى)\n**نمو الجنين:** داخل البيضة خارج جسم الأم",
+   "position": [
+    0,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "grp == 1"
+  },
+  {
+   "type": "text",
+   "text": "**الإخصاب:** داخلي (داخل جسم الأنثى)\n**نمو الجنين:** داخل الرحم حتى يكتمل نموه",
+   "position": [
+    0,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "grp == 2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "البيض المخصَّب في الماء",
+   "expr": "fert",
+   "unit": "",
+   "digits": 0,
+   "visible": "grp == 0"
+  },
+  {
+   "label": "أيام الرقود على البيض",
+   "expr": "day",
+   "unit": "يوم",
+   "digits": 0,
+   "visible": "grp == 1"
+  },
+  {
+   "label": "مدة الحمل المنقضية",
+   "expr": "100*prog",
+   "unit": "%",
+   "digits": 0,
+   "visible": "grp == 2"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الشكل (١): الضفدع",
+   "text": "تضع أنثى الضفدع ==عدداً كبيراً من البيض في الماء==، ويأتي الذكر فيلقي حيواناته المنوية (النقاط البيضاء) على البيض فيُخصب. الإخصاب هنا ==خارجي==.",
+   "params": {
+    "grp": 0,
+    "lab": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "eggs"
+   ]
+  },
+  {
+   "title": "الفقس",
+   "text": "تتكون الأجنة داخل البيض في الماء، ثم يفقس البيض وتخرج صغار الضفادع (أبو ذنيبة) التي تنمو لتصبح ضفادع.",
+   "params": {
+    "grp": 0
+   },
+   "time": 12,
+   "playing": true
+  },
+  {
+   "title": "النشاط (١): الدجاجة",
+   "text": "في الطيور والزواحف ==الإخصاب داخلي==، ثم تخرج البيضة المخصبة من جسم الأم وينمو الجنين ==داخل البيضة خارج جسمها==. ترقد الدجاجة على البيض نحو ٢١ يوماً لتدفئته؛ راقب الجنين يكبر ويتناقص الصفار حتى يفقس الكتكوت.",
+   "params": {
+    "grp": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "chick",
+    "yolk"
+   ]
+  },
+  {
+   "title": "الثدييات والإنسان",
+   "text": "الإخصاب داخلي داخل الجهاز التناسلي للأنثى، ثم تنقسم البويضة المخصبة وينمو ==الجنين في الرحم== طوال فترة الحمل، ولا يخرج إلا بعد اكتمال نموه.",
+   "params": {
+    "grp": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "uterus"
+   ]
+  },
+  {
+   "title": "الولادة",
+   "text": "عندما يكتمل نمو الجنين يخرج من جسم أمه، وتسمى هذه العملية ==الولادة==. قارن الآن بين الحيوانات الثلاثة: أين يحدث الإخصاب؟ وأين ينمو الجنين؟",
+   "params": {
+    "grp": 2
+   },
+   "time": 15,
+   "playing": true
+  }
+ ]
+}

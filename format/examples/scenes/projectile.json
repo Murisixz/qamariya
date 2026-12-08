@@ -1,0 +1,38 @@
+{
+  "format": "qscene",
+  "version": 1,
+  "title": "مقذوف بزاوية",
+  "description": "حرّك المنزلقات لترى كيف تؤثر السرعة الابتدائية وزاوية القذف في مسار المقذوف ومداه.",
+  "camera": { "position": [9, 6, 16], "target": [8, 3, 0], "fov": 45 },
+  "environment": { "background": "#0E1626", "grid": 40 },
+  "params": [
+    { "id": "v0", "label": "السرعة الابتدائية", "min": 5, "max": 20, "step": 0.5, "value": 14, "unit": "م/ث" },
+    { "id": "th", "label": "زاوية القذف", "min": 10, "max": 80, "step": 1, "value": 45, "unit": "°" },
+    { "id": "showv", "label": "إظهار مركبات السرعة", "type": "toggle", "value": 1 }
+  ],
+  "vars": { "g": "9.8", "vx": "v0*cos(th*deg)", "vy": "v0*sin(th*deg)", "T": "2*vy/g", "tt": "min(t, T)" },
+  "time": { "autoplay": true, "loop": "T + 1.2", "speed": 1 },
+  "objects": [
+    { "type": "box", "size": [0.8, 0.3, 0.8], "position": [0, -0.15, 0], "color": "#5d6f86" },
+    { "type": "sphere", "id": "ball", "radius": 0.28, "color": "#E3A33B", "emissive": true, "emissiveIntensity": 0.35,
+      "position": ["vx*tt", "max(0, vy*tt - 0.5*g*tt^2)", 0], "info": "المقذوف: يتحرك أفقياً بسرعة ثابتة ورأسياً بتسارع الجاذبية.", "label": "المقذوف" },
+    { "type": "trail", "target": "ball", "length": 600, "color": "#E3A33B", "width": 3 },
+    { "type": "arrow", "from": "ball", "to": ["vx", "vy - g*tt", 0], "relative": true, "scale": 0.18, "color": "#3FB8AF", "label": "ع" },
+    { "type": "arrow", "from": "ball", "to": ["vx", 0, 0], "relative": true, "scale": 0.18, "color": "#D2524F", "visible": "showv", "label": "عس" },
+    { "type": "arrow", "from": "ball", "to": [0, "vy - g*tt", 0], "relative": true, "scale": 0.18, "color": "#7FD1FF", "visible": "showv", "label": "عص" },
+    { "type": "curve", "x": "vx*u", "y": "vy*u - 0.5*g*u^2", "z": "0", "range": [0, "T"], "samples": 80, "dashed": true, "color": "#6b7f99", "width": 1.5 },
+    { "type": "plot", "position": [4, 9, -3], "size": [6, 3.2], "x": [0, 4], "y": [-20, 20], "grid": true, "title": "السرعة الرأسية مع الزمن",
+      "functions": [{ "expr": "vy - g*x", "color": "#7FD1FF" }], "marker": { "x": "tt" }, "xLabel": "ز (ث)", "yLabel": "عص" }
+  ],
+  "readouts": [
+    { "label": "الزمن", "expr": "tt", "unit": "ث", "digits": 2 },
+    { "label": "أقصى ارتفاع", "expr": "vy^2/(2*g)", "unit": "م", "digits": 1 },
+    { "label": "المدى الأفقي", "expr": "vx*T", "unit": "م", "digits": 1 }
+  ],
+  "steps": [
+    { "title": "مركبتا السرعة", "text": "تتحلل السرعة الابتدائية إلى مركبة أفقية $ع_{س} = ع_{٠} جتا \\theta$ ثابتة، ومركبة رأسية $ع_{ص}$ تتناقص بفعل الجاذبية.", "highlight": ["ball"] },
+    { "title": "زاوية أكبر", "text": "عند الزاوية ٦٠° يرتفع المقذوف أكثر ولكن مداه يقل.", "params": { "th": 60 } },
+    { "title": "أقصى مدى", "text": "يكون المدى الأفقي أكبر ما يمكن عند الزاوية ٤٥°.", "params": { "th": 45 } }
+  ],
+  "legend": [ { "color": "#3FB8AF", "label": "السرعة المحصلة" }, { "color": "#D2524F", "label": "المركبة الأفقية" }, { "color": "#7FD1FF", "label": "المركبة الرأسية" } ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "u16",
+ "number": 16,
+ "title": "الوراثة في الكائنات الحية",
+ "titleEn": "Heredity in Living Organisms",
+ "color": "#A33F6B",
+ "pages": [
+  138,
+  153
+ ],
+ "objectives": [
+  "ما المقصود بالوراثة؟",
+  "ما العوامل التي تنقل الصفات الوراثية؟",
+  "ماذا يحدث عند حدوث خلل أثناء انقسام الكروموسومات؟",
+  "ماذا ينجم عن الزواج بين الأقارب من آثار صحية؟",
+  "ماذا تعرف عن الأمراض الوراثية؟"
+ ],
+ "image": "crop:138:0.116,0.37,0.87,0.623",
+ "lessons": [
+  {
+   "include": "content/u16/l1.json"
+  },
+  {
+   "include": "content/u16/l2.json"
+  },
+  {
+   "include": "content/u16/l3.json"
+  },
+  {
+   "include": "content/u16/l4.json"
+  }
+ ],
+ "questions": "content/u16/review.json"
+}

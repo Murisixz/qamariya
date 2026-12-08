@@ -1,0 +1,1199 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تحليل ضوء الشمس بالمنشور",
+ "description": "يدخل ضوء الشمس الأبيض من شق ثم يسقط على منشور زجاجي، فينكسر كل لون بمقدار مختلف (البنفسجي أكثر من الأحمر) ويتكون على الحائل شريط الألوان: أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي. الأشعة المرئية أطوالها من ٠٫٤ إلى ٠٫٧ ميكرومتر، وفوق الأحمر منطقة الأشعة تحت الحمراء (٠٫٧ – ١٠٠ ميكرومتر) وتحت البنفسجي منطقة الأشعة فوق البنفسجية. حرّك المجس (ميزان حرارة) على الحائل لتقرأ الطول الموجي. فكرة ميزان الحرارة مأخوذة من تجربة هيرشل (إضافة ليست في الكتاب)، ومؤشر التسخين نسبي للتوضيح فقط. تفريق المنشور مكبَّر في الرسم لتظهر الألوان بوضوح.",
+ "camera": {
+  "position": [
+   -8.5,
+   4.6,
+   12
+  ],
+  "target": [
+   4.0,
+   -1.9,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "studio"
+ },
+ "params": [
+  {
+   "id": "probe",
+   "label": "موضع المجس على الحائل",
+   "min": -2,
+   "max": 2,
+   "step": 0.05,
+   "value": 0.8
+  },
+  {
+   "id": "inv",
+   "label": "إظهار الأشعة غير المرئية",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "yp": "-2.95 + 0.975*probe",
+  "nn": "(0.000125304)*yp^4 + (0.00131822)*yp^3 + (-0.00439212)*yp^2 + (-0.113305)*yp^1 + (1.39821)",
+  "lam": "sqrt(0.03/max(nn - 1.5, 0.004))",
+  "heat": "exp(-((lam - 0.85)/0.3)^2)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 20,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    15,
+    0.3,
+    4.2
+   ],
+   "position": [
+    0.6,
+    -5.55,
+    0
+   ],
+   "color": "#3B3226",
+   "roughness": 0.9
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.12,
+   "height": 4.7,
+   "position": [
+    0,
+    -3.05,
+    0
+   ],
+   "color": "#5d6f86"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.6,
+   "height": 0.1,
+   "position": [
+    0,
+    -5.35,
+    0
+   ],
+   "color": "#5d6f86"
+  },
+  {
+   "type": "box",
+   "id": "screen",
+   "size": [
+    0.08,
+    4.6,
+    3.0
+   ],
+   "position": [
+    7.06,
+    -2.95,
+    0
+   ],
+   "color": "#FFF6E6",
+   "info": "الحائل: يتكون عليه شريط ألوان الطيف من الأحمر (أعلى) إلى البنفسجي (أسفل)."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.3,
+    0.6,
+    1.2
+   ],
+   "position": [
+    7.06,
+    -5.25,
+    0
+   ],
+   "color": "#5d6f86"
+  },
+  {
+   "type": "cylinder",
+   "id": "prism",
+   "radius": 1.3856,
+   "height": 2.4,
+   "segments": 3,
+   "axis": "z",
+   "rotation": [
+    0,
+    0,
+    "pi"
+   ],
+   "color": "#CFEFFF",
+   "opacity": 0.32,
+   "roughness": 0.05,
+   "metalness": 0.1,
+   "info": "منشور زجاجي: ينكسر الضوء عند دخوله وخروجه، ويختلف الانكسار باختلاف اللون فيتحلل الضوء الأبيض إلى ألوانه."
+  },
+  {
+   "type": "line",
+   "closed": true,
+   "width": 1.6,
+   "color": "#E8F7FF",
+   "points": [
+    [
+     0.0,
+     1.386,
+     1.2
+    ],
+    [
+     -1.2,
+     -0.693,
+     1.2
+    ],
+    [
+     1.2,
+     -0.693,
+     1.2
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "closed": true,
+   "width": 1.6,
+   "color": "#E8F7FF",
+   "points": [
+    [
+     0.0,
+     1.386,
+     -1.2
+    ],
+    [
+     -1.2,
+     -0.693,
+     -1.2
+    ],
+    [
+     1.2,
+     -0.693,
+     -1.2
+    ]
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.06,
+    1.4,
+    1.8
+   ],
+   "position": [
+    -3.099,
+    -0.005,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0.4538
+   ],
+   "color": "#6B7F99"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.06,
+    1.4,
+    1.8
+   ],
+   "position": [
+    -2.415,
+    -1.407,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0.4538
+   ],
+   "color": "#6B7F99"
+  },
+  {
+   "type": "text",
+   "text": "شق",
+   "position": [
+    -3.507,
+    0.544,
+    0
+   ],
+   "size": 0.85,
+   "color": "#9FB0C6"
+  },
+  {
+   "type": "sphere",
+   "id": "sun",
+   "radius": 0.45,
+   "position": [
+    -6.173,
+    -2.371,
+    0
+   ],
+   "color": "#FFF1B0",
+   "emissive": true,
+   "emissiveIntensity": 1.2,
+   "label": {
+    "text": "ضوء الشمس",
+    "offset": [
+     0,
+     -0.85,
+     0
+    ]
+   },
+   "info": "ضوء الشمس الأبيض: خليط من ألوان كثيرة وأشعة غير مرئية."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.75,
+   "position": [
+    -6.173,
+    -2.371,
+    0
+   ],
+   "color": "#FFE9A0",
+   "opacity": 0.22,
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "width": 5,
+   "color": "#FFFFFF",
+   "points": [
+    [
+     -6.173,
+     -2.371,
+     0
+    ],
+    [
+     -0.6,
+     0.346,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 7,
+   "size": 0.12,
+   "color": {
+    "mix": [
+     "#FFFFFF",
+     "#FFFFFF"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(-6.173, -0.600, fract(t*0.45 + i/n))",
+    "lerp(-2.371, 0.346, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#E53935",
+   "dashed": false,
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.577,
+     0.386,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#E53935",
+   "dashed": false,
+   "points": [
+    [
+     0.577,
+     0.386,
+     0
+    ],
+    [
+     6.98,
+     -1.635,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#E53935",
+     "#E53935"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.577, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.386, -1.635, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#FB8C00",
+   "dashed": false,
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.58,
+     0.381,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#FB8C00",
+   "dashed": false,
+   "points": [
+    [
+     0.58,
+     0.381,
+     0
+    ],
+    [
+     6.98,
+     -1.76,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#FB8C00",
+     "#FB8C00"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.580, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.381, -1.760, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#FDD835",
+   "dashed": false,
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.583,
+     0.376,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#FDD835",
+   "dashed": false,
+   "points": [
+    [
+     0.583,
+     0.376,
+     0
+    ],
+    [
+     6.98,
+     -1.888,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#FDD835",
+     "#FDD835"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.583, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.376, -1.888, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#43A047",
+   "dashed": false,
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.588,
+     0.367,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#43A047",
+   "dashed": false,
+   "points": [
+    [
+     0.588,
+     0.367,
+     0
+    ],
+    [
+     6.98,
+     -2.148,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#43A047",
+     "#43A047"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.588, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.367, -2.148, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#1E88E5",
+   "dashed": false,
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.595,
+     0.356,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#1E88E5",
+   "dashed": false,
+   "points": [
+    [
+     0.595,
+     0.356,
+     0
+    ],
+    [
+     6.98,
+     -2.466,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#1E88E5",
+     "#1E88E5"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.595, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.356, -2.466, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#3949AB",
+   "dashed": false,
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.599,
+     0.348,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#3949AB",
+   "dashed": false,
+   "points": [
+    [
+     0.599,
+     0.348,
+     0
+    ],
+    [
+     6.98,
+     -2.73,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#3949AB",
+     "#3949AB"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.599, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.348, -2.730, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#8E24AA",
+   "dashed": false,
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.604,
+     0.34,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.6,
+   "color": "#8E24AA",
+   "dashed": false,
+   "points": [
+    [
+     0.604,
+     0.34,
+     0
+    ],
+    [
+     6.98,
+     -3.016,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#8E24AA",
+     "#8E24AA"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.604, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.340, -3.016, fract(t*0.45 + i/n))",
+    0
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.2,
+   "color": "#C0392B",
+   "dashed": true,
+   "visible": "inv",
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.569,
+     0.4,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.2,
+   "color": "#C0392B",
+   "dashed": true,
+   "visible": "inv",
+   "points": [
+    [
+     0.569,
+     0.4,
+     0
+    ],
+    [
+     6.98,
+     -1.316,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#C0392B",
+     "#C0392B"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.569, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.400, -1.316, fract(t*0.45 + i/n))",
+    0
+   ],
+   "visible": "inv"
+  },
+  {
+   "type": "line",
+   "width": 2.2,
+   "color": "#8E44AD",
+   "dashed": true,
+   "visible": "inv",
+   "points": [
+    [
+     -0.6,
+     0.346,
+     0
+    ],
+    [
+     0.62,
+     0.312,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "width": 2.2,
+   "color": "#8E44AD",
+   "dashed": true,
+   "visible": "inv",
+   "points": [
+    [
+     0.62,
+     0.312,
+     0
+    ],
+    [
+     6.98,
+     -4.362,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 5,
+   "size": 0.11,
+   "color": {
+    "mix": [
+     "#8E44AD",
+     "#8E44AD"
+    ],
+    "t": 0
+   },
+   "position": [
+    "lerp(0.620, 6.95, fract(t*0.45 + i/n))",
+    "lerp(0.312, -4.362, fract(t*0.45 + i/n))",
+    0
+   ],
+   "visible": "inv"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.03,
+    0.1327,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -1.6396,
+    0
+   ],
+   "color": "#E53935",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "أحمر: طوله الموجي نحو ٠,٦٧ ميكرومتر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.03,
+    0.1142,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -1.7631,
+    0
+   ],
+   "color": "#FB8C00",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "برتقالي: طوله الموجي نحو ٠,٦٢ ميكرومتر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.03,
+    0.1639,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -1.9022,
+    0
+   ],
+   "color": "#FDD835",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "أصفر: طوله الموجي نحو ٠,٥٨ ميكرومتر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.03,
+    0.34,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -2.1541,
+    0
+   ],
+   "color": "#43A047",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "أخضر: طوله الموجي نحو ٠,٥٢ ميكرومتر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.03,
+    0.2653,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -2.4568,
+    0
+   ],
+   "color": "#1E88E5",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "أزرق: طوله الموجي نحو ٠,٤٧ ميكرومتر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.03,
+    0.2466,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -2.7127,
+    0
+   ],
+   "color": "#3949AB",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "نيلي: طوله الموجي نحو ٠,٤٤ ميكرومتر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.03,
+    0.3931,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -3.0325,
+    0
+   ],
+   "color": "#8E24AA",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "info": "بنفسجي: طوله الموجي نحو ٠,٤١٥ ميكرومتر."
+  },
+  {
+   "type": "box",
+   "id": "irband",
+   "size": [
+    0.03,
+    0.5157,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -1.3154,
+    0
+   ],
+   "color": "#3A1C1C",
+   "visible": "inv",
+   "info": "منطقة الأشعة تحت الحمراء (الحرارية): أطوالها من ٠٫٧ إلى ١٠٠ ميكرومتر، لا تراها العين لكنها تعطينا الدفء."
+  },
+  {
+   "type": "box",
+   "id": "uvband",
+   "size": [
+    0.03,
+    1.5118,
+    2.2
+   ],
+   "position": [
+    7.0,
+    -3.985,
+    0
+   ],
+   "color": "#24183A",
+   "visible": "inv",
+   "info": "منطقة الأشعة فوق البنفسجية: يصل إلى الأرض جزء ضئيل منها (٠٫٣ – ٠٫٤ ميكرومتر)، والتعرض لها مدة طويلة يسبب حروقاً جلدية."
+  },
+  {
+   "type": "text",
+   "text": "تحت الحمراء",
+   "position": [
+    6.95,
+    -1.315,
+    -0.6
+   ],
+   "size": 0.75,
+   "color": "#FF8A7A",
+   "visible": "inv && lam <= 0.7"
+  },
+  {
+   "type": "text",
+   "text": "فوق البنفسجية",
+   "position": [
+    6.95,
+    -3.985,
+    -0.6
+   ],
+   "size": 0.75,
+   "color": "#C9A0FF",
+   "visible": "inv && lam >= 0.4"
+  },
+  {
+   "type": "group",
+   "id": "probe",
+   "position": [
+    6.84,
+    "yp",
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 1.7,
+     "axis": "z",
+     "position": [
+      0,
+      0,
+      0.55
+     ],
+     "color": "#E8F4FF",
+     "opacity": 0.35
+    },
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      -0.35
+     ],
+     "color": "#C0453F",
+     "emissive": true,
+     "emissiveIntensity": 0.3
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.042,
+     "height": 1,
+     "axis": "z",
+     "position": [
+      0,
+      0,
+      "-0.3 + (0.12 + 1.3*heat)/2"
+     ],
+     "scale": [
+      1,
+      1,
+      "(0.12 + 1.3*heat)"
+     ],
+     "color": "#E0453F"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "تحت الحمراء",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#FF8A7A",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam > 0.7"
+  },
+  {
+   "type": "text",
+   "text": "فوق البنفسجية",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#C9A0FF",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam < 0.4"
+  },
+  {
+   "type": "text",
+   "text": "أحمر",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#E53935",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam <= 0.7 && lam > 0.64"
+  },
+  {
+   "type": "text",
+   "text": "برتقالي",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#FB8C00",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam <= 0.64 && lam > 0.6"
+  },
+  {
+   "type": "text",
+   "text": "أصفر",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#FDD835",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam <= 0.6 && lam > 0.555"
+  },
+  {
+   "type": "text",
+   "text": "أخضر",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#43A047",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam <= 0.555 && lam > 0.49"
+  },
+  {
+   "type": "text",
+   "text": "أزرق",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#1E88E5",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam <= 0.49 && lam > 0.455"
+  },
+  {
+   "type": "text",
+   "text": "نيلي",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#3949AB",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam <= 0.455 && lam > 0.43"
+  },
+  {
+   "type": "text",
+   "text": "بنفسجي",
+   "position": [
+    6.8,
+    "yp",
+    1.75
+   ],
+   "size": 0.8,
+   "color": "#8E24AA",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "lam <= 0.43 && lam > 0.4"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الطول الموجي عند المجس",
+   "expr": "lam",
+   "unit": "ميكرومتر",
+   "digits": 2
+  },
+  {
+   "label": "تسخين المجس (نسبي)",
+   "expr": "100*heat",
+   "unit": "٪",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#FFFFFF",
+   "label": "ضوء أبيض"
+  },
+  {
+   "color": "#C0392B",
+   "label": "تحت الحمراء (غير مرئية)"
+  },
+  {
+   "color": "#8E44AD",
+   "label": "فوق البنفسجية (غير مرئية)"
+  }
+ ],
+ "steps": [
+  {
+   "title": "تحليل الضوء الأبيض",
+   "params": {
+    "probe": 0.8,
+    "inv": 0
+   },
+   "highlight": [
+    "prism"
+   ],
+   "text": "عندما يسقط ضوء الشمس على المنشور ثم على الحائل يتكون شريط من الألوان: أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي. لاحظ أن البنفسجي ينكسر أكثر من الأحمر."
+  },
+  {
+   "title": "الطيف المرئي",
+   "params": {
+    "probe": 0.8,
+    "inv": 0
+   },
+   "highlight": [
+    "probe"
+   ],
+   "text": "المجس الآن على اللون الأخضر (نحو ٠٫٥٢ ميكرومتر). حرّك منزلق المجس بين الأحمر والبنفسجي: الأشعة المرئية أطوالها الموجية من ٠٫٤ إلى ٠٫٧ ميكرومتر، وهي التي تبث النور وتهب الحياة للكائنات الحية."
+  },
+  {
+   "title": "ما قبل الأحمر",
+   "params": {
+    "probe": 1.7,
+    "inv": 1
+   },
+   "text": "فوق اللون الأحمر لا نرى شيئاً، لكن المجس يسخن أكثر من أي لون مرئي: هذه الأشعة تحت الحمراء (الحرارية) من ٠٫٧ إلى ١٠٠ ميكرومتر، لا تراها العين لكنها تعطينا الدفء والحرارة."
+  },
+  {
+   "title": "ما بعد البنفسجي",
+   "params": {
+    "probe": -1.45,
+    "inv": 1
+   },
+   "text": "تحت البنفسجي توجد الأشعة فوق البنفسجية. يصل إلى سطح الأرض جزء ضئيل منها (٠٫٣ – ٠٫٤ ميكرومتر)، والتعرض لها مدة طويلة يسبب حروقاً جلدية."
+  }
+ ]
+}

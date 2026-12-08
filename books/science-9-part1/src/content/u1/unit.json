@@ -1,0 +1,27 @@
+{
+ "id": "u1",
+ "number": 1,
+ "title": "المحاليل وطرق تحضيرها",
+ "titleEn": "Solutions and Methods of Preparing Them",
+ "color": "#2B5BA8",
+ "pages": [
+  8,
+  21
+ ],
+ "objectives": [
+  "ما المحلول وما المخلوط وما العلاقة بينهما؟",
+  "كيف يختلف المذاب عن المذيب؟",
+  "ماذا يحدث أثناء ذوبان ملعقة من السكر في الماء؟",
+  "ما أنواع المحاليل؟ وكيف يمكن تحضيرها؟"
+ ],
+ "image": "crop:8:0.19,0.364,0.813,0.666",
+ "lessons": [
+  {
+   "include": "content/u1/l1.json"
+  },
+  {
+   "include": "content/u1/l2.json"
+  }
+ ],
+ "questions": "content/u1/review.json"
+}

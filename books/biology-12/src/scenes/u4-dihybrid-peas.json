@@ -1,0 +1,1391 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "بذور الجيل الثاني: ٩ : ٣ : ٣ : ١",
+ "description": "تلقيح بازلاء **مستديرة صفراء نقية** ($RRYY$) مع **مجعدة خضراء** ($rryy$) يعطي جيلاً أول **مستديراً أصفر هجيناً** ($RrYy$). ينفصل عاملا الشكل ($R$ و$r$) وعاملا اللون ($Y$ و$y$) كلٌّ مستقلاً عن الآخر، فيكوّن نبات الجيل الأول **أربعة أنواع من الأمشاج** متساوية الاحتمال. في **مربع بونيت** ١٦ بذرة حقيقية الشكل واللون، تحت كل منها تركيبها الجيني. اختر «ترتيب البذور» لتنتقل البذور إلى أكوام **حسب الشكل الظاهري** (٩ : ٣ : ٣ : ١ كما في الجدول ١) أو **حسب اللون وحده** أو **حسب الشكل وحده** (٣ : ١ لكل صفة)، ثم تعود إلى المربع. البذور مكبرة.",
+ "camera": {
+  "position": [
+   0,
+   1.0,
+   16.2
+  ],
+  "target": [
+   0,
+   0.55,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "sort",
+   "label": "ترتيب البذور",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "مربع بونيت",
+     "value": 0
+    },
+    {
+     "label": "حسب الشكل الظاهري",
+     "value": 1
+    },
+    {
+     "label": "حسب اللون",
+     "value": 2
+    },
+    {
+     "label": "حسب الشكل",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "diamond",
+   "label": "كما في الكتاب (مربع مائل)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "labels",
+   "label": "إظهار التراكيب الجينية",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "cth": "diamond ? 0.6 : 1",
+  "sth": "diamond ? 0.6 : 0",
+  "hv": "sort == 0 || t < 1.25 || t > 14.7 ? 1 : 0",
+  "piled": "sort != 0 && t > 3.0 && t < 14.0 ? 1 : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 15.2,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "p00",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 1.2*cth - 1.2*sth) + ((sort == 1 ? 2.35 : (sort == 2 ? 1.6 : 1.6)) - (-0.3 + 1.2*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.30, 2.60, t)*(1 - smoothstep(14.00, 14.60, t)))",
+    "(0.2 + 1.2*sth + 1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + 1.2*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.30, 2.60, t)*(1 - smoothstep(14.00, 14.60, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RRYY$ = الشكل مستدير (نقي)، واللون أصفر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$RRYY$",
+   "position": [
+    "(-0.3 + 1.2*cth - 1.2*sth) + ((sort == 1 ? 2.35 : (sort == 2 ? 1.6 : 1.6)) - (-0.3 + 1.2*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.30, 2.60, t)*(1 - smoothstep(14.00, 14.60, t)))",
+    "(0.2 + 1.2*sth + 1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + 1.2*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.30, 2.60, t)*(1 - smoothstep(14.00, 14.60, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p01",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 0.4*cth - 1.2*sth) + ((sort == 1 ? 1.85 : (sort == 2 ? 1.1 : 1.1)) - (-0.3 + 0.4*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.37, 2.67, t)*(1 - smoothstep(14.02, 14.62, t)))",
+    "(0.2 + 0.4*sth + 1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + 0.4*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.37, 2.67, t)*(1 - smoothstep(14.02, 14.62, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RRYy$ = الشكل مستدير (نقي)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$RRYy$",
+   "position": [
+    "(-0.3 + 0.4*cth - 1.2*sth) + ((sort == 1 ? 1.85 : (sort == 2 ? 1.1 : 1.1)) - (-0.3 + 0.4*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.37, 2.67, t)*(1 - smoothstep(14.02, 14.62, t)))",
+    "(0.2 + 0.4*sth + 1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + 0.4*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.37, 2.67, t)*(1 - smoothstep(14.02, 14.62, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p02",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + -0.4*cth - 1.2*sth) + ((sort == 1 ? 1.35 : (sort == 2 ? 0.6 : 0.6)) - (-0.3 + -0.4*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.44, 2.74, t)*(1 - smoothstep(14.04, 14.64, t)))",
+    "(0.2 + -0.4*sth + 1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + -0.4*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.44, 2.74, t)*(1 - smoothstep(14.04, 14.64, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RrYY$ = الشكل مستدير (هجين)، واللون أصفر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$RrYY$",
+   "position": [
+    "(-0.3 + -0.4*cth - 1.2*sth) + ((sort == 1 ? 1.35 : (sort == 2 ? 0.6 : 0.6)) - (-0.3 + -0.4*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.44, 2.74, t)*(1 - smoothstep(14.04, 14.64, t)))",
+    "(0.2 + -0.4*sth + 1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + -0.4*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.44, 2.74, t)*(1 - smoothstep(14.04, 14.64, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p03",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + -1.2*cth - 1.2*sth) + ((sort == 1 ? 2.35 : (sort == 2 ? 0.1 : 0.1)) - (-0.3 + -1.2*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.51, 2.81, t)*(1 - smoothstep(14.06, 14.66, t)))",
+    "(0.2 + -1.2*sth + 1.2*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + -1.2*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.51, 2.81, t)*(1 - smoothstep(14.06, 14.66, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RrYy$ = الشكل مستدير (هجين)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$RrYy$",
+   "position": [
+    "(-0.3 + -1.2*cth - 1.2*sth) + ((sort == 1 ? 2.35 : (sort == 2 ? 0.1 : 0.1)) - (-0.3 + -1.2*cth - 1.2*sth))*(sort == 0 ? 0 : smoothstep(1.51, 2.81, t)*(1 - smoothstep(14.06, 14.66, t)))",
+    "(0.2 + -1.2*sth + 1.2*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 1.2 : 1.2)) - (0.2 + -1.2*sth + 1.2*cth))*(sort == 0 ? 0 : smoothstep(1.51, 2.81, t)*(1 - smoothstep(14.06, 14.66, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p10",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 1.2*cth - 0.4*sth) + ((sort == 1 ? 1.85 : (sort == 2 ? 1.6 : 1.6)) - (-0.3 + 1.2*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.58, 2.88, t)*(1 - smoothstep(14.08, 14.68, t)))",
+    "(0.2 + 1.2*sth + 0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 0.5 : 0.5)) - (0.2 + 1.2*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.58, 2.88, t)*(1 - smoothstep(14.08, 14.68, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RRYy$ = الشكل مستدير (نقي)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$RRYy$",
+   "position": [
+    "(-0.3 + 1.2*cth - 0.4*sth) + ((sort == 1 ? 1.85 : (sort == 2 ? 1.6 : 1.6)) - (-0.3 + 1.2*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.58, 2.88, t)*(1 - smoothstep(14.08, 14.68, t)))",
+    "(0.2 + 1.2*sth + 0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 0.5 : 0.5)) - (0.2 + 1.2*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.58, 2.88, t)*(1 - smoothstep(14.08, 14.68, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p11",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 0.4*cth - 0.4*sth) + ((sort == 1 ? 0.45 : (sort == 2 ? -1.5 : 1.1)) - (-0.3 + 0.4*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.65, 2.95, t)*(1 - smoothstep(14.10, 14.70, t)))",
+    "(0.2 + 0.4*sth + 0.4*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 0.5)) - (0.2 + 0.4*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.65, 2.95, t)*(1 - smoothstep(14.10, 14.70, t)))",
+    0
+   ],
+   "color": "#6BA539",
+   "info": "بذرة مستديرة خضراء: $RRyy$ = الشكل مستدير (نقي)، واللون أخضر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$RRyy$",
+   "position": [
+    "(-0.3 + 0.4*cth - 0.4*sth) + ((sort == 1 ? 0.45 : (sort == 2 ? -1.5 : 1.1)) - (-0.3 + 0.4*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.65, 2.95, t)*(1 - smoothstep(14.10, 14.70, t)))",
+    "(0.2 + 0.4*sth + 0.4*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 1.2 : 0.5)) - (0.2 + 0.4*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.65, 2.95, t)*(1 - smoothstep(14.10, 14.70, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p12",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + -0.4*cth - 0.4*sth) + ((sort == 1 ? 1.35 : (sort == 2 ? 1.1 : 0.6)) - (-0.3 + -0.4*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.72, 3.02, t)*(1 - smoothstep(14.12, 14.72, t)))",
+    "(0.2 + -0.4*sth + 0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 0.5 : 0.5)) - (0.2 + -0.4*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.72, 3.02, t)*(1 - smoothstep(14.12, 14.72, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RrYy$ = الشكل مستدير (هجين)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$RrYy$",
+   "position": [
+    "(-0.3 + -0.4*cth - 0.4*sth) + ((sort == 1 ? 1.35 : (sort == 2 ? 1.1 : 0.6)) - (-0.3 + -0.4*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.72, 3.02, t)*(1 - smoothstep(14.12, 14.72, t)))",
+    "(0.2 + -0.4*sth + 0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 0.5 : 0.5)) - (0.2 + -0.4*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.72, 3.02, t)*(1 - smoothstep(14.12, 14.72, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p13",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + -1.2*cth - 0.4*sth) + ((sort == 1 ? 0.45 : (sort == 2 ? -2 : 0.1)) - (-0.3 + -1.2*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.79, 3.09, t)*(1 - smoothstep(14.14, 14.74, t)))",
+    "(0.2 + -1.2*sth + 0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 1.2 : 0.5)) - (0.2 + -1.2*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.79, 3.09, t)*(1 - smoothstep(14.14, 14.74, t)))",
+    0
+   ],
+   "color": "#6BA539",
+   "info": "بذرة مستديرة خضراء: $Rryy$ = الشكل مستدير (هجين)، واللون أخضر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$Rryy$",
+   "position": [
+    "(-0.3 + -1.2*cth - 0.4*sth) + ((sort == 1 ? 0.45 : (sort == 2 ? -2 : 0.1)) - (-0.3 + -1.2*cth - 0.4*sth))*(sort == 0 ? 0 : smoothstep(1.79, 3.09, t)*(1 - smoothstep(14.14, 14.74, t)))",
+    "(0.2 + -1.2*sth + 0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? 1.2 : 0.5)) - (0.2 + -1.2*sth + 0.4*cth))*(sort == 0 ? 0 : smoothstep(1.79, 3.09, t)*(1 - smoothstep(14.14, 14.74, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p20",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 1.2*cth - -0.4*sth) + ((sort == 1 ? 2.35 : (sort == 2 ? 0.6 : 1.6)) - (-0.3 + 1.2*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(1.86, 3.16, t)*(1 - smoothstep(14.16, 14.76, t)))",
+    "(0.2 + 1.2*sth + -0.4*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? 0.5 : -0.2)) - (0.2 + 1.2*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(1.86, 3.16, t)*(1 - smoothstep(14.16, 14.76, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RrYY$ = الشكل مستدير (هجين)، واللون أصفر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$RrYY$",
+   "position": [
+    "(-0.3 + 1.2*cth - -0.4*sth) + ((sort == 1 ? 2.35 : (sort == 2 ? 0.6 : 1.6)) - (-0.3 + 1.2*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(1.86, 3.16, t)*(1 - smoothstep(14.16, 14.76, t)))",
+    "(0.2 + 1.2*sth + -0.4*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? 0.5 : -0.2)) - (0.2 + 1.2*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(1.86, 3.16, t)*(1 - smoothstep(14.16, 14.76, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p21",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 0.4*cth - -0.4*sth) + ((sort == 1 ? 1.85 : (sort == 2 ? 0.1 : 1.1)) - (-0.3 + 0.4*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(1.93, 3.23, t)*(1 - smoothstep(14.18, 14.78, t)))",
+    "(0.2 + 0.4*sth + -0.4*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? 0.5 : -0.2)) - (0.2 + 0.4*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(1.93, 3.23, t)*(1 - smoothstep(14.18, 14.78, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RrYy$ = الشكل مستدير (هجين)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$RrYy$",
+   "position": [
+    "(-0.3 + 0.4*cth - -0.4*sth) + ((sort == 1 ? 1.85 : (sort == 2 ? 0.1 : 1.1)) - (-0.3 + 0.4*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(1.93, 3.23, t)*(1 - smoothstep(14.18, 14.78, t)))",
+    "(0.2 + 0.4*sth + -0.4*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? 0.5 : -0.2)) - (0.2 + 0.4*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(1.93, 3.23, t)*(1 - smoothstep(14.18, 14.78, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "surface",
+   "id": "p22",
+   "x": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*cos(v)",
+   "y": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*cos(u)*0.92",
+   "z": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*sin(v)",
+   "uRange": [
+    0,
+    "pi"
+   ],
+   "vRange": [
+    0,
+    "2*pi"
+   ],
+   "segments": [
+    24,
+    28
+   ],
+   "position": [
+    "(-0.3 + -0.4*cth - -0.4*sth) + ((sort == 1 ? -0.85 : (sort == 2 ? 1.6 : -1.5)) - (-0.3 + -0.4*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(2.00, 3.30, t)*(1 - smoothstep(14.20, 14.80, t)))",
+    "(0.2 + -0.4*sth + -0.4*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? -0.2 : 1.2)) - (0.2 + -0.4*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(2.00, 3.30, t)*(1 - smoothstep(14.20, 14.80, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مجعدة صفراء: $rrYY$ = الشكل مجعد (نقي)، واللون أصفر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$rrYY$",
+   "position": [
+    "(-0.3 + -0.4*cth - -0.4*sth) + ((sort == 1 ? -0.85 : (sort == 2 ? 1.6 : -1.5)) - (-0.3 + -0.4*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(2.00, 3.30, t)*(1 - smoothstep(14.20, 14.80, t)))",
+    "(0.2 + -0.4*sth + -0.4*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? -0.2 : 1.2)) - (0.2 + -0.4*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(2.00, 3.30, t)*(1 - smoothstep(14.20, 14.80, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "surface",
+   "id": "p23",
+   "x": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*cos(v)",
+   "y": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*cos(u)*0.92",
+   "z": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*sin(v)",
+   "uRange": [
+    0,
+    "pi"
+   ],
+   "vRange": [
+    0,
+    "2*pi"
+   ],
+   "segments": [
+    24,
+    28
+   ],
+   "position": [
+    "(-0.3 + -1.2*cth - -0.4*sth) + ((sort == 1 ? -0.85 : (sort == 2 ? 1.1 : -2)) - (-0.3 + -1.2*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(2.07, 3.37, t)*(1 - smoothstep(14.22, 14.82, t)))",
+    "(0.2 + -1.2*sth + -0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? -0.2 : 1.2)) - (0.2 + -1.2*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(2.07, 3.37, t)*(1 - smoothstep(14.22, 14.82, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مجعدة صفراء: $rrYy$ = الشكل مجعد (نقي)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$rrYy$",
+   "position": [
+    "(-0.3 + -1.2*cth - -0.4*sth) + ((sort == 1 ? -0.85 : (sort == 2 ? 1.1 : -2)) - (-0.3 + -1.2*cth - -0.4*sth))*(sort == 0 ? 0 : smoothstep(2.07, 3.37, t)*(1 - smoothstep(14.22, 14.82, t)))",
+    "(0.2 + -1.2*sth + -0.4*cth) + ((sort == 1 ? 0.5 : (sort == 2 ? -0.2 : 1.2)) - (0.2 + -1.2*sth + -0.4*cth))*(sort == 0 ? 0 : smoothstep(2.07, 3.37, t)*(1 - smoothstep(14.22, 14.82, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p30",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 1.2*cth - -1.2*sth) + ((sort == 1 ? 1.35 : (sort == 2 ? 0.6 : 0.6)) - (-0.3 + 1.2*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.14, 3.44, t)*(1 - smoothstep(14.24, 14.84, t)))",
+    "(0.2 + 1.2*sth + -1.2*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? -0.2 : -0.2)) - (0.2 + 1.2*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.14, 3.44, t)*(1 - smoothstep(14.24, 14.84, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مستديرة صفراء: $RrYy$ = الشكل مستدير (هجين)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$RrYy$",
+   "position": [
+    "(-0.3 + 1.2*cth - -1.2*sth) + ((sort == 1 ? 1.35 : (sort == 2 ? 0.6 : 0.6)) - (-0.3 + 1.2*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.14, 3.44, t)*(1 - smoothstep(14.24, 14.84, t)))",
+    "(0.2 + 1.2*sth + -1.2*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? -0.2 : -0.2)) - (0.2 + 1.2*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.14, 3.44, t)*(1 - smoothstep(14.24, 14.84, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "sphere",
+   "id": "p31",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    "(-0.3 + 0.4*cth - -1.2*sth) + ((sort == 1 ? 0.45 : (sort == 2 ? -1.5 : 0.1)) - (-0.3 + 0.4*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.21, 3.51, t)*(1 - smoothstep(14.26, 14.86, t)))",
+    "(0.2 + 0.4*sth + -1.2*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? 0.5 : -0.2)) - (0.2 + 0.4*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.21, 3.51, t)*(1 - smoothstep(14.26, 14.86, t)))",
+    0
+   ],
+   "color": "#6BA539",
+   "info": "بذرة مستديرة خضراء: $Rryy$ = الشكل مستدير (هجين)، واللون أخضر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$Rryy$",
+   "position": [
+    "(-0.3 + 0.4*cth - -1.2*sth) + ((sort == 1 ? 0.45 : (sort == 2 ? -1.5 : 0.1)) - (-0.3 + 0.4*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.21, 3.51, t)*(1 - smoothstep(14.26, 14.86, t)))",
+    "(0.2 + 0.4*sth + -1.2*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? 0.5 : -0.2)) - (0.2 + 0.4*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.21, 3.51, t)*(1 - smoothstep(14.26, 14.86, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "surface",
+   "id": "p32",
+   "x": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*cos(v)",
+   "y": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*cos(u)*0.92",
+   "z": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*sin(v)",
+   "uRange": [
+    0,
+    "pi"
+   ],
+   "vRange": [
+    0,
+    "2*pi"
+   ],
+   "segments": [
+    24,
+    28
+   ],
+   "position": [
+    "(-0.3 + -0.4*cth - -1.2*sth) + ((sort == 1 ? -0.85 : (sort == 2 ? 0.1 : -1.5)) - (-0.3 + -0.4*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.28, 3.58, t)*(1 - smoothstep(14.28, 14.88, t)))",
+    "(0.2 + -0.4*sth + -1.2*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? -0.2 : 0.5)) - (0.2 + -0.4*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.28, 3.58, t)*(1 - smoothstep(14.28, 14.88, t)))",
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "بذرة مجعدة صفراء: $rrYy$ = الشكل مجعد (نقي)، واللون أصفر (هجين)."
+  },
+  {
+   "type": "text",
+   "text": "$rrYy$",
+   "position": [
+    "(-0.3 + -0.4*cth - -1.2*sth) + ((sort == 1 ? -0.85 : (sort == 2 ? 0.1 : -1.5)) - (-0.3 + -0.4*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.28, 3.58, t)*(1 - smoothstep(14.28, 14.88, t)))",
+    "(0.2 + -0.4*sth + -1.2*cth) + ((sort == 1 ? -0.2 : (sort == 2 ? -0.2 : 0.5)) - (0.2 + -0.4*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.28, 3.58, t)*(1 - smoothstep(14.28, 14.88, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "surface",
+   "id": "p33",
+   "x": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*cos(v)",
+   "y": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*cos(u)*0.92",
+   "z": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*sin(v)",
+   "uRange": [
+    0,
+    "pi"
+   ],
+   "vRange": [
+    0,
+    "2*pi"
+   ],
+   "segments": [
+    24,
+    28
+   ],
+   "position": [
+    "(-0.3 + -1.2*cth - -1.2*sth) + ((sort == 1 ? -2.15 : (sort == 2 ? -2 : -2)) - (-0.3 + -1.2*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.35, 3.65, t)*(1 - smoothstep(14.30, 14.90, t)))",
+    "(0.2 + -1.2*sth + -1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 0.5 : 0.5)) - (0.2 + -1.2*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.35, 3.65, t)*(1 - smoothstep(14.30, 14.90, t)))",
+    0
+   ],
+   "color": "#6BA539",
+   "info": "بذرة مجعدة خضراء: $rryy$ = الشكل مجعد (نقي)، واللون أخضر (نقي)."
+  },
+  {
+   "type": "text",
+   "text": "$rryy$",
+   "position": [
+    "(-0.3 + -1.2*cth - -1.2*sth) + ((sort == 1 ? -2.15 : (sort == 2 ? -2 : -2)) - (-0.3 + -1.2*cth - -1.2*sth))*(sort == 0 ? 0 : smoothstep(2.35, 3.65, t)*(1 - smoothstep(14.30, 14.90, t)))",
+    "(0.2 + -1.2*sth + -1.2*cth) + ((sort == 1 ? 1.2 : (sort == 2 ? 0.5 : 0.5)) - (0.2 + -1.2*sth + -1.2*cth))*(sort == 0 ? 0 : smoothstep(2.35, 3.65, t)*(1 - smoothstep(14.30, 14.90, t))) - 0.36",
+    0.3
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE",
+   "visible": "labels"
+  },
+  {
+   "type": "disc",
+   "id": "gm0",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + 1.2*cth - 2.02*sth)",
+    "(0.2 + 1.2*sth + 2.02*cth)",
+    0
+   ],
+   "color": "#2F5A8A",
+   "visible": "hv",
+   "info": "مشيج ذكري (RY) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$RY$",
+   "position": [
+    "(-0.3 + 1.2*cth - 2.02*sth)",
+    "(0.2 + 1.2*sth + 2.02*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "disc",
+   "id": "gf0",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + 2.05*cth - 1.2*sth)",
+    "(0.2 + 2.05*sth + 1.2*cth)",
+    0
+   ],
+   "color": "#7A3E6E",
+   "visible": "hv",
+   "info": "مشيج أنثوي (RY) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$RY$",
+   "position": [
+    "(-0.3 + 2.05*cth - 1.2*sth)",
+    "(0.2 + 2.05*sth + 1.2*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "disc",
+   "id": "gm1",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + 0.4*cth - 2.02*sth)",
+    "(0.2 + 0.4*sth + 2.02*cth)",
+    0
+   ],
+   "color": "#2F5A8A",
+   "visible": "hv",
+   "info": "مشيج ذكري (Ry) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$Ry$",
+   "position": [
+    "(-0.3 + 0.4*cth - 2.02*sth)",
+    "(0.2 + 0.4*sth + 2.02*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "disc",
+   "id": "gf1",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + 2.05*cth - 0.4*sth)",
+    "(0.2 + 2.05*sth + 0.4*cth)",
+    0
+   ],
+   "color": "#7A3E6E",
+   "visible": "hv",
+   "info": "مشيج أنثوي (Ry) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$Ry$",
+   "position": [
+    "(-0.3 + 2.05*cth - 0.4*sth)",
+    "(0.2 + 2.05*sth + 0.4*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "disc",
+   "id": "gm2",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + -0.4*cth - 2.02*sth)",
+    "(0.2 + -0.4*sth + 2.02*cth)",
+    0
+   ],
+   "color": "#2F5A8A",
+   "visible": "hv",
+   "info": "مشيج ذكري (rY) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$rY$",
+   "position": [
+    "(-0.3 + -0.4*cth - 2.02*sth)",
+    "(0.2 + -0.4*sth + 2.02*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "disc",
+   "id": "gf2",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + 2.05*cth - -0.4*sth)",
+    "(0.2 + 2.05*sth + -0.4*cth)",
+    0
+   ],
+   "color": "#7A3E6E",
+   "visible": "hv",
+   "info": "مشيج أنثوي (rY) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$rY$",
+   "position": [
+    "(-0.3 + 2.05*cth - -0.4*sth)",
+    "(0.2 + 2.05*sth + -0.4*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "disc",
+   "id": "gm3",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + -1.2*cth - 2.02*sth)",
+    "(0.2 + -1.2*sth + 2.02*cth)",
+    0
+   ],
+   "color": "#2F5A8A",
+   "visible": "hv",
+   "info": "مشيج ذكري (ry) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$ry$",
+   "position": [
+    "(-0.3 + -1.2*cth - 2.02*sth)",
+    "(0.2 + -1.2*sth + 2.02*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "disc",
+   "id": "gf3",
+   "radius": 0.27,
+   "axis": "z",
+   "position": [
+    "(-0.3 + 2.05*cth - -1.2*sth)",
+    "(0.2 + 2.05*sth + -1.2*cth)",
+    0
+   ],
+   "color": "#7A3E6E",
+   "visible": "hv",
+   "info": "مشيج أنثوي (ry) من نبات الجيل الأول $RrYy$: احتماله ١/٤."
+  },
+  {
+   "type": "text",
+   "text": "$ry$",
+   "position": [
+    "(-0.3 + 2.05*cth - -1.2*sth)",
+    "(0.2 + 2.05*sth + -1.2*cth)",
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FFFFFF",
+   "visible": "hv"
+  },
+  {
+   "type": "text",
+   "text": "♂",
+   "position": [
+    "diamond ? -1.3 : 1.57",
+    "diamond ? 2.35 : 2.32",
+    0
+   ],
+   "size": 0.95,
+   "color": "#7FB2FF",
+   "visible": "hv"
+  },
+  {
+   "type": "text",
+   "text": "♀",
+   "position": [
+    "diamond ? 0.75 : 1.85",
+    "diamond ? 2.35 : 2.04",
+    0
+   ],
+   "size": 0.95,
+   "color": "#F29CB7",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 1.6*cth - 1.6*sth) + ((-0.3 + -1.6*cth - 1.6*sth) - (-0.3 + 1.6*cth - 1.6*sth))*u",
+   "y": "(0.2 + 1.6*sth + 1.6*cth) + ((0.2 + -1.6*sth + 1.6*cth) - (0.2 + 1.6*sth + 1.6*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 1.6*cth - 1.6*sth) + ((-0.3 + 1.6*cth - -1.6*sth) - (-0.3 + 1.6*cth - 1.6*sth))*u",
+   "y": "(0.2 + 1.6*sth + 1.6*cth) + ((0.2 + 1.6*sth + -1.6*cth) - (0.2 + 1.6*sth + 1.6*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 1.6*cth - 0.8*sth) + ((-0.3 + -1.6*cth - 0.8*sth) - (-0.3 + 1.6*cth - 0.8*sth))*u",
+   "y": "(0.2 + 1.6*sth + 0.8*cth) + ((0.2 + -1.6*sth + 0.8*cth) - (0.2 + 1.6*sth + 0.8*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 0.8*cth - 1.6*sth) + ((-0.3 + 0.8*cth - -1.6*sth) - (-0.3 + 0.8*cth - 1.6*sth))*u",
+   "y": "(0.2 + 0.8*sth + 1.6*cth) + ((0.2 + 0.8*sth + -1.6*cth) - (0.2 + 0.8*sth + 1.6*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 1.6*cth - 0*sth) + ((-0.3 + -1.6*cth - 0*sth) - (-0.3 + 1.6*cth - 0*sth))*u",
+   "y": "(0.2 + 1.6*sth + 0*cth) + ((0.2 + -1.6*sth + 0*cth) - (0.2 + 1.6*sth + 0*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 0*cth - 1.6*sth) + ((-0.3 + 0*cth - -1.6*sth) - (-0.3 + 0*cth - 1.6*sth))*u",
+   "y": "(0.2 + 0*sth + 1.6*cth) + ((0.2 + 0*sth + -1.6*cth) - (0.2 + 0*sth + 1.6*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 1.6*cth - -0.8*sth) + ((-0.3 + -1.6*cth - -0.8*sth) - (-0.3 + 1.6*cth - -0.8*sth))*u",
+   "y": "(0.2 + 1.6*sth + -0.8*cth) + ((0.2 + -1.6*sth + -0.8*cth) - (0.2 + 1.6*sth + -0.8*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + -0.8*cth - 1.6*sth) + ((-0.3 + -0.8*cth - -1.6*sth) - (-0.3 + -0.8*cth - 1.6*sth))*u",
+   "y": "(0.2 + -0.8*sth + 1.6*cth) + ((0.2 + -0.8*sth + -1.6*cth) - (0.2 + -0.8*sth + 1.6*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + 1.6*cth - -1.6*sth) + ((-0.3 + -1.6*cth - -1.6*sth) - (-0.3 + 1.6*cth - -1.6*sth))*u",
+   "y": "(0.2 + 1.6*sth + -1.6*cth) + ((0.2 + -1.6*sth + -1.6*cth) - (0.2 + 1.6*sth + -1.6*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "curve",
+   "x": "(-0.3 + -1.6*cth - 1.6*sth) + ((-0.3 + -1.6*cth - -1.6*sth) - (-0.3 + -1.6*cth - 1.6*sth))*u",
+   "y": "(0.2 + -1.6*sth + 1.6*cth) + ((0.2 + -1.6*sth + -1.6*cth) - (0.2 + -1.6*sth + 1.6*cth))*u",
+   "z": "-0.3",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 2,
+   "width": 1.2,
+   "color": "#3E5C7A",
+   "visible": "hv"
+  },
+  {
+   "type": "sphere",
+   "id": "parRY",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    2.05,
+    3.35,
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "أحد الأبوين: بذور مستديرة صفراء نقية $RRYY$ (الصفتان سائدتان)، أمشاجه كلها $RY$."
+  },
+  {
+   "type": "surface",
+   "id": "parry",
+   "x": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*cos(v)",
+   "y": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*cos(u)*0.92",
+   "z": "0.26*(1 + 0.1*sin(6*u)*sin(7*v) - 0.08*cos(u)^2)*sin(u)*sin(v)",
+   "uRange": [
+    0,
+    "pi"
+   ],
+   "vRange": [
+    0,
+    "2*pi"
+   ],
+   "segments": [
+    24,
+    28
+   ],
+   "position": [
+    0.75,
+    3.35,
+    0
+   ],
+   "color": "#6BA539",
+   "info": "الأب الآخر: بذور مجعدة خضراء $rryy$ (الصفتان متنحيتان)، أمشاجه كلها $ry$."
+  },
+  {
+   "type": "text",
+   "text": "×",
+   "position": [
+    1.4,
+    3.35,
+    0
+   ],
+   "size": 1.2,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "←",
+   "position": [
+    0.05,
+    3.35,
+    0
+   ],
+   "size": 1.2,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "id": "f1",
+   "radius": 0.26,
+   "scale": [
+    1,
+    0.92,
+    0.95
+   ],
+   "position": [
+    -0.75,
+    3.35,
+    0
+   ],
+   "color": "#E9C53A",
+   "info": "الجيل الأول: بذور مستديرة صفراء هجينة $RrYy$؛ تظهر الصفتان السائدتان في كل أفراده."
+  },
+  {
+   "type": "text",
+   "text": "$RRYY$\nمشيج $RY$",
+   "position": [
+    2.05,
+    2.77,
+    0
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE"
+  },
+  {
+   "type": "text",
+   "text": "$rryy$\nمشيج $ry$",
+   "position": [
+    0.75,
+    2.77,
+    0
+   ],
+   "size": 0.62,
+   "color": "#DDE6EE"
+  },
+  {
+   "type": "text",
+   "text": "$RrYy$\nالجيل الأول",
+   "position": [
+    -0.75,
+    2.77,
+    0
+   ],
+   "size": 0.62,
+   "color": "#FFE08A"
+  },
+  {
+   "type": "text",
+   "text": "تلقيح ذاتي ←\nالجيل الثاني",
+   "position": [
+    -2.0,
+    3.25,
+    0
+   ],
+   "size": 0.62,
+   "color": "#C9D3DE"
+  },
+  {
+   "type": "text",
+   "text": "مستديرة صفراء ٩",
+   "position": [
+    1.85,
+    1.8,
+    0
+   ],
+   "size": 0.72,
+   "color": "#E9C53A",
+   "visible": "sort == 1 && piled"
+  },
+  {
+   "type": "text",
+   "text": "مستديرة\nخضراء ٣",
+   "position": [
+    0.45,
+    1.8,
+    0
+   ],
+   "size": 0.72,
+   "color": "#9CCB6E",
+   "visible": "sort == 1 && piled"
+  },
+  {
+   "type": "text",
+   "text": "مجعدة\nصفراء ٣",
+   "position": [
+    -0.85,
+    1.8,
+    0
+   ],
+   "size": 0.72,
+   "color": "#E9C53A",
+   "visible": "sort == 1 && piled"
+  },
+  {
+   "type": "text",
+   "text": "مجعدة\nخضراء ١",
+   "position": [
+    -2.15,
+    1.8,
+    0
+   ],
+   "size": 0.72,
+   "color": "#9CCB6E",
+   "visible": "sort == 1 && piled"
+  },
+  {
+   "type": "text",
+   "text": "صفراء ١٢",
+   "position": [
+    0.85,
+    1.8,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E9C53A",
+   "visible": "sort == 2 && piled"
+  },
+  {
+   "type": "text",
+   "text": "خضراء ٤",
+   "position": [
+    -1.75,
+    1.8,
+    0
+   ],
+   "size": 0.8,
+   "color": "#9CCB6E",
+   "visible": "sort == 2 && piled"
+  },
+  {
+   "type": "text",
+   "text": "مستديرة ١٢",
+   "position": [
+    0.85,
+    1.8,
+    0
+   ],
+   "size": 0.8,
+   "color": "#DDE6EE",
+   "visible": "sort == 3 && piled"
+  },
+  {
+   "type": "text",
+   "text": "مجعدة ٤",
+   "position": [
+    -1.75,
+    1.8,
+    0
+   ],
+   "size": 0.8,
+   "color": "#DDE6EE",
+   "visible": "sort == 3 && piled"
+  },
+  {
+   "type": "text",
+   "text": "٩ : ٣ : ٣ : ١، ومستديرة صفراء = $\\frac{٣}{٤} \\times \\frac{٣}{٤} = \\frac{٩}{١٦}$",
+   "position": [
+    -0.2,
+    -1.95,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "sort == 1 && piled"
+  },
+  {
+   "type": "text",
+   "text": "صفراء : خضراء = ١٢ : ٤ = ٣ : ١",
+   "position": [
+    -0.2,
+    -1.95,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "sort == 2 && piled"
+  },
+  {
+   "type": "text",
+   "text": "مستديرة : مجعدة = ١٢ : ٤ = ٣ : ١",
+   "position": [
+    -0.2,
+    -1.95,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "sort == 3 && piled"
+  },
+  {
+   "type": "text",
+   "text": "١٦ خانة: كل مشيج ذكري مع كل مشيج أنثوي",
+   "position": [
+    -0.2,
+    -1.95,
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D3DE",
+   "visible": "sort == 0 && !diamond"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "مستدير أصفر",
+   "expr": "9",
+   "digits": 0
+  },
+  {
+   "label": "مستدير أخضر",
+   "expr": "3",
+   "digits": 0
+  },
+  {
+   "label": "مجعد أصفر",
+   "expr": "3",
+   "digits": 0
+  },
+  {
+   "label": "مجعد أخضر",
+   "expr": "1",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E9C53A",
+   "label": "بذرة صفراء"
+  },
+  {
+   "color": "#6BA539",
+   "label": "بذرة خضراء"
+  },
+  {
+   "color": "#2F5A8A",
+   "label": "مشيج ذكري"
+  },
+  {
+   "color": "#7A3E6E",
+   "label": "مشيج أنثوي"
+  }
+ ],
+ "steps": [
+  {
+   "title": "جيل الآباء والجيل الأول",
+   "camera": {
+    "position": [
+     0,
+     1.0,
+     16.2
+    ],
+    "target": [
+     0,
+     0.55,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "sort": 0,
+    "diamond": 0,
+    "labels": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "parRY",
+    "parry",
+    "f1"
+   ],
+   "text": "لقّح مندل بازلاء ذات بذور **مستديرة صفراء نقية** ($RRYY$) مع بازلاء ذات بذور **مجعدة خضراء** ($rryy$)، فكانت بذور الجيل الأول كلها **مستديرة صفراء هجينة** ($RrYy$): ظهرت الصفتان السائدتان في كل أفراده."
+  },
+  {
+   "title": "أربعة أنواع من الأمشاج",
+   "camera": {
+    "position": [
+     0,
+     1.0,
+     16.2
+    ],
+    "target": [
+     0,
+     0.55,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "sort": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "gm0",
+    "gm1",
+    "gm2",
+    "gm3",
+    "gf0",
+    "gf1",
+    "gf2",
+    "gf3"
+   ],
+   "text": "ينفصل عاملا الشكل ($R$ و$r$) وعاملا اللون ($Y$ و$y$) كلٌّ مستقلاً عن الآخر، فتنتج **أربعة أنواع من الأمشاج**: $RY$ و$Ry$ و$rY$ و$ry$، احتمال كل منها ١/٤، في الأمشاج المذكرة (♂ أعلى المربع) والمؤنثة (♀ بجانبه)."
+  },
+  {
+   "title": "مربع بونيت (الشكل ١١)",
+   "camera": {
+    "position": [
+     0,
+     1.0,
+     16.2
+    ],
+    "target": [
+     0,
+     0.55,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "sort": 0,
+    "diamond": 1
+   },
+   "time": 0,
+   "playing": true,
+   "text": "اندماج كل مشيج ذكري مع كل مشيج أنثوي يعطي **١٦ خانة**، في كل خانة بذرة بشكلها ولونها وتركيبها الجيني. فعّلنا «كما في الكتاب» فصار المربع مائلاً كما في الشكل (١١). المس أي بذرة لتعرف هل هي نقية أم هجينة في كل صفة."
+  },
+  {
+   "title": "الجدول (١): ٩ : ٣ : ٣ : ١ (مثال الكتاب)",
+   "camera": {
+    "position": [
+     0,
+     1.0,
+     16.2
+    ],
+    "target": [
+     0,
+     0.55,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "sort": 1,
+    "diamond": 0,
+    "labels": 1
+   },
+   "time": 0,
+   "playing": true,
+   "text": "رتّبنا البذور **حسب الشكل الظاهري**: ٩ مستديرة صفراء، و٣ مستديرة خضراء، و٣ مجعدة صفراء، و١ مجعدة خضراء. اقرأ التراكيب في كومة المستديرة الصفراء: ١ $RRYY$ و٢ $RRYy$ و٢ $RrYY$ و٤ $RrYy$ كما في الجدول (١). احتمال مستديرة صفراء = $\\frac{٣}{٤} \\times \\frac{٣}{٤} = \\frac{٩}{١٦}$."
+  },
+  {
+   "title": "التوزيع الحر للصفات",
+   "camera": {
+    "position": [
+     0,
+     1.0,
+     16.2
+    ],
+    "target": [
+     0,
+     0.55,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "sort": 2
+   },
+   "time": 0,
+   "playing": true,
+   "text": "رتّبنا البذور **حسب اللون وحده**: ١٢ صفراء و٤ خضراء = **٣ : ١**. اختر «حسب الشكل»: ١٢ مستديرة و٤ مجعدة = **٣ : ١** أيضاً. هي النسبة نفسها في تجارب الصفة الواحدة، أي إن توارث اللون لا يرتبط بتوارث الشكل: **قانون التوزيع الحر للصفات**."
+  }
+ ]
+}

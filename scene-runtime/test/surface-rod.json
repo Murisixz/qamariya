@@ -1,0 +1,154 @@
+{
+ "format": "qscene",
+ "formatVersion": "1.0",
+ "title": "اختبار السطوح والقضبان",
+ "background": "#0E1626",
+ "camera": {
+  "position": [
+   5,
+   3.2,
+   7
+  ],
+  "target": [
+   1.5,
+   0.5,
+   0
+  ]
+ },
+ "params": [
+  {
+   "id": "b",
+   "label": "الحد الأعلى ب",
+   "type": "slider",
+   "min": 1,
+   "max": 4,
+   "step": 0.1,
+   "value": 3
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الحجم (π∫ص² ءس)",
+   "expr": "pi * b^2 / 2",
+   "digits": 2
+  }
+ ],
+ "objects": [
+  {
+   "id": "solid",
+   "type": "surface",
+   "x": "u",
+   "y": "sqrt(u) * cos(v)",
+   "z": "sqrt(u) * sin(v)",
+   "uRange": [
+    0,
+    "b"
+   ],
+   "vRange": [
+    0,
+    "2*pi"
+   ],
+   "segments": [
+    40,
+    32
+   ],
+   "color": "#2FA39A",
+   "opacity": 0.75,
+   "label": "مجسم دوراني"
+  },
+  {
+   "type": "curve",
+   "x": "u",
+   "y": "sqrt(u)",
+   "range": [
+    0,
+    4
+   ],
+   "color": "#E3A33B",
+   "width": 3
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.5,
+    0,
+    0
+   ],
+   "to": [
+    4.6,
+    0,
+    0
+   ],
+   "thickness": 0.02,
+   "headSize": 0.08,
+   "color": "#FFF6E6"
+  },
+  {
+   "id": "C",
+   "type": "sphere",
+   "radius": 0.28,
+   "position": [
+    0,
+    -1.8,
+    0
+   ],
+   "color": "#3a3a3a",
+   "label": "C"
+  },
+  {
+   "id": "O1",
+   "type": "sphere",
+   "radius": 0.32,
+   "position": [
+    -1.1,
+    -1.8,
+    0
+   ],
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "id": "O2",
+   "type": "sphere",
+   "radius": 0.32,
+   "position": [
+    1.1,
+    -1.8,
+    0
+   ],
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "type": "rod",
+   "from": "C",
+   "to": "O1",
+   "order": 2,
+   "radius": 0.06
+  },
+  {
+   "type": "rod",
+   "from": "C",
+   "to": "O2",
+   "order": 2,
+   "radius": 0.06
+  },
+  {
+   "type": "text",
+   "text": "$س \\to ٢$",
+   "position": [
+    3,
+    2,
+    0
+   ],
+   "size": 0.4
+  }
+ ],
+ "description": "اختبار: $\\underset{س \\to ٢}{نها} د(س)$ و $N_{2} + 3H_{2} \\xrightleftharpoons[\\text{ضغط}]{\\text{حرارة}} 2NH_{3}$ و $\\binom{ن}{ر}$ و $س < ٢$ و $ن \\in ص$",
+ "steps": [
+  {
+   "title": "خطوة",
+   "text": "اختبار: $\\underset{س \\to ٢}{نها} د(س)$ و $N_{2} + 3H_{2} \\xrightleftharpoons[\\text{ضغط}]{\\text{حرارة}} 2NH_{3}$ و $\\binom{ن}{ر}$ و $س < ٢$ و $ن \\in ص$"
+  }
+ ]
+}

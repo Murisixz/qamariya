@@ -1,0 +1,1287 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الخلية الكهروضوئية والخلية الشمسية",
+ "description": "**الخلية الكهروضوئية (الشكل ١):** انتفاخ زجاجي مفرغ فيه **كاثود** مقعر مطلي بفلز حساس للضوء و**أنود** سلكي. إذا سقط على الكاثود ضوء مناسب (كالأزرق أو البنفسجي) انطلقت منه إلكترونات (النقاط الفيروزية) إلى الأنود فيمر تيار يحرك مؤشر الأميتر؛ والضوء الأحمر أو الأصفر أو الأخضر لا يطلق إلكترونات مهما زادت شدته، وزيادة الشدة تزيد عدد الإلكترونات والتيار. **الخلية الشمسية (الشكل ٢):** طبقتان رقيقتان من السليكون الموجب والسالب تولدان فرق جهد نحو نصف فولت وتياراً مستمراً يضيء المصباح؛ وتوصيل الخلايا على التوالي يزيد فرق الجهد، وعلى التوازي يزيد التيار.\n**ملاحظة:** الرسم تخطيطي ليس بمقياس حقيقي؛ حد الطول الموجي نحو ٤٩٥ نانومتر (بداية الضوء الأزرق) يمثل فلزاً افتراضياً (يختلف باختلاف الفلز)، وقيم التيار توضيحية.",
+ "camera": {
+  "position": [
+   0,
+   2.7,
+   17
+  ],
+  "target": [
+   0,
+   1.25,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "الخلية",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "الخلية الكهروضوئية",
+     "value": 0
+    },
+    {
+     "label": "الخلية الشمسية",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "lam",
+   "label": "لون الضوء (الطول الموجي)",
+   "min": 380,
+   "max": 700,
+   "step": 5,
+   "value": 450,
+   "unit": "نانومتر"
+  },
+  {
+   "id": "I",
+   "label": "شدة الضوء",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.8
+  },
+  {
+   "id": "nc",
+   "label": "عدد الخلايا الشمسية",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "value": 1
+  },
+  {
+   "id": "conn",
+   "label": "طريقة توصيل الخلايا",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "على التوالي",
+     "value": 0
+    },
+    {
+     "label": "على التوازي",
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "emit": "lam < 495 ? 1 : 0",
+  "nE": "emit*round(40*I)",
+  "cur": "I > 0.01 ? emit*10*I : 0",
+  "pitch": "nc == 1 ? 2.2 : 0.46",
+  "w": "nc == 1 ? 1.8 : 0.38",
+  "xL": "-(nc - 1)*pitch/2",
+  "xR": "(nc - 1)*pitch/2",
+  "yN": "conn == 1 && nc > 1 ? 0.12 : 0.44",
+  "yP": "conn == 1 && nc > 1 ? 0.9 : 0.56",
+  "v1": "I > 0.02 ? 0.5 : 0",
+  "i1": "0.6*I",
+  "V": "conn == 0 ? nc*v1 : v1",
+  "Itot": "v1 > 0 ? (conn == 0 ? i1 : nc*i1) : 0",
+  "bright": "clamp(sqrt(V*Itot/3), 0, 1)",
+  "ppl0": "hypot((xL - w/2 - 0.35) - (xL - w/2), (yN) - (yN), (0.5) - (0.5))",
+  "ppl1": "hypot((xL - w/2 - 0.35) - (xL - w/2 - 0.35), (2.6) - (yN), (0.5) - (0.5))",
+  "ppl2": "hypot((-0.3) - (xL - w/2 - 0.35), (2.6) - (2.6), (0.5) - (0.5))",
+  "ppl3": "hypot((0.3) - (-0.3), (2.6) - (2.6), (0.5) - (0.5))",
+  "ppl4": "hypot((xR + w/2 + 0.35) - (0.3), (2.6) - (2.6), (0.5) - (0.5))",
+  "ppl5": "hypot((xR + w/2 + 0.35) - (xR + w/2 + 0.35), (yP) - (2.6), (0.5) - (0.5))",
+  "ppl6": "hypot((xR + w/2) - (xR + w/2 + 0.35), (yP) - (yP), (0.5) - (0.5))",
+  "ppL": "ppl0 + ppl1 + ppl2 + ppl3 + ppl4 + ppl5 + ppl6",
+  "ppc0": "0",
+  "ppc1": "ppc0 + ppl0/ppL",
+  "ppc2": "ppc1 + ppl1/ppL",
+  "ppc3": "ppc2 + ppl2/ppL",
+  "ppc4": "ppc3 + ppl3/ppL",
+  "ppc5": "ppc4 + ppl4/ppL",
+  "ppc6": "ppc5 + ppl5/ppL",
+  "ppc7": "ppc6 + ppl6/ppL"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 40
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "photocell",
+   "visible": "mode == 0",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.75,
+     "height": 0.5,
+     "position": [
+      0,
+      0.25,
+      0
+     ],
+     "color": "#1C1C22",
+     "info": "قاعدة الخلية وأطراف التوصيل."
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.05,
+     "height": 0.35,
+     "position": [
+      -0.3,
+      -0.17,
+      0.2
+     ],
+     "color": "#B8B8C0"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.05,
+     "height": 0.35,
+     "position": [
+      0.3,
+      -0.17,
+      0.2
+     ],
+     "color": "#B8B8C0"
+    },
+    {
+     "type": "cylinder",
+     "id": "bulb",
+     "radius": 0.72,
+     "height": 2.4,
+     "position": [
+      0,
+      1.7,
+      0
+     ],
+     "color": "#CFEAF7",
+     "opacity": 0.16,
+     "open": true,
+     "info": "انتفاخ زجاجي مفرغ من الهواء."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.72,
+     "position": [
+      0,
+      2.9,
+      0
+     ],
+     "color": "#CFEAF7",
+     "opacity": 0.16,
+     "scale": [
+      1,
+      0.55,
+      1
+     ]
+    },
+    {
+     "type": "surface",
+     "id": "cathode",
+     "x": "0.52*cos(v)",
+     "y": "u",
+     "z": "0.52*sin(v)",
+     "uRange": [
+      0.75,
+      2.65
+     ],
+     "vRange": [
+      -1.3,
+      1.3
+     ],
+     "segments": [
+      6,
+      24
+     ],
+     "color": "#9FA9B8",
+     "emissive": "#38D4E8",
+     "emissiveIntensity": "emit*0.25*I",
+     "info": "الكاثود: لوح فلزي مقعر مطلي بفلز حساس للضوء، تنطلق منه الإلكترونات عندما يسقط عليه ضوء مناسب."
+    },
+    {
+     "type": "rod",
+     "id": "anode",
+     "from": [
+      -0.05,
+      0.5,
+      0
+     ],
+     "to": [
+      -0.05,
+      2.7,
+      0
+     ],
+     "radius": 0.035,
+     "color": "#E3A33B",
+     "info": "الأنود: سلك فلزي رفيع تتجه إليه الإلكترونات المنطلقة."
+    },
+    {
+     "type": "text",
+     "text": "كاثود",
+     "position": [
+      0.95,
+      2.75,
+      0.3
+     ],
+     "size": 0.75,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "text",
+     "text": "أنود",
+     "position": [
+      -0.35,
+      2.95,
+      0.2
+     ],
+     "size": 0.75,
+     "color": "#E3A33B"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.22,
+     "height": 0.6,
+     "axis": "x",
+     "position": [
+      -2.25,
+      1.7,
+      0.4
+     ],
+     "color": "#5D6F86"
+    },
+    {
+     "type": "disc",
+     "radius": 0.2,
+     "axis": "x",
+     "position": [
+      -1.94,
+      1.7,
+      0.4
+     ],
+     "color": {
+      "mix": [
+       "#E8302A",
+       "#F08A24"
+      ],
+      "t": "clamp((622 - lam)/14, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.3 + 0.7*I",
+     "visible": "lam > 590 && I > 0.01"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.9,
+      1.7,
+      0.4
+     ],
+     "to": [
+      0.42,
+      1.7,
+      0
+     ],
+     "radius": 0.2,
+     "color": {
+      "mix": [
+       "#E8302A",
+       "#F08A24"
+      ],
+      "t": "clamp((622 - lam)/14, 0, 1)"
+     },
+     "opacity": "0.12 + 0.25*I",
+     "emissive": true,
+     "emissiveIntensity": 0.6,
+     "visible": "lam > 590 && I > 0.01",
+     "info": "حزمة ضوئية: لونها يحدده طولها الموجي، وشدتها تحدد كمية الضوء."
+    },
+    {
+     "type": "particles",
+     "count": 18,
+     "size": 0.06,
+     "color": {
+      "mix": [
+       "#E8302A",
+       "#F08A24"
+      ],
+      "t": "clamp((622 - lam)/14, 0, 1)"
+     },
+     "visible": "lam > 590 && I > 0.01",
+     "position": [
+      "-1.9 + 2.32*fract(0.7*t + i/n)",
+      "1.7 + 0.14*(2*rand(i) - 1)",
+      "0.4 - 0.4*fract(0.7*t + i/n) + 0.14*(2*rand(i + 5) - 1)"
+     ]
+    },
+    {
+     "type": "disc",
+     "radius": 0.2,
+     "axis": "x",
+     "position": [
+      -1.94,
+      1.7,
+      0.4
+     ],
+     "color": {
+      "mix": [
+       "#F4D63A",
+       "#3DBE4A"
+      ],
+      "t": "clamp((574 - lam)/10, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.3 + 0.7*I",
+     "visible": "lam <= 590 && lam >= 495 && I > 0.01"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.9,
+      1.7,
+      0.4
+     ],
+     "to": [
+      0.42,
+      1.7,
+      0
+     ],
+     "radius": 0.2,
+     "color": {
+      "mix": [
+       "#F4D63A",
+       "#3DBE4A"
+      ],
+      "t": "clamp((574 - lam)/10, 0, 1)"
+     },
+     "opacity": "0.12 + 0.25*I",
+     "emissive": true,
+     "emissiveIntensity": 0.6,
+     "visible": "lam <= 590 && lam >= 495 && I > 0.01",
+     "info": "حزمة ضوئية: لونها يحدده طولها الموجي، وشدتها تحدد كمية الضوء."
+    },
+    {
+     "type": "particles",
+     "count": 18,
+     "size": 0.06,
+     "color": {
+      "mix": [
+       "#F4D63A",
+       "#3DBE4A"
+      ],
+      "t": "clamp((574 - lam)/10, 0, 1)"
+     },
+     "visible": "lam <= 590 && lam >= 495 && I > 0.01",
+     "position": [
+      "-1.9 + 2.32*fract(0.7*t + i/n)",
+      "1.7 + 0.14*(2*rand(i) - 1)",
+      "0.4 - 0.4*fract(0.7*t + i/n) + 0.14*(2*rand(i + 5) - 1)"
+     ]
+    },
+    {
+     "type": "disc",
+     "radius": 0.2,
+     "axis": "x",
+     "position": [
+      -1.94,
+      1.7,
+      0.4
+     ],
+     "color": {
+      "mix": [
+       "#2F7BEA",
+       "#9A4FE0"
+      ],
+      "t": "clamp((452 - lam)/36, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.3 + 0.7*I",
+     "visible": "lam < 495 && I > 0.01"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.9,
+      1.7,
+      0.4
+     ],
+     "to": [
+      0.42,
+      1.7,
+      0
+     ],
+     "radius": 0.2,
+     "color": {
+      "mix": [
+       "#2F7BEA",
+       "#9A4FE0"
+      ],
+      "t": "clamp((452 - lam)/36, 0, 1)"
+     },
+     "opacity": "0.12 + 0.25*I",
+     "emissive": true,
+     "emissiveIntensity": 0.6,
+     "visible": "lam < 495 && I > 0.01",
+     "info": "حزمة ضوئية: لونها يحدده طولها الموجي، وشدتها تحدد كمية الضوء."
+    },
+    {
+     "type": "particles",
+     "count": 18,
+     "size": 0.06,
+     "color": {
+      "mix": [
+       "#2F7BEA",
+       "#9A4FE0"
+      ],
+      "t": "clamp((452 - lam)/36, 0, 1)"
+     },
+     "visible": "lam < 495 && I > 0.01",
+     "position": [
+      "-1.9 + 2.32*fract(0.7*t + i/n)",
+      "1.7 + 0.14*(2*rand(i) - 1)",
+      "0.4 - 0.4*fract(0.7*t + i/n) + 0.14*(2*rand(i + 5) - 1)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "الضوء",
+     "position": [
+      -1.95,
+      2.25,
+      0.4
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "particles",
+     "id": "electrons",
+     "count": 40,
+     "size": 0.07,
+     "shape": "sphere",
+     "color": "#38D4E8",
+     "emissive": true,
+     "position": [
+      "lerp(0.5*cos(1.2*(2*rand(i) - 1)), -0.05, fract(0.9*t + rand(i + 3)))",
+      "(i < nE ? 0.85 + 1.7*rand(i + 7) : -60)",
+      "lerp(0.5*sin(1.2*(2*rand(i) - 1)), 0, fract(0.9*t + rand(i + 3)))"
+     ],
+     "info": "إلكترونات انطلقت من الكاثود واتجهت إلى الأنود."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -0.3,
+       -0.35,
+       0.2
+      ],
+      [
+       -0.3,
+       -0.9,
+       0.2
+      ],
+      [
+       -1.35,
+       -0.9,
+       0.2
+      ],
+      [
+       -1.35,
+       -1.25,
+       0.2
+      ],
+      [
+       1.35,
+       -1.25,
+       0.2
+      ],
+      [
+       1.35,
+       -0.9,
+       0.2
+      ],
+      [
+       0.3,
+       -0.9,
+       0.2
+      ],
+      [
+       0.3,
+       -0.35,
+       0.2
+      ]
+     ],
+     "color": "#C9D4E2",
+     "width": 2.2,
+     "id": "wire"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 0.1,
+     "axis": "z",
+     "position": [
+      -1.35,
+      -1.1,
+      0.3
+     ],
+     "color": "#FFF6E6",
+     "id": "meter",
+     "info": "جهاز قياس التيار (الأميتر): يتحرك مؤشره عند مرور تيار."
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -1.35,
+      -1.25,
+      0.37
+     ],
+     "to": [
+      "0.38*sin(-1 + 2*cur/10)",
+      "0.38*cos(-1 + 2*cur/10)",
+      0
+     ],
+     "relative": true,
+     "color": "#B5383A",
+     "thickness": 0.02,
+     "headSize": 0.04
+    },
+    {
+     "type": "text",
+     "text": "أميتر",
+     "position": [
+      -1.35,
+      -1.6,
+      0.3
+     ],
+     "size": 0.68,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.7,
+      0.32,
+      0.3
+     ],
+     "position": [
+      0.55,
+      -1.25,
+      0.3
+     ],
+     "color": "#3E9A5E",
+     "id": "battery",
+     "info": "بطارية: قطبها الموجب متصل بالأنود فتنجذب إليه الإلكترونات."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.08,
+      0.16,
+      0.16
+     ],
+     "position": [
+      0.16,
+      -1.25,
+      0.3
+     ],
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "text",
+     "text": "+",
+     "position": [
+      0.1,
+      -0.95,
+      0.3
+     ],
+     "size": 0.9,
+     "color": "#FF8A70"
+    },
+    {
+     "type": "text",
+     "text": "بطارية",
+     "position": [
+      0.55,
+      -1.6,
+      0.3
+     ],
+     "size": 0.68,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "particles",
+     "count": 20,
+     "size": 0.055,
+     "shape": "sphere",
+     "color": "#38D4E8",
+     "visible": "emit == 1 && I > 0.01",
+     "position": [
+      "((fract(i/n - 0.25*t)) < 0.14286 ? lerp(0.3, 0.3, 7*(fract(i/n - 0.25*t)) - 0) : ((fract(i/n - 0.25*t)) < 0.28571 ? lerp(0.3, 1.35, 7*(fract(i/n - 0.25*t)) - 1) : ((fract(i/n - 0.25*t)) < 0.42857 ? lerp(1.35, 1.35, 7*(fract(i/n - 0.25*t)) - 2) : ((fract(i/n - 0.25*t)) < 0.57143 ? lerp(1.35, -1.35, 7*(fract(i/n - 0.25*t)) - 3) : ((fract(i/n - 0.25*t)) < 0.71429 ? lerp(-1.35, -1.35, 7*(fract(i/n - 0.25*t)) - 4) : ((fract(i/n - 0.25*t)) < 0.85714 ? lerp(-1.35, -0.3, 7*(fract(i/n - 0.25*t)) - 5) : lerp(-0.3, -0.3, 7*(fract(i/n - 0.25*t)) - 6)))))))",
+      "((fract(i/n - 0.25*t)) < 0.14286 ? lerp(-0.35, -0.9, 7*(fract(i/n - 0.25*t)) - 0) : ((fract(i/n - 0.25*t)) < 0.28571 ? lerp(-0.9, -0.9, 7*(fract(i/n - 0.25*t)) - 1) : ((fract(i/n - 0.25*t)) < 0.42857 ? lerp(-0.9, -1.25, 7*(fract(i/n - 0.25*t)) - 2) : ((fract(i/n - 0.25*t)) < 0.57143 ? lerp(-1.25, -1.25, 7*(fract(i/n - 0.25*t)) - 3) : ((fract(i/n - 0.25*t)) < 0.71429 ? lerp(-1.25, -0.9, 7*(fract(i/n - 0.25*t)) - 4) : ((fract(i/n - 0.25*t)) < 0.85714 ? lerp(-0.9, -0.9, 7*(fract(i/n - 0.25*t)) - 5) : lerp(-0.9, -0.35, 7*(fract(i/n - 0.25*t)) - 6)))))))",
+      "((fract(i/n - 0.25*t)) < 0.14286 ? lerp(0.2, 0.2, 7*(fract(i/n - 0.25*t)) - 0) : ((fract(i/n - 0.25*t)) < 0.28571 ? lerp(0.2, 0.2, 7*(fract(i/n - 0.25*t)) - 1) : ((fract(i/n - 0.25*t)) < 0.42857 ? lerp(0.2, 0.2, 7*(fract(i/n - 0.25*t)) - 2) : ((fract(i/n - 0.25*t)) < 0.57143 ? lerp(0.2, 0.2, 7*(fract(i/n - 0.25*t)) - 3) : ((fract(i/n - 0.25*t)) < 0.71429 ? lerp(0.2, 0.2, 7*(fract(i/n - 0.25*t)) - 4) : ((fract(i/n - 0.25*t)) < 0.85714 ? lerp(0.2, 0.2, 7*(fract(i/n - 0.25*t)) - 5) : lerp(0.2, 0.2, 7*(fract(i/n - 0.25*t)) - 6)))))))"
+     ],
+     "info": "إلكترونات تخرج من الأنود في الأسلاك وتعود إلى الكاثود: هذا هو التيار."
+    },
+    {
+     "type": "text",
+     "text": "تنطلق الإلكترونات ويمر تيار",
+     "position": [
+      0,
+      3.75,
+      0
+     ],
+     "size": 0.9,
+     "color": "#38D4E8",
+     "visible": "emit == 1 && I > 0.01"
+    },
+    {
+     "type": "text",
+     "text": "لا تنطلق إلكترونات: الضوء غير مناسب",
+     "position": [
+      0,
+      3.75,
+      0
+     ],
+     "size": 0.9,
+     "color": "#FF8A70",
+     "visible": "emit == 0 && I > 0.01"
+    },
+    {
+     "type": "text",
+     "text": "لا يسقط ضوء",
+     "position": [
+      0,
+      3.75,
+      0
+     ],
+     "size": 0.9,
+     "color": "#8A97A8",
+     "visible": "I <= 0.01"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "solar",
+   "visible": "mode == 1",
+   "children": [
+    {
+     "type": "repeat",
+     "id": "cells",
+     "count": 10,
+     "var": "k",
+     "template": [
+      {
+       "type": "box",
+       "size": [
+        "w",
+        0.12,
+        1
+       ],
+       "position": [
+        "xL + k*pitch",
+        0.56,
+        0
+       ],
+       "color": "#8FA6C9",
+       "visible": "k < nc",
+       "info": "طبقة رقيقة من السليكون الموجب."
+      },
+      {
+       "type": "box",
+       "size": [
+        "w",
+        0.12,
+        1
+       ],
+       "position": [
+        "xL + k*pitch",
+        0.44,
+        0
+       ],
+       "color": "#34456A",
+       "visible": "k < nc",
+       "info": "طبقة رقيقة من السليكون السالب."
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         "xL + k*pitch + w/2",
+         0.56,
+         0.5
+        ],
+        [
+         "xL + (k + 1)*pitch - w/2",
+         0.44,
+         0.5
+        ]
+       ],
+       "color": "#E3A33B",
+       "width": 2.2,
+       "visible": "k < nc - 1 && conn == 0"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         "xL + k*pitch",
+         0.62,
+         0.5
+        ],
+        [
+         "xL + k*pitch",
+         0.9,
+         0.5
+        ]
+       ],
+       "color": "#E3A33B",
+       "width": 2.2,
+       "visible": "k < nc && conn == 1"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         "xL + k*pitch",
+         0.38,
+         0.5
+        ],
+        [
+         "xL + k*pitch",
+         0.12,
+         0.5
+        ]
+       ],
+       "color": "#8FB0FF",
+       "width": 2.2,
+       "visible": "k < nc && conn == 1"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "xL",
+       0.9,
+       0.5
+      ],
+      [
+       "xR + w/2",
+       0.9,
+       0.5
+      ]
+     ],
+     "color": "#E3A33B",
+     "width": 2.2,
+     "visible": "conn == 1 && nc > 1"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "xL - w/2",
+       0.12,
+       0.5
+      ],
+      [
+       "xR",
+       0.12,
+       0.5
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 2.2,
+     "visible": "conn == 1 && nc > 1"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "xL - w/2",
+       "yN",
+       0.5
+      ],
+      [
+       "xL - w/2 - 0.35",
+       "yN",
+       0.5
+      ],
+      [
+       "xL - w/2 - 0.35",
+       2.6,
+       0.5
+      ],
+      [
+       -0.3,
+       2.6,
+       0.5
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 2.4
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0.3,
+       2.6,
+       0.5
+      ],
+      [
+       "xR + w/2 + 0.35",
+       2.6,
+       0.5
+      ],
+      [
+       "xR + w/2 + 0.35",
+       "yP",
+       0.5
+      ],
+      [
+       "xR + w/2",
+       "yP",
+       0.5
+      ]
+     ],
+     "color": "#E3A33B",
+     "width": 2.4
+    },
+    {
+     "type": "sphere",
+     "radius": 0.3,
+     "position": [
+      0,
+      2.6,
+      0.5
+     ],
+     "color": {
+      "mix": [
+       "#5D6F86",
+       "#FFE89A"
+      ],
+      "t": "bright"
+     },
+     "id": "lamp",
+     "emissive": "#FFD23F",
+     "emissiveIntensity": "1.6*bright",
+     "info": "مصباح: يضيء بالطاقة الكهربائية التي تولدها الخلايا الشمسية."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.52,
+     "position": [
+      0,
+      2.6,
+      0.45
+     ],
+     "color": "#FFE070",
+     "emissive": true,
+     "opacity": "0.3*bright",
+     "visible": "bright > 0.02"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.14,
+     "height": 0.22,
+     "position": [
+      0,
+      2.25,
+      0.5
+     ],
+     "color": "#8A97A8"
+    },
+    {
+     "type": "particles",
+     "count": 26,
+     "size": 0.06,
+     "shape": "sphere",
+     "color": "#38D4E8",
+     "visible": "Itot > 0.001",
+     "position": [
+      "((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc1 ? lerp(xL - w/2, xL - w/2 - 0.35, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc0)/max(ppl0/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc2 ? lerp(xL - w/2 - 0.35, xL - w/2 - 0.35, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc1)/max(ppl1/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc3 ? lerp(xL - w/2 - 0.35, -0.3, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc2)/max(ppl2/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc4 ? lerp(-0.3, 0.3, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc3)/max(ppl3/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc5 ? lerp(0.3, xR + w/2 + 0.35, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc4)/max(ppl4/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc6 ? lerp(xR + w/2 + 0.35, xR + w/2 + 0.35, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc5)/max(ppl5/ppL, 1e-6)) : lerp(xR + w/2 + 0.35, xR + w/2, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc6)/max(ppl6/ppL, 1e-6))))))))",
+      "((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc1 ? lerp(yN, yN, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc0)/max(ppl0/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc2 ? lerp(yN, 2.6, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc1)/max(ppl1/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc3 ? lerp(2.6, 2.6, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc2)/max(ppl2/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc4 ? lerp(2.6, 2.6, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc3)/max(ppl3/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc5 ? lerp(2.6, 2.6, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc4)/max(ppl4/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc6 ? lerp(2.6, yP, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc5)/max(ppl5/ppL, 1e-6)) : lerp(yP, yP, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc6)/max(ppl6/ppL, 1e-6))))))))",
+      "((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc1 ? lerp(0.5, 0.5, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc0)/max(ppl0/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc2 ? lerp(0.5, 0.5, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc1)/max(ppl1/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc3 ? lerp(0.5, 0.5, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc2)/max(ppl2/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc4 ? lerp(0.5, 0.5, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc3)/max(ppl3/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc5 ? lerp(0.5, 0.5, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc4)/max(ppl4/ppL, 1e-6)) : ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) < ppc6 ? lerp(0.5, 0.5, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc5)/max(ppl5/ppL, 1e-6)) : lerp(0.5, 0.5, ((fract(i/n + (0.05 + 0.2*clamp(Itot/3, 0, 1))*t)) - ppc6)/max(ppl6/ppL, 1e-6))))))))"
+     ],
+     "info": "الإلكترونات تتحرك في الدائرة في اتجاه واحد: تيار مستمر."
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "lerp(xL - w/2 + 0.15, xR + w/2 - 0.15, 0.0) - 0.5",
+      2.2,
+      0.1
+     ],
+     "to": [
+      0.45,
+      -1.2,
+      0
+     ],
+     "relative": true,
+     "scale": "0.4 + 0.6*I",
+     "color": "#FFE135",
+     "thickness": 0.025,
+     "headSize": 0.08,
+     "visible": "I > 0.01"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "lerp(xL - w/2 + 0.15, xR + w/2 - 0.15, 0.25) - 0.5",
+      1.9,
+      0.1
+     ],
+     "to": [
+      0.45,
+      -1.2,
+      0
+     ],
+     "relative": true,
+     "scale": "0.4 + 0.6*I",
+     "color": "#FFE135",
+     "thickness": 0.025,
+     "headSize": 0.08,
+     "visible": "I > 0.01"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "lerp(xL - w/2 + 0.15, xR + w/2 - 0.15, 0.5) - 0.5",
+      1.9,
+      0.1
+     ],
+     "to": [
+      0.45,
+      -1.2,
+      0
+     ],
+     "relative": true,
+     "scale": "0.4 + 0.6*I",
+     "color": "#FFE135",
+     "thickness": 0.025,
+     "headSize": 0.08,
+     "visible": "I > 0.01"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "lerp(xL - w/2 + 0.15, xR + w/2 - 0.15, 0.75) - 0.5",
+      1.9,
+      0.1
+     ],
+     "to": [
+      0.45,
+      -1.2,
+      0
+     ],
+     "relative": true,
+     "scale": "0.4 + 0.6*I",
+     "color": "#FFE135",
+     "thickness": 0.025,
+     "headSize": 0.08,
+     "visible": "I > 0.01"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "lerp(xL - w/2 + 0.15, xR + w/2 - 0.15, 1.0) - 0.5",
+      2.2,
+      0.1
+     ],
+     "to": [
+      0.45,
+      -1.2,
+      0
+     ],
+     "relative": true,
+     "scale": "0.4 + 0.6*I",
+     "color": "#FFE135",
+     "thickness": 0.025,
+     "headSize": 0.08,
+     "visible": "I > 0.01"
+    },
+    {
+     "type": "text",
+     "text": "ضوء الشمس",
+     "position": [
+      "xL - w/2 - 0.1",
+      2.45,
+      0.1
+     ],
+     "size": 0.7,
+     "color": "#FFE135",
+     "visible": "I > 0.01 && nc > 2"
+    },
+    {
+     "type": "text",
+     "text": "سليكون موجب",
+     "position": [
+      "xL",
+      0.95,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#B6C8E6",
+     "visible": "nc <= 2 && conn == 0"
+    },
+    {
+     "type": "text",
+     "text": "سليكون سالب",
+     "position": [
+      "xL",
+      0.05,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#8FA6E0",
+     "visible": "nc <= 2 && conn == 0"
+    },
+    {
+     "type": "text",
+     "text": "مصباح",
+     "position": [
+      0.75,
+      2.95,
+      0.5
+     ],
+     "size": 0.72,
+     "color": "#FFE89A"
+    },
+    {
+     "type": "text",
+     "text": "طرف سالب",
+     "position": [
+      "max(xL - w/2 - 0.35, -2.25)",
+      -0.15,
+      0.5
+     ],
+     "size": 0.62,
+     "color": "#8FB0FF"
+    },
+    {
+     "type": "text",
+     "text": "طرف موجب",
+     "position": [
+      "min(xR + w/2 + 0.35, 2.25)",
+      -0.15,
+      0.5
+     ],
+     "size": 0.62,
+     "color": "#E3A33B"
+    },
+    {
+     "type": "text",
+     "text": "توصيل على التوالي",
+     "position": [
+      0,
+      -0.6,
+      0.5
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "conn == 0 && nc > 1"
+    },
+    {
+     "type": "text",
+     "text": "توصيل على التوازي",
+     "position": [
+      0,
+      -0.6,
+      0.5
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "conn == 1 && nc > 1"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "التيار (توضيحي)",
+   "expr": "cur",
+   "unit": "ميكروأمبير",
+   "digits": 1,
+   "visible": "mode == 0"
+  },
+  {
+   "label": "الطول الموجي",
+   "expr": "lam",
+   "unit": "نانومتر",
+   "digits": 0,
+   "visible": "mode == 0"
+  },
+  {
+   "label": "فرق الجهد",
+   "expr": "V",
+   "unit": "فولت",
+   "digits": 1,
+   "visible": "mode == 1"
+  },
+  {
+   "label": "التيار",
+   "expr": "Itot",
+   "unit": "أمبير",
+   "digits": 2,
+   "visible": "mode == 1"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#38D4E8",
+   "label": "إلكترونات"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الطرف الموجب"
+  },
+  {
+   "color": "#8FB0FF",
+   "label": "الطرف السالب"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الخلية الكهروضوئية",
+   "text": "يسقط ضوء أزرق (٤٥٠ نانومتر) على **الكاثود** فتنطلق منه **إلكترونات** (النقاط الفيروزية) تتجه إلى **الأنود** الموصول بالقطب الموجب للبطارية، فيمر **تيار** في الدائرة ويتحرك مؤشر الأميتر. هذه هي الظاهرة الكهروضوئية.",
+   "params": {
+    "mode": 0,
+    "lam": 450,
+    "I": 0.8
+   },
+   "highlight": [
+    "cathode",
+    "electrons"
+   ],
+   "camera": {
+    "position": [
+     0,
+     2.7,
+     17
+    ],
+    "target": [
+     0,
+     1.25,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "الضوء الأحمر",
+   "text": "غيّرنا الضوء إلى الأحمر (٦٥٠ نانومتر) بالشدة نفسها: لا تنطلق الإلكترونات ولا يمر تيار، **مهما زادت الشدة** (جرّب رفعها إلى ١). تنطلق الإلكترونات فقط مع أشعة معينة كالأشعة **الزرقاء أو البنفسجية**. جرّب الأخضر أيضاً.",
+   "params": {
+    "mode": 0,
+    "lam": 650,
+    "I": 0.8
+   },
+   "highlight": [
+    "meter"
+   ],
+   "camera": {
+    "position": [
+     0,
+     2.7,
+     17
+    ],
+    "target": [
+     0,
+     1.25,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "أثر شدة الضوء",
+   "text": "مع الضوء البنفسجي (٤٢٠ نانومتر) حرّك منزلق الشدة: كلما زادت شدة الضوء زاد عدد الإلكترونات المنطلقة فزاد التيار. ولأن التيار يمر عند سقوط الضوء ويتوقف عند حجبه، تستخدم الخلية في إنارة مصابيح الشوارع وإطفائها آلياً وفي جرس الإنذار وأبواب المصاعد.",
+   "params": {
+    "mode": 0,
+    "lam": 420,
+    "I": 0.3
+   },
+   "highlight": [
+    "electrons"
+   ],
+   "camera": {
+    "position": [
+     0,
+     2.7,
+     17
+    ],
+    "target": [
+     0,
+     1.25,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "الخلية الشمسية (الشكل ٢)",
+   "text": "طبقة رقيقة من **السليكون الموجب** فوق طبقة رقيقة من **السليكون السالب**: يسقط عليهما ضوء الشمس فيتولد فرق جهد نحو **نصف فولت** و**تيار مستمر** (الإلكترونات تدور في اتجاه واحد) يضيء المصباح.",
+   "params": {
+    "mode": 1,
+    "I": 1,
+    "nc": 1,
+    "conn": 0
+   },
+   "highlight": [
+    "cells"
+   ],
+   "camera": {
+    "position": [
+     0,
+     2.4,
+     11.5
+    ],
+    "target": [
+     0,
+     1.4,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "لوح شمسي",
+   "text": "١٠ خلايا على **التوالي**: فرق الجهد = ١٠ × ٠٫٥ = ٥ فولت، والتيار كتيار خلية واحدة (٠٫٦ أمبير). بدّل طريقة التوصيل إلى **التوازي**: يعود فرق الجهد إلى ٠٫٥ فولت ويصبح التيار ١٠ × ٠٫٦ = ٦ أمبير. هكذا تُصنع الألواح الشمسية التي تزوّد القرى النائية والأقمار الصناعية بالكهرباء.",
+   "params": {
+    "mode": 1,
+    "I": 1,
+    "nc": 10,
+    "conn": 0
+   },
+   "highlight": [
+    "lamp"
+   ],
+   "camera": {
+    "position": [
+     0,
+     2.7,
+     17
+    ],
+    "target": [
+     0,
+     1.25,
+     0
+    ],
+    "fov": 40
+   }
+  }
+ ]
+}

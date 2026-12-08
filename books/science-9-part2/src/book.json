@@ -1,0 +1,64 @@
+{
+  "format": "qbook",
+  "formatVersion": "1.0",
+  "id": "ye.moe.science.g9.part2",
+  "version": "1.0.0",
+  "language": "ar",
+  "direction": "rtl",
+  "title": "العلوم",
+  "subtitle": "للصف التاسع — الجزء الثاني",
+  "subject": "science",
+  "grade": {
+    "level": 9,
+    "name": "الصف التاسع",
+    "stage": "basic"
+  },
+  "country": "YE",
+  "edition": "١٤٣٨هـ / ٢٠١٧م",
+  "publisher": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+  "source": {
+    "name": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+    "evidence": "مطبوع على غلاف الكتاب الأصلي: «الجمهورية اليمنية – وزارة التربية والتعليم – قطاع المناهج والتوجيه»، و«حقوق الطبع محفوظة لوزارة التربية والتعليم».",
+    "pdf": "e-learning-moe.edu.ye",
+    "pdfUrl": "http://www.e-learning-moe.edu.ye",
+    "pdfEvidence": "هذا الرابط مطبوع في أسفل صفحات ملف PDF نفسه. لم نتحقق من الموقع الذي نُزِّل منه الملف."
+  },
+  "cover": "images/cover.webp",
+  "accentColor": "#1F7A78",
+  "original": {
+    "type": "pdf",
+    "file": "original/science-9-part2.pdf",
+    "pageCount": 156,
+    "pageLabels": {
+      "firstNumberedPage": 3,
+      "firstNumber": 1
+    }
+  },
+  "units": [
+    {
+      "include": "content/u9/unit.json"
+    },
+    {
+      "include": "content/u10/unit.json"
+    },
+    {
+      "include": "content/u11/unit.json"
+    },
+    {
+      "include": "content/u12/unit.json"
+    },
+    {
+      "include": "content/u13/unit.json"
+    },
+    {
+      "include": "content/u14/unit.json"
+    },
+    {
+      "include": "content/u15/unit.json"
+    },
+    {
+      "include": "content/u16/unit.json"
+    }
+  ],
+  "tests": []
+}

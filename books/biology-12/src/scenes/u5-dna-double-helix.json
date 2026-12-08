@@ -1,0 +1,1036 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "ابنِ حلزون DNA المزدوج",
+ "description": "تتكون كل **نيوكليوتيدة** من مجموعة فوسفات وسكر الرايبوز منقوص الأكسجين وقاعدة نيتروجينية. تتصل النيوكليوتيدات عن طريق السكر والفوسفات فتكوّن شريطاً، وتقابل كل قاعدة قاعدتها المكملة في الشريط الآخر: **A مع T برابطتين هيدروجينيتين** و**C مع G بثلاث روابط**. اختر تسلسل الشريط الأول، وفكّك نيوكليوتيدة، وأظهر الشريط المقابل، ثم أدر السلم ليصبح حلزوناً مزدوجاً كما وصفه واطسون وكريك. الرسم مكبّر جداً وليس بمقياس رسم حقيقي، والقواعد مرسومة صفائح ملونة.",
+ "camera": {
+  "position": [
+   0,
+   -0.5,
+   14.5
+  ],
+  "target": [
+   0,
+   -0.5,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "seq",
+   "label": "تسلسل الشريط الأول",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "TGCGGATGCG",
+     "value": 0
+    },
+    {
+     "label": "CGCGCGATAT (التمرين)",
+     "value": 1
+    },
+    {
+     "label": "ATATATATAT",
+     "value": 2
+    },
+    {
+     "label": "GCGCGCGCGC",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "nb",
+   "label": "عدد النيوكليوتيدات",
+   "min": 1,
+   "max": 10,
+   "step": 1,
+   "value": 10
+  },
+  {
+   "id": "explode",
+   "label": "تفكيك نيوكليوتيدة",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0
+  },
+  {
+   "id": "pair",
+   "label": "الشريط المقابل",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "tw",
+   "label": "الالتفاف",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 1
+  }
+ ],
+ "vars": {
+  "K": "seq == 0 ? 758457 : seq == 1 ? 281531 : seq == 2 ? 279620 : 978670",
+  "dl": "0.628*tw",
+  "nNuc": "step(0.5, nb)*step(0.20, t)*(1 + pair*step(2.70, t)) + step(1.5, nb)*step(0.42, t)*(1 + pair*step(2.92, t)) + step(2.5, nb)*step(0.64, t)*(1 + pair*step(3.14, t)) + step(3.5, nb)*step(0.86, t)*(1 + pair*step(3.36, t)) + step(4.5, nb)*step(1.08, t)*(1 + pair*step(3.58, t)) + step(5.5, nb)*step(1.30, t)*(1 + pair*step(3.80, t)) + step(6.5, nb)*step(1.52, t)*(1 + pair*step(4.02, t)) + step(7.5, nb)*step(1.74, t)*(1 + pair*step(4.24, t)) + step(8.5, nb)*step(1.96, t)*(1 + pair*step(4.46, t)) + step(9.5, nb)*step(2.18, t)*(1 + pair*step(4.68, t))",
+  "nAT": "step(0.5, nb)*pair*step(3.00, t)*(explode > 0.02 ? 0 : 1)*(1 - step(1.5, mod(K, 4))) + step(1.5, nb)*pair*step(3.22, t)*(1 - step(1.5, mod(floor(K/4), 4))) + step(2.5, nb)*pair*step(3.44, t)*(1 - step(1.5, mod(floor(K/16), 4))) + step(3.5, nb)*pair*step(3.66, t)*(1 - step(1.5, mod(floor(K/64), 4))) + step(4.5, nb)*pair*step(3.88, t)*(1 - step(1.5, mod(floor(K/256), 4))) + step(5.5, nb)*pair*step(4.10, t)*(1 - step(1.5, mod(floor(K/1024), 4))) + step(6.5, nb)*pair*step(4.32, t)*(1 - step(1.5, mod(floor(K/4096), 4))) + step(7.5, nb)*pair*step(4.54, t)*(1 - step(1.5, mod(floor(K/16384), 4))) + step(8.5, nb)*pair*step(4.76, t)*(1 - step(1.5, mod(floor(K/65536), 4))) + step(9.5, nb)*pair*step(4.98, t)*(1 - step(1.5, mod(floor(K/262144), 4)))",
+  "nCG": "step(0.5, nb)*pair*step(3.00, t)*(explode > 0.02 ? 0 : 1)*step(1.5, mod(K, 4)) + step(1.5, nb)*pair*step(3.22, t)*step(1.5, mod(floor(K/4), 4)) + step(2.5, nb)*pair*step(3.44, t)*step(1.5, mod(floor(K/16), 4)) + step(3.5, nb)*pair*step(3.66, t)*step(1.5, mod(floor(K/64), 4)) + step(4.5, nb)*pair*step(3.88, t)*step(1.5, mod(floor(K/256), 4)) + step(5.5, nb)*pair*step(4.10, t)*step(1.5, mod(floor(K/1024), 4)) + step(6.5, nb)*pair*step(4.32, t)*step(1.5, mod(floor(K/4096), 4)) + step(7.5, nb)*pair*step(4.54, t)*step(1.5, mod(floor(K/16384), 4)) + step(8.5, nb)*pair*step(4.76, t)*step(1.5, mod(floor(K/65536), 4)) + step(9.5, nb)*pair*step(4.98, t)*step(1.5, mod(floor(K/262144), 4))"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 5.5,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "id": "helix",
+   "count": 10,
+   "var": "i",
+   "template": {
+    "type": "group",
+    "position": [
+     "-1.89 + 0.42*i",
+     0,
+     0
+    ],
+    "rotation": [
+     "0.3708 + i*dl",
+     0,
+     0
+    ],
+    "children": [
+     {
+      "type": "group",
+      "position": [
+       0,
+       "(1 - smoothstep((0.2 + 0.22*i), (0.2 + 0.22*i) + 0.3, t))*1.8",
+       0
+      ],
+      "visible": "i < nb && t >= (0.2 + 0.22*i) && !(i == 0 && explode > 0.02)",
+      "children": [
+       {
+        "type": "sphere",
+        "radius": 0.13,
+        "position": [
+         "-0.21",
+         "1.16*cos(-dl/2)",
+         "1.16*sin(-dl/2)"
+        ],
+        "color": "#E8833A",
+        "info": "مجموعة فوسفات (Phosphate): تربط سكر النيوكليوتيدة بسكر النيوكليوتيدة المجاورة في الشريط نفسه."
+       },
+       {
+        "type": "rod",
+        "from": [
+         "-0.21",
+         "1.16*cos(-dl/2)",
+         "1.16*sin(-dl/2)"
+        ],
+        "to": [
+         0,
+         "1",
+         "0"
+        ],
+        "radius": 0.05,
+        "color": "#8FA3B8"
+       },
+       {
+        "type": "rod",
+        "from": [
+         "-0.21",
+         "1.16*cos(-dl/2)",
+         "1.16*sin(-dl/2)"
+        ],
+        "to": [
+         "-0.42",
+         "1*cos(-dl)",
+         "1*sin(-dl)"
+        ],
+        "radius": 0.05,
+        "color": "#8FA3B8",
+        "visible": "i > 0 && !(i == 1 && explode > 0.02)"
+       },
+       {
+        "type": "cylinder",
+        "radius": 0.19,
+        "height": 0.12,
+        "segments": 5,
+        "axis": "z",
+        "position": [
+         0,
+         "1",
+         "0"
+        ],
+        "color": "#8FA3B8",
+        "info": "سكر الرايبوز منقوص الأكسجين (Deoxyribose): تتصل به مجموعة الفوسفات والقاعدة النيتروجينية."
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#2E9E4F",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 0",
+        "info": "قاعدة نيتروجينية: أدينين (Adenine)، يرمز لها بالحرف A، وتقابلها في الشريط الآخر T."
+       },
+       {
+        "type": "text",
+        "text": "A",
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "size": 0.95,
+        "color": "#FFFFFF",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 0"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#D63B3B",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 1",
+        "info": "قاعدة نيتروجينية: ثايمين (Thymine)، يرمز لها بالحرف T، وتقابلها في الشريط الآخر A."
+       },
+       {
+        "type": "text",
+        "text": "T",
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "size": 0.95,
+        "color": "#FFFFFF",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 1"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#F2B705",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 2",
+        "info": "قاعدة نيتروجينية: جوانين (Guanine)، يرمز لها بالحرف G، وتقابلها في الشريط الآخر C."
+       },
+       {
+        "type": "text",
+        "text": "G",
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "size": 0.95,
+        "color": "#2A2200",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 2"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#2F6FD6",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 3",
+        "info": "قاعدة نيتروجينية: سايتوسين (Cytosine)، يرمز لها بالحرف C، وتقابلها في الشريط الآخر G."
+       },
+       {
+        "type": "text",
+        "text": "C",
+        "position": [
+         0,
+         "0.5563",
+         "0.1725"
+        ],
+        "size": 0.95,
+        "color": "#FFFFFF",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 3"
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "position": [
+       0,
+       "(1 - smoothstep((2.7 + 0.22*i), (2.7 + 0.22*i) + 0.3, t))*1.8*-0.7374",
+       "(1 - smoothstep((2.7 + 0.22*i), (2.7 + 0.22*i) + 0.3, t))*1.8*0.6755"
+      ],
+      "visible": "pair && i < nb && t >= (2.7 + 0.22*i)",
+      "children": [
+       {
+        "type": "sphere",
+        "radius": 0.13,
+        "position": [
+         "0.21",
+         "1.16*cos(2.4 + dl/2)",
+         "1.16*sin(2.4 + dl/2)"
+        ],
+        "color": "#E8833A",
+        "info": "مجموعة فوسفات في الشريط المقابل."
+       },
+       {
+        "type": "rod",
+        "from": [
+         "0.21",
+         "1.16*cos(2.4 + dl/2)",
+         "1.16*sin(2.4 + dl/2)"
+        ],
+        "to": [
+         0,
+         "-0.7374",
+         "0.6755"
+        ],
+        "radius": 0.05,
+        "color": "#8FA3B8"
+       },
+       {
+        "type": "rod",
+        "from": [
+         0,
+         "-0.7374",
+         "0.6755"
+        ],
+        "to": [
+         "-0.21",
+         "1.16*cos(2.4 - dl/2)",
+         "1.16*sin(2.4 - dl/2)"
+        ],
+        "radius": 0.05,
+        "color": "#8FA3B8",
+        "visible": "i > 0"
+       },
+       {
+        "type": "cylinder",
+        "radius": 0.19,
+        "height": 0.12,
+        "segments": 5,
+        "axis": "z",
+        "position": [
+         0,
+         "-0.7374",
+         "0.6755"
+        ],
+        "color": "#8FA3B8",
+        "info": "سكر الرايبوز منقوص الأكسجين في الشريط المقابل."
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#2E9E4F",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 1",
+        "info": "قاعدة نيتروجينية: أدينين (Adenine)، يرمز لها بالحرف A، وتقابلها في الشريط الآخر T."
+       },
+       {
+        "type": "text",
+        "text": "A",
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "size": 0.95,
+        "color": "#FFFFFF",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 1"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#D63B3B",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 0",
+        "info": "قاعدة نيتروجينية: ثايمين (Thymine)، يرمز لها بالحرف T، وتقابلها في الشريط الآخر A."
+       },
+       {
+        "type": "text",
+        "text": "T",
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "size": 0.95,
+        "color": "#FFFFFF",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 0"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#F2B705",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 3",
+        "info": "قاعدة نيتروجينية: جوانين (Guanine)، يرمز لها بالحرف G، وتقابلها في الشريط الآخر C."
+       },
+       {
+        "type": "text",
+        "text": "G",
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "size": 0.95,
+        "color": "#2A2200",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 3"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.17,
+         0.612,
+         0.3
+        ],
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "rotation": [
+         "2.7708",
+         0,
+         0
+        ],
+        "color": "#2F6FD6",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 2",
+        "info": "قاعدة نيتروجينية: سايتوسين (Cytosine)، يرمز لها بالحرف C، وتقابلها في الشريط الآخر G."
+       },
+       {
+        "type": "text",
+        "text": "C",
+        "position": [
+         0,
+         "-0.2937",
+         "0.503"
+        ],
+        "size": 0.95,
+        "color": "#FFFFFF",
+        "visible": "mod(floor(K/pow(4, i)), 4) == 2"
+       }
+      ]
+     },
+     {
+      "type": "rod",
+      "from": [
+       "-0.045",
+       "0.2711",
+       "0.2834"
+      ],
+      "to": [
+       "-0.045",
+       "-0.0085",
+       "0.3921"
+      ],
+      "radius": 0.017,
+      "color": "#FFFFFF",
+      "visible": "pair && i < nb && t >= (2.7 + 0.22*i) + 0.3 && !(i == 0 && explode > 0.02) && mod(floor(K/pow(4, i)), 4) < 2",
+      "info": "رابطتان هيدروجينيتان بين A و T."
+     },
+     {
+      "type": "rod",
+      "from": [
+       "0.045",
+       "0.2711",
+       "0.2834"
+      ],
+      "to": [
+       "0.045",
+       "-0.0085",
+       "0.3921"
+      ],
+      "radius": 0.017,
+      "color": "#FFFFFF",
+      "visible": "pair && i < nb && t >= (2.7 + 0.22*i) + 0.3 && !(i == 0 && explode > 0.02) && mod(floor(K/pow(4, i)), 4) < 2",
+      "info": "رابطتان هيدروجينيتان بين A و T."
+     },
+     {
+      "type": "rod",
+      "from": [
+       "-0.062",
+       "0.2711",
+       "0.2834"
+      ],
+      "to": [
+       "-0.062",
+       "-0.0085",
+       "0.3921"
+      ],
+      "radius": 0.017,
+      "color": "#FFFFFF",
+      "visible": "pair && i < nb && t >= (2.7 + 0.22*i) + 0.3 && !(i == 0 && explode > 0.02) && mod(floor(K/pow(4, i)), 4) >= 2",
+      "info": "ثلاث روابط هيدروجينية بين C و G."
+     },
+     {
+      "type": "rod",
+      "from": [
+       "0",
+       "0.2711",
+       "0.2834"
+      ],
+      "to": [
+       "0",
+       "-0.0085",
+       "0.3921"
+      ],
+      "radius": 0.017,
+      "color": "#FFFFFF",
+      "visible": "pair && i < nb && t >= (2.7 + 0.22*i) + 0.3 && !(i == 0 && explode > 0.02) && mod(floor(K/pow(4, i)), 4) >= 2",
+      "info": "ثلاث روابط هيدروجينية بين C و G."
+     },
+     {
+      "type": "rod",
+      "from": [
+       "0.062",
+       "0.2711",
+       "0.2834"
+      ],
+      "to": [
+       "0.062",
+       "-0.0085",
+       "0.3921"
+      ],
+      "radius": 0.017,
+      "color": "#FFFFFF",
+      "visible": "pair && i < nb && t >= (2.7 + 0.22*i) + 0.3 && !(i == 0 && explode > 0.02) && mod(floor(K/pow(4, i)), 4) >= 2",
+      "info": "ثلاث روابط هيدروجينية بين C و G."
+     }
+    ]
+   }
+  },
+  {
+   "type": "sphere",
+   "id": "exP",
+   "radius": 0.13,
+   "scale": "(1 + 0.7*explode)",
+   "color": "#E8833A",
+   "position": [
+    "-2.1 + (-1.7 - -2.1)*explode",
+    "1.16*cos(0.3708 - dl/2) + (2.75 - 1.16*cos(0.3708 - dl/2))*explode",
+    "1.16*sin(0.3708 - dl/2) + (0.4 - 1.16*sin(0.3708 - dl/2))*explode"
+   ],
+   "visible": "explode > 0.02",
+   "info": "مجموعة فوسفات (Phosphate): الجزء الأول من النيوكليوتيدة."
+  },
+  {
+   "type": "cylinder",
+   "id": "exS",
+   "radius": 0.19,
+   "height": 0.12,
+   "segments": 5,
+   "axis": "z",
+   "scale": "(1 + 0.7*explode)",
+   "color": "#8FA3B8",
+   "position": [
+    "(-1.89 + 1.69*(explode))",
+    "(0.932 + 1.818*(explode))",
+    "(0.3624 + 0.0376*(explode))"
+   ],
+   "rotation": [
+    "0.3708*(1 - explode)",
+    0,
+    0
+   ],
+   "visible": "explode > 0.02",
+   "info": "سكر الرايبوز منقوص الأكسجين (Deoxyribose): الجزء الثاني من النيوكليوتيدة."
+  },
+  {
+   "type": "group",
+   "id": "exB",
+   "scale": "(1 + 0.7*explode)",
+   "position": [
+    "(-1.89 + 3.39*(explode))",
+    "(0.456 + 2.294*(explode))",
+    "(0.3624 + 0.0376*(explode))"
+   ],
+   "rotation": [
+    "3.1416*(1 - explode) + 3.1416*explode",
+    0,
+    "1.5708*explode"
+   ],
+   "visible": "explode > 0.02",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.17,
+      0.612,
+      0.3
+     ],
+     "color": "#2E9E4F",
+     "visible": "mod(K, 4) == 0",
+     "info": "قاعدة نيتروجينية: أدينين (Adenine)، الجزء الثالث من النيوكليوتيدة."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "size": 1.05,
+     "color": "#FFFFFF",
+     "visible": "mod(K, 4) == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.17,
+      0.612,
+      0.3
+     ],
+     "color": "#D63B3B",
+     "visible": "mod(K, 4) == 1",
+     "info": "قاعدة نيتروجينية: ثايمين (Thymine)، الجزء الثالث من النيوكليوتيدة."
+    },
+    {
+     "type": "text",
+     "text": "T",
+     "size": 1.05,
+     "color": "#FFFFFF",
+     "visible": "mod(K, 4) == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.17,
+      0.612,
+      0.3
+     ],
+     "color": "#F2B705",
+     "visible": "mod(K, 4) == 2",
+     "info": "قاعدة نيتروجينية: جوانين (Guanine)، الجزء الثالث من النيوكليوتيدة."
+    },
+    {
+     "type": "text",
+     "text": "G",
+     "size": 1.05,
+     "color": "#2A2200",
+     "visible": "mod(K, 4) == 2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.17,
+      0.612,
+      0.3
+     ],
+     "color": "#2F6FD6",
+     "visible": "mod(K, 4) == 3",
+     "info": "قاعدة نيتروجينية: سايتوسين (Cytosine)، الجزء الثالث من النيوكليوتيدة."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "size": 1.05,
+     "color": "#FFFFFF",
+     "visible": "mod(K, 4) == 3"
+    }
+   ]
+  },
+  {
+   "type": "rod",
+   "from": "exP",
+   "to": "exS",
+   "radius": 0.025,
+   "color": "#FFF6E6",
+   "opacity": 0.7,
+   "visible": "explode > 0.02"
+  },
+  {
+   "type": "rod",
+   "from": "exS",
+   "to": "exB",
+   "radius": 0.025,
+   "color": "#FFF6E6",
+   "opacity": 0.7,
+   "visible": "explode > 0.02"
+  },
+  {
+   "type": "text",
+   "text": "مجموعة\nفوسفات",
+   "position": [
+    -1.7,
+    2.13,
+    0.4
+   ],
+   "size": 0.74,
+   "color": "#F6B27A",
+   "visible": "explode > 0.6"
+  },
+  {
+   "type": "text",
+   "text": "سكر الرايبوز\nمنقوص الأكسجين",
+   "position": [
+    -0.2,
+    2.13,
+    0.4
+   ],
+   "size": 0.74,
+   "color": "#C9D6E3",
+   "visible": "explode > 0.6"
+  },
+  {
+   "type": "text",
+   "text": "قاعدة\nنيتروجينية",
+   "position": [
+    1.5,
+    2.0,
+    0.4
+   ],
+   "size": 0.74,
+   "color": "#FFE08A",
+   "visible": "explode > 0.6"
+  },
+  {
+   "type": "text",
+   "text": "نيوكليوتيدة واحدة",
+   "position": [
+    -0.1,
+    3.37,
+    0.4
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#24405F",
+   "visible": "explode > 0.6"
+  },
+  {
+   "type": "text",
+   "text": "نيوكليوتيدة",
+   "position": [
+    "-2.04",
+    1.75,
+    0.4
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "background": "#24405F",
+   "visible": "explode <= 0.02 && t >= 0.6"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "-2.04",
+    1.55,
+    0.4
+   ],
+   "to": [
+    "-1.94",
+    1.15,
+    0.4
+   ],
+   "color": "#FFF6E6",
+   "thickness": 0.025,
+   "headSize": 0.12,
+   "visible": "explode <= 0.02 && t >= 0.6"
+  },
+  {
+   "type": "text",
+   "text": "روابط هيدروجينية",
+   "position": [
+    "1.69",
+    -1.75,
+    0.6
+   ],
+   "size": 0.8,
+   "color": "#FFFFFF",
+   "background": "#24405F",
+   "visible": "pair && nb == 10 && t >= 5"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "1.79",
+    -1.55,
+    0.6
+   ],
+   "to": [
+    "1.89",
+    "0.3624*cos(0.3708 + 9*dl + 1.2)",
+    "0.3624*sin(0.3708 + 9*dl + 1.2)"
+   ],
+   "color": "#FFFFFF",
+   "thickness": 0.02,
+   "headSize": 0.1,
+   "visible": "pair && nb == 10 && t >= 5"
+  },
+  {
+   "type": "text",
+   "text": "شريط سكر وفوسفات",
+   "position": [
+    0.3,
+    1.75,
+    0.4
+   ],
+   "size": 0.75,
+   "color": "#C9D6E3",
+   "visible": "explode <= 0.02 && t >= 2.4 && !pair"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "نيوكليوتيدات",
+   "expr": "nNuc",
+   "digits": 0
+  },
+  {
+   "label": "أزواج A–T",
+   "expr": "nAT",
+   "digits": 0
+  },
+  {
+   "label": "أزواج C–G",
+   "expr": "nCG",
+   "digits": 0
+  },
+  {
+   "label": "روابط هيدروجينية",
+   "expr": "2*nAT + 3*nCG",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2E9E4F",
+   "label": "A أدينين"
+  },
+  {
+   "color": "#D63B3B",
+   "label": "T ثايمين"
+  },
+  {
+   "color": "#F2B705",
+   "label": "G جوانين"
+  },
+  {
+   "color": "#2F6FD6",
+   "label": "C سايتوسين"
+  },
+  {
+   "color": "#8FA3B8",
+   "label": "سكر"
+  },
+  {
+   "color": "#E8833A",
+   "label": "فوسفات"
+  }
+ ],
+ "steps": [
+  {
+   "title": "النيوكليوتيدة: وحدة بناء DNA",
+   "camera": {
+    "position": [
+     0,
+     0.45,
+     14.5
+    ],
+    "target": [
+     0,
+     0.45,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 0,
+    "nb": 10,
+    "explode": 1,
+    "pair": 0,
+    "tw": 0
+   },
+   "time": 0,
+   "playing": true,
+   "text": "تتصل النيوكليوتيدات واحدة بعد الأخرى لتبني شريطاً. أخرجنا أول نيوكليوتيدة من الشريط: إنها تتكون من **مجموعة فوسفات** و**سكر الرايبوز منقوص الأكسجين** و**قاعدة نيتروجينية**. حرّك منزلق «تفكيك نيوكليوتيدة» إلى الصفر لتعيدها إلى مكانها."
+  },
+  {
+   "title": "شريط من النيوكليوتيدات",
+   "camera": {
+    "position": [
+     0,
+     -0.5,
+     14.5
+    ],
+    "target": [
+     0,
+     -0.5,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "explode": 0,
+    "pair": 0,
+    "tw": 0
+   },
+   "time": 0,
+   "playing": true,
+   "text": "تتصل النيوكليوتيدات عن طريق **السكر والفوسفات** فتكوّن شريطاً واحداً، وتبرز القواعد النيتروجينية إلى الداخل. حرّك منزلق «عدد النيوكليوتيدات» لتطيل الشريط أو تقصّره."
+  },
+  {
+   "title": "الشريط المقابل والروابط الهيدروجينية",
+   "camera": {
+    "position": [
+     0,
+     -0.5,
+     14.5
+    ],
+    "target": [
+     0,
+     -0.5,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "explode": 0,
+    "pair": 1,
+    "tw": 0
+   },
+   "time": 2.4,
+   "playing": true,
+   "text": "يأتي الشريط الثاني فتقابل كل قاعدة قاعدتها المكملة: **A مع T برابطتين هيدروجينيتين**، و**C مع G بثلاث روابط**، فيصبح الجزيء مثل درجات السلم كما في الشكل (١). المس أي رابطة أو قاعدة لتعرف اسمها."
+  },
+  {
+   "title": "تمرين الدرس: ٢٦ رابطة",
+   "camera": {
+    "position": [
+     0,
+     -0.5,
+     14.5
+    ],
+    "target": [
+     0,
+     -0.5,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 1,
+    "nb": 10,
+    "explode": 0,
+    "pair": 1,
+    "tw": 0
+   },
+   "time": 5.5,
+   "text": "جزء من DNA فيه **٦ أزواج C–G** و**٤ أزواج A–T**. اقرأ القراءات: عدد الروابط الهيدروجينية = (٦ × ٣) + (٤ × ٢) = ١٨ + ٨ = **٢٦ رابطة**. جرّب ATATATATAT ثم GCGCGCGCGC: عشرة أزواج في الحالتين، لكن الروابط ٢٠ مقابل ٣٠."
+  },
+  {
+   "title": "الحلزون المزدوج",
+   "camera": {
+    "position": [
+     0,
+     -0.5,
+     14.5
+    ],
+    "target": [
+     0,
+     -0.5,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 0,
+    "nb": 10,
+    "explode": 0,
+    "pair": 1,
+    "tw": 1
+   },
+   "time": 5.5,
+   "text": "الالتفاف الآن = ١: التفّ السلم حول نفسه فأصبح **حلزوناً مزدوجاً** كما وصفه **واطسون وكريك**، والسكر والفوسفات على جانبي السلم والقواعد في داخله. حرّك منزلق «الالتفاف» إلى ٠ ثم أعده إلى ١ لترى السلم يلتف، واسحب الشاشة لتدير الجزيء وتراه من كل الجهات."
+  }
+ ]
+}

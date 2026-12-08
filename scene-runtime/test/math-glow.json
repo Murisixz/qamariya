@@ -1,0 +1,65 @@
+{
+ "format": "qscene",
+ "formatVersion": "1.0",
+ "title": "اختبار الرموز والتوهج",
+ "background": "#0E1626",
+ "camera": {
+  "position": [
+   0,
+   1.5,
+   9
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "shape": "sphere",
+   "count": 6,
+   "size": 0.45,
+   "emissive": true,
+   "position": [
+    "(i - 2.5) * 1.3",
+    "0",
+    "0"
+   ],
+   "color": {
+    "mix": [
+     "#E04848",
+     "#3FA7FF"
+    ],
+    "t": "i / 5"
+   }
+  },
+  {
+   "type": "particles",
+   "shape": "sphere",
+   "count": 6,
+   "size": 0.45,
+   "emissive": false,
+   "position": [
+    "(i - 2.5) * 1.3",
+    "-1.6",
+    "0"
+   ],
+   "color": {
+    "mix": [
+     "#E04848",
+     "#3FA7FF"
+    ],
+    "t": "i / 5"
+   }
+  }
+ ],
+ "description": "سهم: $CH_{4} + 2O_{2} \\rightarrow CO_{2} + 2H_{2}O$ و $A \\rightleftharpoons B$ و $\\left( س + ١ \\right)$\nكسر: $\\frac{{}^{١٧}ق_{٢}}{{}^{٢٠}ق_{٢}}$ و $\\frac{١}{٢}$\nجذر: $\\sqrt{٣}$ و $ل = \\sqrt{س^{٢} + ص^{٢}}$ و $\\sqrt{2}$ و $\\sqrt[٣]{٨} = ٢$",
+ "steps": [
+  {
+   "title": "خطوة",
+   "text": "سهم: $CH_{4} + 2O_{2} \\rightarrow CO_{2} + 2H_{2}O$ و $A \\rightleftharpoons B$ و $\\left( س + ١ \\right)$\nكسر: $\\frac{{}^{١٧}ق_{٢}}{{}^{٢٠}ق_{٢}}$ و $\\frac{١}{٢}$\nجذر: $\\sqrt{٣}$ و $ل = \\sqrt{س^{٢} + ص^{٢}}$ و $\\sqrt{2}$ و $\\sqrt[٣]{٨} = ٢$"
+  }
+ ]
+}

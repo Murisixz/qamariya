@@ -1,0 +1,942 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "دوران المحاور الإحداثية",
+ "description": "المحوران الأصليان س ، ص (رماديان) والمحوران الجديدان س′ ، ص′ (بنفسجيان متقطعان) بعد دورانهما حول نقطة الأصل بزاوية هـ عكس حركة عقارب الساعة، كما في شكل (٤-٢٤). إحداثيا النقطة ن في النظامين مرتبطان بمعادلتي الدوران $س = س' \\, جتا هـ - ص' \\, جا هـ$ ، $ص = س' \\, جا هـ + ص' \\, جتا هـ$ . القطع المخروطي (الأزرق) لا يتغير، لكن معاملات معادلته $أ س^{٢} + ب س ص + جـ ص^{٢} + … = ٠$ في النظام الجديد (أ′ ، ب′ ، جـ′ في القراءات) تتغير مع هـ، ويختفي الحد المستطيل ($ب' = ٠$) عند الزاوية التي تحقق $ظا ٢هـ = \\frac{ب}{أ - جـ}$ (أو $هـ = ٤٥°$ إذا كان $أ = جـ$). أما المميز $Δ = ب^{٢} - ٤أ جـ$ فلا يتغير بالدوران.",
+ "camera": {
+  "position": [
+   0,
+   -0.2,
+   17.2
+  ],
+  "target": [
+   0,
+   -0.2,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "preset",
+   "label": "المعادلة",
+   "type": "choice",
+   "options": [
+    {
+     "label": "س ص = ٥",
+     "value": 0
+    },
+    {
+     "label": "مثال (٤-٢١) أ",
+     "value": 1
+    },
+    {
+     "label": "٢س² − √٣ س ص + ص² = ٨",
+     "value": 2
+    }
+   ],
+   "value": 0
+  },
+  {
+   "id": "angle",
+   "label": "زاوية الدوران هـ",
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "value": 0,
+   "unit": "°"
+  },
+  {
+   "id": "pos",
+   "label": "موضع ن على القطع",
+   "min": -1,
+   "max": 1,
+   "step": 0.01,
+   "value": 0.3
+  },
+  {
+   "id": "snap",
+   "label": "انطباق تلقائي (حذف الحد س ص)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "proj",
+   "label": "الإسقاطات على المحاور",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "k": "0.45",
+  "A": "preset == 0 ? 0 : preset == 1 ? 1 : 2",
+  "B": "preset == 0 ? 1 : preset == 1 ? 2 : -1.732051",
+  "C": "preset == 0 ? 0 : 1",
+  "Dc": "preset == 1 ? -8 : 0",
+  "Ec": "preset == 1 ? 8 : 0",
+  "Fc": "preset == 0 ? -5 : preset == 1 ? 0 : -8",
+  "th0": "preset == 2 ? 60 : 45",
+  "thd": "snap ? th0 : angle",
+  "th": "thd*deg",
+  "cs": "cos(th)",
+  "sn": "sin(th)",
+  "c0": "cos(th0*deg)",
+  "s0": "sin(th0*deg)",
+  "X0": "preset == 0 ? sqrt(10)*cosh(1.1*pos) : preset == 1 ? 5*pos : 4*cos(pi*(pos + 1)/2)",
+  "Y0": "preset == 0 ? sqrt(10)*sinh(1.1*pos) : preset == 1 ? -(5*pos)^2/(4*sqrt(2)) : sqrt(3.2)*sin(pi*(pos + 1)/2)",
+  "Px": "X0*c0 - Y0*s0",
+  "Py": "X0*s0 + Y0*c0",
+  "xn": "Px*cs + Py*sn",
+  "yn": "-Px*sn + Py*cs",
+  "An": "A*cs^2 + B*sn*cs + C*sn^2",
+  "Bn": "B*cos(2*th) - (A - C)*sin(2*th)",
+  "Cn": "A*sn^2 - B*sn*cs + C*cs^2",
+  "Dn": "Dc*cs + Ec*sn",
+  "En": "-Dc*sn + Ec*cs",
+  "Disc": "Bn^2 - 4*An*Cn",
+  "r": "sqrt(Px^2 + Py^2)",
+  "phP": "atan2(Py, Px)",
+  "php": "atan2(yn, xn)",
+  "aligned": "abs(thd - th0) < 0.5 ? 1 : 0"
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 15,
+   "var": "g",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       "(g - 7)*k",
+       -3.15,
+       -0.03
+      ],
+      [
+       "(g - 7)*k",
+       3.15,
+       -0.03
+      ]
+     ],
+     "color": "#1C2A42",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.15,
+       "(g - 7)*k",
+       -0.03
+      ],
+      [
+       3.15,
+       "(g - 7)*k",
+       -0.03
+      ]
+     ],
+     "color": "#1C2A42",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "type": "repeat",
+   "count": 15,
+   "var": "g",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       "((g - 7)*cs - 7*sn)*k",
+       "((g - 7)*sn + 7*cs)*k",
+       -0.02
+      ],
+      [
+       "((g - 7)*cs + 7*sn)*k",
+       "((g - 7)*sn - 7*cs)*k",
+       -0.02
+      ]
+     ],
+     "color": "#3A2D55",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "(-7*cs - (g - 7)*sn)*k",
+       "(-7*sn + (g - 7)*cs)*k",
+       -0.02
+      ],
+      [
+       "(7*cs - (g - 7)*sn)*k",
+       "(7*sn + (g - 7)*cs)*k",
+       -0.02
+      ]
+     ],
+     "color": "#3A2D55",
+     "width": 1
+    }
+   ],
+   "visible": "thd > 0.5"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -3.15,
+    0,
+    0
+   ],
+   "to": [
+    3.3,
+    0,
+    0
+   ],
+   "color": "#8A9BB3",
+   "thickness": 0.02,
+   "headSize": 0.15
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -3.15,
+    0
+   ],
+   "to": [
+    0,
+    3.3,
+    0
+   ],
+   "color": "#8A9BB3",
+   "thickness": 0.02,
+   "headSize": 0.15
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    3.5,
+    -0.22,
+    0
+   ],
+   "size": 0.9,
+   "color": "#8A9BB3"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    0.28,
+    3.27,
+    0
+   ],
+   "size": 0.9,
+   "color": "#8A9BB3"
+  },
+  {
+   "type": "text",
+   "text": "٦-",
+   "position": [
+    -2.7,
+    -0.2,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٦-",
+   "position": [
+    -0.22,
+    -2.7,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤-",
+   "position": [
+    -1.8,
+    -0.2,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤-",
+   "position": [
+    -0.22,
+    -1.8,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢-",
+   "position": [
+    -0.9,
+    -0.2,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢-",
+   "position": [
+    -0.22,
+    -0.9,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    0.9,
+    -0.2,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.22,
+    0.9,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    1.8,
+    -0.2,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.22,
+    1.8,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    2.7,
+    -0.2,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -0.22,
+    2.7,
+    0
+   ],
+   "size": 0.62,
+   "color": "#6F819C"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "-3.15*cs",
+     "-3.15*sn",
+     0.01
+    ],
+    [
+     "3.15*cs",
+     "3.15*sn",
+     0.01
+    ]
+   ],
+   "dashed": true,
+   "color": "#B48AE0",
+   "width": 2.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "2.8*cs",
+    "2.8*sn",
+    0.01
+   ],
+   "to": [
+    "3.3*cs",
+    "3.3*sn",
+    0.01
+   ],
+   "color": "#B48AE0",
+   "thickness": 0.02,
+   "headSize": 0.16
+  },
+  {
+   "type": "text",
+   "text": "س′",
+   "position": [
+    "3.57*cs",
+    "3.57*sn",
+    0
+   ],
+   "size": 0.95,
+   "color": "#B48AE0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "-3.15*-sn",
+     "-3.15*cs",
+     0.01
+    ],
+    [
+     "3.15*-sn",
+     "3.15*cs",
+     0.01
+    ]
+   ],
+   "dashed": true,
+   "color": "#B48AE0",
+   "width": 2.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "2.8*-sn",
+    "2.8*cs",
+    0.01
+   ],
+   "to": [
+    "3.3*-sn",
+    "3.3*cs",
+    0.01
+   ],
+   "color": "#B48AE0",
+   "thickness": 0.02,
+   "headSize": 0.16
+  },
+  {
+   "type": "text",
+   "text": "ص′",
+   "position": [
+    "3.57*-sn",
+    "3.57*cs",
+    0
+   ],
+   "size": 0.95,
+   "color": "#B48AE0"
+  },
+  {
+   "type": "curve",
+   "x": "1.1*cos(u*th)",
+   "y": "1.1*sin(u*th)",
+   "z": 0.02,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 40,
+   "color": "#E3A33B",
+   "width": 2.4,
+   "visible": "thd > 1"
+  },
+  {
+   "type": "text",
+   "text": "هـ",
+   "position": [
+    "1.42*cos(th/2)",
+    "1.42*sin(th/2)",
+    0
+   ],
+   "size": 0.9,
+   "color": "#E3A33B",
+   "visible": "thd > 6"
+  },
+  {
+   "type": "curve",
+   "x": "0.75*cos(th + u*php)",
+   "y": "0.75*sin(th + u*php)",
+   "z": 0.02,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 40,
+   "color": "#2FA39A",
+   "width": 2.4
+  },
+  {
+   "type": "text",
+   "text": "هـ′",
+   "position": [
+    "1.0*cos(th + php/2)",
+    "1.0*sin(th + php/2)",
+    0
+   ],
+   "size": 0.85,
+   "color": "#2FA39A",
+   "visible": "abs(php) > 0.15"
+  },
+  {
+   "type": "group",
+   "id": "conic",
+   "children": [
+    {
+     "type": "curve",
+     "x": "k*((sqrt(10)*cosh(u))*c0 - (sqrt(10)*sinh(u))*s0)",
+     "y": "k*((sqrt(10)*cosh(u))*s0 + (sqrt(10)*sinh(u))*c0)",
+     "z": 0.03,
+     "range": [
+      -1.14,
+      1.14
+     ],
+     "samples": 120,
+     "width": 4,
+     "color": "#1E88E5",
+     "visible": "preset == 0"
+    },
+    {
+     "type": "curve",
+     "x": "k*((-sqrt(10)*cosh(u))*c0 - (sqrt(10)*sinh(u))*s0)",
+     "y": "k*((-sqrt(10)*cosh(u))*s0 + (sqrt(10)*sinh(u))*c0)",
+     "z": 0.03,
+     "range": [
+      -1.14,
+      1.14
+     ],
+     "samples": 120,
+     "width": 4,
+     "color": "#1E88E5",
+     "visible": "preset == 0"
+    },
+    {
+     "type": "curve",
+     "x": "k*((u)*c0 - (-u^2/(4*sqrt(2)))*s0)",
+     "y": "k*((u)*s0 + (-u^2/(4*sqrt(2)))*c0)",
+     "z": 0.03,
+     "range": [
+      -5.17,
+      5.17
+     ],
+     "samples": 120,
+     "width": 4,
+     "color": "#1E88E5",
+     "visible": "preset == 1"
+    },
+    {
+     "type": "curve",
+     "x": "k*((4*cos(u))*c0 - (sqrt(3.2)*sin(u))*s0)",
+     "y": "k*((4*cos(u))*s0 + (sqrt(3.2)*sin(u))*c0)",
+     "z": 0.03,
+     "range": [
+      0,
+      "tau"
+     ],
+     "samples": 120,
+     "width": 4,
+     "color": "#1E88E5",
+     "visible": "preset == 2"
+    }
+   ],
+   "info": "القطع المخروطي: شكله وموضعه لا يتغيران بدوران المحاور، وإنما تتغير معادلته."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     0,
+     0.04
+    ],
+    [
+     "Px*k",
+     "Py*k",
+     0.04
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2.4
+  },
+  {
+   "type": "text",
+   "text": "ر",
+   "position": [
+    "Px*k/2 - 0.2*sin(phP)",
+    "Py*k/2 + 0.2*cos(phP)",
+    0
+   ],
+   "size": 0.9,
+   "color": "#2FA39A"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px*k",
+     "Py*k",
+     0.03
+    ],
+    [
+     "Px*k",
+     0,
+     0.03
+    ]
+   ],
+   "dashed": true,
+   "color": "#9FB0C6",
+   "width": 1.8,
+   "visible": "proj"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px*k",
+     "Py*k",
+     0.03
+    ],
+    [
+     0,
+     "Py*k",
+     0.03
+    ]
+   ],
+   "dashed": true,
+   "color": "#9FB0C6",
+   "width": 1.8,
+   "visible": "proj"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px*k",
+     "Py*k",
+     0.035
+    ],
+    [
+     "xn*cs*k",
+     "xn*sn*k",
+     0.035
+    ]
+   ],
+   "dashed": true,
+   "color": "#B48AE0",
+   "width": 1.8,
+   "visible": "proj"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px*k",
+     "Py*k",
+     0.035
+    ],
+    [
+     "-yn*sn*k",
+     "yn*cs*k",
+     0.035
+    ]
+   ],
+   "dashed": true,
+   "color": "#B48AE0",
+   "width": 1.8,
+   "visible": "proj"
+  },
+  {
+   "type": "sphere",
+   "id": "pointD",
+   "radius": 0.1,
+   "position": [
+    "Px*k",
+    "Py*k",
+    0.06
+   ],
+   "color": "#FFF6E6",
+   "info": "النقطة ن: إحداثياها $(س ، ص)$ في النظام الأصلي و $(س' ، ص')$ في النظام الجديد، وترتبط بمعادلتي الدوران."
+  },
+  {
+   "type": "text",
+   "text": "ن",
+   "position": [
+    "Px*k + 0.25*cos(phP + 0.6)",
+    "Py*k + 0.25*sin(phP + 0.6)",
+    0.06
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "$س ص = ٥$",
+   "position": [
+    -1.35,
+    2.745,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "preset == 0"
+  },
+  {
+   "type": "text",
+   "text": "$س'^{٢} - ص'^{٢} = ١٠$",
+   "position": [
+    -1.1700000000000002,
+    -2.8800000000000003,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFFFFF",
+   "background": "rgba(122,79,160,0.9)",
+   "visible": "preset == 0 && aligned"
+  },
+  {
+   "type": "text",
+   "text": "قطع زائد: Δ > ٠",
+   "position": [
+    1.62,
+    -2.8800000000000003,
+    0.1
+   ],
+   "size": 0.85,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "preset == 0"
+  },
+  {
+   "type": "text",
+   "text": "$س^{٢} + ٢س ص + ص^{٢} - ٨س + ٨ص = ٠$",
+   "position": [
+    -1.35,
+    2.745,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "preset == 1"
+  },
+  {
+   "type": "text",
+   "text": "$س'^{٢} = - ٤\\sqrt{٢} \\, ص'$",
+   "position": [
+    -1.1700000000000002,
+    -2.8800000000000003,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFFFFF",
+   "background": "rgba(122,79,160,0.9)",
+   "visible": "preset == 1 && aligned"
+  },
+  {
+   "type": "text",
+   "text": "قطع مكافئ: Δ = ٠",
+   "position": [
+    1.62,
+    -2.8800000000000003,
+    0.1
+   ],
+   "size": 0.85,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "preset == 1"
+  },
+  {
+   "type": "text",
+   "text": "$٢س^{٢} - \\sqrt{٣} \\, س ص + ص^{٢} = ٨$",
+   "position": [
+    -1.35,
+    2.745,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "preset == 2"
+  },
+  {
+   "type": "text",
+   "text": "$\\frac{س'^{٢}}{١٦} + \\frac{٥ص'^{٢}}{١٦} = ١$",
+   "position": [
+    -1.1700000000000002,
+    -2.8800000000000003,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFFFFF",
+   "background": "rgba(122,79,160,0.9)",
+   "visible": "preset == 2 && aligned"
+  },
+  {
+   "type": "text",
+   "text": "قطع ناقص: Δ < ٠",
+   "position": [
+    1.62,
+    -2.8800000000000003,
+    0.1
+   ],
+   "size": 0.85,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "preset == 2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "س",
+   "expr": "Px",
+   "digits": 2
+  },
+  {
+   "label": "ص",
+   "expr": "Py",
+   "digits": 2
+  },
+  {
+   "label": "س′",
+   "expr": "xn",
+   "digits": 2
+  },
+  {
+   "label": "ص′",
+   "expr": "yn",
+   "digits": 2
+  },
+  {
+   "label": "أ′",
+   "expr": "An",
+   "digits": 2
+  },
+  {
+   "label": "ب′ (الحد المستطيل)",
+   "expr": "abs(Bn) < 0.0005 ? 0 : Bn",
+   "digits": 2
+  },
+  {
+   "label": "جـ′",
+   "expr": "abs(Cn) < 0.0005 ? 0 : Cn",
+   "digits": 2
+  },
+  {
+   "label": "Δ = ب² − ٤أجـ",
+   "expr": "abs(Disc) < 0.0005 ? 0 : Disc",
+   "digits": 2
+  }
+ ],
+ "legend": [
+  {
+   "color": "#8A9BB3",
+   "label": "س ، ص"
+  },
+  {
+   "color": "#B48AE0",
+   "label": "س′ ، ص′"
+  },
+  {
+   "color": "#1E88E5",
+   "label": "القطع"
+  },
+  {
+   "color": "#FFF6E6",
+   "label": "ن"
+  }
+ ],
+ "steps": [
+  {
+   "title": "معادلتا الدوران",
+   "params": {
+    "preset": 0,
+    "angle": 30,
+    "pos": 0.3,
+    "snap": 0,
+    "proj": 1
+   },
+   "text": "دار المحوران بزاوية $هـ = ٣٠°$ . للنقطة ن إحداثيان في كل نظام (الإسقاطات الرمادية والبنفسجية). تحقق من القراءات أن $س = س' \\, جتا هـ - ص' \\, جا هـ$ و $ص = س' \\, جا هـ + ص' \\, جتا هـ$ ، ثم حرّك منزلق الزاوية."
+  },
+  {
+   "title": "مثال (٤-٢١) ب من الكتاب",
+   "params": {
+    "preset": 0,
+    "angle": 45,
+    "pos": 0.3,
+    "snap": 0,
+    "proj": 1
+   },
+   "text": "$س ص = ٥$ : $أ = جـ = ٠$ فإن $هـ = ٤٥°$ ، فتصبح $ب' = ٠$ و $أ' = ٠٫٥$ و $جـ' = -٠٫٥$ أي $٠٫٥ س'^{٢} - ٠٫٥ ص'^{٢} = ٥$ ، ومنها $س'^{٢} - ص'^{٢} = ١٠$ : قطع زائد، و $Δ = ١ > ٠$ ."
+  },
+  {
+   "title": "مثال (٤-٢١) أ من الكتاب",
+   "params": {
+    "preset": 1,
+    "angle": 45,
+    "pos": 0.7,
+    "snap": 0,
+    "proj": 1
+   },
+   "text": "$Δ = ٤ - ٤ = ٠$ و $أ = جـ = ١$ فإن $هـ = ٤٥°$ : تصبح $أ' = ٢$ و $ب' = جـ' = ٠$ ، والحدان الخطيان $- ٨س + ٨ص$ يصبحان $٨\\sqrt{٢} \\, ص'$ ، فالمعادلة $٢س'^{٢} + ٨\\sqrt{٢} \\, ص' = ٠$ أي $س'^{٢} = - ٤\\sqrt{٢} \\, ص'$ : قطع مكافئ."
+  },
+  {
+   "title": "زاوية غير ٤٥°: تمرين من الكتاب",
+   "params": {
+    "preset": 2,
+    "angle": 60,
+    "pos": 0.3,
+    "snap": 0,
+    "proj": 1
+   },
+   "text": "$٢س^{٢} - \\sqrt{٣} \\, س ص + ص^{٢} = ٨$ : $ظا ٢هـ = \\frac{-\\sqrt{٣}}{٢ - ١}$ فتكون $٢هـ = ١٢٠°$ و $هـ = ٦٠°$ ، فتصبح $أ' = ٠٫٥$ و $جـ' = ٢٫٥$ والمعادلة $\\frac{س'^{٢}}{١٦} + \\frac{٥ص'^{٢}}{١٦} = ١$ : قطع ناقص (تمارين ومسائل (٤-٥)، السؤال ٢ د)."
+  },
+  {
+   "title": "المميز ثابت",
+   "params": {
+    "preset": 2,
+    "angle": 10,
+    "pos": 0.3,
+    "snap": 0,
+    "proj": 0
+   },
+   "text": "حرّك منزلق الزاوية من ٠° إلى ٩٠°: تتغير أ′ و ب′ و جـ′، لكن $Δ = ب'^{٢} - ٤أ'جـ'$ يبقى $٣ - ٨ = -٥$ . فعّل «انطباق تلقائي» لتقفز الزاوية إلى التي تحذف الحد س ص."
+  }
+ ]
+}

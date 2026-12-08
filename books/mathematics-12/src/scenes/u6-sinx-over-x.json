@@ -1,0 +1,131 @@
+{
+  "format": "qscene",
+  "version": 1,
+  "title": "لماذا تقترب جا س ÷ س من الواحد؟",
+  "description": "في دائرة الوحدة (نصف قطرها ١) تقابل الزاوية المركزية $س$ (بالراديان) **قوساً أخضر طوله $س$**، والعمود البرتقالي من النقطة على الدائرة إلى المحور طوله $جا س$، والقطعة الحمراء على المماس عند (١ ، ٠) طولها $ظا س$. **العدسة المكبّرة** يمين الدائرة ترسم الأطوال نفسها مقسومة على $س$ فيبقى طول القوس فيها ١ دائماً. في الأسفل منحنى $ص = \\frac{جا س}{س}$، وهي غير معرّفة عند $س = ٠$ (الدائرة المفرغة). قارن القيم أعلى الشاشة بالجدول (٦ − ١).",
+  "camera": { "type": "orthographic", "position": [0.15, -1.8, 24.5], "target": [0.15, -1.8, 0], "fov": 40 },
+  "environment": { "background": "#0E1626", "grid": false },
+  "params": [
+    { "id": "ang", "label": "الزاوية س", "min": -1.1, "max": 1.1, "step": 0.001, "value": 1, "unit": "راديان" },
+    { "id": "md", "label": "حركة الزاوية", "type": "choice", "value": 0, "options": [
+      { "label": "يدوي", "value": 0 }, { "label": "اقترب من الصفر", "value": 1 }, { "label": "قيم الجدول (٦ − ١)", "value": 2 } ] },
+    { "id": "tn", "label": "إظهار ظا س", "type": "toggle", "value": 0 },
+    { "id": "sq", "label": "إظهار جتا س ≤ جا س ÷ س ≤ ١", "type": "toggle", "value": 0 },
+    { "id": "ex", "label": "منحنى جا ٥س ÷ ٦س (مثال ٦ − ٢)", "type": "toggle", "value": 0 }
+  ],
+  "vars": {
+    "cx": "-2.15", "cy": "0.35", "R": "1.45",
+    "bx": "2.75", "by": "-1.25", "L": "2.0",
+    "xm": "abs(ang) < 0.001 ? (ang < 0 ? -0.001 : 0.001) : ang",
+    "kk": "floor(mod(t, 12)/2)",
+    "xt": "kk < 1 ? 1 : (kk < 2 ? 0.1 : (kk < 3 ? 0.01 : (kk < 4 ? -1 : (kk < 5 ? -0.1 : -0.01))))",
+    "xa": "xm*10^(-3*clamp(t/4, 0, 1))",
+    "xs": "md == 1 ? xa : (md == 2 ? xt : xm)",
+    "ax": "abs(xs)",
+    "px": "cx + R*cos(xs)", "py": "cy + R*sin(xs)", "ty": "cy + R*tan(xs)",
+    "mx": "bx + L*(cos(ax) - 1)/ax", "my": "by + L*sin(ax)/ax", "mt": "by + L*tan(ax)/ax",
+    "big": "ax > 0.22 ? 1 : 0"
+  },
+  "time": { "autoplay": true, "loop": "md == 2 ? 12 : 7" },
+  "objects": [
+    { "type": "line", "points": [["cx - R - 0.35", "cy", -0.05], ["cx + R + 0.5", "cy", -0.05]], "color": "#5d6f86", "width": 1.5 },
+    { "type": "line", "points": [["cx", "cy - R - 0.35", -0.05], ["cx", "cy + R + 0.35", -0.05]], "color": "#5d6f86", "width": 1.5 },
+    { "type": "curve", "id": "circle", "x": "cx + R*cos(u)", "y": "cy + R*sin(u)", "z": "-0.04", "range": [0, "2*pi"], "samples": 120, "color": "#8A97A8", "width": 2 },
+    { "type": "text", "text": "دائرة الوحدة", "position": ["cx - 0.55", "cy - R - 0.4", 0], "size": 0.8, "color": "#8A97A8" },
+    { "type": "text", "text": "١", "position": ["cx + R/2", "xs < 0 ? cy + 0.2 : cy - 0.2", 0], "size": 0.8, "color": "#FFF6E6" },
+
+    { "type": "surface", "id": "sector", "x": "cx + u*R*cos(v*xs)", "y": "cy + u*R*sin(v*xs)", "z": "-0.02", "uRange": [0, 1], "vRange": [0, 1], "segments": [6, 40], "color": "#3E9A5E", "opacity": 0.28,
+      "info": "القطاع الدائري: مساحته $\\frac{١}{٢} س$ ، وهي محصورة بين مساحة المثلث الداخلي $\\frac{١}{٢} جا س$ ومساحة المثلث الأحمر $\\frac{١}{٢} ظا س$." },
+    { "type": "surface", "id": "bigtri", "x": "cx + u*R", "y": "cy + u*v*R*tan(xs)", "z": "-0.03", "uRange": [0, 1], "vRange": [0, 1], "segments": [2, 2], "color": "#C0453F", "opacity": 0.16, "visible": "tn",
+      "info": "المثلث الكبير: قاعدته ١ وارتفاعه $ظا س$ ، فمساحته $\\frac{١}{٢} ظا س$." },
+    { "type": "line", "points": [["cx + R", "cy", 0.01], ["px", "py", 0.01]], "color": "#E0A030", "width": 1.5, "dashed": true, "dashSize": 0.08, "gapSize": 0.06 },
+    { "type": "line", "points": [["px", "py", 0.01], ["cx + R", "ty", 0.01]], "color": "#E0574F", "width": 1.5, "dashed": true, "dashSize": 0.1, "gapSize": 0.07, "visible": "tn" },
+
+    { "type": "rod", "from": ["cx", "cy", 0.02], "to": ["px", "py", 0.02], "radius": 0.022, "color": "#FFF6E6", "info": "نصف القطر = ١" },
+    { "type": "curve", "x": "cx + 0.33*cos(u)", "y": "cy + 0.33*sin(u)", "z": "0.03", "range": [0, "xs"], "samples": 40, "color": "#FFF6E6", "width": 2 },
+    { "type": "text", "text": "س", "position": ["cx + 0.55*cos(xs/2)", "cy + 0.55*sin(xs/2)", 0.05], "size": 0.85, "color": "#FFF6E6", "visible": "big" },
+
+    { "type": "curve", "id": "arc", "x": "cx + R*cos(u)", "y": "cy + R*sin(u)", "z": "0.04", "range": [0, "xs"], "samples": 60, "color": "#3E9A5E", "width": 7 },
+    { "type": "rod", "id": "sinseg", "from": ["px", "py", 0.05], "to": ["px", "cy", 0.05], "radius": 0.04, "color": "#E0A030",
+      "info": "العمود من النقطة على الدائرة إلى المحور الأفقي: طوله $جا س$." },
+    { "type": "rod", "id": "tanseg", "from": ["cx + R", "cy", 0.05], "to": ["cx + R", "ty", 0.05], "radius": 0.04, "color": "#E0574F", "visible": "tn",
+      "info": "قطعة من المماس للدائرة عند (١ ، ٠): طولها $ظا س$ ، وهي أطول من القوس." },
+    { "type": "sphere", "id": "P", "radius": 0.085, "position": ["px", "py", 0.08], "color": "#FFFFFF", "info": "النقطة (جتا س ، جا س) على دائرة الوحدة." },
+    { "type": "sphere", "radius": 0.06, "position": ["cx + R", "cy", 0.08], "color": "#FFF6E6" },
+    { "type": "sphere", "radius": 0.06, "position": ["cx", "cy", 0.08], "color": "#FFF6E6" },
+    { "type": "text", "text": "القوس = س", "position": ["cx + (R + 0.95)*cos(xs/2)", "cy + (R + 0.35)*sin(xs/2)", 0.1], "size": 0.8, "color": "#5CC98A", "visible": "xs > 0.22 && tn == 0" },
+    { "type": "text", "text": "جا س", "position": ["px - 0.42", "(py + cy)/2", 0.1], "size": 0.85, "color": "#E0A030", "visible": "big" },
+    { "type": "text", "text": "ظا س", "position": ["cx + R + 0.45", "(cy + ty)/2 + 0.1*sign(xs)", 0.1], "size": 0.85, "color": "#E0574F", "visible": "big && tn" },
+
+    { "type": "group", "id": "lens", "children": [
+      { "type": "line", "points": [["bx - 1.25", "by", 0], ["bx + 0.45", "by", 0]], "color": "#5d6f86", "width": 1.5 },
+      { "type": "line", "points": [["bx - 1.25", "by + L", 0], ["bx + 0.45", "by + L", 0]], "color": "#FFF6E6", "width": 1.2, "dashed": true, "opacity": 0.7 },
+      { "type": "text", "text": "١", "position": ["bx + 0.62", "by + L", 0], "size": 0.85, "color": "#FFF6E6" },
+      { "type": "curve", "x": "bx + L*(cos(u) - 1)/ax", "y": "by + L*sin(u)/ax", "z": "0.02", "range": [0, "ax"], "samples": 60, "color": "#3E9A5E", "width": 7 },
+      { "type": "rod", "from": ["mx", "my", 0.04], "to": ["mx", "by", 0.04], "radius": 0.04, "color": "#E0A030",
+        "info": "في العدسة: طول العمود البرتقالي $\\frac{جا س}{س}$ وطول القوس ١ ، فكلما صغرت $س$ اقترب العمود من طول القوس." },
+      { "type": "rod", "from": ["bx", "by", 0.04], "to": ["bx", "mt", 0.04], "radius": 0.04, "color": "#E0574F", "visible": "tn",
+        "info": "في العدسة: طول القطعة الحمراء $\\frac{ظا س}{س}$ ، وهي تقترب أيضاً من ١." },
+      { "type": "sphere", "radius": 0.07, "position": ["mx", "my", 0.06], "color": "#FFFFFF" },
+      { "type": "text", "text": "جا س ÷ س", "position": ["mx - 0.72", "by + 0.4*(my - by)", 0.1], "size": 0.8, "color": "#E0A030" },
+      { "type": "text", "text": "القوس ÷ س", "position": ["bx + L*(cos(ax*0.75) - 1)/ax - 0.75", "by + L*sin(ax*0.75)/ax + 0.15", 0.1], "size": 0.8, "color": "#5CC98A" },
+      { "type": "text", "text": "ظا س ÷ س", "position": ["bx + 0.72", "by + 0.45*(mt - by)", 0.1], "size": 0.8, "color": "#E0574F", "visible": "tn" },
+      { "type": "text", "text": "عدسة مكبّرة: كل طول ÷ س", "position": ["bx - 0.35", "by - 0.4", 0], "size": 0.8, "color": "#8A97A8" }
+    ] },
+
+    { "type": "plot", "id": "graph", "position": [0.15, -4.75, 0], "size": [7.0, 3.0], "x": [-2.2, 2.2], "y": [-0.65, 1.2], "grid": true,
+      "title": "ص = جا س ÷ س", "xLabel": "س", "yLabel": "ص",
+      "functions": [
+        { "expr": "sin(x)/x", "color": "#5CC98A", "width": 3.2 },
+        { "expr": "1", "color": "#FFF6E6", "width": 1.2, "dashed": true },
+        { "expr": "sq == 1 ? cos(x) : 0/0", "color": "#9AA5B1", "width": 2, "dashed": true },
+        { "expr": "ex == 1 ? sin(5*x)/(6*x) : 0/0", "color": "#4C7BD9", "width": 2.6 },
+        { "expr": "ex == 1 ? 5/6 : 0/0", "color": "#4C7BD9", "width": 1.2, "dashed": true }
+      ],
+      "marker": { "x": "xs" },
+      "info": "منحنى $ص = \\frac{جا س}{س}$: الدالة غير معرّفة عند $س = ٠$ لكن قيمها تقترب من ١ من الجهتين.",
+      "children": [
+        { "type": "ring", "innerRadius": 0.05, "outerRadius": 0.085, "axis": "z", "position": [0, 1.1757, 0.03], "color": "#FFFFFF" },
+        { "type": "disc", "radius": 0.05, "axis": "z", "position": [0, 1.1757, 0.025], "color": "#1a2a45" },
+        { "type": "ring", "innerRadius": 0.05, "outerRadius": 0.085, "axis": "z", "position": [0, 0.9054, 0.03], "color": "#7FA4F0", "visible": "ex" },
+        { "type": "disc", "radius": 0.05, "axis": "z", "position": [0, 0.9054, 0.025], "color": "#1a2a45", "visible": "ex" },
+        { "type": "sphere", "radius": 0.075, "position": ["xs*1.5909", "(sin(5*xs)/(6*xs) + 0.65)*1.62162 - 1.5", 0.04], "color": "#7FA4F0", "visible": "ex" },
+        { "type": "text", "text": "١", "position": [-3.72, 1.1757, 0], "size": 0.8, "color": "#FFF6E6" },
+        { "type": "text", "text": "٥ ÷ ٦", "position": [-3.85, 0.9054, 0], "size": 0.75, "color": "#7FA4F0", "visible": "ex" },
+        { "type": "text", "text": "١", "position": [1.5909, -0.7, 0], "size": 0.75, "color": "#C9D4E2" },
+        { "type": "text", "text": "٢", "position": [3.1818, -0.7, 0], "size": 0.75, "color": "#C9D4E2" },
+        { "type": "text", "text": "−١", "position": [-1.5909, -0.7, 0], "size": 0.75, "color": "#C9D4E2" },
+        { "type": "text", "text": "−٢", "position": [-3.1818, -0.7, 0], "size": 0.75, "color": "#C9D4E2" },
+        { "type": "text", "text": "جتا س", "position": [2.85, -1.05, 0], "size": 0.75, "color": "#9AA5B1", "visible": "sq" }
+      ] }
+  ],
+  "readouts": [
+    { "label": "س", "expr": "xs", "unit": "راديان", "digits": 3 },
+    { "label": "جا س", "expr": "sin(xs)", "digits": 5 },
+    { "label": "جا س ÷ س", "expr": "sin(xs)/xs", "digits": 5 },
+    { "label": "جا ٥س ÷ ٦س", "expr": "sin(5*xs)/(6*xs)", "digits": 5 }
+  ],
+  "legend": [
+    { "color": "#3E9A5E", "label": "القوس = س" },
+    { "color": "#E0A030", "label": "جا س" },
+    { "color": "#E0574F", "label": "ظا س" },
+    { "color": "#9AA5B1", "label": "جتا س" }
+  ],
+  "steps": [
+    { "title": "القوس والعمود",
+      "text": "في دائرة الوحدة يكون طول القوس الأخضر مساوياً للزاوية $س$ بالراديان، وطول العمود البرتقالي $جا س$. حرّك منزلق الزاوية وقارن الطولين: العمود أقصر من القوس دائماً.",
+      "params": { "ang": 1, "md": 0, "tn": 0, "sq": 0, "ex": 0 } },
+    { "title": "اقترب من الصفر",
+      "text": "تصغر الزاوية الآن من ١ إلى ٠٫٠٠١. على الدائرة يصعب رؤية الفرق، فانظر إلى **العدسة المكبّرة**: قسمنا كل طول على $س$ فصار طول القوس ١ دائماً، وطول العمود $\\frac{جا س}{س}$. لاحظ كيف يستقيم القوس وينطبق على العمود، والنقطة على المنحنى تصعد نحو الدائرة المفرغة عند ١.",
+      "params": { "ang": 1, "md": 1, "tn": 0, "sq": 0, "ex": 0 }, "time": 0, "playing": true },
+    { "title": "قارن بالجدول (٦ − ١)",
+      "text": "تأخذ $س$ الآن قيم الجدول واحدة كل ثانيتين، مقتربةً من الصفر من اليمين: ١ ، ٠٫١ ، ٠٫٠١ ، ثم من اليسار: −١ ، −٠٫١ ، −٠٫٠١. اقرأ $\\frac{جا س}{س}$ أعلى الشاشة: ٠٫٨٤١٤٧ ، ٠٫٩٩٨٣٣ ، ٠٫٩٩٩٩٨ ، ثم القيم نفسها من اليسار لأن $\\frac{جا (-س)}{-س} = \\frac{جا س}{س}$. من الجهتين تقترب النسبة من ١.",
+      "params": { "md": 2, "tn": 0, "sq": 0, "ex": 0 }, "time": 0, "playing": true },
+    { "title": "الانحصار",
+      "text": "على الدائرة: مساحة المثلث الداخلي $\\frac{١}{٢} جا س$ أصغر من مساحة القطاع $\\frac{١}{٢} س$ ، وهذه أصغر من مساحة المثلث الأحمر $\\frac{١}{٢} ظا س$ ، ومنها $جتا س \\leq \\frac{جا س}{س} \\leq ١$. في الرسم المنحنى الأخضر محصور بين $جتا س$ والمستقيم $ص = ١$ ، وكلاهما يقترب من ١ عندما $س \\to ٠$ ؛ لذلك $\\underset{س \\to ٠}{نها} \\frac{جا س}{س} = ١$ (مبرهنة ٦ − ١). حرّك الزاوية وراقب.",
+      "params": { "ang": 0.7, "md": 0, "tn": 1, "sq": 1, "ex": 0 } },
+    { "title": "مثال (٦ − ٢) من الكتاب",
+      "text": "المنحنى الأزرق $ص = \\frac{جا ٥ س}{٦ س}$. عندما تصغر $س$ تقترب قراءته أعلى الشاشة من $\\frac{٥}{٦} \\approx ٠٫٨٣٣٣٣$ ، كما في حل المثال: $\\underset{س \\to ٠}{نها} \\frac{جا ٥ س}{٦ س} = \\frac{٥}{٦} \\times ١ = \\frac{٥}{٦}$.",
+      "params": { "ang": 1, "md": 1, "tn": 0, "sq": 0, "ex": 1 }, "time": 0, "playing": true }
+  ]
+}

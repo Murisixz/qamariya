@@ -1,0 +1,684 @@
+{
+ "id": "u5l7",
+ "title": "الشكل الرباعي الدائري",
+ "titleEn": "The Cyclic Quadrilateral",
+ "pages": [
+  38,
+  45
+ ],
+ "keyTerms": [
+  "المضلع الدائري",
+  "الشكل الرباعي الدائري",
+  "الزاويتان المتقابلتان",
+  "الزاوية الخارجة عن الشكل الرباعي الدائري"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "تعلم أن أي مضلع تنتمي رؤوسه لدائرة واحدة يسمى مضلعاً دائرياً، وعلى ذلك فالرباعي الذي تنتمي رؤوسه لدائرة واحدة يسمى رباعياً دائرياً.",
+   "page": 38
+  },
+  {
+   "type": "image",
+   "src": "crop:38:0.154,0.683,0.408,0.857",
+   "caption": "شكل (٥ – ٥٦)",
+   "alt": "دائرة مركزها م مرسوم داخلها الشكل الرباعي أ ب جـ ء ورؤوسه الأربعة على الدائرة.",
+   "width": 0.45,
+   "page": 38
+  },
+  {
+   "type": "paragraph",
+   "text": "تأمل الشكل (٥ – ٥٦) تلاحظ أن:\nأ ب جـ ء شكل رباعي مرسوم داخل دائرة بحيث تقع رؤوسه الأربعة على الدائرة (م)، يسمى هذا الشكل رباعياً دائرياً.",
+   "page": 38
+  },
+  {
+   "type": "paragraph",
+   "text": "تسمى $\\measuredangle$ ب أ ء ، $\\measuredangle$ ب جـ ء زاويتان متقابلتان في الشكل الرباعي الدائري، وكذلك $\\measuredangle$ أ ب جـ ، $\\measuredangle$ أ ء جـ زاويتان متقابلتان.",
+   "page": 39
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٨)",
+   "text": "مجموع قياسي الزاويتين المتقابلتين في الشكل الرباعي الدائري يساوي ١٨٠°.",
+   "page": 39
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ٨)",
+   "problem": "**المعطيات:** أ ب جـ ء شكل رباعي دائري، م مركز الدائرة.\n**المطلوب:** إثبات أن:\nأولاً: $ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = ١٨٠^\\circ$\nثانياً: $ق(\\measuredangle أ ب جـ) + ق(\\measuredangle أ ء جـ) = ١٨٠^\\circ$\n**العمل:** نرسم $\\overline{م ب}$ ، $\\overline{م ء}$ [انظر شكل (٥ – ٥٧)]",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:39:0.112,0.308,0.374,0.49",
+     "caption": "شكل (٥ – ٥٧)",
+     "alt": "الشكل الرباعي الدائري أ ب جـ ء في دائرة مركزها م، ونصفا القطرين م ب، م ء منقطان.",
+     "width": 0.45,
+     "page": 39
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 39
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب أ ء) = \\frac{١}{٢} ق(\\measuredangle ب م ء) \\quad \\text{(مبرهنة)} \\quad .... (١)",
+     "page": 39
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب جـ ء) = \\frac{١}{٢} ق(\\measuredangle ب م ء) \\text{ المنعكسة} \\quad \\text{(مبرهنة)} \\quad .... (٢)",
+     "page": 39
+    },
+    {
+     "type": "paragraph",
+     "text": "بجمع (١)، (٢) ينتج:",
+     "page": 39
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = \\frac{١}{٢} [ق(\\measuredangle ب م ء) + ق(\\measuredangle ب م ء \\text{ المنعكسة})]",
+     "page": 39
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{لكن } ق(\\measuredangle ب م ء) + ق(\\measuredangle ب م ء \\text{ المنعكسة}) = ٣٦٠^\\circ \\quad \\text{(مجموع الزوايا حول نقطة)،}",
+     "page": 39
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = \\frac{١}{٢} \\times ٣٦٠^\\circ = ١٨٠^\\circ",
+     "page": 39
+    },
+    {
+     "type": "paragraph",
+     "text": "وهو المطلوب أولاً",
+     "page": 39
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{مجموع قياسات زوايا الشكل الرباعي} = ٣٦٠^\\circ",
+     "page": 40
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ ب جـ) + ق(\\measuredangle أ ء جـ) = ١٨٠^\\circ",
+     "page": 40
+    },
+    {
+     "type": "paragraph",
+     "text": "وهو المطلوب ثانياً.",
+     "page": 40
+    }
+   ],
+   "page": 39
+  },
+  {
+   "type": "example",
+   "title": "مثال (١)",
+   "problem": "في الشكل (٥ – ٥٨) إذا كانت: $ق(\\measuredangle أ) = ١٢٠^\\circ$ ، $ق(\\measuredangle ب) = ٧٠^\\circ$ ، فأوجد قياس كل من $\\measuredangle$ جـ ، $\\measuredangle$ ء .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:40:0.118,0.215,0.393,0.405",
+     "caption": "شكل (٥ – ٥٨)",
+     "alt": "الشكل الرباعي أ ب جـ ء رؤوسه على دائرة مركزها م، وقياس الزاوية أ ١٢٠° وقياس الزاوية ب ٧٠°.",
+     "width": 0.45,
+     "page": 40
+    },
+    {
+     "type": "paragraph",
+     "text": "**الحل:**",
+     "page": 40
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{رؤوس الشكل الرباعي أ ب جـ ء تقع على الدائرة .}",
+     "page": 40
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{أ ب جـ ء شكل رباعي دائري .}",
+     "page": 40
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ) + ق(\\measuredangle جـ) = ١٨٠^\\circ \\quad \\text{(مبرهنة) .}",
+     "page": 40
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ) = ١٨٠^\\circ - ق(\\measuredangle أ) = ١٨٠^\\circ - ١٢٠^\\circ = ٦٠^\\circ",
+     "page": 40
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{وبالمثل } ق(\\measuredangle ء) = ١٨٠^\\circ - ق(\\measuredangle ب) = ١٨٠^\\circ - ٧٠^\\circ = ١١٠^\\circ .",
+     "page": 40
+    }
+   ],
+   "page": 40
+  },
+  {
+   "type": "activity",
+   "title": "نشاط",
+   "steps": [
+    "ارسم مربعاً، معيناً، مستطيلاً، ومتوازي أضلاع، ثم ارسم دائرة تمر برؤوس كل شكل من هذه الأشكال ... ماذا تلاحظ؟ ماذا تستنتج؟",
+    "متى يكون الشكل رباعياً دائرياً؟"
+   ],
+   "page": 40
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "origin": "added",
+   "title": "ماذا يُتوقَّع أن تلاحظ؟",
+   "text": "يمكن رسم دائرة تمر برؤوس المربع وبرؤوس المستطيل (مركزها نقطة تقاطع القطرين)، أما المعين الذي ليس مربعاً ومتوازي الأضلاع الذي ليس مستطيلاً فلا توجد دائرة تمر برؤوسه الأربعة. نستنتج أن الشكل الرباعي يكون دائرياً عندما يكون مجموع قياسي كل زاويتين متقابلتين فيه ١٨٠°: زوايا المربع والمستطيل قوائم (٩٠° + ٩٠° = ١٨٠°)، أما في المعين ومتوازي الأضلاع فالزاويتان المتقابلتان متساويتان، ومجموعهما ١٨٠° فقط إذا كانتا قائمتين. وهذا هو عكس المبرهنة (٥ – ٨).",
+   "page": 40
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "عكس المبرهنة (٥ – ٨)",
+   "text": "يكون الشكل رباعياً دائرياً إذا كان مجموع قياسي زاويتين متقابلتين فيه ١٨٠°.",
+   "page": 40
+  },
+  {
+   "type": "example",
+   "title": "برهان عكس المبرهنة (٥ – ٨)",
+   "problem": "**المعطيات:** أ ب جـ ء شكل رباعي فيه: $ق(\\measuredangle ب) + ق(\\measuredangle ء) = ١٨٠^\\circ$\n**المطلوب:** إثبات أن الشكل أ ب جـ ء رباعي دائري.",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**\nنرسم الدائرة التي تمر بالنقاط الثلاث أ ، ب ، جـ (أي ثلاث نقاط ليست على استقامة واحدة تمر بها دائرة واحدة).",
+     "page": 41
+    },
+    {
+     "type": "image",
+     "src": "crop:41:0.179,0.236,0.807,0.381",
+     "caption": "شكل (٥ – ٥٩ أ، ب، جـ)",
+     "alt": "ثلاث حالات: (أ) الدائرة المارة بأ وب وجـ تمر بالنقطة ء، (ب) ء خارج الدائرة والدائرة تقطع أ ء في هـ، (جـ) ء داخل الدائرة والدائرة تقطع امتداد أ ء في هـ.",
+     "width": 0.85,
+     "page": 41
+    },
+    {
+     "type": "paragraph",
+     "text": "فإن مرت بالنقطة ء [شكل (٥ – ٥٩ أ)] تم المطلوب، وإن لم تمر نفرض أنّ الدائرة تقطع $\\overline{أ ء}$ في النقطة هـ كما في الشكل (٥ – ٥٩ ب) أو امتداده كما في الشكل (٥ – ٥٩ جـ) ثم نصل $\\overline{جـ هـ}$ .",
+     "page": 41
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{الشكل أ ب جـ هـ رباعي دائري .} \\qquad \\therefore \\measuredangle ب + \\measuredangle هـ = ١٨٠^\\circ \\text{ ،}",
+     "page": 41
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{لكن } ق(\\measuredangle ب) + ق(\\measuredangle ء) = ١٨٠^\\circ .",
+     "page": 41
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle هـ) = ق(\\measuredangle ء)",
+     "page": 41
+    },
+    {
+     "type": "paragraph",
+     "text": "وهذا غير ممكن إلاّ إذا انطبقت نقطة ء على نقطة هـ أي أن أ ب جـ ء شكل رباعي دائري وهو المطلوب.",
+     "page": 41
+    },
+    {
+     "type": "callout",
+     "variant": "think",
+     "origin": "added",
+     "text": "لماذا لا يمكن أن تتساوى الزاويتان هـ و ء إذا اختلفت النقطتان؟ في الشكل (٥ – ٥٩ ب) الزاوية أ هـ جـ خارجة عن المثلث هـ ء جـ فهي أكبر من الزاوية ء ، وفي الشكل (٥ – ٥٩ جـ) الزاوية أ ء جـ خارجة عن المثلث ء هـ جـ فهي أكبر من الزاوية هـ . فالتساوي يحدث فقط عندما تنطبق ء على هـ .",
+     "page": 41
+    }
+   ],
+   "page": 40
+  },
+  {
+   "type": "example",
+   "title": "مثال (٢)",
+   "problem": "في الشكل (٥ – ٦٠) أ ب جـ ء رباعي، $\\overline{ب ء}$ قطر فيه. $ق(\\measuredangle أ ب ء) = ٦٥^\\circ$ ، $ق(\\measuredangle أ ء ب) = ٦٠^\\circ$ ، $ق(\\measuredangle جـ) = ١٢٥^\\circ$ ، أثبت أن أ ب جـ ء رباعي دائري.",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:41:0.149,0.664,0.46,0.876",
+     "caption": "شكل (٥ – ٦٠)",
+     "alt": "الشكل الرباعي أ ب جـ ء وقطره ب ء، وفيه الزاوية أ ب ء ٦٥° والزاوية أ ء ب ٦٠° والزاوية جـ ١٢٥°.",
+     "width": 0.5,
+     "page": 41
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** $\\overline{ب ء}$ قطر في الشكل الرباعي أ ب جـ ء ، حيث:\n$ق(\\measuredangle أ ب ء) = ٦٥^\\circ$ ، $ق(\\measuredangle أ ء ب) = ٦٠^\\circ$ ، $ق(\\measuredangle ب جـ ء) = ١٢٥^\\circ$\n**المطلوب:** إثبات أن: أ ب جـ ء رباعي دائري.\n**البرهان:** في المثلث أ ب ء .",
+     "page": 42
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب أ ء) = ١٨٠^\\circ - [ق(\\measuredangle أ ب ء) + ق(\\measuredangle أ ء ب)] .",
+     "page": 42
+    },
+    {
+     "type": "equation",
+     "tex": "= ١٨٠^\\circ - (٦٥^\\circ + ٦٠^\\circ) = ١٨٠^\\circ - ١٢٥^\\circ = ٥٥^\\circ",
+     "page": 42
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = ٥٥^\\circ + ١٢٥^\\circ = ١٨٠^\\circ",
+     "page": 42
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{أ ب جـ ء شكل رباعي دائري (لأن فيه } \\measuredangle \\text{ أ ، } \\measuredangle \\text{ جـ زاويتان متقابلتان متكاملتان) .}",
+     "page": 42
+    },
+    {
+     "type": "callout",
+     "variant": "think",
+     "origin": "added",
+     "text": "كلمة «قطر» هنا تعني قطر الشكل الرباعي (القطعة الواصلة بين رأسين متقابلين ب ، ء)، وليس قطر دائرة.",
+     "page": 42
+    }
+   ],
+   "page": 41
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "الزاوية الخارجة عن الشكل الرباعي الدائري:",
+   "page": 42
+  },
+  {
+   "type": "paragraph",
+   "text": "إذا مُدّ أحد أضلاع الشكل الرباعي الدائري على استقامته، فإن الزاوية المحصورة بين امتداد هذا الضلع والضلع المجاور له تسمى زاوية خارجة عن الشكل الرباعي الدائري انظر الشكل (٥ – ٦١):\nس ص ع ل شكل رباعي دائري، مُدّ $\\overline{ص ع}$ على استقامته إلى و ، $\\measuredangle$ ل ع و وهي زاوية خارجة عن الشكل الرباعي الدائري س ص ع ل .",
+   "page": 42
+  },
+  {
+   "type": "image",
+   "src": "crop:42:0.112,0.582,0.403,0.737",
+   "caption": "شكل (٥ – ٦١)",
+   "alt": "الشكل الرباعي الدائري س ص ع ل، والضلع ص ع ممدود على استقامته إلى و، والزاوية الخارجة ل ع و معلّمة.",
+   "width": 0.5,
+   "page": 42
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٩)",
+   "text": "الزاوية الخارجة عن الشكل الرباعي الدائري تساوي الزاوية المقابلة للزاوية المجاورة لها.",
+   "page": 42
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ٩)",
+   "problem": "**المعطيات:** أ ب جـ ء شكل رباعي دائري مُدّ $\\overline{ب جـ}$ إلى هـ [انظر الشكل (٥ – ٦٢)].\n**المطلوب:** إثبات أن $ق(\\measuredangle ء جـ هـ) = ق(\\measuredangle ب أ ء)$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:43:0.095,0.095,0.349,0.222",
+     "caption": "شكل (٥ – ٦٢)",
+     "alt": "الشكل الرباعي الدائري أ ب جـ ء والضلع ب جـ ممدود إلى هـ، والزاوية الخارجة ء جـ هـ معلّمة.",
+     "width": 0.45,
+     "page": 43
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 43
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ء جـ هـ) + ق(\\measuredangle ب جـ ء) = ١٨٠^\\circ \\quad (١)",
+     "page": 43
+    },
+    {
+     "type": "paragraph",
+     "text": "(لأن $\\measuredangle$ ب جـ هـ مستقيمة)",
+     "page": 43
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب جـ ء) + ق(\\measuredangle ب أ ء) = ١٨٠^\\circ \\quad \\text{(مبرهنة)} \\quad (٢)",
+     "page": 43
+    },
+    {
+     "type": "paragraph",
+     "text": "بمقارنة (١)، (٢) ينتج أن:",
+     "page": 43
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ء جـ هـ) = ق(\\measuredangle ب أ ء) \\qquad \\text{وهو المطلوب .}",
+     "page": 43
+    }
+   ],
+   "page": 43
+  },
+  {
+   "type": "example",
+   "title": "مثال (٣)",
+   "problem": "في الشكل (٥ – ٦٣): أ ب جـ ء شكل رباعي دائري فيه $ق(\\measuredangle ب أ ء) = ٦٠^\\circ$ . مُدّ $\\overline{ب جـ}$ إلى هـ ، بحيث $\\lvert جـ هـ \\rvert = \\lvert جـ ء \\rvert$ ، أثبت أن المثلث جـ ء هـ متساوي أضلاع.",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:43:0.139,0.646,0.408,0.802",
+     "caption": "شكل (٥ – ٦٣)",
+     "alt": "الشكل الرباعي الدائري أ ب جـ ء وفيه الزاوية ب أ ء ٦٠°، والضلع ب جـ ممدود إلى هـ بحيث جـ هـ = جـ ء.",
+     "width": 0.5,
+     "page": 43
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** أ ب جـ ء شكل رباعي دائري، $ق(\\measuredangle ب أ ء) = ٦٠^\\circ$ ، $\\lvert جـ هـ \\rvert = \\lvert جـ ء \\rvert$\n**المطلوب:** إثبات أن: المثلث جـ ء هـ متساوي أضلاع.\n**البرهان:**",
+     "page": 43
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\measuredangle ء جـ هـ \\text{ خارجة عن الشكل الرباعي الدائري أ ب جـ ء .}",
+     "page": 43
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ء جـ هـ) = ق(\\measuredangle ب أ ء) = ٦٠^\\circ \\quad \\text{مبرهنة} \\quad (١)",
+     "page": 44
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle جـ ء هـ : ق(\\measuredangle جـ ء هـ) + ق(\\measuredangle ء هـ جـ) = ١٨٠^\\circ - ٦٠^\\circ = ١٢٠^\\circ .",
+     "page": 44
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert جـ هـ \\rvert = \\lvert جـ ء \\rvert \\quad \\text{(معطى)}",
+     "page": 44
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ هـ ء) = ق(\\measuredangle جـ ء هـ) = \\frac{١٢٠}{٢} = ٦٠^\\circ \\quad (٢)",
+     "page": 44
+    },
+    {
+     "type": "paragraph",
+     "text": "من (١)، (٢) ينتج أن:",
+     "page": 44
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ء جـ هـ) = ق(\\measuredangle جـ هـ ء) = ق(\\measuredangle جـ ء هـ) = ٦٠^\\circ",
+     "page": 44
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle جـ ء هـ \\text{ متساوي أضلاع .}",
+     "page": 44
+    }
+   ],
+   "page": 43
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l7-q01",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٦٤): أ ب جـ ء رباعي، $\\overline{ب ء}$ قطر فيه، $\\lvert ب جـ \\rvert = \\lvert جـ ء \\rvert$ ، $ق(\\measuredangle ب أ ء) = ٨٠^\\circ$ ، $ق(\\measuredangle ب ء جـ) = ٤٠^\\circ$ . أثبت أن: أ ب جـ ء رباعي دائري.",
+   "image": "crop:44:0.112,0.4405,0.399,0.635",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:** في المثلث ب جـ ء :"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert ب جـ \\rvert = \\lvert جـ ء \\rvert \\qquad \\therefore ق(\\measuredangle جـ ب ء) = ق(\\measuredangle ب ء جـ) = ٤٠^\\circ"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب جـ ء) = ١٨٠^\\circ - (٤٠^\\circ + ٤٠^\\circ) = ١٠٠^\\circ"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = ٨٠^\\circ + ١٠٠^\\circ = ١٨٠^\\circ"
+    },
+    {
+     "type": "paragraph",
+     "text": "إذن أ ب جـ ء شكل رباعي دائري (فيه زاويتان متقابلتان متكاملتان — عكس المبرهنة ٥ – ٨). وهو المطلوب."
+    }
+   ],
+   "explanation": "نحسب الزاوية جـ من المثلث المتساوي الساقين، ثم نتحقق من أن مجموعها مع الزاوية المقابلة أ يساوي ١٨٠°.",
+   "difficulty": 2,
+   "page": 44,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١"
+   }
+  },
+  {
+   "id": "u5l7-q02",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٦٥): أ ب جـ ء رباعي دائري. إذا كان $ق(\\measuredangle ب جـ ء) = ٦٢^\\circ$ ، $ق(\\measuredangle ب ء أ) = ٣٠^\\circ$ . فاحسب قياس $\\measuredangle$ أ ب ء .",
+   "image": "crop:44:0.121,0.69,0.36,0.848",
+   "value": 32,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاويتان أ ، جـ متقابلتان في الرباعي الدائري: ق(∡ ب أ ء) = ١٨٠° − ٦٢° = ١١٨°. وفي المثلث أ ب ء : ق(∡ أ ب ء) = ١٨٠° − (١١٨° + ٣٠°) = ٣٢°.",
+   "difficulty": 2,
+   "page": 44,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l7-q03",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٦٦): $ق(\\measuredangle أ ب و) = ١١٢^\\circ$ ، أوجد قياس $\\measuredangle$ أ ء هـ .",
+   "image": "crop:45:0.124,0.092,0.543,0.302",
+   "value": 68,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية أ ب و خارجة عند ب، فـ ق(∡ أ ب جـ) = ١٨٠° − ١١٢° = ٦٨°. والزاوية أ ء هـ خارجة عن الرباعي الدائري عند ء فتساوي الزاوية المقابلة للزاوية المجاورة لها، أي الزاوية أ ب جـ (مبرهنة ٥ – ٩): ق(∡ أ ء هـ) = ٦٨°.",
+   "difficulty": 2,
+   "page": 45,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l7-q04",
+   "type": "open",
+   "stem": "أ ب جـ مثلث متساوي الساقين، فيه $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert$ ، س نقطة على $\\overline{أ ب}$ ، ص نقطة على $\\overline{أ جـ}$ ، بحيث $\\overline{س ص} \\parallel \\overline{ب جـ}$ . أثبت أن: ب جـ ص س رباعي دائري.",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{س ص} \\parallel \\overline{ب جـ} \\qquad \\therefore ق(\\measuredangle أ س ص) = ق(\\measuredangle أ ب جـ) \\quad \\text{(بالتناظر)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert أ ب \\rvert = \\lvert أ جـ \\rvert \\qquad \\therefore ق(\\measuredangle أ ب جـ) = ق(\\measuredangle أ جـ ب)"
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب س ص) = ١٨٠^\\circ - ق(\\measuredangle أ س ص) = ١٨٠^\\circ - ق(\\measuredangle أ جـ ب)"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب س ص) + ق(\\measuredangle ب جـ ص) = ١٨٠^\\circ"
+    },
+    {
+     "type": "paragraph",
+     "text": "الزاويتان س ، جـ متقابلتان في الشكل ب جـ ص س ومتكاملتان، إذن ب جـ ص س رباعي دائري (عكس المبرهنة ٥ – ٨). وهو المطلوب."
+    }
+   ],
+   "explanation": "يمكن أيضاً: الزاوية الخارجة أ س ص تساوي الزاوية الداخلة المقابلة جـ ، وهذا شرط كافٍ ليكون الشكل رباعياً دائرياً.",
+   "difficulty": 3,
+   "page": 45,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5l7-q05",
+   "type": "open",
+   "stem": "دائرتان متقاطعتان في أ ، ب ، رسم المستقيم جـ أ ء يقطع الأولى في جـ والثانية في ء . ورسم المستقيم هـ ب و يقطع الأولى في هـ والثانية في و . برهن على أن $\\overline{جـ هـ}$ يوازي $\\overline{ء و}$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**العمل:** نرسم $\\overline{أ ب}$ .\n**البرهان:** الشكل جـ أ ب هـ رباعي دائري في الدائرة الأولى:"
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle جـ هـ ب) + ق(\\measuredangle جـ أ ب) = ١٨٠^\\circ \\quad \\text{(مبرهنة ٥ – ٨)}"
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle جـ أ ب) + ق(\\measuredangle ب أ ء) = ١٨٠^\\circ \\quad \\text{(جـ ، أ ، ء على استقامة واحدة)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ هـ ب) = ق(\\measuredangle ب أ ء)"
+    },
+    {
+     "type": "paragraph",
+     "text": "والشكل أ ء و ب رباعي دائري في الدائرة الثانية:"
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب و ء) = ١٨٠^\\circ \\quad \\text{(مبرهنة ٥ – ٨)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ هـ و) + ق(\\measuredangle هـ و ء) = ١٨٠^\\circ"
+    },
+    {
+     "type": "paragraph",
+     "text": "وهما زاويتان داخليتان وفي جهة واحدة من القاطع $\\overleftrightarrow{هـ و}$ ومتكاملتان، إذن $\\overline{جـ هـ} \\parallel \\overline{ء و}$ . وهو المطلوب."
+    }
+   ],
+   "explanation": "الوتر المشترك أ ب يصنع رباعياً دائرياً في كل دائرة؛ والزاوية ب أ ء تربط بينهما.",
+   "difficulty": 3,
+   "page": 45,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٦"
+   }
+  },
+  {
+   "id": "u5l7-g06",
+   "type": "mcq",
+   "stem": "أ ب جـ ء شكل رباعي دائري فيه $ق(\\measuredangle أ) = ١٠٥^\\circ$ . فإن $ق(\\measuredangle جـ)$ يساوي:",
+   "choices": [
+    "٧٥°",
+    "١٠٥°",
+    "٢٥٥°",
+    "٥٢٫٥°"
+   ],
+   "answer": 0,
+   "explanation": "الزاويتان أ ، جـ متقابلتان فهما متكاملتان: ١٨٠° − ١٠٥° = ٧٥°. الخطأ الشائع: ظن أن المتقابلتين متساويتان كما في متوازي الأضلاع.",
+   "difficulty": 1,
+   "page": 39,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l7-g07",
+   "type": "truefalse",
+   "stem": "كل متوازي أضلاع هو شكل رباعي دائري.",
+   "answer": false,
+   "correction": "متوازي الأضلاع يكون رباعياً دائرياً فقط إذا كان مستطيلاً (أو مربعاً)، لأن زاويتيه المتقابلتين متساويتان ولا يكون مجموعهما ١٨٠° إلا إذا كانتا قائمتين.",
+   "explanation": "عكس المبرهنة (٥ – ٨) والنشاط.",
+   "difficulty": 2,
+   "page": 40,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l7-g08",
+   "type": "numeric",
+   "stem": "أ ب جـ ء شكل رباعي دائري، $ق(\\measuredangle ب أ ء) = ٨٤^\\circ$ ، مُدّ $\\overline{ب جـ}$ إلى هـ . أوجد $ق(\\measuredangle ء جـ هـ)$ .",
+   "value": 84,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية الخارجة ء جـ هـ تساوي الزاوية المقابلة للزاوية المجاورة لها (ب أ ء) = ٨٤° (مبرهنة ٥ – ٩).",
+   "difficulty": 1,
+   "page": 42,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l7-g09",
+   "type": "numeric",
+   "stem": "في شكل رباعي دائري أ ب جـ ء ، قياس الزاوية أ ضعف قياس الزاوية جـ . أوجد $ق(\\measuredangle أ)$ .",
+   "value": 120,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "ق(∡ أ) + ق(∡ جـ) = ١٨٠°، أي ٢س + س = ١٨٠° فـ س = ٦٠°، و ق(∡ أ) = ١٢٠°.",
+   "difficulty": 2,
+   "page": 39,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l7-g10",
+   "type": "mcq",
+   "stem": "أي من الأشكال الرباعية التالية أ ب جـ ء (قياسات زواياه أ ، ب ، جـ ، ء بالترتيب) يكون رباعياً دائرياً؟",
+   "choices": [
+    "٩٥° ، ٧٠° ، ٨٥° ، ١١٠°",
+    "٩٥° ، ٨٥° ، ٩٥° ، ٨٥°",
+    "١٠٠° ، ٩٠° ، ٧٠° ، ١٠٠°",
+    "٦٠° ، ١٢٠° ، ٦٠° ، ١٢٠°"
+   ],
+   "answer": 0,
+   "explanation": "في الخيار الأول: أ + جـ = ٩٥° + ٨٥° = ١٨٠° و ب + ء = ٧٠° + ١١٠° = ١٨٠°. في الثاني والرابع الزاويتان المتقابلتان متساويتان (متوازي أضلاع) ومجموعهما ليس ١٨٠°، وفي الثالث أ + جـ = ١٧٠°.",
+   "difficulty": 2,
+   "page": 40,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l7-g11",
+   "type": "fill",
+   "stem": "مجموع قياسي الزاويتين المتقابلتين في الشكل الرباعي الدائري يساوي ____° ، والزاوية الخارجة عنه تساوي الزاوية ____ للزاوية المجاورة لها.",
+   "accept": [
+    [
+     "١٨٠",
+     "180"
+    ],
+    [
+     "المقابلة"
+    ]
+   ],
+   "explanation": "المبرهنتان (٥ – ٨) و(٥ – ٩).",
+   "difficulty": 1,
+   "page": 42,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l7-g12",
+   "type": "truefalse",
+   "stem": "المستطيل شكل رباعي دائري.",
+   "answer": true,
+   "explanation": "كل زاويتين متقابلتين فيه قائمتان، ومجموعهما ١٨٠°، والدائرة المارة برؤوسه مركزها نقطة تقاطع قطريه.",
+   "difficulty": 1,
+   "page": 40,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

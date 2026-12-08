@@ -1,0 +1,1279 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "كيف يُضعف فيروس الإيدز جهاز المناعة؟",
+ "description": "وعاء دموي مكبَّر فيه **كريات الدم الحمراء** و**كريات الدم البيضاء** الضرورية لعمل الجهاز المناعي، و**جراثيم** (خضراء) تدخل الجسم. عندما يصل **فيروس نقص المناعة (HIV)** (البنفسجي) إلى الدم يهاجم كريات الدم البيضاء ويتكاثر داخلها، فيقل عددها سنة بعد سنة. قد يبقى المرض **كامناً عدة سنوات** بلا أعراض لكن الشخص ينقل العدوى، ثم يعجز الجهاز المناعي فتظهر أعراض الإيدز. حرّك منزلق السنوات وراقب الرسم البياني. الأعداد نسبية تقريبية للتوضيح، و**الرسم ليس بمقياس رسم** (الفيروس أصغر من الكرية البيضاء بنحو مئة مرة).",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   14.8
+  ],
+  "target": [
+   0,
+   -0.15,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "inf",
+   "label": "دخل الفيروس إلى الدم",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "yr",
+   "label": "السنوات بعد الإصابة",
+   "min": 0,
+   "max": 12,
+   "step": 0.5,
+   "value": 0,
+   "unit": "سنة"
+  },
+  {
+   "id": "treat",
+   "label": "علاج بالأدوية المضادة للفيروسات",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "W": "inf ? (treat ? ((yr) < 1 ? clamp(100 - 22*(1 - exp(-(yr)/0.1)) - 6.2*(yr) - 25*exp(-(((yr) - 0.12)/0.08)^2), 3, 100) : 71.801 + (13.199)*(1 - exp(-((yr) - 1)/1.5))) : clamp(100 - 22*(1 - exp(-(yr)/0.1)) - 6.2*(yr) - 25*exp(-(((yr) - 0.12)/0.08)^2), 3, 100)) : 100",
+  "Vir": "inf ? (treat ? ((yr) < 1 ? (100*exp(-(((yr) - 0.12)/0.1)^2) + 8 + 70*smoothstep(6, 11, yr)) : 8*exp(-((yr) - 1)/0.3) + 0.5) : (100*exp(-(((yr) - 0.12)/0.1)^2) + 8 + 70*smoothstep(6, 11, yr))) : 0",
+  "nW": "round(8*W/100)",
+  "nV": "round(38*clamp(Vir/100, 0, 1))",
+  "nG": "inf ? round(1 + 9*smoothstep(40, 8, W)) : 1",
+  "blockT": "treat && yr >= 1 ? 1 : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 8,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "id": "vessel",
+   "axis": "x",
+   "radius": 1.15,
+   "height": 4.9,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    0,
+    1.55,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": 0.16,
+   "info": "جزء من وعاء دموي مكبَّر: فيه كريات حمراء وكريات بيضاء تدافع عن الجسم."
+  },
+  {
+   "type": "ring",
+   "innerRadius": 1.0899999999999999,
+   "outerRadius": 1.15,
+   "axis": "x",
+   "position": [
+    -2.45,
+    1.55,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": 0.5
+  },
+  {
+   "type": "ring",
+   "innerRadius": 1.0899999999999999,
+   "outerRadius": 1.15,
+   "axis": "x",
+   "position": [
+    2.45,
+    1.55,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": 0.5
+  },
+  {
+   "type": "repeat",
+   "id": "rbcs",
+   "count": 16,
+   "var": "k",
+   "template": {
+    "type": "cylinder",
+    "radius": 0.2,
+    "height": 0.07,
+    "color": "#B5383A",
+    "segments": 18,
+    "position": [
+     "-2.3 + mod(4.6*rand(k*7 + 1) + 0.45*t, 4.6)",
+     "1.55 + 1.6*(rand(k*7 + 2) - 0.5)",
+     "1.6*(rand(k*7 + 3) - 0.5)"
+    ],
+    "rotation": [
+     "6.28*rand(k*7 + 4)",
+     0,
+     "6.28*rand(k*7 + 5)"
+    ]
+   },
+   "info": "كريات الدم الحمراء: تنقل الأكسجين، ولا يهاجمها فيروس الإيدز."
+  },
+  {
+   "type": "repeat",
+   "id": "wbcs",
+   "count": 8,
+   "var": "k",
+   "template": {
+    "type": "sphere",
+    "radius": 0.28,
+    "segments": 12,
+    "color": "#E8E0F5",
+    "position": [
+     "-2.1 + mod(4.2*rand(k*5 + 11) + 0.22*t, 4.2)",
+     "1.55 + 1.3*(rand(k*5 + 12) - 0.5)",
+     "-0.35 + 0.6*(rand(k*5 + 13) - 0.5)"
+    ],
+    "visible": "k < nW"
+   },
+   "info": "**كريات الدم البيضاء**: تدافع عن الجسم وتقضي على الجراثيم؛ وهي التي يهاجمها فيروس الإيدز."
+  },
+  {
+   "type": "repeat",
+   "id": "germs",
+   "count": 10,
+   "var": "k",
+   "template": {
+    "type": "cylinder",
+    "radius": 0.055,
+    "height": 0.28,
+    "color": "#3E9A5E",
+    "emissive": true,
+    "emissiveIntensity": 0.3,
+    "position": [
+     "-1.9 + 3.8*rand(k*3 + 31) + 0.15*sin(t + k)",
+     "1.55 + 1.5*(rand(k*3 + 32) - 0.5)",
+     "0.5*(rand(k*3 + 33) - 0.5)"
+    ],
+    "rotation": [
+     0,
+     0,
+     "6.28*rand(k*3 + 34) + 0.4*t"
+    ],
+    "scale": "W >= 20 ? 1 - smoothstep(0.55, 0.95, fract(t/4 + 0.37*k)) : 1",
+    "visible": "k < nG"
+   },
+   "info": "جراثيم (بكتيريا) تدخل الجسم: تقضي عليها كريات الدم البيضاء ما دامت كافية."
+  },
+  {
+   "type": "particles",
+   "id": "virions",
+   "count": 40,
+   "shape": "sphere",
+   "size": 0.05,
+   "color": "#B07CE8",
+   "emissive": true,
+   "position": [
+    "i < nV ? -2.3 + mod(4.6*rand(i*3 + 51) + 0.35*t, 4.6) : 0",
+    "i < nV ? 1.55 + 1.8*(rand(i*3 + 52) - 0.5) : -60",
+    "1.6*(rand(i*3 + 53) - 0.5)"
+   ],
+   "info": "فيروسات نقص المناعة (HIV) في الدم."
+  },
+  {
+   "type": "sphere",
+   "id": "focus",
+   "radius": 0.42,
+   "segments": 14,
+   "position": [
+    0.25,
+    1.6,
+    0.45
+   ],
+   "color": {
+    "mix": [
+     "#E8E0F5",
+     "#8E5BC4"
+    ],
+    "t": "inf && !blockT ? 0.85*smoothstep(1.8, 4.2, t) : 0"
+   },
+   "scale": "inf && !blockT ? (1 + 0.28*smoothstep(2, 4.3, t))*(1 - smoothstep(4.4, 4.9, t)) : 1",
+   "info": "**كرية دم بيضاء** يهاجمها الفيروس: يدخلها ويتكاثر داخلها حتى تنفجر وتخرج منها فيروسات جديدة."
+  },
+  {
+   "type": "text",
+   "text": "كرية بيضاء",
+   "position": [
+    0.25,
+    2.3200000000000003,
+    0.45
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "!(inf && !blockT && t > 4.6)"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "segments": 10,
+   "color": "#B07CE8",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "position": [
+    "lerp(1.724, 0.655, smoothstep(0, 1.8, t))",
+    "lerp(1.97, 1.771, smoothstep(0, 1.8, t))",
+    "0.6"
+   ],
+   "visible": "inf && t < (blockT ? 8 : 4.5)"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "segments": 10,
+   "color": "#B07CE8",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "position": [
+    "lerp(0.113, 0.212, smoothstep(0, 1.8, t))",
+    "lerp(2.547, 2.038, smoothstep(0, 1.8, t))",
+    "0.6"
+   ],
+   "visible": "inf && t < (blockT ? 8 : 4.5)"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "segments": 10,
+   "color": "#B07CE8",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "position": [
+    "lerp(-1.308, -0.179, smoothstep(0, 1.8, t))",
+    "lerp(1.815, 1.7, smoothstep(0, 1.8, t))",
+    "0.6"
+   ],
+   "visible": "inf && t < (blockT ? 8 : 4.5)"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "segments": 10,
+   "color": "#B07CE8",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "position": [
+    "lerp(-0.576, 0.023, smoothstep(0, 1.8, t))",
+    "lerp(0.786, 1.223, smoothstep(0, 1.8, t))",
+    "0.6"
+   ],
+   "visible": "inf && t < (blockT ? 8 : 4.5)"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "segments": 10,
+   "color": "#B07CE8",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "position": [
+    "lerp(1.298, 0.538, smoothstep(0, 1.8, t))",
+    "lerp(0.882, 1.268, smoothstep(0, 1.8, t))",
+    "0.6"
+   ],
+   "visible": "inf && t < (blockT ? 8 : 4.5)"
+  },
+  {
+   "type": "repeat",
+   "id": "newvir",
+   "count": 12,
+   "var": "k",
+   "template": {
+    "type": "sphere",
+    "radius": 0.07,
+    "segments": 10,
+    "color": "#B07CE8",
+    "emissive": true,
+    "emissiveIntensity": 0.6,
+    "position": [
+     "0.25 + (0.2 + 1.5*smoothstep(4.5, 7.6, t))*cos(k*0.524 + 0.2)",
+     "1.6 + (0.2 + 0.95*smoothstep(4.5, 7.6, t))*sin(k*0.524 + 0.2)",
+     "0.45"
+    ],
+    "visible": "inf && !blockT && t > 4.5"
+   },
+   "info": "فيروسات جديدة خرجت من الكرية البيضاء بعد أن تكاثرت داخلها."
+  },
+  {
+   "type": "plot",
+   "id": "graph",
+   "position": [
+    0,
+    -2.05,
+    0
+   ],
+   "size": [
+    4.5,
+    2.0
+   ],
+   "x": [
+    0,
+    12
+   ],
+   "y": [
+    0,
+    110
+   ],
+   "grid": true,
+   "title": "كريات الدم البيضاء (٪ من الطبيعي)",
+   "xLabel": "السنوات",
+   "yLabel": "٪",
+   "functions": [
+    {
+     "expr": "inf ? (treat ? ((x) < 1 ? clamp(100 - 22*(1 - exp(-(x)/0.1)) - 6.2*(x) - 25*exp(-(((x) - 0.12)/0.08)^2), 3, 100) : 71.801 + (13.199)*(1 - exp(-((x) - 1)/1.5))) : clamp(100 - 22*(1 - exp(-(x)/0.1)) - 6.2*(x) - 25*exp(-(((x) - 0.12)/0.08)^2), 3, 100)) : 100",
+     "color": "#2FA39A",
+     "width": 3
+    },
+    {
+     "expr": "20",
+     "color": "#C0453F",
+     "dashed": true,
+     "width": 2
+    },
+    {
+     "expr": "inf && treat ? clamp(100 - 22*(1 - exp(-(x)/0.1)) - 6.2*(x) - 25*exp(-(((x) - 0.12)/0.08)^2), 3, 100) : sqrt(-1)",
+     "color": "#9fb3c8",
+     "dashed": true,
+     "width": 1.6
+    }
+   ],
+   "marker": {
+    "x": "yr"
+   }
+  },
+  {
+   "type": "text",
+   "text": "حد ظهور الأعراض",
+   "position": [
+    -1.2,
+    -2.5,
+    0.05
+   ],
+   "size": 0.75,
+   "color": "#E8837F"
+  },
+  {
+   "type": "text",
+   "text": "بدون علاج",
+   "position": [
+    0.95,
+    -2.36,
+    0.05
+   ],
+   "size": 0.75,
+   "color": "#9fb3c8",
+   "visible": "inf && treat"
+  },
+  {
+   "type": "text",
+   "text": "شخص سليم: كريات الدم البيضاء\nتقضي على الجراثيم",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "!inf"
+  },
+  {
+   "type": "text",
+   "text": "الفيروس يهاجم كريات الدم البيضاء\nويتكاثر داخلها",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "inf && yr < 0.5"
+  },
+  {
+   "type": "text",
+   "text": "المرض كامن: لا أعراض،\nلكن الشخص ينقل العدوى",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "inf && yr >= 0.5 && W >= 20 && !(treat && yr >= 1)"
+  },
+  {
+   "type": "text",
+   "text": "مرحلة الإيدز: فقدان الوزن، إسهال، حمى وسعال\nمزمنان، إصابات فطرية في الفم والبلعوم",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "inf && W < 20"
+  },
+  {
+   "type": "text",
+   "text": "الأدوية تمنع تكاثر الفيروس،\nفتبقى كريات الدم البيضاء كافية",
+   "position": [
+    0,
+    0.0,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "inf && treat && yr >= 1"
+  },
+  {
+   "type": "group",
+   "id": "virus",
+   "position": [
+    9,
+    1.5,
+    0
+   ],
+   "rotation": [
+    0,
+    0.5,
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 1.0,
+     "color": "#8E5BC4",
+     "opacity": 0.42,
+     "segments": 32,
+     "info": "**غلاف بروتين**: الطبقة الخارجية للفيروس، تبرز منها البروتينات السكرية."
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.329,
+      0.944,
+      0.0
+     ],
+     "to": [
+      0.434,
+      1.247,
+      0.0
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.454,
+      1.303,
+      0.0
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.408,
+      0.833,
+      0.373
+     ],
+     "to": [
+      -0.538,
+      1.1,
+      0.493
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.562,
+      1.15,
+      0.515
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.06,
+      0.722,
+      -0.689
+     ],
+     "to": [
+      0.08,
+      0.953,
+      -0.909
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.083,
+      0.997,
+      -0.951
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.482,
+      0.611,
+      0.628
+     ],
+     "to": [
+      0.636,
+      0.807,
+      0.829
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.665,
+      0.843,
+      0.867
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.853,
+      0.5,
+      -0.151
+     ],
+     "to": [
+      -1.126,
+      0.66,
+      -0.199
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -1.177,
+      0.69,
+      -0.208
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.777,
+      0.389,
+      -0.494
+     ],
+     "to": [
+      1.026,
+      0.513,
+      -0.653
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      1.073,
+      0.537,
+      -0.682
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.249,
+      0.278,
+      0.928
+     ],
+     "to": [
+      -0.329,
+      0.367,
+      1.225
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.344,
+      0.383,
+      1.28
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.454,
+      0.167,
+      -0.875
+     ],
+     "to": [
+      -0.6,
+      0.22,
+      -1.155
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.627,
+      0.23,
+      -1.208
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.938,
+      0.056,
+      0.343
+     ],
+     "to": [
+      1.238,
+      0.073,
+      0.452
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      1.294,
+      0.077,
+      0.473
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.923,
+      -0.056,
+      0.381
+     ],
+     "to": [
+      -1.218,
+      -0.073,
+      0.503
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -1.274,
+      -0.077,
+      0.526
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.418,
+      -0.167,
+      -0.893
+     ],
+     "to": [
+      0.552,
+      -0.22,
+      -1.179
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.577,
+      -0.23,
+      -1.232
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.288,
+      -0.278,
+      0.917
+     ],
+     "to": [
+      0.38,
+      -0.367,
+      1.21
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.397,
+      -0.383,
+      1.265
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.797,
+      -0.389,
+      -0.462
+     ],
+     "to": [
+      -1.052,
+      -0.513,
+      -0.61
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -1.1,
+      -0.537,
+      -0.637
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.846,
+      -0.5,
+      -0.186
+     ],
+     "to": [
+      1.116,
+      -0.66,
+      -0.245
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      1.167,
+      -0.69,
+      -0.257
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.455,
+      -0.611,
+      0.648
+     ],
+     "to": [
+      -0.601,
+      -0.807,
+      0.855
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.628,
+      -0.843,
+      0.894
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.089,
+      -0.722,
+      -0.686
+     ],
+     "to": [
+      -0.117,
+      -0.953,
+      -0.905
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.123,
+      -0.997,
+      -0.947
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.423,
+      -0.833,
+      0.356
+     ],
+     "to": [
+      0.558,
+      -1.1,
+      0.47
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.583,
+      -1.15,
+      0.492
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.328,
+      -0.944,
+      0.014
+     ],
+     "to": [
+      -0.433,
+      -1.247,
+      0.018
+     ],
+     "radius": 0.04,
+     "color": "#4C7BD9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.453,
+      -1.303,
+      0.019
+     ],
+     "color": "#6F95E6",
+     "segments": 12
+    },
+    {
+     "type": "cylinder",
+     "radiusTop": 0.18,
+     "radiusBottom": 0.48,
+     "height": 1.15,
+     "position": [
+      0,
+      0.02,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0.35
+     ],
+     "color": "#E0A030",
+     "opacity": 0.8,
+     "info": "لب الفيروس: يحتوي على مادته الوراثية (حمض RNA)."
+    },
+    {
+     "type": "tube",
+     "x": "0.12*cos(9*u) - 0.12*u",
+     "y": "lerp(-0.4, 0.4, u)",
+     "z": "0.12*sin(9*u) + 0.3",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 60,
+     "radius": 0.035,
+     "color": "#C0453F",
+     "info": "**حمض RNA**: المادة الوراثية للفيروس."
+    },
+    {
+     "type": "tube",
+     "x": "0.1*cos(9*u + 2) + 0.1*u",
+     "y": "lerp(-0.35, 0.38, u)",
+     "z": "0.1*sin(9*u + 2) + 0.3",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 60,
+     "radius": 0.035,
+     "color": "#C0453F"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "بروتين سكري",
+   "position": [
+    8.1,
+    3.55,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     8.1,
+     3.73,
+     0
+    ],
+    [
+     7.867,
+     2.19,
+     0.382
+    ]
+   ],
+   "color": "#FFF6E6",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "غلاف بروتين",
+   "position": [
+    9.95,
+    -0.5499999999999998,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     9.95,
+     -0.36999999999999983,
+     0
+    ],
+    [
+     9.62,
+     0.72,
+     0.2
+    ]
+   ],
+   "color": "#FFF6E6",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "حمض RNA",
+   "position": [
+    8.0,
+    -0.5499999999999998,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     8.0,
+     -0.36999999999999983,
+     0
+    ],
+    [
+     8.95,
+     1.25,
+     0.45
+    ]
+   ],
+   "color": "#FFF6E6",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "فيروس الإيدز HIV مكبَّراً جداً",
+   "position": [
+    9,
+    4.1,
+    0
+   ],
+   "size": 0.9,
+   "color": "#E3A33B"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "كريات الدم البيضاء",
+   "expr": "W",
+   "unit": "٪ من الطبيعي",
+   "digits": 0
+  },
+  {
+   "label": "كمية الفيروس في الدم",
+   "expr": "Vir",
+   "unit": "(نسبية)",
+   "digits": 0,
+   "visible": "inf"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E8E0F5",
+   "label": "كرية بيضاء"
+  },
+  {
+   "color": "#B5383A",
+   "label": "كرية حمراء"
+  },
+  {
+   "color": "#B07CE8",
+   "label": "فيروس HIV"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "جرثومة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "شخص سليم",
+   "text": "في دم الشخص السليم تقضي **كريات الدم البيضاء** على الجراثيم (الخضراء) التي تدخل الجسم: لاحظ كيف تختفي الجرثومة. المس أي كرية لتقرأ عنها.",
+   "params": {
+    "inf": 0,
+    "yr": 0,
+    "treat": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     0.3,
+     14.8
+    ],
+    "target": [
+     0,
+     -0.15,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "wbcs",
+    "germs"
+   ]
+  },
+  {
+   "title": "فيروس الإيدز — شكل (١)",
+   "text": "هذا فيروس نقص المناعة البشري (HIV) مكبَّراً جداً كما في شكل (١): **غلاف بروتين** تبرز منه **بروتينات سكرية**، وفي داخله مادته الوراثية **حمض RNA**. أدِر الشكل بإصبعك.",
+   "params": {
+    "inf": 1,
+    "yr": 0,
+    "treat": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     9,
+     1.7,
+     12.0
+    ],
+    "target": [
+     9,
+     1.6,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "virus"
+   ]
+  },
+  {
+   "title": "الفيروس يهاجم الكريات البيضاء",
+   "text": "عندما يصل الفيروس إلى الدم **يهاجم كريات الدم البيضاء**: يلتصق بالكرية ويدخلها ويتكاثر داخلها حتى تنفجر وتخرج منها فيروسات جديدة تهاجم كريات أخرى. شاهد الكرية في الوسط.",
+   "params": {
+    "inf": 1,
+    "yr": 0,
+    "treat": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     0.3,
+     14.8
+    ],
+    "target": [
+     0,
+     -0.15,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "focus",
+    "newvir"
+   ]
+  },
+  {
+   "title": "المرض كامن عدة سنوات",
+   "text": "حرّك منزلق السنوات إلى **٥**: تقل الكريات البيضاء ببطء (انظر الرسم)، ولا تظهر على المصاب أية أعراض، **لكنه ينقل العدوى** لغيره.",
+   "params": {
+    "inf": 1,
+    "yr": 5,
+    "treat": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     0.3,
+     14.8
+    ],
+    "target": [
+     0,
+     -0.15,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "graph"
+   ]
+  },
+  {
+   "title": "مرحلة الإيدز",
+   "text": "عند **١٠** سنوات تنخفض الكريات البيضاء تحت الحد (الخط الأحمر)، فيعجز الجهاز المناعي وتتكاثر الجراثيم: تظهر أعراض المرحلة المتأخرة (فقدان الوزن، إسهال، حمى وسعال مزمنان، إصابات فطرية في الفم والبلعوم).",
+   "params": {
+    "inf": 1,
+    "yr": 10,
+    "treat": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     0.3,
+     14.8
+    ],
+    "target": [
+     0,
+     -0.15,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "germs"
+   ]
+  },
+  {
+   "title": "العلاج والوقاية",
+   "text": "شغّلنا «العلاج بالأدوية»: قارن الخط الملوّن بالخط الرمادي المتقطع (بدون علاج). الأدوية لا تشفي من الإيدز لكنها تمنع تكاثر الفيروس فتبقى الكريات البيضاء كافية؛ ويبقى أفضل علاج هو **الوقاية**.",
+   "params": {
+    "inf": 1,
+    "yr": 10,
+    "treat": 1
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     0.3,
+     14.8
+    ],
+    "target": [
+     0,
+     -0.15,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "wbcs"
+   ]
+  }
+ ]
+}

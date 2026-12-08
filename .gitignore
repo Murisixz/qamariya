@@ -1,0 +1,19 @@
+# build outputs
+android/.gradle/
+android/**/build/
+scene-runtime/node_modules/
+books/*/build/
+__pycache__/
+*.pyc
+# secrets — never commit
+android/keystore.properties
+*.jks
+*.keystore
+.env
+# release artefacts are published as GitHub release assets, not committed
+dist/
+# the original textbooks (Ministry of Education copyright) ship inside the .qbook release packages
+books/*/src/original/*.pdf
+# internal working briefs used while converting the books
+books/*BRIEF*.md
+books/*/*BRIEF*.md

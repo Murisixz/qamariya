@@ -1,0 +1,1056 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "خلية التحليل الكهربي",
+ "description": "خلية تحليل كهربي: قطبان من الجرافيت متصلان ببطارية ومصباح ومغموران في إلكتروليت. يغلق المفتاح بعد لحظة فتتجه **الكاتيونات نحو المهبط** (المتصل بالقطب السالب) فتُختزل، و**الأنيونات نحو المصعد** (المتصل بالقطب الموجب) فتتأكسد. عند المهبط يُختزل النوع الأعلى جهد اختزال، وعند المصعد يتأكسد النوع الأقل جهد اختزال، إلا أن استقطاب الأكسجين على قطب الكربون يجعل الكلوريد يتأكسد بدل الماء. الأيونات والجزيئات رمزية وليست بمقياس رسم، وجزيئات الماء مرسومة بألوان العناصر (أكسجين أحمر وهيدروجين أبيض).",
+ "camera": {
+  "position": [
+   0,
+   3.8,
+   14.8
+  ],
+  "target": [
+   0,
+   1.7,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "الإلكتروليت",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "محلول كلوريد النحاس (II)",
+     "value": 0
+    },
+    {
+     "label": "مصهور كلوريد الصوديوم",
+     "value": 1
+    },
+    {
+     "label": "محلول كلوريد الصوديوم المشبع",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "label": "شدة التيار (نسبية)",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "value": 1
+  },
+  {
+   "id": "pol",
+   "label": "استقطاب الأكسجين على قطب الكربون (محلول NaCl)",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "on": "t > 1.5 ? 1 : 0",
+  "ne": "floor(2*I*max(0, t - 1.5))",
+  "dep": "clamp(I*(t - 1.5)/40, 0, 1)",
+  "ncat": "mode == 1 ? ne : floor(ne/2)",
+  "nan": "mode == 2 && pol == 0 ? floor(ne/4) : floor(ne/2)"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 40
+ },
+ "objects": [
+  {
+   "type": "group",
+   "visible": "mode != 1",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.6,
+     "height": 2.6,
+     "position": [
+      0,
+      1.3,
+      0
+     ],
+     "open": true,
+     "color": "#DCEBFA",
+     "opacity": 0.15,
+     "doubleSided": true,
+     "info": "كأس زجاجية فيها المحلول الإلكتروليتي."
+    },
+    {
+     "type": "disc",
+     "radius": 1.6,
+     "position": [
+      0,
+      0.01,
+      0
+     ],
+     "axis": "y",
+     "color": "#DCEBFA",
+     "opacity": 0.2
+    },
+    {
+     "type": "torus",
+     "radius": 1.6,
+     "tube": 0.025,
+     "position": [
+      0,
+      2.6,
+      0
+     ],
+     "axis": "y",
+     "color": "#DCEBFA",
+     "opacity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "visible": "mode == 1",
+   "children": [
+    {
+     "type": "cylinder",
+     "radiusTop": 1.6800000000000002,
+     "radiusBottom": 1.4500000000000002,
+     "height": 2.6,
+     "position": [
+      0,
+      1.3,
+      0
+     ],
+     "open": true,
+     "color": "#B8562B",
+     "emissive": "#7A2A10",
+     "opacity": 0.38,
+     "doubleSided": true,
+     "info": "بوتقة يُصهر فيها كلوريد الصوديوم بالتسخين فتتحرر أيوناته وتصبح موصلة للتيار."
+    },
+    {
+     "type": "disc",
+     "radius": 1.4500000000000002,
+     "position": [
+      0,
+      0.01,
+      0
+     ],
+     "axis": "y",
+     "color": "#B8562B",
+     "emissive": "#7A2A10"
+    }
+   ]
+  },
+  {
+   "type": "cylinder",
+   "id": "liquid",
+   "radius": 1.54,
+   "height": 2.1,
+   "position": [
+    0,
+    1.08,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2E86C8",
+     "#CFE3F2"
+    ],
+    "t": "mode == 0 ? 0.25*clamp(on*(t - 1.5)/40, 0, 1) : 1"
+   },
+   "opacity": 0.3,
+   "visible": "mode != 1",
+   "info": "المحلول الإلكتروليتي: أيونات حرة الحركة توصل التيار."
+  },
+  {
+   "type": "cylinder",
+   "radius": 1.4000000000000001,
+   "height": 2.1,
+   "position": [
+    0,
+    1.08,
+    0
+   ],
+   "color": "#F5B868",
+   "emissive": "#8A3D12",
+   "opacity": 0.16,
+   "visible": "mode == 1",
+   "info": "مصهور كلوريد الصوديوم: أيونات $Na^{+}$ و$Cl^{-}$ بدون ماء."
+  },
+  {
+   "type": "cylinder",
+   "id": "anode",
+   "radius": 0.15,
+   "height": 2.9,
+   "position": [
+    -0.85,
+    1.85,
+    0
+   ],
+   "color": "#2B2B2B",
+   "roughness": 0.9,
+   "info": "قطب من الجرافيت متصل بالقطب الموجب للبطارية: المصعد (الأنود)، تتجه إليه الأنيونات وتحدث عنده الأكسدة."
+  },
+  {
+   "type": "cylinder",
+   "id": "cathode",
+   "radius": 0.15,
+   "height": 2.9,
+   "position": [
+    0.85,
+    1.85,
+    0
+   ],
+   "color": "#2B2B2B",
+   "roughness": 0.9,
+   "info": "قطب من الجرافيت متصل بالقطب السالب للبطارية: المهبط (الكاثود)، تتجه إليه الكاتيونات ويحدث عنده الاختزال."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.15,
+   "height": 1.75,
+   "position": [
+    0.85,
+    1.25,
+    0
+   ],
+   "color": "#B87333",
+   "metalness": 0.5,
+   "roughness": 0.5,
+   "scale": [
+    "1 + 0.9*dep",
+    1,
+    "1 + 0.9*dep"
+   ],
+   "visible": "mode == 0 && dep > 0.01",
+   "info": "طبقة من النحاس تترسب على المهبط."
+  },
+  {
+   "type": "rod",
+   "from": [
+    -0.85,
+    3.25,
+    0
+   ],
+   "to": [
+    -0.85,
+    4.0,
+    0
+   ],
+   "radius": 0.035,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -0.85,
+    4.0,
+    0
+   ],
+   "to": [
+    0.85,
+    4.0,
+    0
+   ],
+   "radius": 0.035,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.85,
+    4.0,
+    0
+   ],
+   "to": [
+    0.85,
+    3.25,
+    0
+   ],
+   "radius": 0.035,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "box",
+   "id": "battery",
+   "size": [
+    0.9,
+    0.5,
+    0.45
+   ],
+   "position": [
+    0.3,
+    4.0,
+    0
+   ],
+   "color": "#2F5D8A",
+   "info": "البطارية: قطبها السالب يدفع الإلكترونات نحو المهبط، وقطبها الموجب يسحب الإلكترونات من المصعد."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.08,
+    0.3,
+    0.3
+   ],
+   "position": [
+    -0.17,
+    4.0,
+    0
+   ],
+   "color": "#C9CED6"
+  },
+  {
+   "type": "text",
+   "text": "**+**",
+   "position": [
+    0.02,
+    4.02,
+    0.26
+   ],
+   "size": 0.85,
+   "color": "#FFC2BC"
+  },
+  {
+   "type": "text",
+   "text": "**−**",
+   "position": [
+    0.58,
+    4.02,
+    0.26
+   ],
+   "size": 0.85,
+   "color": "#BFD4FF"
+  },
+  {
+   "type": "sphere",
+   "id": "lamp",
+   "radius": 0.25,
+   "position": [
+    -0.5,
+    4.25,
+    0
+   ],
+   "emissive": true,
+   "color": {
+    "mix": [
+     "#3A3626",
+     "#FFE38A"
+    ],
+    "t": "on"
+   },
+   "opacity": 0.95,
+   "info": "يضيء المصباح لأن الأيونات في المحلول (أو المصهور) تتحرك فتوصل التيار."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.14,
+   "height": 0.18,
+   "position": [
+    -0.5,
+    4.02,
+    0
+   ],
+   "color": "#8A8F98"
+  },
+  {
+   "type": "particles",
+   "id": "electrons",
+   "count": 14,
+   "shape": "sphere",
+   "size": 0.055,
+   "color": "#FFD23F",
+   "emissive": true,
+   "position": [
+    "-0.85 + 1.7*clamp(((3.2*fract(i/14 + 0.12*I*t*on)) - 0.75)/1.7, 0, 1)",
+    "3.25 + 0.75*clamp((3.2*fract(i/14 + 0.12*I*t*on))/0.75, 0, 1) - 0.75*clamp(((3.2*fract(i/14 + 0.12*I*t*on)) - 2.45)/0.75, 0, 1)",
+    "0.05"
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.45,
+    4.75,
+    0
+   ],
+   "to": [
+    0.45,
+    4.75,
+    0
+   ],
+   "color": "#FFD23F",
+   "thickness": 0.03,
+   "headSize": 0.12,
+   "visible": "on"
+  },
+  {
+   "type": "text",
+   "text": "$e^{-}$",
+   "position": [
+    0,
+    4.98,
+    0
+   ],
+   "size": 0.72,
+   "color": "#FFD23F",
+   "visible": "on"
+  },
+  {
+   "type": "text",
+   "text": "**الدائرة مفتوحة:** حركة الأيونات عشوائية",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.72,
+   "color": "#FF9E8F",
+   "visible": "on == 0"
+  },
+  {
+   "type": "text",
+   "text": "**المصعد (الأنود) +**",
+   "position": [
+    -1.25,
+    -0.35,
+    0
+   ],
+   "size": 0.72,
+   "color": "#E5534B"
+  },
+  {
+   "type": "text",
+   "text": "**المهبط (الكاثود) −**",
+   "position": [
+    1.25,
+    -0.35,
+    0
+   ],
+   "size": 0.72,
+   "color": "#5B8DEF"
+  },
+  {
+   "type": "group",
+   "id": "m0",
+   "visible": "mode == 0",
+   "children": [
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.085,
+     "color": "#2F6FD6",
+     "position": [
+      "lerp(-1.25 + 2.5*rand(i + 10), 0.85 + ((0.85) < 0 ? 0.2 : -0.2), (on ? fract(rand(i + 13) + 0.06*I*(t - 1.5)) : 0)) + 0.05*sin(2.3*t + 10*i)",
+      "lerp(0.3 + 1.6*rand(i + 11), 0.6 + 1.2*rand(i + 14), (on ? fract(rand(i + 13) + 0.06*I*(t - 1.5)) : 0)) + 0.04*cos(1.9*t + i)",
+      "lerp(2.2*(rand(i + 12) - 0.5), 0.25*(rand(i + 15) - 0.5), (on ? fract(rand(i + 13) + 0.06*I*(t - 1.5)) : 0))"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 28,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#3BB273",
+     "position": [
+      "lerp(-1.25 + 2.5*rand(i + 20), -0.85 + ((-0.85) < 0 ? 0.2 : -0.2), (on ? fract(rand(i + 23) + 0.06*I*(t - 1.5)) : 0)) + 0.05*sin(2.3*t + 20*i)",
+      "lerp(0.3 + 1.6*rand(i + 21), 0.6 + 1.2*rand(i + 24), (on ? fract(rand(i + 23) + 0.06*I*(t - 1.5)) : 0)) + 0.04*cos(1.9*t + i)",
+      "lerp(2.2*(rand(i + 22) - 0.5), 0.25*(rand(i + 25) - 0.5), (on ? fract(rand(i + 23) + 0.06*I*(t - 1.5)) : 0))"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.055,
+     "color": "#C0453F",
+     "position": [
+      "-1.2 + 2.4*rand(i + 30) + 0.06*sin(1.7*t + 3*i)",
+      "0.3 + 1.65*rand(i + 31) + 0.06*cos(1.3*t + 2*i)",
+      "2.2*(rand(i + 32) - 0.5)"
+     ],
+     "visible": "mode == 0"
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.035,
+     "color": "#F2F2F2",
+     "visible": "mode == 0",
+     "position": [
+      "-1.2 + 2.4*rand(i + 30) + 0.06*sin(1.7*t + 3*i) + -0.07*cos(rand(i + 33)*6.28)",
+      "0.3 + 1.65*rand(i + 31) + 0.06*cos(1.3*t + 2*i) - 0.05",
+      "2.2*(rand(i + 32) - 0.5) + -0.07*sin(rand(i + 33)*6.28)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.035,
+     "color": "#F2F2F2",
+     "visible": "mode == 0",
+     "position": [
+      "-1.2 + 2.4*rand(i + 30) + 0.06*sin(1.7*t + 3*i) + 0.07*cos(rand(i + 33)*6.28)",
+      "0.3 + 1.65*rand(i + 31) + 0.06*cos(1.3*t + 2*i) - 0.05",
+      "2.2*(rand(i + 32) - 0.5) + 0.07*sin(rand(i + 33)*6.28)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 16,
+     "shape": "sphere",
+     "size": 0.065,
+     "color": "#C8E86B",
+     "visible": "mode == 0",
+     "position": [
+      "-0.85 + (mod(i, 2)*2 - 1)*(0.2 + 0.1*rand(i + 50))",
+      "on ? 0.5 + 1.65*fract(rand(i + 51) + 0.45*I*t) : -60",
+      "0.1 + 0.3*(rand(i + 52) - 0.5)"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "m1",
+   "visible": "mode == 1",
+   "children": [
+    {
+     "type": "particles",
+     "count": 16,
+     "shape": "sphere",
+     "size": 0.09,
+     "color": "#9B6AD6",
+     "position": [
+      "lerp(-1.25 + 2.5*rand(i + 40), 0.85 + ((0.85) < 0 ? 0.2 : -0.2), (on ? fract(rand(i + 43) + 0.06*I*(t - 1.5)) : 0)) + 0.05*sin(2.3*t + 40*i)",
+      "lerp(0.3 + 1.6*rand(i + 41), 0.6 + 1.2*rand(i + 44), (on ? fract(rand(i + 43) + 0.06*I*(t - 1.5)) : 0)) + 0.04*cos(1.9*t + i)",
+      "lerp(2.2*(rand(i + 42) - 0.5), 0.25*(rand(i + 45) - 0.5), (on ? fract(rand(i + 43) + 0.06*I*(t - 1.5)) : 0))"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 16,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#3BB273",
+     "position": [
+      "lerp(-1.25 + 2.5*rand(i + 60), -0.85 + ((-0.85) < 0 ? 0.2 : -0.2), (on ? fract(rand(i + 63) + 0.06*I*(t - 1.5)) : 0)) + 0.05*sin(2.3*t + 60*i)",
+      "lerp(0.3 + 1.6*rand(i + 61), 0.6 + 1.2*rand(i + 64), (on ? fract(rand(i + 63) + 0.06*I*(t - 1.5)) : 0)) + 0.04*cos(1.9*t + i)",
+      "lerp(2.2*(rand(i + 62) - 0.5), 0.25*(rand(i + 65) - 0.5), (on ? fract(rand(i + 63) + 0.06*I*(t - 1.5)) : 0))"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 16,
+     "shape": "sphere",
+     "size": 0.065,
+     "color": "#C8E86B",
+     "visible": "mode == 1",
+     "position": [
+      "-0.85 + (mod(i, 2)*2 - 1)*(0.2 + 0.1*rand(i + 70))",
+      "on ? 0.5 + 1.65*fract(rand(i + 71) + 0.45*I*t) : -60",
+      "0.1 + 0.3*(rand(i + 72) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "id": "na",
+     "count": 12,
+     "shape": "sphere",
+     "size": 0.09,
+     "color": "#D9DEE6",
+     "position": [
+      "0.85 + 0.2 + 0.5*rand(i + 81)*smoothstep(2.5 + 3*i, 4.5 + 3*i, t)",
+      "t*on > 2.5 + 3*i ? lerp(0.9 + rand(i + 83), 2.13, smoothstep(2.5 + 3*i, 4.5 + 3*i, t)) : -60",
+      "0.9*(rand(i + 85) - 0.5)"
+     ],
+     "visible": "mode == 1"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "m2",
+   "visible": "mode == 2",
+   "children": [
+    {
+     "type": "particles",
+     "count": 12,
+     "shape": "sphere",
+     "size": 0.09,
+     "color": "#9B6AD6",
+     "position": [
+      "lerp(-1.25 + 2.5*rand(i + 90), 0.85 + ((0.85) < 0 ? 0.2 : -0.2), 0.8*smoothstep(0, 10, t - 1.5)*on) + 0.05*sin(2.3*t + 90*i)",
+      "lerp(0.3 + 1.6*rand(i + 91), 0.6 + 1.2*rand(i + 94), 0.8*smoothstep(0, 10, t - 1.5)*on) + 0.04*cos(1.9*t + i)",
+      "lerp(2.2*(rand(i + 92) - 0.5), 0.25*(rand(i + 95) - 0.5), 0.8*smoothstep(0, 10, t - 1.5)*on)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 20,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#3BB273",
+     "position": [
+      "lerp(-1.25 + 2.5*rand(i + 100), -0.85 + ((-0.85) < 0 ? 0.2 : -0.2), (on ? fract(rand(i + 103) + 0.06*I*(t - 1.5)) : 0)) + 0.05*sin(2.3*t + 100*i)",
+      "lerp(0.3 + 1.6*rand(i + 101), 0.6 + 1.2*rand(i + 104), (on ? fract(rand(i + 103) + 0.06*I*(t - 1.5)) : 0)) + 0.04*cos(1.9*t + i)",
+      "lerp(2.2*(rand(i + 102) - 0.5), 0.25*(rand(i + 105) - 0.5), (on ? fract(rand(i + 103) + 0.06*I*(t - 1.5)) : 0))"
+     ],
+     "visible": "pol"
+    },
+    {
+     "type": "particles",
+     "count": 20,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#3BB273",
+     "position": [
+      "lerp(-1.25 + 2.5*rand(i + 100), -0.85 + ((-0.85) < 0 ? 0.2 : -0.2), 0.8*smoothstep(0, 10, t - 1.5)*on) + 0.05*sin(2.3*t + 100*i)",
+      "lerp(0.3 + 1.6*rand(i + 101), 0.6 + 1.2*rand(i + 104), 0.8*smoothstep(0, 10, t - 1.5)*on) + 0.04*cos(1.9*t + i)",
+      "lerp(2.2*(rand(i + 102) - 0.5), 0.25*(rand(i + 105) - 0.5), 0.8*smoothstep(0, 10, t - 1.5)*on)"
+     ],
+     "visible": "pol == 0"
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.055,
+     "color": "#C0453F",
+     "position": [
+      "-1.2 + 2.4*rand(i + 110) + 0.06*sin(1.7*t + 3*i)",
+      "0.3 + 1.65*rand(i + 111) + 0.06*cos(1.3*t + 2*i)",
+      "2.2*(rand(i + 112) - 0.5)"
+     ],
+     "visible": "mode == 2"
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.035,
+     "color": "#F2F2F2",
+     "visible": "mode == 2",
+     "position": [
+      "-1.2 + 2.4*rand(i + 110) + 0.06*sin(1.7*t + 3*i) + -0.07*cos(rand(i + 113)*6.28)",
+      "0.3 + 1.65*rand(i + 111) + 0.06*cos(1.3*t + 2*i) - 0.05",
+      "2.2*(rand(i + 112) - 0.5) + -0.07*sin(rand(i + 113)*6.28)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 14,
+     "shape": "sphere",
+     "size": 0.035,
+     "color": "#F2F2F2",
+     "visible": "mode == 2",
+     "position": [
+      "-1.2 + 2.4*rand(i + 110) + 0.06*sin(1.7*t + 3*i) + 0.07*cos(rand(i + 113)*6.28)",
+      "0.3 + 1.65*rand(i + 111) + 0.06*cos(1.3*t + 2*i) - 0.05",
+      "2.2*(rand(i + 112) - 0.5) + 0.07*sin(rand(i + 113)*6.28)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 18,
+     "shape": "sphere",
+     "size": 0.06,
+     "color": "#F4F8FF",
+     "visible": "mode == 2",
+     "position": [
+      "0.85 + (mod(i, 2)*2 - 1)*(0.2 + 0.1*rand(i + 120))",
+      "on ? 0.5 + 1.65*fract(rand(i + 121) + 0.45*I*t) : -60",
+      "0.1 + 0.3*(rand(i + 122) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 16,
+     "shape": "sphere",
+     "size": 0.065,
+     "color": "#C8E86B",
+     "visible": "mode == 2 && pol",
+     "position": [
+      "-0.85 + (mod(i, 2)*2 - 1)*(0.2 + 0.1*rand(i + 130))",
+      "on ? 0.5 + 1.65*fract(rand(i + 131) + 0.45*I*t) : -60",
+      "0.1 + 0.3*(rand(i + 132) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 12,
+     "shape": "sphere",
+     "size": 0.055,
+     "color": "#DDEBFF",
+     "visible": "mode == 2 && pol == 0",
+     "position": [
+      "-0.85 + (mod(i, 2)*2 - 1)*(0.2 + 0.1*rand(i + 140))",
+      "on ? 0.5 + 1.65*fract(rand(i + 141) + 0.3*I*t) : -60",
+      "0.1 + 0.3*(rand(i + 142) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "id": "oh",
+     "count": 18,
+     "shape": "sphere",
+     "size": 0.08,
+     "color": "#38C6D9",
+     "position": [
+      "0.85 - 0.25 - 0.9*rand(i + 151) + 0.05*sin(2*t + i)",
+      "i < 18*clamp(on*I*(t - 1.5)/30, 0, 1) ? 0.35 + 1.5*rand(i + 152) : -60",
+      "1.6*(rand(i + 153) - 0.5)"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**عند المهبط:** $Cu^{2+} + 2e^{-} \\to Cu$",
+   "position": [
+    0,
+    -0.85,
+    0
+   ],
+   "size": 0.7,
+   "color": "#B9CCFF",
+   "visible": "mode == 0"
+  },
+  {
+   "type": "text",
+   "text": "**عند المصعد:** $2Cl^{-} \\to Cl_{2} + 2e^{-}$",
+   "position": [
+    0,
+    -1.31,
+    0
+   ],
+   "size": 0.7,
+   "color": "#FFB4AE",
+   "visible": "mode == 0"
+  },
+  {
+   "type": "text",
+   "text": "**التفاعل الكلي:** $CuCl_{2} \\to Cu + Cl_{2}$",
+   "position": [
+    0,
+    -1.77,
+    0
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "mode == 0"
+  },
+  {
+   "type": "text",
+   "text": "**عند المهبط:** $2Na^{+} + 2e^{-} \\to 2Na$",
+   "position": [
+    0,
+    -0.85,
+    0
+   ],
+   "size": 0.7,
+   "color": "#B9CCFF",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**عند المصعد:** $2Cl^{-} \\to Cl_{2} + 2e^{-}$",
+   "position": [
+    0,
+    -1.31,
+    0
+   ],
+   "size": 0.7,
+   "color": "#FFB4AE",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**التفاعل الكلي:** $2NaCl \\to 2Na + Cl_{2}$",
+   "position": [
+    0,
+    -1.77,
+    0
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "**عند المهبط:** $2H_{2}O + 2e^{-} \\to H_{2} + 2OH^{-}$",
+   "position": [
+    0,
+    -0.85,
+    0
+   ],
+   "size": 0.7,
+   "color": "#B9CCFF",
+   "visible": "mode == 2"
+  },
+  {
+   "type": "text",
+   "text": "**عند المصعد:** $2Cl^{-} \\to Cl_{2} + 2e^{-}$",
+   "position": [
+    0,
+    -1.31,
+    0
+   ],
+   "size": 0.7,
+   "color": "#FFB4AE",
+   "visible": "mode == 2 && pol"
+  },
+  {
+   "type": "text",
+   "text": "**عند المصعد (نظرياً):** $2H_{2}O \\to O_{2} + 4H^{+} + 4e^{-}$",
+   "position": [
+    0,
+    -1.31,
+    0
+   ],
+   "size": 0.7,
+   "color": "#FFB4AE",
+   "visible": "mode == 2 && pol == 0"
+  },
+  {
+   "type": "text",
+   "text": "**الكلي:** $2H_{2}O + 2Cl^{-} \\to Cl_{2} + H_{2} + 2OH^{-}$",
+   "position": [
+    0,
+    -1.77,
+    0
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "mode == 2 && pol"
+  },
+  {
+   "type": "text",
+   "text": "**الكلي (نظرياً):** $2H_{2}O \\to 2H_{2} + O_{2}$",
+   "position": [
+    0,
+    -1.77,
+    0
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "mode == 2 && pol == 0"
+  },
+  {
+   "type": "text",
+   "text": "غاز $Cl_{2}$",
+   "position": [
+    -1.6,
+    2.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "mode == 0 && on",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "نحاس $Cu$",
+   "position": [
+    1.6,
+    2.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "mode == 0 && on",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "غاز $Cl_{2}$",
+   "position": [
+    -1.6,
+    2.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "mode == 1 && on",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "صوديوم $Na$ يطفو",
+   "position": [
+    1.6,
+    2.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "mode == 1 && on",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "غاز $Cl_{2}$",
+   "position": [
+    -1.6,
+    2.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "mode == 2 && pol && on",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "غاز $O_{2}$ (نظرياً)",
+   "position": [
+    -1.6,
+    2.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "mode == 2 && pol == 0 && on",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "غاز $H_{2}$",
+   "position": [
+    1.6,
+    2.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "mode == 2 && on",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "**يتكوَّن** $NaOH$ **في المحلول**",
+   "position": [
+    0.45,
+    0.45,
+    1.2
+   ],
+   "size": 0.66,
+   "color": "#38C6D9",
+   "visible": "mode == 2 && pol && on && t > 6"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الإلكترونات المارة",
+   "expr": "ne",
+   "unit": "",
+   "digits": 0
+  },
+  {
+   "label": "ما تكوَّن عند المهبط",
+   "expr": "ncat",
+   "unit": "ذرة أو جزيء",
+   "digits": 0
+  },
+  {
+   "label": "ما تكوَّن عند المصعد",
+   "expr": "nan",
+   "unit": "جزيء",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2F6FD6",
+   "label": "Cu²⁺"
+  },
+  {
+   "color": "#9B6AD6",
+   "label": "Na⁺"
+  },
+  {
+   "color": "#3BB273",
+   "label": "Cl⁻"
+  },
+  {
+   "color": "#38C6D9",
+   "label": "OH⁻"
+  }
+ ],
+ "steps": [
+  {
+   "title": "المحلول يوصل التيار",
+   "text": "يتفكك $CuCl_{2}$ في الماء إلى أيونات $Cu^{2+}$ و$Cl^{-}$. عند غلق الدائرة يضيء المصباح لأن الأيونات تتحرك نحو الأقطاب فيسري التيار.",
+   "params": {
+    "mode": 0,
+    "I": 1,
+    "pol": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "lamp"
+   ]
+  },
+  {
+   "title": "إلى أين تتجه الأيونات؟",
+   "text": "تتجه الكاتيونات ($Cu^{2+}$ الزرقاء) نحو **المهبط** المتصل بالقطب السالب، والأنيونات ($Cl^{-}$ الخضراء) نحو **المصعد** المتصل بالقطب الموجب.",
+   "params": {
+    "mode": 0,
+    "I": 1,
+    "pol": 1
+   },
+   "time": 3,
+   "playing": true,
+   "highlight": [
+    "anode",
+    "cathode"
+   ]
+  },
+  {
+   "title": "تفاعلات الأقطاب",
+   "text": "عند المهبط تُختزل أيونات $Cu^{2+}$ فتترسب طبقة نحاس، وعند المصعد تتأكسد أيونات $Cl^{-}$ فتتصاعد فقاعات الكلور (المعادلات أسفل الكأس). لكل إلكترونين: ذرة نحاس وجزيء كلور، لاحظ العدادات.",
+   "params": {
+    "mode": 0,
+    "I": 2,
+    "pol": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "مثال الكتاب: مصهور كلوريد الصوديوم",
+   "text": "لا ماء في المصهور: تُختزل $Na^{+}$ عند الكاثود فيتكوَّن الصوديوم **ويطفو على السطح**، ويتصاعد الكلور عند الأنود: $2NaCl \\to 2Na + Cl_{2}$.",
+   "params": {
+    "mode": 1,
+    "I": 1,
+    "pol": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "تحضير هيدروكسيد الصوديوم",
+   "text": "جهد اختزال الماء (−٠٫٨٣) أكبر من جهد اختزال الصوديوم (−٢٫٧١) فيتصاعد $H_{2}$ وتتكون $OH^{-}$. ويتأكسد $Cl^{-}$ (+١٫٣٦) بدل الماء (+١٫٢٣) بسبب استقطاب الأكسجين على قطب الكربون. أطفئ «الاستقطاب» لترى ما نتوقعه نظرياً.",
+   "params": {
+    "mode": 2,
+    "I": 1,
+    "pol": 1
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

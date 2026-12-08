@@ -1,0 +1,1218 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "التلقيح الاختباري: اكتشف التركيب الجيني",
+ "description": "نبات بازلاء **وردي الأزهار** تركيبه الجيني مجهول: **$RR$ (نقي)** أم **$Rr$ (هجين)**؟ الشكلان الجينيان لهما الشكل الظاهري نفسه. نلقّحه مع نبات **أبيض الأزهار $rr$** (صفة متنحية) لا يعطي إلا أمشاجاً تحمل $r$، فيظهر في الأبناء ما يحمله المشيج الثاني للنبات المختبر. زِد «عدد الأبناء» واحداً بعد الآخر: **ظهور ابن أبيض واحد** يثبت أن النبات هجين، وبقاء الأبناء كلها وردية يجعل احتمال الهجين يصغر: احتمال أن يعطي نبات هجين ن من الأبناء كلها وردية هو $(\\frac{١}{٢})^{ن}$. ثم اكشف التركيب الجيني، أو اختر «نبات مجهول جديد».",
+ "camera": {
+  "position": [
+   0,
+   0.6,
+   15.5
+  ],
+  "target": [
+   0,
+   0.1,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "النبات المختبر",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "مجهول",
+     "value": 0
+    },
+    {
+     "label": "RR نقي",
+     "value": 1
+    },
+    {
+     "label": "Rr هجين",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "seed",
+   "label": "نبات مجهول جديد",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "value": 2
+  },
+  {
+   "id": "N",
+   "label": "عدد الأبناء",
+   "min": 1,
+   "max": 30,
+   "step": 1,
+   "value": 1
+  },
+  {
+   "id": "reveal",
+   "label": "اكشف التركيب الجيني",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "hid": "mode == 0 ? (rand(1000 + seed) < 0.5 ? 1 : 2) : mode",
+  "kn": "mode != 0 || reveal ? 1 : 0",
+  "W": "hid == 2 ? (step(0.5, N)*step(rand(0 + seed), 0.5) + step(1.5, N)*step(rand(37 + seed), 0.5) + step(2.5, N)*step(rand(74 + seed), 0.5) + step(3.5, N)*step(rand(111 + seed), 0.5) + step(4.5, N)*step(rand(148 + seed), 0.5) + step(5.5, N)*step(rand(185 + seed), 0.5) + step(6.5, N)*step(rand(222 + seed), 0.5) + step(7.5, N)*step(rand(259 + seed), 0.5) + step(8.5, N)*step(rand(296 + seed), 0.5) + step(9.5, N)*step(rand(333 + seed), 0.5) + step(10.5, N)*step(rand(370 + seed), 0.5) + step(11.5, N)*step(rand(407 + seed), 0.5) + step(12.5, N)*step(rand(444 + seed), 0.5) + step(13.5, N)*step(rand(481 + seed), 0.5) + step(14.5, N)*step(rand(518 + seed), 0.5) + step(15.5, N)*step(rand(555 + seed), 0.5) + step(16.5, N)*step(rand(592 + seed), 0.5) + step(17.5, N)*step(rand(629 + seed), 0.5) + step(18.5, N)*step(rand(666 + seed), 0.5) + step(19.5, N)*step(rand(703 + seed), 0.5) + step(20.5, N)*step(rand(740 + seed), 0.5) + step(21.5, N)*step(rand(777 + seed), 0.5) + step(22.5, N)*step(rand(814 + seed), 0.5) + step(23.5, N)*step(rand(851 + seed), 0.5) + step(24.5, N)*step(rand(888 + seed), 0.5) + step(25.5, N)*step(rand(925 + seed), 0.5) + step(26.5, N)*step(rand(962 + seed), 0.5) + step(27.5, N)*step(rand(999 + seed), 0.5) + step(28.5, N)*step(rand(1036 + seed), 0.5) + step(29.5, N)*step(rand(1073 + seed), 0.5)) : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 4
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "mystery",
+   "position": [
+    -1.95,
+    1.3,
+    0
+   ],
+   "scale": 0.85,
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      0,
+      1.0,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#4C8C3A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.14,
+     "scale": [
+      1,
+      0.25,
+      0.55
+     ],
+     "position": [
+      0.14,
+      0.42,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0.4
+     ],
+     "color": "#3B7A2E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.14,
+     "scale": [
+      1,
+      0.25,
+      0.55
+     ],
+     "position": [
+      -0.14,
+      0.62,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.4
+     ],
+     "color": "#3B7A2E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "scale": [
+      0.38,
+      1,
+      1
+     ],
+     "position": [
+      -0.02,
+      1.2,
+      0
+     ],
+     "color": "#F06292"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "scale": [
+      1,
+      0.45,
+      0.55
+     ],
+     "position": [
+      0.12,
+      1.06,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.25
+     ],
+     "color": "#F8A5C2"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.3,
+     "height": 0.12,
+     "position": [
+      0,
+      -0.06,
+      0
+     ],
+     "color": "#5D4037"
+    }
+   ],
+   "info": "النبات المختبر: أزهاره وردية (صفة سائدة)، وتركيبه الجيني مجهول: $RR$ أم $Rr$؟"
+  },
+  {
+   "type": "group",
+   "id": "tester",
+   "position": [
+    1.95,
+    1.3,
+    0
+   ],
+   "scale": 0.85,
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      0,
+      1.0,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#4C8C3A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.14,
+     "scale": [
+      1,
+      0.25,
+      0.55
+     ],
+     "position": [
+      0.14,
+      0.42,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0.4
+     ],
+     "color": "#3B7A2E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.14,
+     "scale": [
+      1,
+      0.25,
+      0.55
+     ],
+     "position": [
+      -0.14,
+      0.62,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.4
+     ],
+     "color": "#3B7A2E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "scale": [
+      0.38,
+      1,
+      1
+     ],
+     "position": [
+      -0.02,
+      1.2,
+      0
+     ],
+     "color": "#F5F5F5"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "scale": [
+      1,
+      0.45,
+      0.55
+     ],
+     "position": [
+      0.12,
+      1.06,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.25
+     ],
+     "color": "#E9EEF2"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.3,
+     "height": 0.12,
+     "position": [
+      0,
+      -0.06,
+      0
+     ],
+     "color": "#5D4037"
+    }
+   ],
+   "info": "نبات أبيض الأزهار $rr$ (صفة متنحية): لا يعطي إلا أمشاجاً تحمل $r$، لذلك يكشف تركيب الآخر."
+  },
+  {
+   "type": "text",
+   "text": "×",
+   "position": [
+    0,
+    2.25,
+    0
+   ],
+   "size": 1.4,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "؟",
+   "position": [
+    -1.45,
+    2.55,
+    0
+   ],
+   "size": 1.7,
+   "color": "#FFF6E6",
+   "visible": "!kn"
+  },
+  {
+   "type": "text",
+   "text": "$RR$ نقي",
+   "position": [
+    -1.2,
+    2.55,
+    0
+   ],
+   "size": 0.9,
+   "color": "#F8A5C2",
+   "background": "#3A2433",
+   "visible": "kn && hid == 1"
+  },
+  {
+   "type": "text",
+   "text": "$Rr$ هجين",
+   "position": [
+    -1.2,
+    2.55,
+    0
+   ],
+   "size": 0.9,
+   "color": "#F8A5C2",
+   "background": "#3A2433",
+   "visible": "kn && hid == 2"
+  },
+  {
+   "type": "text",
+   "text": "وردية\n$RR$ أم $Rr$؟",
+   "position": [
+    -1.95,
+    0.8800000000000001,
+    0
+   ],
+   "size": 0.75,
+   "color": "#F8A5C2",
+   "visible": "!kn"
+  },
+  {
+   "type": "text",
+   "text": "وردية",
+   "position": [
+    -1.95,
+    0.8800000000000001,
+    0
+   ],
+   "size": 0.75,
+   "color": "#F8A5C2",
+   "visible": "kn"
+  },
+  {
+   "type": "text",
+   "text": "بيضاء $rr$\n(متنحية)",
+   "position": [
+    1.95,
+    0.8800000000000001,
+    0
+   ],
+   "size": 0.75,
+   "color": "#F5F5F5"
+  },
+  {
+   "type": "sphere",
+   "id": "gM1",
+   "radius": 0.2,
+   "position": [
+    0.3,
+    0.9199999999999999,
+    0
+   ],
+   "color": "#D6336C",
+   "info": "مشيج من النبات المختبر يحمل $R$: مؤكد، لأن الزهرة وردية فلا بد أن تحمل عاملاً سائداً."
+  },
+  {
+   "type": "text",
+   "text": "$R$",
+   "position": [
+    0.3,
+    0.9199999999999999,
+    0.25
+   ],
+   "size": 1.0,
+   "color": "#FFFFFF"
+  },
+  {
+   "type": "sphere",
+   "id": "gM2",
+   "radius": 0.2,
+   "position": [
+    -0.3,
+    0.9199999999999999,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#6B7785",
+     "#D6336C"
+    ],
+    "t": "kn && hid == 1 ? 1 : 0"
+   },
+   "info": "المشيج الثاني للنبات المختبر: $R$ إذا كان نقياً $RR$، و$r$ إذا كان هجيناً $Rr$."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.205,
+   "position": [
+    -0.3,
+    0.9199999999999999,
+    0
+   ],
+   "color": "#2FA84F",
+   "visible": "kn && hid == 2"
+  },
+  {
+   "type": "text",
+   "text": "؟",
+   "position": [
+    -0.3,
+    0.9199999999999999,
+    0.25
+   ],
+   "size": 1.0,
+   "color": "#FFFFFF",
+   "visible": "!kn"
+  },
+  {
+   "type": "text",
+   "text": "$R$",
+   "position": [
+    -0.3,
+    0.9199999999999999,
+    0.25
+   ],
+   "size": 1.0,
+   "color": "#FFFFFF",
+   "visible": "kn && hid == 1"
+  },
+  {
+   "type": "text",
+   "text": "$r$",
+   "position": [
+    -0.3,
+    0.9199999999999999,
+    0.25
+   ],
+   "size": 1.0,
+   "color": "#FFFFFF",
+   "visible": "kn && hid == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "gT0",
+   "radius": 0.2,
+   "position": [
+    0.9199999999999999,
+    0.3,
+    0
+   ],
+   "color": "#2FA84F",
+   "info": "مشيج من النبات الأبيض: يحمل دائماً العامل المتنحي $r$."
+  },
+  {
+   "type": "text",
+   "text": "$r$",
+   "position": [
+    0.9199999999999999,
+    0.3,
+    0.25
+   ],
+   "size": 1.0,
+   "color": "#FFFFFF"
+  },
+  {
+   "type": "sphere",
+   "id": "gT1",
+   "radius": 0.2,
+   "position": [
+    0.9199999999999999,
+    -0.3,
+    0
+   ],
+   "color": "#2FA84F",
+   "info": "مشيج من النبات الأبيض: يحمل دائماً العامل المتنحي $r$."
+  },
+  {
+   "type": "text",
+   "text": "$r$",
+   "position": [
+    0.9199999999999999,
+    -0.3,
+    0.25
+   ],
+   "size": 1.0,
+   "color": "#FFFFFF"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.75,
+     1.55,
+     0
+    ],
+    [
+     -0.5,
+     0.97,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "color": "#8FA3B8",
+   "dashed": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.75,
+     1.62,
+     0
+    ],
+    [
+     0.25,
+     1.1199999999999999,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "color": "#8FA3B8",
+   "dashed": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.75,
+     1.55,
+     0
+    ],
+    [
+     1.02,
+     0.5,
+     0
+    ]
+   ],
+   "width": 1.2,
+   "color": "#8FA3B8",
+   "dashed": true
+  },
+  {
+   "type": "box",
+   "id": "cell00",
+   "size": [
+    0.54,
+    0.54,
+    0.06
+   ],
+   "position": [
+    0.3,
+    0.3,
+    0
+   ],
+   "color": "#F06292",
+   "info": "$R$ من النبات المختبر + $r$ من النبات الأبيض = $Rr$: زهرة وردية."
+  },
+  {
+   "type": "text",
+   "text": "$Rr$",
+   "position": [
+    0.3,
+    0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#2A1020"
+  },
+  {
+   "type": "box",
+   "id": "cell10",
+   "size": [
+    0.54,
+    0.54,
+    0.06
+   ],
+   "position": [
+    -0.3,
+    0.3,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#6B7785",
+     "#F06292"
+    ],
+    "t": "kn ? 1 : 0"
+   },
+   "visible": "!(kn && hid == 2)",
+   "info": "خانة يتوقف ناتجها على المشيج الثاني للنبات المختبر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.54,
+    0.54,
+    0.06
+   ],
+   "position": [
+    -0.3,
+    0.3,
+    0
+   ],
+   "color": "#F5F5F5",
+   "visible": "kn && hid == 2",
+   "info": "$r$ من النبات المختبر + $r$ من النبات الأبيض = $rr$: زهرة بيضاء."
+  },
+  {
+   "type": "text",
+   "text": "؟",
+   "position": [
+    -0.3,
+    0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#FFFFFF",
+   "visible": "!kn"
+  },
+  {
+   "type": "text",
+   "text": "$Rr$",
+   "position": [
+    -0.3,
+    0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#2A1020",
+   "visible": "kn && hid == 1"
+  },
+  {
+   "type": "text",
+   "text": "$rr$",
+   "position": [
+    -0.3,
+    0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#22313F",
+   "visible": "kn && hid == 2"
+  },
+  {
+   "type": "box",
+   "id": "cell01",
+   "size": [
+    0.54,
+    0.54,
+    0.06
+   ],
+   "position": [
+    0.3,
+    -0.3,
+    0
+   ],
+   "color": "#F06292",
+   "info": "$R$ من النبات المختبر + $r$ من النبات الأبيض = $Rr$: زهرة وردية."
+  },
+  {
+   "type": "text",
+   "text": "$Rr$",
+   "position": [
+    0.3,
+    -0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#2A1020"
+  },
+  {
+   "type": "box",
+   "id": "cell11",
+   "size": [
+    0.54,
+    0.54,
+    0.06
+   ],
+   "position": [
+    -0.3,
+    -0.3,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#6B7785",
+     "#F06292"
+    ],
+    "t": "kn ? 1 : 0"
+   },
+   "visible": "!(kn && hid == 2)",
+   "info": "خانة يتوقف ناتجها على المشيج الثاني للنبات المختبر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.54,
+    0.54,
+    0.06
+   ],
+   "position": [
+    -0.3,
+    -0.3,
+    0
+   ],
+   "color": "#F5F5F5",
+   "visible": "kn && hid == 2",
+   "info": "$r$ من النبات المختبر + $r$ من النبات الأبيض = $rr$: زهرة بيضاء."
+  },
+  {
+   "type": "text",
+   "text": "؟",
+   "position": [
+    -0.3,
+    -0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#FFFFFF",
+   "visible": "!kn"
+  },
+  {
+   "type": "text",
+   "text": "$Rr$",
+   "position": [
+    -0.3,
+    -0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#2A1020",
+   "visible": "kn && hid == 1"
+  },
+  {
+   "type": "text",
+   "text": "$rr$",
+   "position": [
+    -0.3,
+    -0.3,
+    0.12
+   ],
+   "size": 0.9,
+   "color": "#22313F",
+   "visible": "kn && hid == 2"
+  },
+  {
+   "type": "text",
+   "text": "جميعها وردية",
+   "position": [
+    0,
+    -0.8,
+    0
+   ],
+   "size": 0.78,
+   "color": "#F8A5C2",
+   "visible": "kn && hid == 1"
+  },
+  {
+   "type": "text",
+   "text": "٥٠٪ وردية و٥٠٪ بيضاء",
+   "position": [
+    0,
+    -0.8,
+    0
+   ],
+   "size": 0.78,
+   "color": "#E8EEF4",
+   "visible": "kn && hid == 2"
+  },
+  {
+   "type": "text",
+   "text": "نصفها وردي $Rr$ مؤكداً",
+   "position": [
+    0,
+    -0.8,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D3DE",
+   "visible": "!kn"
+  },
+  {
+   "type": "surface",
+   "x": "u",
+   "y": "-2.09 + 0.2*v",
+   "z": "0.7 - 0.45*v",
+   "uRange": [
+    -2.05,
+    2.05
+   ],
+   "vRange": [
+    -0.6,
+    2.6
+   ],
+   "segments": [
+    4,
+    4
+   ],
+   "color": "#5D4037",
+   "info": "صينية الأبناء الناتجة عن التلقيح الاختباري."
+  },
+  {
+   "type": "repeat",
+   "id": "offspring",
+   "count": 30,
+   "var": "k",
+   "template": {
+    "type": "group",
+    "position": [
+     "1.71 - 0.38*mod(k, 10)",
+     "-2.05 + 0.2*floor(k/10)",
+     "0.7 - 0.45*floor(k/10)"
+    ],
+    "scale": "0.4*max(0.001, smoothstep(0.08*k, 0.08*k + 0.35, t))",
+    "visible": "k < N",
+    "children": [
+     {
+      "type": "rod",
+      "from": [
+       0,
+       0,
+       0
+      ],
+      "to": [
+       0,
+       1.0,
+       0
+      ],
+      "radius": 0.035,
+      "color": "#4C8C3A"
+     },
+     {
+      "type": "sphere",
+      "radius": 0.15,
+      "scale": [
+       1,
+       0.25,
+       0.55
+      ],
+      "position": [
+       0.14,
+       0.45,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0.4
+      ],
+      "color": "#3B7A2E"
+     },
+     {
+      "type": "sphere",
+      "radius": 0.15,
+      "scale": [
+       1,
+       0.25,
+       0.55
+      ],
+      "position": [
+       -0.14,
+       0.62,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.4
+      ],
+      "color": "#3B7A2E"
+     },
+     {
+      "type": "sphere",
+      "radius": 0.2,
+      "scale": [
+       0.45,
+       1,
+       1
+      ],
+      "position": [
+       -0.02,
+       1.2,
+       0
+      ],
+      "color": {
+       "mix": [
+        "#F06292",
+        "#F5F5F5"
+       ],
+       "t": "hid == 2 && rand(37*k + seed) <= 0.5 ? 1 : 0"
+      }
+     },
+     {
+      "type": "sphere",
+      "radius": 0.15,
+      "scale": [
+       1,
+       0.5,
+       0.6
+      ],
+      "position": [
+       0.13,
+       1.05,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.25
+      ],
+      "color": {
+       "mix": [
+        "#F8A5C2",
+        "#E9EEF2"
+       ],
+       "t": "hid == 2 && rand(37*k + seed) <= 0.5 ? 1 : 0"
+      }
+     }
+    ],
+    "info": "ابن من التلقيح الاختباري: الوردي تركيبه $Rr$، والأبيض تركيبه $rr$."
+   }
+  },
+  {
+   "type": "text",
+   "text": "الأبناء",
+   "position": [
+    0,
+    -2.4299999999999997,
+    0.7
+   ],
+   "size": 0.78,
+   "color": "#C9D3DE"
+  },
+  {
+   "type": "text",
+   "text": "ظهر ابن أبيض $rr$ ← النبات هجين $Rr$ مؤكداً",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#7A2E2E",
+   "visible": "mode == 0 && W >= 1"
+  },
+  {
+   "type": "text",
+   "text": "كل الأبناء وردية حتى الآن: نقي أم هجين؟",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "mode == 0 && W == 0 && !reveal"
+  },
+  {
+   "type": "text",
+   "text": "كل الأبناء وردية، والنبات نقي $RR$",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "mode == 0 && W == 0 && reveal && hid == 1"
+  },
+  {
+   "type": "text",
+   "text": "الأبناء وردية حتى الآن، لكنه هجين $Rr$",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#7A2E2E",
+   "visible": "mode == 0 && W == 0 && reveal && hid == 2"
+  },
+  {
+   "type": "text",
+   "text": "$RR$ × $rr$ ← جميع الأبناء $Rr$ وردية",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "$Rr$ × $rr$ ← $Rr$ و$rr$ بنسبة ١ : ١",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "mode == 2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "أبناء وردية",
+   "expr": "N - W",
+   "digits": 0
+  },
+  {
+   "label": "أبناء بيضاء",
+   "expr": "W",
+   "digits": 0
+  },
+  {
+   "label": "احتمال كلها وردية لو كان هجيناً",
+   "expr": "100*pow(0.5, N)",
+   "unit": "٪",
+   "digits": 2
+  }
+ ],
+ "legend": [
+  {
+   "color": "#D6336C",
+   "label": "عامل سائد R"
+  },
+  {
+   "color": "#2FA84F",
+   "label": "عامل متنحٍّ r"
+  },
+  {
+   "color": "#6B7785",
+   "label": "مجهول"
+  }
+ ],
+ "steps": [
+  {
+   "title": "المشكلة",
+   "camera": {
+    "position": [
+     0,
+     0.6,
+     15.5
+    ],
+    "target": [
+     0,
+     0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "mode": 0,
+    "seed": 2,
+    "N": 1,
+    "reveal": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "gM1",
+    "gM2"
+   ],
+   "text": "زهرة وردية لا نعرف أهي نقية ($RR$) أم هجينة ($Rr$)؛ فالشكلان الجينيان لهما الشكل الظاهري نفسه. أحد مشيجيها يحمل $R$ مؤكداً، والثاني مجهول (؟). نلقّحها مع زهرة بيضاء ($rr$) لأنها لا تعطي إلا أمشاجاً $r$."
+  },
+  {
+   "title": "الاحتمال الأول: نقية",
+   "camera": {
+    "position": [
+     0,
+     0.6,
+     15.5
+    ],
+    "target": [
+     0,
+     0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "mode": 1,
+    "N": 4,
+    "reveal": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "cell00",
+    "cell01",
+    "cell10",
+    "cell11"
+   ],
+   "text": "إذا كانت الزهرة $RR$ فكل أمشاجها $R$، وكل خانات مربع بونيت $Rr$: **جميع الأبناء وردية** (الشكل ١٠)."
+  },
+  {
+   "title": "الاحتمال الثاني: هجينة (مثال الكتاب)",
+   "camera": {
+    "position": [
+     0,
+     0.6,
+     15.5
+    ],
+    "target": [
+     0,
+     0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "mode": 2,
+    "seed": 2,
+    "N": 4,
+    "reveal": 1
+   },
+   "time": 0,
+   "playing": true,
+   "text": "إذا كانت $Rr$ فنصف أمشاجها $r$: خانتان $Rr$ وخانتان $rr$، أي **١ : ١** = ٥٠٪ وردية و٥٠٪ بيضاء كما في الشكل (١٠). هنا ٤ أبناء: ٢ وردية و٢ بيضاء. زِد العدد إلى ٣٠ لترى ١٥ : ١٥."
+  },
+  {
+   "title": "العب: نقي أم هجين؟",
+   "camera": {
+    "position": [
+     0,
+     0.6,
+     15.5
+    ],
+    "target": [
+     0,
+     0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "mode": 0,
+    "seed": 2,
+    "N": 1,
+    "reveal": 0
+   },
+   "time": 0,
+   "playing": true,
+   "text": "عد إلى النبات المجهول وزِد «عدد الأبناء» واحداً بعد الآخر. **ابن أبيض واحد** يكفي لإثبات أن النبات هجين. أما إذا بقيت الأبناء كلها وردية فراقب الاحتمال: احتمال أن يعطي نبات هجين ١٠ أبناء وردية متتالية = $(\\frac{١}{٢})^{١٠}$ أي نحو ٠٫١٪ فقط."
+  },
+  {
+   "title": "اكشف الإجابة",
+   "camera": {
+    "position": [
+     0,
+     0.6,
+     15.5
+    ],
+    "target": [
+     0,
+     0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "mode": 0,
+    "N": 10,
+    "reveal": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "gM2"
+   ],
+   "text": "شغّل «اكشف التركيب الجيني» وقارن مع استنتاجك. ثم أطفئه وحرّك «نبات مجهول جديد» وكرّر التجربة: بعض النباتات المجهولة نقية وبعضها هجين."
+  }
+ ]
+}

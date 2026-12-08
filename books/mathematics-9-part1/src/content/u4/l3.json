@@ -1,0 +1,585 @@
+{
+ "id": "u4l3",
+ "title": "النسب المثلثية للزوايا ٣٠° و٦٠° و٤٥°",
+ "pages": [
+  186,
+  189
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "( ١ ) النسب المثلثية للزاويتين ٣٠° ، ٦٠° ،",
+   "page": 186
+  },
+  {
+   "type": "paragraph",
+   "text": "يمثل الشكل ( ٤–١٧ ) مثلثاً متساوي الأضلاع طول كل ضلع فيه وحدتا طول . أنشأنا من الرأس أ عموداً على القاعدة ب جـ .",
+   "page": 186
+  },
+  {
+   "type": "image",
+   "src": "crop:186:0.115,0.71,0.38,0.855",
+   "alt": "مثلث متساوي الأضلاع أ ب جـ طول ضلعه ٢، والعمود أ ء على ب جـ طوله √٣ ويقسمه إلى زاويتين ٣٠° عند أ، و ب ء = ١ والزاوية ب = ٦٠°",
+   "page": 186,
+   "caption": "شكل ( ٤ – ١٧ )",
+   "width": 0.4
+  },
+  {
+   "type": "paragraph",
+   "text": "بما أن زوايا المثلث المتساوي الأضلاع متساوية، فقياس كل منهما ٦٠° .",
+   "page": 187
+  },
+  {
+   "type": "paragraph",
+   "text": "وتكون زوايا المثلث أ ب ء على التوالي : ٣٠° ، ٦٠° ، ٩٠° .",
+   "page": 187
+  },
+  {
+   "type": "equation",
+   "tex": "\\lvert ب ء \\rvert = \\frac{\\lvert أ ب \\rvert}{٢} = \\frac{٢}{٢} = ١",
+   "page": 187
+  },
+  {
+   "type": "paragraph",
+   "text": "لإيجاد $\\lvert أ ء \\rvert$ نستخدم نظرية فيثاغورث :",
+   "page": 187
+  },
+  {
+   "type": "equation",
+   "tex": "\\lvert أ ب \\rvert^{٢} = \\lvert أ ء \\rvert^{٢} + \\lvert ب ء \\rvert^{٢}",
+   "page": 187
+  },
+  {
+   "type": "equation",
+   "tex": "٤ = \\lvert أ ء \\rvert^{٢} + ١",
+   "page": 187
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert أ ء \\rvert^{٢} = ٤ - ١ = ٣ \\quad \\text{ومنه} \\quad \\lvert أ ء \\rvert = \\sqrt{٣}",
+   "page": 187
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "page": 187,
+   "title": "النسب المثلثية للزاويتين ٣٠° ، ٦٠°",
+   "blocks": [
+    {
+     "type": "equation",
+     "tex": "جا ٣٠^\\circ = \\frac{١}{٢} \\qquad ، \\qquad جا ٦٠^\\circ = \\frac{\\sqrt{٣}}{٢}",
+     "page": 187
+    },
+    {
+     "type": "equation",
+     "tex": "جتا ٣٠^\\circ = \\frac{\\sqrt{٣}}{٢} \\qquad ، \\qquad جتا ٦٠^\\circ = \\frac{١}{٢}",
+     "page": 187
+    },
+    {
+     "type": "equation",
+     "tex": "ظا ٣٠^\\circ = \\frac{١}{\\sqrt{٣}} \\qquad ، \\qquad ظا ٦٠^\\circ = \\sqrt{٣}",
+     "page": 187
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "( ٢ ) النسب المثلثية للزاوية ٤٥° .",
+   "page": 187
+  },
+  {
+   "type": "paragraph",
+   "text": "يمثل الشكل ( ٤ –١٨ ) مثلثاً متساوي الساقين وقائم الزاوية في ب طول كل من ضلعي القائمة وحدة طول واحدة .",
+   "page": 187
+  },
+  {
+   "type": "image",
+   "src": "crop:187:0.13,0.665,0.395,0.822",
+   "alt": "مثلث أ ب جـ قائم ومتساوي الساقين في ب، ضلعاه القائمان ١ والوتر √٢، وزاويتا أ و جـ كل منهما ٤٥°",
+   "page": 187,
+   "caption": "شكل ( ٤ – ١٨ )",
+   "width": 0.4
+  },
+  {
+   "type": "paragraph",
+   "text": "لاحظ أن : $ق(\\measuredangle أ) = ق(\\measuredangle جـ) = ٤٥^\\circ$",
+   "page": 187
+  },
+  {
+   "type": "paragraph",
+   "text": "$\\lvert أ جـ \\rvert = \\sqrt{٢}$ ( لماذا ؟ )",
+   "page": 187
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "page": 188,
+   "title": "النسب المثلثية للزاوية ٤٥°",
+   "blocks": [
+    {
+     "type": "equation",
+     "tex": "جا ٤٥^\\circ = \\frac{١}{\\sqrt{٢}}",
+     "page": 188
+    },
+    {
+     "type": "equation",
+     "tex": "جتا ٤٥^\\circ = \\frac{١}{\\sqrt{٢}}",
+     "page": 188
+    },
+    {
+     "type": "equation",
+     "tex": "ظا ٤٥^\\circ = ١",
+     "page": 188
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "variant": "summary",
+   "page": 188,
+   "title": "جدول ملخص للنسب المثلثية الخاصة",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "الزاوية",
+      "جا",
+      "جتا",
+      "ظا"
+     ],
+     "rows": [
+      [
+       "$٣٠^\\circ$",
+       "$\\frac{١}{٢}$",
+       "$\\frac{\\sqrt{٣}}{٢}$",
+       "$\\frac{١}{\\sqrt{٣}}$"
+      ],
+      [
+       "$٤٥^\\circ$",
+       "$\\frac{١}{\\sqrt{٢}}$",
+       "$\\frac{١}{\\sqrt{٢}}$",
+       "$١$"
+      ],
+      [
+       "$٦٠^\\circ$",
+       "$\\frac{\\sqrt{٣}}{٢}$",
+       "$\\frac{١}{٢}$",
+       "$\\sqrt{٣}$"
+      ]
+     ],
+     "page": 188
+    },
+    {
+     "type": "paragraph",
+     "text": "لاحظ أن $جا ٣٠^\\circ = جتا ٦٠^\\circ$ و $جتا ٣٠^\\circ = جا ٦٠^\\circ$ لأن الزاويتين متتامتان، وأن $ظا ٣٠^\\circ \\times ظا ٦٠^\\circ = ١$ . قيم تقريبية: $\\frac{\\sqrt{٣}}{٢} \\approx ٠٫٨٧$ ، $\\frac{١}{\\sqrt{٢}} \\approx ٠٫٧١$ ، $\\sqrt{٣} \\approx ١٫٧٣$ .",
+     "page": 188
+    }
+   ],
+   "origin": "added"
+  },
+  {
+   "type": "example",
+   "title": "مثال ( ١ )",
+   "problem": "أوجد قيمة كلٍ مما يلي :\nأ) $جا ٦٠^\\circ + ٥ جتا ٣٠^\\circ$ .\nب) $٤ جا ٣٠^\\circ - ٣ ظا ٤٥^\\circ$ .",
+   "solution": [
+    {
+     "type": "equation",
+     "tex": "أ) \\quad جا ٦٠^\\circ + ٥ جتا ٣٠^\\circ = \\frac{\\sqrt{٣}}{٢} + \\left( ٥ \\times \\frac{\\sqrt{٣}}{٢} \\right) = \\frac{٦\\sqrt{٣}}{٢} = ٣\\sqrt{٣} .",
+     "page": 188
+    },
+    {
+     "type": "equation",
+     "tex": "ب) \\quad ٤ جا ٣٠^\\circ - ٣ ظا ٤٥^\\circ = ٤ \\times \\frac{١}{٢} - (٣ \\times ١) = ٢ - ٣ = -١",
+     "page": 188
+    }
+   ],
+   "page": 188,
+   "answer": "أ) $٣\\sqrt{٣}$ ؛ ب) $-١$"
+  },
+  {
+   "type": "example",
+   "title": "مثال ( ٢ )",
+   "problem": "أثبت أن : $١ + ظا^{٢} ٦٠^\\circ = \\frac{١}{جتا^{٢} ٦٠^\\circ}$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 188
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{الطرف الأيمن} = ١ + ظا^{٢} ٦٠^\\circ = ١ + (\\sqrt{٣})^{٢} = ١ + ٣ = ٤",
+     "page": 188,
+     "label": "(١)"
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{الطرف الايسر} = \\frac{١}{جتا^{٢} ٦٠^\\circ} = \\frac{١}{\\left( \\frac{١}{٢} \\right)^{٢}} = \\frac{١}{\\frac{١}{٤}} = ٤",
+     "page": 188,
+     "label": "(٢)"
+    },
+    {
+     "type": "paragraph",
+     "text": "بمقارنة المعادلتين ( ١ ) ، ( ٢ ) نحصل على :",
+     "page": 188
+    },
+    {
+     "type": "equation",
+     "tex": "١ + ظا^{٢} ٦٠^\\circ = \\frac{١}{جتا^{٢} ٦٠^\\circ} \\quad \\text{وهو المطلوب .}",
+     "page": 188
+    }
+   ],
+   "page": 188
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u4-special-triangles.json",
+   "title": "المثلثان الخاصان ٣٠°–٦٠°–٩٠° و ٤٥°–٤٥°–٩٠°",
+   "caption": "انصف المثلث المتساوي الأضلاع واقسم المربع بقطره، ثم اختر الزاوية ٣٠° أو ٦٠° أو ٤٥° لتلوين المقابل والمجاور والوتر وقراءة نسبها المثلثية الدقيقة والتقريبية.",
+   "page": 188,
+   "origin": "added",
+   "poster": "images/posters/u4-special-triangles.webp"
+  }
+ ],
+ "questions": [
+  {
+   "id": "u4l3-q01",
+   "type": "open",
+   "stem": "في الشكل ( ٤ – ١٨ ): لماذا $\\lvert أ جـ \\rvert = \\sqrt{٢}$ ؟",
+   "modelAnswer": "لأن المثلث أ ب جـ قائم الزاوية في ب ، فبحسب مبرهنة فيثاغورث: $\\lvert أ جـ \\rvert^{٢} = ١^{٢} + ١^{٢} = ٢$ ، ومنه $\\lvert أ جـ \\rvert = \\sqrt{٢}$ .",
+   "explanation": "المثلث قائم الزاوية في ب، فنطبق مبرهنة فيثاغورث.",
+   "difficulty": 1,
+   "page": 187,
+   "source": {
+    "kind": "book",
+    "ref": "سؤال في متن الدرس (الشكل ٤ – ١٨)"
+   }
+  },
+  {
+   "id": "u4l3-q02",
+   "type": "fill",
+   "stem": "أوجد قيمة: $٩ جتا ٤٥^\\circ جا ٤٥^\\circ$\nالقيمة = ____",
+   "accept": [
+    [
+     "9/2",
+     "٩/٢",
+     "4.5",
+     "٤٫٥",
+     "4,5",
+     "٤,٥",
+     "4.50",
+     "٤٫٥٠"
+    ]
+   ],
+   "explanation": "$٩ \\times \\frac{١}{\\sqrt{٢}} \\times \\frac{١}{\\sqrt{٢}} = \\frac{٩}{٢} = ٤٫٥$ .",
+   "difficulty": 1,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (أ)"
+   }
+  },
+  {
+   "id": "u4l3-q03",
+   "type": "fill",
+   "stem": "أوجد قيمة: $جا ٣٠^\\circ جتا ٦٠^\\circ - جتا ٣٠^\\circ جا ٦٠^\\circ$\nالقيمة = ____",
+   "accept": [
+    [
+     "-1/2",
+     "−1/2",
+     "-١/٢",
+     "−١/٢",
+     "-0.5",
+     "−0.5",
+     "-٠٫٥",
+     "−٠٫٥",
+     "-0,5",
+     "−0,5",
+     "-٠,٥",
+     "−٠,٥",
+     "-0.50",
+     "−0.50",
+     "-٠٫٥٠",
+     "−٠٫٥٠"
+    ]
+   ],
+   "explanation": "$\\frac{١}{٢} \\times \\frac{١}{٢} - \\frac{\\sqrt{٣}}{٢} \\times \\frac{\\sqrt{٣}}{٢} = \\frac{١}{٤} - \\frac{٣}{٤} = -\\frac{١}{٢}$ .",
+   "difficulty": 2,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (ب)"
+   }
+  },
+  {
+   "id": "u4l3-q04",
+   "type": "fill",
+   "stem": "أوجد قيمة: $٣ظا^{٢} ٣٠^\\circ + جا ٣٠^\\circ$\nالقيمة = ____",
+   "accept": [
+    [
+     "3/2",
+     "٣/٢",
+     "1.5",
+     "١٫٥",
+     "1,5",
+     "١,٥",
+     "1.50",
+     "١٫٥٠"
+    ]
+   ],
+   "explanation": "$٣ \\times \\left( \\frac{١}{\\sqrt{٣}} \\right)^{٢} + \\frac{١}{٢} = ١ + \\frac{١}{٢} = \\frac{٣}{٢}$ .",
+   "difficulty": 2,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (جـ)"
+   }
+  },
+  {
+   "id": "u4l3-q05",
+   "type": "fill",
+   "stem": "أوجد قيمة: $جتا^{٢} ٦٠^\\circ - جا^{٢} ٦٠^\\circ$\nالقيمة = ____",
+   "accept": [
+    [
+     "-1/2",
+     "−1/2",
+     "-١/٢",
+     "−١/٢",
+     "-0.5",
+     "−0.5",
+     "-٠٫٥",
+     "−٠٫٥",
+     "-0,5",
+     "−0,5",
+     "-٠,٥",
+     "−٠,٥",
+     "-0.50",
+     "−0.50",
+     "-٠٫٥٠",
+     "−٠٫٥٠"
+    ]
+   ],
+   "explanation": "$\\frac{١}{٤} - \\frac{٣}{٤} = -\\frac{١}{٢}$ .",
+   "difficulty": 1,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (د)"
+   }
+  },
+  {
+   "id": "u4l3-q06",
+   "type": "fill",
+   "stem": "أوجد قيمة: $\\frac{١ - ظا^{٢} ٦٠^\\circ}{١ + ظا^{٢} ٤٥^\\circ}$\nالقيمة = ____",
+   "accept": [
+    [
+     "-1",
+     "−1",
+     "-١",
+     "−١"
+    ]
+   ],
+   "explanation": "$\\frac{١ - ٣}{١ + ١} = \\frac{-٢}{٢} = -١$ .",
+   "difficulty": 2,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (هـ)"
+   }
+  },
+  {
+   "id": "u4l3-q07",
+   "type": "open",
+   "stem": "أثبت أن : $\\frac{١}{١ + جا ٣٠^\\circ} + \\frac{١}{١ - جا ٣٠^\\circ} = \\frac{٢}{جتا^{٢} ٣٠^\\circ}$ .",
+   "modelAnswer": "الطرف الأيمن $= \\frac{١}{١ + \\frac{١}{٢}} + \\frac{١}{١ - \\frac{١}{٢}} = \\frac{٢}{٣} + ٢ = \\frac{٨}{٣}$ ؛ الطرف الأيسر $= \\frac{٢}{\\left( \\frac{\\sqrt{٣}}{٢} \\right)^{٢}} = \\frac{٢}{\\frac{٣}{٤}} = \\frac{٨}{٣}$ ؛ الطرفان متساويان ✓",
+   "explanation": "نعوض بالقيم الخاصة في كل طرف على حدة ثم نقارن النتيجتين كما في المثال (٢).",
+   "difficulty": 2,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢"
+   }
+  },
+  {
+   "id": "u4l3-q08",
+   "type": "open",
+   "stem": "أثبت أن : $ظا ٦٠^\\circ جا ٦٠^\\circ + جتا ٦٠^\\circ = ٢ جا ٣٠^\\circ + ظا ٤٥^\\circ$ .",
+   "modelAnswer": "الطرف الأيمن $= \\sqrt{٣} \\times \\frac{\\sqrt{٣}}{٢} + \\frac{١}{٢} = \\frac{٣}{٢} + \\frac{١}{٢} = ٢$ ؛ الطرف الأيسر $= ٢ \\times \\frac{١}{٢} + ١ = ٢$ ✓",
+   "explanation": "نعوض بالقيم الخاصة في كل طرف على حدة ثم نقارن النتيجتين كما في المثال (٢).",
+   "difficulty": 2,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣"
+   }
+  },
+  {
+   "id": "u4l3-q09",
+   "type": "open",
+   "stem": "أثبت أن : $جتا ٦٠^\\circ = ١ - ٢ جا^{٢} ٣٠^\\circ$ .",
+   "modelAnswer": "الطرف الأيمن $= \\frac{١}{٢}$ ؛ الطرف الأيسر $= ١ - ٢ \\times \\frac{١}{٤} = ١ - \\frac{١}{٢} = \\frac{١}{٢}$ ✓",
+   "explanation": "نعوض بالقيم الخاصة في كل طرف على حدة ثم نقارن النتيجتين كما في المثال (٢).",
+   "difficulty": 2,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u4l3-q10",
+   "type": "open",
+   "stem": "أثبت أن : $جا ٢س = \\frac{٢ ظاس}{١ + ظا^{٢}س} \\text{ ، حيث } ق(\\measuredangle س) = ٣٠^\\circ$ .",
+   "modelAnswer": "عندما س = ٣٠° يكون ٢س = ٦٠° : الطرف الأيمن $= جا ٦٠^\\circ = \\frac{\\sqrt{٣}}{٢}$ ؛ الطرف الأيسر $= \\frac{٢ \\times \\frac{١}{\\sqrt{٣}}}{١ + \\frac{١}{٣}} = \\frac{\\frac{٢}{\\sqrt{٣}}}{\\frac{٤}{٣}} = \\frac{٦}{٤\\sqrt{٣}} = \\frac{\\sqrt{٣}}{٢}$ ✓",
+   "explanation": "نعوض بالقيم الخاصة في كل طرف على حدة ثم نقارن النتيجتين كما في المثال (٢).",
+   "difficulty": 2,
+   "page": 189,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥"
+   }
+  },
+  {
+   "id": "u4l3-g01",
+   "type": "mcq",
+   "stem": "ما قيمة $جتا ٦٠^\\circ$ ؟",
+   "choices": [
+    "$\\frac{١}{٢}$",
+    "$\\frac{\\sqrt{٣}}{٢}$",
+    "$\\sqrt{٣}$",
+    "$\\frac{١}{\\sqrt{٢}}$"
+   ],
+   "answer": 0,
+   "explanation": "من المثلث ٣٠°–٦٠°–٩٠°: المجاور للزاوية ٦٠° هو ب ء = ١ والوتر ٢ ⇐ $\\frac{١}{٢}$ . (الخطأ الشائع: الخلط بين جا و جتا.)",
+   "difficulty": 1,
+   "page": 187,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l3-g02",
+   "type": "match",
+   "stem": "صِل كل نسبة مثلثية بقيمتها:",
+   "pairs": [
+    {
+     "left": "$جا ٣٠^\\circ$",
+     "right": "$\\frac{١}{٢}$"
+    },
+    {
+     "left": "$جتا ٣٠^\\circ$",
+     "right": "$\\frac{\\sqrt{٣}}{٢}$"
+    },
+    {
+     "left": "$ظا ٤٥^\\circ$",
+     "right": "$١$"
+    },
+    {
+     "left": "$ظا ٦٠^\\circ$",
+     "right": "$\\sqrt{٣}$"
+    }
+   ],
+   "explanation": "من الجدولين في الدرس: جا ٣٠° = ½ ، جتا ٣٠° = √٣/٢ ، ظا ٤٥° = ١ ، ظا ٦٠° = √٣ .",
+   "difficulty": 1,
+   "page": 188,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l3-g03",
+   "type": "truefalse",
+   "stem": "$جا ٦٠^\\circ = ٢ جا ٣٠^\\circ$",
+   "answer": false,
+   "correction": "$جا ٦٠^\\circ = \\frac{\\sqrt{٣}}{٢}$ ، أما $٢ جا ٣٠^\\circ = ١$ .",
+   "explanation": "$جا ٦٠^\\circ = \\frac{\\sqrt{٣}}{٢} \\approx ٠٫٨٧$ بينما $٢ جا ٣٠^\\circ = ١$ ؛ فمضاعفة الزاوية لا تضاعف جيبها.",
+   "difficulty": 1,
+   "page": 187,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l3-g04",
+   "type": "numeric",
+   "stem": "أوجد قيمة $جا^{٢} ٤٥^\\circ + جتا^{٢} ٤٥^\\circ$ .",
+   "value": 1,
+   "absTolerance": 0.001,
+   "explanation": "$\\frac{١}{٢} + \\frac{١}{٢} = ١$ (وهي حالة خاصة من $جا^{٢}هـ + جتا^{٢}هـ = ١$).",
+   "difficulty": 1,
+   "page": 188,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l3-g05",
+   "type": "numeric",
+   "stem": "سلم طوله ٨م يستند إلى حائط رأسي ويصنع مع الأرض الأفقية زاوية قياسها $٣٠^\\circ$ . ما ارتفاع طرفه الأعلى عن الأرض؟",
+   "value": 4,
+   "absTolerance": 0.01,
+   "unit": "م",
+   "explanation": "الارتفاع هو الضلع المقابل للزاوية ٣٠° والسلم هو الوتر: $ع = ٨ \\times جا ٣٠^\\circ = ٨ \\times \\frac{١}{٢} = ٤$ م.",
+   "difficulty": 2,
+   "page": 187,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l3-g06",
+   "type": "mcq",
+   "stem": "مثلث قائم الزاوية متساوي الساقين طول وتره ١٠سم . ما طول كل من ضلعيه القائمين ؟",
+   "choices": [
+    "$٥\\sqrt{٢}$ سم",
+    "٥ سم",
+    "$١٠\\sqrt{٢}$ سم",
+    "$٥\\sqrt{٣}$ سم"
+   ],
+   "answer": 0,
+   "explanation": "زاويتاه الحادتان ٤٥° : $الضلع = ١٠ \\times جا ٤٥^\\circ = \\frac{١٠}{\\sqrt{٢}} = ٥\\sqrt{٢} \\approx ٧٫٠٧$سم .",
+   "difficulty": 2,
+   "page": 187,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l3-g07",
+   "type": "fill",
+   "stem": "أوجد قيمة $ظا ٣٠^\\circ \\times ظا ٦٠^\\circ$ = ____",
+   "accept": [
+    [
+     "1",
+     "١"
+    ]
+   ],
+   "explanation": "$\\frac{١}{\\sqrt{٣}} \\times \\sqrt{٣} = ١$ .",
+   "difficulty": 1,
+   "page": 188,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u4l3-g08",
+   "type": "mcq",
+   "stem": "إذا كان $جا س = \\frac{\\sqrt{٣}}{٢}$ وكانت س زاوية حادة ، فإن ق(س) يساوي :",
+   "choices": [
+    "$٦٠^\\circ$",
+    "$٣٠^\\circ$",
+    "$٤٥^\\circ$",
+    "$٩٠^\\circ$"
+   ],
+   "answer": 0,
+   "explanation": "من الجدول: $جا ٦٠^\\circ = \\frac{\\sqrt{٣}}{٢}$ ، فإن ق(س) = ٦٠° .",
+   "difficulty": 2,
+   "page": 187,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

@@ -1,0 +1,535 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "كيف يضع الصاروخ القمر الصناعي في مداره؟",
+ "description": "يحمل **الصاروخ** القمر الصناعي من سطح الأرض إلى ما فوق الغلاف الجوي، ثم يطلقه **أفقياً** بسرعة كبيرة. الجاذبية تشد القمر الصناعي نحو الأرض دائماً: إذا كانت سرعته صغيرة سقط عليها، وإذا بلغت نحو **٧٫٩ كم/ث** ظل «يسقط» حول الأرض دون أن يصل إليها فيدور في مداره متأثراً بجاذبيتها، وإذا زادت على نحو **١١٫٢ كم/ث** أفلت من جاذبيتها. المسار المحسوب بقوانين الجاذبية (مدار نيوتن وكبلر) مرسوم بخط متقطع. الأحجام والارتفاعات **ليست بمقياس رسم**: فالأقمار الصناعية القريبة تدور على ارتفاع بضع مئات من الكيلومترات فقط فوق أرض نصف قطرها نحو ٦٤٠٠ كم.",
+ "camera": {
+  "position": [
+   0,
+   0.6,
+   17.5
+  ],
+  "target": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#05070F",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "سرعة الإطلاق (بالنسبة إلى ٧٫٩ كم/ث)",
+   "min": 0.3,
+   "max": 1.6,
+   "step": 0.01,
+   "value": 0.6,
+   "unit": "×"
+  },
+  {
+   "id": "rocket",
+   "label": "إظهار الصاروخ",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "atm",
+   "label": "إظهار الغلاف الجوي",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "GM": "8",
+  "r0": "2.6",
+  "Tl": "rocket ? 2.4 : 0",
+  "ts": "max(0, t - Tl)",
+  "v2": "v*v",
+  "ep": "v2 - 1",
+  "ec": "abs(ep)",
+  "p": "r0*v2",
+  "ell": "v2 < 1.999 ? 1 : 0",
+  "a": "r0/abs(2 - v2)",
+  "nm": "sqrt(GM/a^3)",
+  "ch": "v2 < 1 ? (p/2.0 - 1)/ep : 2",
+  "crash": "ch >= -1 && ch <= 1 ? 1 : 0",
+  "nuh": "3.1416 + acos(clamp(ch, -1, 1))",
+  "Eh": "2*atan2(sqrt(1 - ec)*sin(nuh/2), sqrt(1 + ec)*cos(nuh/2))",
+  "thit": "crash ? (Eh - ec*sin(Eh) - 3.1416)/nm : 1e9",
+  "tq": "min(ts, thit)",
+  "M": "(v2 < 1 ? 3.1416 : 0) + nm*tq",
+  "E0": "(M + 0.85*ec*(sin(M) >= 0 ? 1 : -1))",
+  "E1": "E0 - (E0 - ec*sin(E0) - M)/(1 - ec*cos(E0))",
+  "E2": "E1 - (E1 - ec*sin(E1) - M)/(1 - ec*cos(E1))",
+  "E3": "E2 - (E2 - ec*sin(E2) - M)/(1 - ec*cos(E2))",
+  "E4": "E3 - (E3 - ec*sin(E3) - M)/(1 - ec*cos(E3))",
+  "E5": "E4 - (E4 - ec*sin(E4) - M)/(1 - ec*cos(E4))",
+  "E6": "E5 - (E5 - ec*sin(E5) - M)/(1 - ec*cos(E5))",
+  "nuE": "2*atan2(sqrt(1 + ec)*sin(E6/2), sqrt(max(1e-6, 1 - ec))*cos(E6/2))",
+  "rE": "a*(1 - ec*cos(E6))",
+  "phE": "v2 < 1 ? nuE - 3.1416 : nuE",
+  "Mh": "nm*tq",
+  "H0": "ln(2*Mh/ec + 1.8)",
+  "H1": "H0 - (ec*sinh(H0) - H0 - Mh)/(ec*cosh(H0) - 1)",
+  "H2": "H1 - (ec*sinh(H1) - H1 - Mh)/(ec*cosh(H1) - 1)",
+  "H3": "H2 - (ec*sinh(H2) - H2 - Mh)/(ec*cosh(H2) - 1)",
+  "H4": "H3 - (ec*sinh(H3) - H3 - Mh)/(ec*cosh(H3) - 1)",
+  "H5": "H4 - (ec*sinh(H4) - H4 - Mh)/(ec*cosh(H4) - 1)",
+  "H6": "H5 - (ec*sinh(H5) - H5 - Mh)/(ec*cosh(H5) - 1)",
+  "H7": "H6 - (ec*sinh(H6) - H6 - Mh)/(ec*cosh(H6) - 1)",
+  "H8": "H7 - (ec*sinh(H7) - H7 - Mh)/(ec*cosh(H7) - 1)",
+  "nuH": "2*atan2(sqrt(ec + 1)*sinh(H8/2), sqrt(max(1e-6, ec - 1))*cosh(H8/2))",
+  "rH": "a*(ec*cosh(H8) - 1)",
+  "rr": "ell ? rE : rH",
+  "ph": "ell ? phE : nuH",
+  "sx": "rr*sin(ph)",
+  "sy": "rr*cos(ph)",
+  "sb": "smoothstep(0, Tl, t)",
+  "bx": "(1 - sb)^2*(-0.4158) + 2*(1 - sb)*sb*(-0.5526) + sb^2*(0.0000)",
+  "by": "(1 - sb)^2*(1.9563) + 2*(1 - sb)*sb*(2.6000) + sb^2*(2.6000)",
+  "dbx": "2*(1 - sb)*(-0.1368) + 2*sb*(0.5526)",
+  "dby": "2*(1 - sb)*(0.6437) + 2*sb*(0.0000)",
+  "rel": "t >= Tl ? 1 : 0",
+  "Umax": "crash ? acos(clamp(ch, -1, 1)) : (ell ? 6.2832 : 0.97*acos(-1/ec))",
+  "res": "crash ? 0 : (v2 < 0.98 ? 1 : (v2 <= 1.02 ? 2 : (ell ? 3 : 4)))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "Tl + (crash ? thit + 1.5 : (ell ? min(6.2832/nm, 16) : 9))"
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "count": 50,
+   "shape": "dot",
+   "size": 0.12,
+   "color": "#FFFFFF",
+   "opacity": 0.7,
+   "position": [
+    "-14 + 28*rand(i + 1)",
+    "-14 + 28*rand(i + 2)",
+    "-8 - 6*rand(i + 3)"
+   ]
+  },
+  {
+   "type": "group",
+   "id": "earth",
+   "rotation": [
+    0.3,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 2.0,
+     "color": "#2E86DE",
+     "info": "الأرض: تجذب القمر الصناعي نحو مركزها باستمرار."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.45,
+     "scale": [
+      1,
+      1,
+      0.3
+     ],
+     "position": [
+      0.75,
+      0.55,
+      1.75
+     ],
+     "rotation": [
+      -0.28,
+      0.4,
+      0
+     ],
+     "color": "#27AE60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.35,
+     "scale": [
+      1,
+      1,
+      0.3
+     ],
+     "position": [
+      1.35,
+      -0.35,
+      1.45
+     ],
+     "rotation": [
+      0.2,
+      0.75,
+      0
+     ],
+     "color": "#27AE60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.4,
+     "scale": [
+      1,
+      1,
+      0.3
+     ],
+     "position": [
+      -0.95,
+      -0.55,
+      1.65
+     ],
+     "rotation": [
+      0.3,
+      -0.5,
+      0
+     ],
+     "color": "#27AE60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.4,
+     "scale": [
+      1,
+      0.3,
+      1
+     ],
+     "position": [
+      0.0,
+      1.92,
+      0.2
+     ],
+     "color": "#E8F1F8"
+    }
+   ]
+  },
+  {
+   "type": "ring",
+   "id": "atmosphere",
+   "innerRadius": 1.98,
+   "outerRadius": 2.2,
+   "axis": "z",
+   "position": [
+    0,
+    0,
+    0.3
+   ],
+   "color": "#2F9BEF",
+   "emissive": true,
+   "emissiveIntensity": 1.3,
+   "opacity": 0.5,
+   "visible": "atm",
+   "info": "الغلاف الجوي: يبطئ الأجسام المتحركة فيه بالاحتكاك، لذلك يحمل الصاروخ القمر الصناعي إلى ما فوقه."
+  },
+  {
+   "type": "curve",
+   "id": "path",
+   "x": "(p/(1 + ep*cos(u)))*sin(u)",
+   "y": "(p/(1 + ep*cos(u)))*cos(u)",
+   "z": "0",
+   "range": [
+    0,
+    "Umax"
+   ],
+   "samples": 180,
+   "dashed": true,
+   "color": "#E3A33B",
+   "width": 1.5
+  },
+  {
+   "type": "group",
+   "id": "satellite",
+   "position": [
+    "rel ? sx : bx + 0.32*dbx/hypot(dbx, dby)",
+    "rel ? sy : by + 0.32*dby/hypot(dbx, dby)",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "rel ? -ph : -atan2(dbx, dby)"
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.09,
+      0.12,
+      0.09
+     ],
+     "color": "#ECF0F1",
+     "info": "القمر الصناعي: يدور حول الأرض متأثراً بجاذبيتها إذا أُطلق بالسرعة المناسبة."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      0.06,
+      0.015
+     ],
+     "position": [
+      0.16,
+      0,
+      0
+     ],
+     "color": "#1F4E99"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      0.06,
+      0.015
+     ],
+     "position": [
+      -0.16,
+      0,
+      0
+     ],
+     "color": "#1F4E99"
+    }
+   ]
+  },
+  {
+   "type": "trail",
+   "target": "satellite",
+   "length": 300,
+   "color": "#2FA39A",
+   "width": 2.5
+  },
+  {
+   "type": "group",
+   "id": "rocket",
+   "visible": "rocket && t < Tl + 0.6",
+   "position": [
+    "t < Tl ? bx : bx - 0.6*(t - Tl)",
+    "t < Tl ? by : by - 0.3*(t - Tl)",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "-atan2(dbx, dby)"
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.06,
+     "height": 0.34,
+     "color": "#ECF0F1",
+     "info": "الصاروخ: يحمل القمر الصناعي خارج الغلاف الجوي ويكسبه سرعة كبيرة جداً ثم ينفصل عنه."
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.1,
+     "position": [
+      0,
+      0.22,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.2,
+      0.08,
+      0.02
+     ],
+     "position": [
+      0,
+      -0.14,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "cone",
+     "radius": 0.05,
+     "height": "0.22 + 0.05*sin(40*t)",
+     "position": [
+      0,
+      -0.29,
+      0
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": "#E67E22",
+     "emissive": true,
+     "visible": "t < Tl"
+    }
+   ]
+  },
+  {
+   "type": "rod",
+   "from": [
+    -0.41374426472734105,
+    1.9465137254602733,
+    0
+   ],
+   "to": [
+    -0.4324563169009394,
+    2.034547009526316,
+    0
+   ],
+   "radius": 0.05,
+   "color": "#8A8F98"
+  },
+  {
+   "type": "text",
+   "text": "**يسقط على الأرض**",
+   "position": [
+    0,
+    -3.05,
+    0
+   ],
+   "size": 0.9,
+   "color": "#E5786D",
+   "visible": "res == 0 && rel"
+  },
+  {
+   "type": "text",
+   "text": "**يدور في مدار بيضاوي منخفض**",
+   "position": [
+    0,
+    -3.05,
+    0
+   ],
+   "size": 0.9,
+   "color": "#E3A33B",
+   "visible": "res == 1 && rel"
+  },
+  {
+   "type": "text",
+   "text": "**يدور في مدار دائري حول الأرض**",
+   "position": [
+    0,
+    -3.05,
+    0
+   ],
+   "size": 0.9,
+   "color": "#2FA39A",
+   "visible": "res == 2 && rel"
+  },
+  {
+   "type": "text",
+   "text": "**يدور في مدار بيضاوي**",
+   "position": [
+    0,
+    -3.05,
+    0
+   ],
+   "size": 0.9,
+   "color": "#E3A33B",
+   "visible": "res == 3 && rel"
+  },
+  {
+   "type": "text",
+   "text": "**يفلت من جاذبية الأرض**",
+   "position": [
+    0,
+    -3.05,
+    0
+   ],
+   "size": 0.9,
+   "color": "#4C7BD9",
+   "visible": "res == 4 && rel"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "سرعة إطلاق القمر الصناعي",
+   "expr": "7.9*v",
+   "unit": "كم/ث",
+   "digits": 1
+  },
+  {
+   "label": "السرعة اللازمة للدوران قرب الأرض",
+   "expr": "7.9",
+   "unit": "كم/ث",
+   "digits": 1
+  },
+  {
+   "label": "سرعة الإفلات من جاذبية الأرض",
+   "expr": "7.9*sqrt(2)",
+   "unit": "كم/ث",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2FA39A",
+   "label": "مسار القمر الصناعي"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "المسار المتوقع"
+  }
+ ],
+ "steps": [
+  {
+   "title": "سرعة صغيرة",
+   "text": "يحمل الصاروخ القمر الصناعي فوق الغلاف الجوي ثم يطلقه أفقياً بسرعة نحو ٤٫٧ كم/ث فقط: تشده الجاذبية فيسقط على الأرض.",
+   "params": {
+    "v": 0.6,
+    "rocket": 1,
+    "atm": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "rocket"
+   ]
+  },
+  {
+   "title": "فائدة الصاروخ",
+   "text": "زد السرعة إلى نحو ٧٫٣ كم/ث: يقطع القمر الصناعي مسافة أطول حول الأرض قبل أن يسقط، فيبتعد مكان السقوط أكثر فأكثر. فائدة الصاروخ أنه يحمل القمر الصناعي **خارج الغلاف الجوي** (فلا يبطئه الاحتكاك) ويكسبه **سرعة كبيرة جداً**.",
+   "params": {
+    "v": 0.92,
+    "rocket": 1,
+    "atm": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "atmosphere"
+   ]
+  },
+  {
+   "title": "السرعة المدارية",
+   "text": "عند **٧٫٩ كم/ث** يسقط القمر الصناعي حول الأرض باستمرار دون أن يصل إليها: إنه **يحوم في مداره** متأثراً بجاذبيتها، كما في تعريف القمر الصناعي.",
+   "params": {
+    "v": 1,
+    "rocket": 1,
+    "atm": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "satellite"
+   ]
+  },
+  {
+   "title": "الإفلات من الجاذبية",
+   "text": "إذا زادت السرعة على نحو **١١٫٢ كم/ث** (جرّب ١٫٤٥ × ٧٫٩ ≈ ١١٫٥ كم/ث) يفلت الجسم من جاذبية الأرض ويتجه إلى أجرام أخرى، كما تفعل المركبات المرسلة إلى المريخ والمشتري.",
+   "params": {
+    "v": 1.45,
+    "rocket": 1,
+    "atm": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "path"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,561 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "كيف يحمي حليب الأم الرضيع؟",
+ "description": "منظر مجهري **تخطيطي** (ليس بمقياس حقيقي) لما يحدث للجراثيم التي تصل إلى الرضيع. **اللبأ** (حليب الأم في الأيام الثلاثة الأولى بعد الولادة) غني بالمواد الزلالية المحتوية على **مناعة طبيعية**: الأجسام المضادة (الأشكال الصفراء) تلتصق بالجراثيم فتعطّلها. وحليب الأم بعد ذلك يحتوي أيضاً على مواد مضادة. أما الحليب الصناعي فلا يحتوي عليها، و**الزجاجات غير النظيفة والحلمات القذرة** تحمل جراثيم جديدة تسبب الإسهال للطفل.\n**ملاحظة:** الأعداد والأشكال توضيحية للمقارنة فقط.",
+ "camera": {
+  "position": [
+   0,
+   -0.3,
+   18.2
+  ],
+  "target": [
+   0,
+   -0.3,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "نوع الرضاعة",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "رضاعة طبيعية",
+     "value": 0
+    },
+    {
+     "label": "رضاعة صناعية",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "colo",
+   "label": "اللبأ (الأيام الثلاثة الأولى)",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "dirty",
+   "label": "زجاجة غير نظيفة (في الرضاعة الصناعية)",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "nAb": "colo == 1 ? 20 : 12",
+  "dT": "colo == 1 ? 0.5 : 0.8",
+  "nNeut": "mode == 0 ? (t < 1.2 ? 0 : min(nAb, floor((t - 1.2)/dT) + 1)) : 0",
+  "nNew": "mode == 1 && dirty == 1 ? (t < 1.5 ? 0 : min(20, floor(t - 1.5) + 1)) : 0",
+  "active": "20 - nNeut + nNew",
+  "prot": "clamp(1 - active/40, 0, 1)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 26
+ },
+ "objects": [
+  {
+   "type": "disc",
+   "radius": 2.55,
+   "axis": "z",
+   "position": [
+    0,
+    0,
+    -0.3
+   ],
+   "color": "#14223A"
+  },
+  {
+   "type": "torus",
+   "radius": 2.6,
+   "tube": 0.1,
+   "axis": "z",
+   "position": [
+    0,
+    0,
+    -0.2
+   ],
+   "color": "#5D6F86"
+  },
+  {
+   "type": "particles",
+   "count": 40,
+   "size": 0.05,
+   "color": "#2A3C5A",
+   "position": [
+    "2.5*sqrt(rand(i))*cos(6.283*rand(i + 70))",
+    "2.5*sqrt(rand(i))*sin(6.283*rand(i + 70))",
+    -0.25
+   ]
+  },
+  {
+   "type": "repeat",
+   "id": "germs",
+   "count": 20,
+   "var": "j",
+   "template": {
+    "type": "group",
+    "position": [
+     "0.4 + 1.75*sqrt(rand(j + 1))*cos(6.283*rand(j + 51)) + 0.22*sin(0.9*(mode == 0 && j < nAb ? min(t, (1.2 + j*dT)) : t) + 6.283*rand(j + 3))",
+     "1.75*sqrt(rand(j + 1))*sin(6.283*rand(j + 51)) + 0.22*cos(0.7*(mode == 0 && j < nAb ? min(t, (1.2 + j*dT)) : t) + 6.283*rand(j + 4))",
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     "6.283*rand(j + 9) + ((mode == 0 && j < nAb && t >= (1.2 + j*dT)) ? 0 : 0.3*sin(t + j))"
+    ],
+    "children": [
+     {
+      "type": "sphere",
+      "radius": 0.13,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "color": {
+       "mix": [
+        "#6CD04A",
+        "#6A7484"
+       ],
+       "t": "(mode == 0 && j < nAb && t >= (1.2 + j*dT)) ? 1 : 0"
+      },
+      "scale": [
+       2.0,
+       0.85,
+       0.85
+      ],
+      "emissive": true,
+      "emissiveIntensity": "(mode == 0 && j < nAb && t >= (1.2 + j*dT)) ? 0 : 0.25"
+     }
+    ]
+   },
+   "info": "جراثيم (رسم تخطيطي مكبَّر). الخضراء نشطة، والرمادية عطّلها جسم مضاد."
+  },
+  {
+   "type": "repeat",
+   "id": "antibodies",
+   "count": 20,
+   "var": "j",
+   "template": {
+    "type": "group",
+    "position": [
+     "lerp(-2.25, (0.4 + 1.75*sqrt(rand(j + 1))*cos(6.283*rand(j + 51)) + 0.22*sin(0.9*(1.2 + j*dT) + 6.283*rand(j + 3))) - 0.3, clamp((t - ((1.2 + j*dT) - 1.6))/1.6, 0, 1))",
+     "lerp(0.5*(2*rand(j + 13) - 1), (1.75*sqrt(rand(j + 1))*sin(6.283*rand(j + 51)) + 0.22*cos(0.7*(1.2 + j*dT) + 6.283*rand(j + 4))), clamp((t - ((1.2 + j*dT) - 1.6))/1.6, 0, 1))",
+     0.15
+    ],
+    "rotation": [
+     0,
+     0,
+     -1.5708
+    ],
+    "visible": "mode == 0 && j < nAb && t >= (1.2 + j*dT) - 1.6",
+    "children": [
+     {
+      "type": "rod",
+      "from": [
+       0,
+       -0.2,
+       0
+      ],
+      "to": [
+       0,
+       0.02,
+       0
+      ],
+      "radius": 0.035,
+      "color": "#F2C94C"
+     },
+     {
+      "type": "rod",
+      "from": [
+       0,
+       0.02,
+       0
+      ],
+      "to": [
+       -0.13,
+       0.17,
+       0
+      ],
+      "radius": 0.035,
+      "color": "#F2C94C"
+     },
+     {
+      "type": "rod",
+      "from": [
+       0,
+       0.02,
+       0
+      ],
+      "to": [
+       0.13,
+       0.17,
+       0
+      ],
+      "radius": 0.035,
+      "color": "#F2C94C"
+     }
+    ]
+   },
+   "info": "أجسام مضادة من حليب الأم (رسم تخطيطي): تلتصق بالجراثيم فتعطّلها."
+  },
+  {
+   "type": "repeat",
+   "id": "newgerms",
+   "count": 20,
+   "var": "k",
+   "template": {
+    "type": "group",
+    "visible": "mode == 1 && dirty == 1 && t >= (1.5 + k*1.0)",
+    "position": [
+     "lerp(-2.2, 0.3 + 1.7*sqrt(rand(k + 31))*cos(6.283*rand(k + 81)), clamp((t - (1.5 + k*1.0))/2.5, 0, 1)) + 0.2*sin(0.8*t + k)",
+     "lerp(-0.2, 1.7*sqrt(rand(k + 31))*sin(6.283*rand(k + 81)), clamp((t - (1.5 + k*1.0))/2.5, 0, 1)) + 0.2*cos(0.6*t + 2*k)",
+     0.05
+    ],
+    "rotation": [
+     0,
+     0,
+     "6.283*rand(k + 19) + 0.3*sin(t + k)"
+    ],
+    "children": [
+     {
+      "type": "sphere",
+      "radius": 0.12,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "color": "#C6E040",
+      "scale": [
+       1.6,
+       1,
+       1
+      ],
+      "emissive": true,
+      "emissiveIntensity": 0.3
+     }
+    ]
+   },
+   "info": "جراثيم جديدة تحملها الزجاجة غير النظيفة والحلمة القذرة."
+  },
+  {
+   "type": "group",
+   "id": "milk",
+   "position": [
+    -2.9,
+    0.45,
+    0.2
+   ],
+   "visible": "mode == 0",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.26,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#FFF3C4",
+     "emissive": true,
+     "emissiveIntensity": 0.25
+    },
+    {
+     "type": "cone",
+     "radius": 0.21,
+     "height": 0.35,
+     "position": [
+      0,
+      0.3,
+      0
+     ],
+     "color": "#FFF3C4"
+    }
+   ],
+   "info": "قطرة من حليب الأم: اللبأ في الأيام الثلاثة الأولى سائل رقيق يميل إلى الاصفرار غني بالمناعة الطبيعية."
+  },
+  {
+   "type": "text",
+   "text": "حليب الأم (اللبأ)",
+   "position": [
+    -2.25,
+    1.15,
+    0.3
+   ],
+   "size": 0.75,
+   "color": "#FFE89A",
+   "visible": "mode == 0 && colo == 1"
+  },
+  {
+   "type": "text",
+   "text": "حليب الأم",
+   "position": [
+    -2.5,
+    1.15,
+    0.3
+   ],
+   "size": 0.75,
+   "color": "#FFE89A",
+   "visible": "mode == 0 && colo == 0"
+  },
+  {
+   "type": "group",
+   "id": "bottle",
+   "position": [
+    -2.6,
+    -0.2,
+    0.25
+   ],
+   "visible": "mode == 1",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.22,
+     "height": 0.7,
+     "axis": "x",
+     "position": [
+      -0.35,
+      0,
+      0
+     ],
+     "color": "#E8F4FA",
+     "opacity": 0.6
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.2,
+     "height": 0.62,
+     "axis": "x",
+     "position": [
+      -0.37,
+      0,
+      0
+     ],
+     "color": "#FBF6EA",
+     "opacity": 0.9
+    },
+    {
+     "type": "cone",
+     "radius": 0.13,
+     "height": 0.3,
+     "axis": "x",
+     "position": [
+      0.12,
+      0,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#E8B88A",
+       "#8C7A4A"
+      ],
+      "t": "dirty"
+     }
+    }
+   ],
+   "info": "زجاجة الرضاعة الصناعية: الحليب الصناعي لا يحتوي على الأجسام المضادة."
+  },
+  {
+   "type": "text",
+   "text": "زجاجة نظيفة",
+   "position": [
+    -2.5,
+    0.45,
+    0.3
+   ],
+   "size": 0.75,
+   "color": "#C9D4E2",
+   "visible": "mode == 1 && dirty == 0"
+  },
+  {
+   "type": "text",
+   "text": "زجاجة غير نظيفة",
+   "position": [
+    -2.3,
+    0.45,
+    0.3
+   ],
+   "size": 0.75,
+   "color": "#D6E86A",
+   "visible": "mode == 1 && dirty == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    5,
+    0.22,
+    0.05
+   ],
+   "position": [
+    0,
+    -3.05,
+    0
+   ],
+   "color": "#2A3C5A"
+  },
+  {
+   "type": "box",
+   "size": [
+    1,
+    0.22,
+    0.08
+   ],
+   "position": [
+    "-2.5 + 2.5*prot",
+    -3.05,
+    0.02
+   ],
+   "color": {
+    "mix": [
+     "#C0453F",
+     "#3E9A5E"
+    ],
+    "t": "prot"
+   },
+   "scale": [
+    "max(5*prot, 0.001)",
+    1,
+    1
+   ],
+   "id": "protbar",
+   "info": "شريط الحماية: يطول كلما قل عدد الجراثيم النشطة."
+  },
+  {
+   "type": "text",
+   "text": "حماية الرضيع من الجراثيم",
+   "position": [
+    0,
+    -3.45,
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "منظر مجهري تخطيطي",
+   "position": [
+    1.6,
+    2.85,
+    0
+   ],
+   "size": 0.68,
+   "color": "#8A97A8"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الجراثيم النشطة",
+   "expr": "active",
+   "digits": 0
+  },
+  {
+   "label": "الجراثيم المعطَّلة",
+   "expr": "nNeut",
+   "digits": 0
+  },
+  {
+   "label": "الأجسام المضادة",
+   "expr": "mode == 0 ? nAb : 0",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#6CD04A",
+   "label": "جرثومة نشطة"
+  },
+  {
+   "color": "#6A7484",
+   "label": "جرثومة معطَّلة"
+  },
+  {
+   "color": "#F2C94C",
+   "label": "جسم مضاد"
+  },
+  {
+   "color": "#C6E040",
+   "label": "جرثومة من الزجاجة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "اللبأ",
+   "text": "**اللبأ** سائل رقيق يميل إلى الاصفرار يفرز في الأيام الثلاثة الأولى بعد الولادة، وهو غذاء كامل وكاف للطفل، وغني بمواد تحتوي على **مناعة طبيعية**: الأجسام المضادة (الأشكال الصفراء) تخرج مع الحليب نحو الجراثيم (الخضراء).",
+   "params": {
+    "mode": 0,
+    "colo": 1,
+    "dirty": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "milk"
+   ]
+  },
+  {
+   "title": "الأجسام المضادة تعمل",
+   "text": "يلتصق كل جسم مضاد بجرثومة فيعطّلها: تتحول إلى اللون الرمادي وتتوقف. راقب عدد الجراثيم النشطة يتناقص من ٢٠ إلى صفر، وشريط الحماية يطول.",
+   "params": {
+    "mode": 0,
+    "colo": 1,
+    "dirty": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "antibodies",
+    "protbar"
+   ]
+  },
+  {
+   "title": "حليب الأم بعد أيام اللبأ",
+   "text": "ما زال حليب الأم يحتوي على **مواد مضادة** تساعد على حماية الطفل من الأمراض، لكنها في نموذجنا أقل مما في اللبأ: تُعطَّل ١٢ جرثومة من ٢٠. لذلك ينبغي أن يرضع الطفل اللبأ بعد الولادة مباشرة.",
+   "params": {
+    "mode": 0,
+    "colo": 0,
+    "dirty": 0
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "الرضاعة الصناعية",
+   "text": "الحليب الصناعي في الزجاجة لا يحتوي على الأجسام المضادة، فتبقى الجراثيم العشرون نشطة؛ لذلك يكون الطفل أقل صحة وأكثر عرضة للمرض.",
+   "params": {
+    "mode": 1,
+    "dirty": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "bottle"
+   ]
+  },
+  {
+   "title": "زجاجة غير نظيفة",
+   "text": "الزجاجات غير النظيفة والحلمات القذرة تحمل **جراثيم جديدة** (الصفراء المخضرة) كل ثانية، فيتضاعف عدد الجراثيم النشطة إلى ٤٠، ويصاب الطفل بالإسهال. أما حليب الأم فنظافته مضمونة ودرجة حرارته مناسبة.",
+   "params": {
+    "mode": 1,
+    "dirty": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "bottle"
+   ]
+  }
+ ]
+}

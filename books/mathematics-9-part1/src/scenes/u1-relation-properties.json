@@ -1,0 +1,1234 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "خصائص العلاقة بالمخطط السهمي",
+ "description": "علاقة على المجموعة {١ ، ٢ ، ٣}: كل سهم زوج مرتب (أ ، ب) من أ إلى ب، والحلقة زوج (أ ، أ). شغّل الأزواج أو أطفئها، والمؤشرات الثلاثة تفحص لحظياً: **انعكاسية** (كل عنصر مرتبط بنفسه)، **متناظرة** (لكل (أ ، ب) يوجد (ب ، أ))، **متعدية** (إذا كان (أ ، ب) و(ب ، جـ) في ع فإن (أ ، جـ) في ع). إذا لم تكن متعدية يتوهج الزوجان اللذان ينقضان الشرط ويظهر الزوج الناقص متقطعاً باللون الأحمر.",
+ "camera": {
+  "position": [
+   0,
+   0.65,
+   17.5
+  ],
+  "target": [
+   0,
+   0.65,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "p11",
+   "label": "(١ ، ١)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "p22",
+   "label": "(٢ ، ٢)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "p33",
+   "label": "(٣ ، ٣)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "p12",
+   "label": "(١ ، ٢)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "p21",
+   "label": "(٢ ، ١)",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "p13",
+   "label": "(١ ، ٣)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "p31",
+   "label": "(٣ ، ١)",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "p23",
+   "label": "(٢ ، ٣)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "p32",
+   "label": "(٣ ، ٢)",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "refl": "p11*p22*p33",
+  "sym": "(p12 == p21 ? 1 : 0)*(p13 == p31 ? 1 : 0)*(p23 == p32 ? 1 : 0)",
+  "v0": "p12*p21*(1 - p11)",
+  "f0": "v0",
+  "s0": "v0",
+  "v1": "p12*p23*(1 - p13)",
+  "f1": "v1*(1 - s0)",
+  "s1": "min(1, s0 + v1)",
+  "v2": "p13*p31*(1 - p11)",
+  "f2": "v2*(1 - s1)",
+  "s2": "min(1, s1 + v2)",
+  "v3": "p13*p32*(1 - p12)",
+  "f3": "v3*(1 - s2)",
+  "s3": "min(1, s2 + v3)",
+  "v4": "p21*p12*(1 - p22)",
+  "f4": "v4*(1 - s3)",
+  "s4": "min(1, s3 + v4)",
+  "v5": "p21*p13*(1 - p23)",
+  "f5": "v5*(1 - s4)",
+  "s5": "min(1, s4 + v5)",
+  "v6": "p23*p31*(1 - p21)",
+  "f6": "v6*(1 - s5)",
+  "s6": "min(1, s5 + v6)",
+  "v7": "p23*p32*(1 - p22)",
+  "f7": "v7*(1 - s6)",
+  "s7": "min(1, s6 + v7)",
+  "v8": "p31*p12*(1 - p32)",
+  "f8": "v8*(1 - s7)",
+  "s8": "min(1, s7 + v8)",
+  "v9": "p31*p13*(1 - p33)",
+  "f9": "v9*(1 - s8)",
+  "s9": "min(1, s8 + v9)",
+  "v10": "p32*p21*(1 - p31)",
+  "f10": "v10*(1 - s9)",
+  "s10": "min(1, s9 + v10)",
+  "v11": "p32*p23*(1 - p33)",
+  "f11": "v11*(1 - s10)",
+  "s11": "min(1, s10 + v11)",
+  "trans": "1 - s11",
+  "m11": "f0 + f2",
+  "g11": "0",
+  "m12": "f3",
+  "g12": "min(1, f0 + f1 + f4 + f8)",
+  "m13": "f1",
+  "g13": "min(1, f2 + f3 + f5 + f9)",
+  "m21": "f6",
+  "g21": "min(1, f0 + f4 + f5 + f10)",
+  "m22": "f4 + f7",
+  "g22": "0",
+  "m23": "f5",
+  "g23": "min(1, f1 + f6 + f7 + f11)",
+  "m31": "f10",
+  "g31": "min(1, f2 + f6 + f8 + f9)",
+  "m32": "f8",
+  "g32": "min(1, f3 + f7 + f10 + f11)",
+  "m33": "f9 + f11",
+  "g33": "0",
+  "cnt": "p11 + p12 + p13 + p21 + p22 + p23 + p31 + p32 + p33",
+  "nloop": "3 - p11 - p22 - p33",
+  "nasym": "abs(p12 - p21) + abs(p13 - p31) + abs(p23 - p32)"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": 10
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "pt1",
+   "radius": 0.14,
+   "position": [
+    2.6,
+    0,
+    0
+   ],
+   "color": "#FFF6E6",
+   "emissive": true,
+   "emissiveIntensity": 0.3
+  },
+  {
+   "type": "text",
+   "text": "**١**",
+   "position": [
+    2.92,
+    -0.32,
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "id": "pt2",
+   "radius": 0.14,
+   "position": [
+    0.0,
+    0,
+    0
+   ],
+   "color": "#FFF6E6",
+   "emissive": true,
+   "emissiveIntensity": 0.3
+  },
+  {
+   "type": "text",
+   "text": "**٢**",
+   "position": [
+    0.32,
+    -0.32,
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "id": "pt3",
+   "radius": 0.14,
+   "position": [
+    -2.6,
+    0,
+    0
+   ],
+   "color": "#FFF6E6",
+   "emissive": true,
+   "emissiveIntensity": 0.3
+  },
+  {
+   "type": "text",
+   "text": "**٣**",
+   "position": [
+    -2.2800000000000002,
+    -0.32,
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "torus",
+   "id": "arc11",
+   "radius": 0.32,
+   "tube": 0.025,
+   "axis": "z",
+   "position": [
+    2.6,
+    0.44,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g11"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g11",
+   "visible": "p11",
+   "info": "الزوج المرتب (١ ، ١): العنصر مرتبط بنفسه."
+  },
+  {
+   "type": "cone",
+   "radius": 0.09,
+   "height": 0.24,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    2.6,
+    0.76,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g11"
+   },
+   "visible": "p11"
+  },
+  {
+   "type": "torus",
+   "radius": 0.32,
+   "tube": 0.02,
+   "axis": "z",
+   "position": [
+    2.6,
+    0.44,
+    0
+   ],
+   "color": "#E05A4F",
+   "opacity": 0.9,
+   "visible": "m11 > 0.5",
+   "wireframe": true
+  },
+  {
+   "type": "text",
+   "text": "؟",
+   "position": [
+    2.6,
+    1.02,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E05A4F",
+   "visible": "m11 > 0.5"
+  },
+  {
+   "type": "curve",
+   "id": "arc12",
+   "x": "lerp(2.6, 0.0, u)",
+   "y": "0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g12"
+   },
+   "width": 3.5,
+   "visible": "p12"
+  },
+  {
+   "type": "cone",
+   "id": "head12",
+   "radius": 0.11,
+   "height": 0.3,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    1.3,
+    0.78,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g12"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g12",
+   "visible": "p12",
+   "info": "الزوج المرتب (١ ، ٢)."
+  },
+  {
+   "type": "curve",
+   "x": "lerp(2.6, 0.0, u)",
+   "y": "0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": "#E05A4F",
+   "width": 2.5,
+   "dashed": true,
+   "visible": "m12 > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "(١ ، ٢) ناقص",
+   "position": [
+    1.3,
+    1.13,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E05A4F",
+   "visible": "m12 > 0.5"
+  },
+  {
+   "type": "curve",
+   "id": "arc13",
+   "x": "lerp(2.6, -2.6, u)",
+   "y": "1.560*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g13"
+   },
+   "width": 3.5,
+   "visible": "p13"
+  },
+  {
+   "type": "cone",
+   "id": "head13",
+   "radius": 0.11,
+   "height": 0.3,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    0.0,
+    1.56,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g13"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g13",
+   "visible": "p13",
+   "info": "الزوج المرتب (١ ، ٣)."
+  },
+  {
+   "type": "curve",
+   "x": "lerp(2.6, -2.6, u)",
+   "y": "1.560*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": "#E05A4F",
+   "width": 2.5,
+   "dashed": true,
+   "visible": "m13 > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "(١ ، ٣) ناقص",
+   "position": [
+    0.0,
+    1.9100000000000001,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E05A4F",
+   "visible": "m13 > 0.5"
+  },
+  {
+   "type": "curve",
+   "id": "arc21",
+   "x": "lerp(0.0, 2.6, u)",
+   "y": "-0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g21"
+   },
+   "width": 3.5,
+   "visible": "p21"
+  },
+  {
+   "type": "cone",
+   "id": "head21",
+   "radius": 0.11,
+   "height": 0.3,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "position": [
+    1.3,
+    -0.78,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g21"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g21",
+   "visible": "p21",
+   "info": "الزوج المرتب (٢ ، ١)."
+  },
+  {
+   "type": "curve",
+   "x": "lerp(0.0, 2.6, u)",
+   "y": "-0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": "#E05A4F",
+   "width": 2.5,
+   "dashed": true,
+   "visible": "m21 > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "(٢ ، ١) ناقص",
+   "position": [
+    1.3,
+    -1.13,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E05A4F",
+   "visible": "m21 > 0.5"
+  },
+  {
+   "type": "torus",
+   "id": "arc22",
+   "radius": 0.32,
+   "tube": 0.025,
+   "axis": "z",
+   "position": [
+    0.0,
+    0.44,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g22"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g22",
+   "visible": "p22",
+   "info": "الزوج المرتب (٢ ، ٢): العنصر مرتبط بنفسه."
+  },
+  {
+   "type": "cone",
+   "radius": 0.09,
+   "height": 0.24,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    0.0,
+    0.76,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g22"
+   },
+   "visible": "p22"
+  },
+  {
+   "type": "torus",
+   "radius": 0.32,
+   "tube": 0.02,
+   "axis": "z",
+   "position": [
+    0.0,
+    0.44,
+    0
+   ],
+   "color": "#E05A4F",
+   "opacity": 0.9,
+   "visible": "m22 > 0.5",
+   "wireframe": true
+  },
+  {
+   "type": "text",
+   "text": "؟",
+   "position": [
+    0.0,
+    1.02,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E05A4F",
+   "visible": "m22 > 0.5"
+  },
+  {
+   "type": "curve",
+   "id": "arc23",
+   "x": "lerp(0.0, -2.6, u)",
+   "y": "0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g23"
+   },
+   "width": 3.5,
+   "visible": "p23"
+  },
+  {
+   "type": "cone",
+   "id": "head23",
+   "radius": 0.11,
+   "height": 0.3,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    -1.3,
+    0.78,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g23"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g23",
+   "visible": "p23",
+   "info": "الزوج المرتب (٢ ، ٣)."
+  },
+  {
+   "type": "curve",
+   "x": "lerp(0.0, -2.6, u)",
+   "y": "0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": "#E05A4F",
+   "width": 2.5,
+   "dashed": true,
+   "visible": "m23 > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "(٢ ، ٣) ناقص",
+   "position": [
+    -1.3,
+    1.13,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E05A4F",
+   "visible": "m23 > 0.5"
+  },
+  {
+   "type": "curve",
+   "id": "arc31",
+   "x": "lerp(-2.6, 2.6, u)",
+   "y": "-1.560*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g31"
+   },
+   "width": 3.5,
+   "visible": "p31"
+  },
+  {
+   "type": "cone",
+   "id": "head31",
+   "radius": 0.11,
+   "height": 0.3,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "position": [
+    0.0,
+    -1.56,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g31"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g31",
+   "visible": "p31",
+   "info": "الزوج المرتب (٣ ، ١)."
+  },
+  {
+   "type": "curve",
+   "x": "lerp(-2.6, 2.6, u)",
+   "y": "-1.560*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": "#E05A4F",
+   "width": 2.5,
+   "dashed": true,
+   "visible": "m31 > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "(٣ ، ١) ناقص",
+   "position": [
+    0.0,
+    -1.9100000000000001,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E05A4F",
+   "visible": "m31 > 0.5"
+  },
+  {
+   "type": "curve",
+   "id": "arc32",
+   "x": "lerp(-2.6, 0.0, u)",
+   "y": "-0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g32"
+   },
+   "width": 3.5,
+   "visible": "p32"
+  },
+  {
+   "type": "cone",
+   "id": "head32",
+   "radius": 0.11,
+   "height": 0.3,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "position": [
+    -1.3,
+    -0.78,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g32"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g32",
+   "visible": "p32",
+   "info": "الزوج المرتب (٣ ، ٢)."
+  },
+  {
+   "type": "curve",
+   "x": "lerp(-2.6, 0.0, u)",
+   "y": "-0.780*sin(pi*u)",
+   "z": "0",
+   "range": [
+    0.03,
+    0.97
+   ],
+   "samples": 48,
+   "color": "#E05A4F",
+   "width": 2.5,
+   "dashed": true,
+   "visible": "m32 > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "(٣ ، ٢) ناقص",
+   "position": [
+    -1.3,
+    -1.13,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E05A4F",
+   "visible": "m32 > 0.5"
+  },
+  {
+   "type": "torus",
+   "id": "arc33",
+   "radius": 0.32,
+   "tube": 0.025,
+   "axis": "z",
+   "position": [
+    -2.6,
+    0.44,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g33"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.2 + 0.8*g33",
+   "visible": "p33",
+   "info": "الزوج المرتب (٣ ، ٣): العنصر مرتبط بنفسه."
+  },
+  {
+   "type": "cone",
+   "radius": 0.09,
+   "height": 0.24,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    -2.6,
+    0.76,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2FA39A",
+     "#E3A33B"
+    ],
+    "t": "g33"
+   },
+   "visible": "p33"
+  },
+  {
+   "type": "torus",
+   "radius": 0.32,
+   "tube": 0.02,
+   "axis": "z",
+   "position": [
+    -2.6,
+    0.44,
+    0
+   ],
+   "color": "#E05A4F",
+   "opacity": 0.9,
+   "visible": "m33 > 0.5",
+   "wireframe": true
+  },
+  {
+   "type": "text",
+   "text": "؟",
+   "position": [
+    -2.6,
+    1.02,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E05A4F",
+   "visible": "m33 > 0.5"
+  },
+  {
+   "type": "sphere",
+   "id": "ind0",
+   "radius": 0.2,
+   "position": [
+    2.7,
+    2.5,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C0453F",
+     "#3E9A5E"
+    ],
+    "t": "refl"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.35,
+   "info": "هل العلاقة انعكاسية؟ أخضر: نعم، أحمر: لا."
+  },
+  {
+   "type": "text",
+   "text": "**انعكاسية**",
+   "position": [
+    2.7,
+    2.98,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "نعم",
+   "position": [
+    2.7,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#7FD69A",
+   "visible": "refl == 1"
+  },
+  {
+   "type": "text",
+   "text": "لا",
+   "position": [
+    2.7,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#F28B82",
+   "visible": "refl == 0"
+  },
+  {
+   "type": "sphere",
+   "id": "ind1",
+   "radius": 0.2,
+   "position": [
+    0.9,
+    2.5,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C0453F",
+     "#3E9A5E"
+    ],
+    "t": "sym"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.35,
+   "info": "هل العلاقة متناظرة؟ أخضر: نعم، أحمر: لا."
+  },
+  {
+   "type": "text",
+   "text": "**متناظرة**",
+   "position": [
+    0.9,
+    2.98,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "نعم",
+   "position": [
+    0.9,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#7FD69A",
+   "visible": "sym == 1"
+  },
+  {
+   "type": "text",
+   "text": "لا",
+   "position": [
+    0.9,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#F28B82",
+   "visible": "sym == 0"
+  },
+  {
+   "type": "sphere",
+   "id": "ind2",
+   "radius": 0.2,
+   "position": [
+    -0.9,
+    2.5,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C0453F",
+     "#3E9A5E"
+    ],
+    "t": "trans"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.35,
+   "info": "هل العلاقة متعدية؟ أخضر: نعم، أحمر: لا."
+  },
+  {
+   "type": "text",
+   "text": "**متعدية**",
+   "position": [
+    -0.9,
+    2.98,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "نعم",
+   "position": [
+    -0.9,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#7FD69A",
+   "visible": "trans == 1"
+  },
+  {
+   "type": "text",
+   "text": "لا",
+   "position": [
+    -0.9,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#F28B82",
+   "visible": "trans == 0"
+  },
+  {
+   "type": "sphere",
+   "id": "ind3",
+   "radius": 0.2,
+   "position": [
+    -2.7,
+    2.5,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C0453F",
+     "#3E9A5E"
+    ],
+    "t": "refl*sym*trans"
+   },
+   "emissive": true,
+   "emissiveIntensity": 0.35,
+   "info": "هل العلاقة تكافؤ؟ أخضر: نعم، أحمر: لا."
+  },
+  {
+   "type": "text",
+   "text": "**تكافؤ**",
+   "position": [
+    -2.7,
+    2.98,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B"
+  },
+  {
+   "type": "text",
+   "text": "نعم",
+   "position": [
+    -2.7,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#7FD69A",
+   "visible": "refl*sym*trans == 1"
+  },
+  {
+   "type": "text",
+   "text": "لا",
+   "position": [
+    -2.7,
+    2.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#F28B82",
+   "visible": "refl*sym*trans == 0"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "عدد الأزواج المرتبة",
+   "expr": "cnt",
+   "digits": 0
+  },
+  {
+   "label": "حلقات ناقصة للانعكاس",
+   "expr": "nloop",
+   "digits": 0
+  },
+  {
+   "label": "أزواج بلا نظير",
+   "expr": "nasym",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2FA39A",
+   "label": "زوج في العلاقة"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "زوجان ينقضان التعدي"
+  },
+  {
+   "color": "#E05A4F",
+   "label": "الزوج الناقص"
+  }
+ ],
+ "steps": [
+  {
+   "title": "كل سهم زوج مرتب",
+   "text": "هنا ثلاث حلقات فقط: (١ ، ١) و(٢ ، ٢) و(٣ ، ٣). كل عنصر مرتبط بنفسه، فالعلاقة **انعكاسية**، وهي أيضاً متناظرة ومتعدية.",
+   "params": {
+    "p11": 1,
+    "p22": 1,
+    "p33": 1,
+    "p12": 0,
+    "p21": 0,
+    "p13": 0,
+    "p31": 0,
+    "p23": 0,
+    "p32": 0
+   },
+   "highlight": [
+    "pt1",
+    "pt2",
+    "pt3"
+   ]
+  },
+  {
+   "title": "علاقة «أكبر من» (مثال ٢)",
+   "text": "مثل مثال (٢) في الكتاب (على {٧ ، ٤ ، ٢}): «أكبر من» على {١ ، ٢ ، ٣} هي {(٢ ، ١) ، (٣ ، ٢) ، (٣ ، ١)}. ليست انعكاسية ولا متناظرة، لكن (٣ ، ٢) و(٢ ، ١) معهما (٣ ، ١)، فهي **متعدية**.",
+   "params": {
+    "p11": 0,
+    "p22": 0,
+    "p33": 0,
+    "p12": 0,
+    "p21": 1,
+    "p13": 0,
+    "p31": 1,
+    "p23": 0,
+    "p32": 1
+   }
+  },
+  {
+   "title": "أطفئ (٣ ، ١)",
+   "text": "أصبح لدينا (٣ ، ٢) و(٢ ، ١) دون (٣ ، ١)، فالعلاقة **غير متعدية**: يتوهج الزوجان، ويظهر الزوج الناقص متقطعاً.",
+   "params": {
+    "p11": 0,
+    "p22": 0,
+    "p33": 0,
+    "p12": 0,
+    "p21": 1,
+    "p13": 0,
+    "p31": 0,
+    "p23": 0,
+    "p32": 1
+   },
+   "highlight": [
+    "arc32",
+    "arc21"
+   ]
+  },
+  {
+   "title": "مثال (٣): ع١",
+   "text": "ع١ = {(١ ، ٢) ، (٢ ، ١) ، (١ ، ١) ، (٢ ، ٢)}: **متعدية** ومتناظرة كما في حل الكتاب، لكنها ليست انعكاسية على {١ ، ٢ ، ٣} لأن (٣ ، ٣) غير موجود.",
+   "params": {
+    "p11": 1,
+    "p22": 1,
+    "p33": 0,
+    "p12": 1,
+    "p21": 1,
+    "p13": 0,
+    "p31": 0,
+    "p23": 0,
+    "p32": 0
+   }
+  },
+  {
+   "title": "جرّب بنفسك",
+   "text": "أبقِ (١ ، ٢) و(٢ ، ١) وحدهما: لماذا لا تكون العلاقة متعدية؟ لأن (١ ، ٢) و(٢ ، ١) يتطلبان (١ ، ١). وجرّب ع٢ = {(٣ ، ٢)} وحدها: متعدية لأنه لا يوجد ما ينقض الشرط.",
+   "params": {
+    "p11": 0,
+    "p22": 0,
+    "p33": 0,
+    "p12": 1,
+    "p21": 1,
+    "p13": 0,
+    "p31": 0,
+    "p23": 0,
+    "p32": 0
+   }
+  }
+ ]
+}

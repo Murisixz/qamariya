@@ -1,0 +1,926 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "مقياس الرقم الهيدروجيني",
+ "description": "مقياس **الرقم الهيدروجيني (pH)** مدرج من صفر إلى ١٤ ويعبر عن تركيز أيونات $H^{+}$ في المحلول. الماء المقطر **متعادل** (pH = ٧) لأن تركيز $H^{+}$ فيه يساوي تركيز $OH^{-}$. المحاليل **الحمضية** pH لها أقل من ٧، و**القاعدية** أكثر من ٧، وكلما ابتعد الرقم عن ٧ زادت القوة. ألوان الكأس ألوان الكاشف العالمي، وقيم المواد اليومية تقريبية. كل نقص في pH بمقدار ١ يعني أن أيونات $H^{+}$ أكثر بعشر مرات؛ لذلك عدد الأيونات المرسومة **مقياس مضغوط** للتوضيح فقط.",
+ "camera": {
+  "position": [
+   0,
+   3.0,
+   12.0
+  ],
+  "target": [
+   -0.2,
+   2.5,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "ph",
+   "label": "الرقم الهيدروجيني pH",
+   "min": 0,
+   "max": 14,
+   "step": 0.5,
+   "value": 7
+  }
+ ],
+ "vars": {
+  "nH": "min(150, round(3*pow(10, (7 - ph)/3.5)))",
+  "nOH": "min(150, round(3*pow(10, (ph - 7)/3.5)))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 30
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    0.2,
+    0
+   ],
+   "color": "#C62828"
+  },
+  {
+   "type": "text",
+   "text": "٠",
+   "position": [
+    -2.3,
+    0.2,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    0.53,
+    0
+   ],
+   "color": "#D6441B"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -2.3,
+    0.53,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    0.8600000000000001,
+    0
+   ],
+   "color": "#E5600D"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -2.3,
+    0.8600000000000001,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    1.19,
+    0
+   ],
+   "color": "#F57C00"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -2.3,
+    1.19,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    1.52,
+    0
+   ],
+   "color": "#F89E16"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -2.3,
+    1.52,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    1.85,
+    0
+   ],
+   "color": "#FBC02D"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    -2.3,
+    1.85,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    2.18,
+    0
+   ],
+   "color": "#9FB03A"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -2.3,
+    2.18,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    2.5100000000000002,
+    0
+   ],
+   "color": "#43A047"
+  },
+  {
+   "type": "text",
+   "text": "٧",
+   "position": [
+    -2.3,
+    2.5100000000000002,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    2.8400000000000003,
+    0
+   ],
+   "color": "#37896D"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    -2.3,
+    2.8400000000000003,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    3.1700000000000004,
+    0
+   ],
+   "color": "#2A7292"
+  },
+  {
+   "type": "text",
+   "text": "٩",
+   "position": [
+    -2.3,
+    3.1700000000000004,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    3.5000000000000004,
+    0
+   ],
+   "color": "#1E5BB8"
+  },
+  {
+   "type": "text",
+   "text": "١٠",
+   "position": [
+    -2.3,
+    3.5000000000000004,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    3.8300000000000005,
+    0
+   ],
+   "color": "#314BB0"
+  },
+  {
+   "type": "text",
+   "text": "١١",
+   "position": [
+    -2.3,
+    3.8300000000000005,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    4.16,
+    0
+   ],
+   "color": "#443BA9"
+  },
+  {
+   "type": "text",
+   "text": "١٢",
+   "position": [
+    -2.3,
+    4.16,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    4.49,
+    0
+   ],
+   "color": "#572BA2"
+  },
+  {
+   "type": "text",
+   "text": "١٣",
+   "position": [
+    -2.3,
+    4.49,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.55,
+    0.31,
+    0.3
+   ],
+   "position": [
+    -1.75,
+    4.82,
+    0
+   ],
+   "color": "#6A1B9A"
+  },
+  {
+   "type": "text",
+   "text": "١٤",
+   "position": [
+    -2.3,
+    4.82,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "cone",
+   "id": "pointer",
+   "radius": 0.14,
+   "height": 0.32,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.1416
+   ],
+   "position": [
+    -1.25,
+    "0.2 + 0.33*ph",
+    0
+   ],
+   "color": "#FFF6E6",
+   "emissive": true,
+   "emissiveIntensity": 0.4
+  },
+  {
+   "type": "text",
+   "text": "عصير الليمون",
+   "position": [
+    -0.5,
+    0.8600000000000001,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#C9D1D9",
+   "visible": "abs(ph - 2) > 0.26"
+  },
+  {
+   "type": "text",
+   "text": "**عصير الليمون**",
+   "position": [
+    -0.5,
+    0.8600000000000001,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#FFE08A",
+   "visible": "abs(ph - 2) <= 0.26"
+  },
+  {
+   "type": "text",
+   "text": "الخل، المشروب الغازي",
+   "position": [
+    -0.5,
+    1.19,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#C9D1D9",
+   "visible": "abs(ph - 3) > 0.26"
+  },
+  {
+   "type": "text",
+   "text": "**الخل، المشروب الغازي**",
+   "position": [
+    -0.5,
+    1.19,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#FFE08A",
+   "visible": "abs(ph - 3) <= 0.26"
+  },
+  {
+   "type": "text",
+   "text": "الزبادي",
+   "position": [
+    -0.5,
+    1.52,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#C9D1D9",
+   "visible": "abs(ph - 4) > 0.26"
+  },
+  {
+   "type": "text",
+   "text": "**الزبادي**",
+   "position": [
+    -0.5,
+    1.52,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#FFE08A",
+   "visible": "abs(ph - 4) <= 0.26"
+  },
+  {
+   "type": "text",
+   "text": "الحليب",
+   "position": [
+    -0.5,
+    2.245,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#C9D1D9",
+   "visible": "abs(ph - 6.5) > 0.26"
+  },
+  {
+   "type": "text",
+   "text": "**الحليب**",
+   "position": [
+    -0.5,
+    2.245,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#FFE08A",
+   "visible": "abs(ph - 6.5) <= 0.26"
+  },
+  {
+   "type": "text",
+   "text": "الماء المقطر",
+   "position": [
+    -0.5,
+    2.6100000000000003,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#C9D1D9",
+   "visible": "abs(ph - 7) > 0.26"
+  },
+  {
+   "type": "text",
+   "text": "**الماء المقطر**",
+   "position": [
+    -0.5,
+    2.6100000000000003,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#FFE08A",
+   "visible": "abs(ph - 7) <= 0.26"
+  },
+  {
+   "type": "text",
+   "text": "صودا الغسيل",
+   "position": [
+    -0.5,
+    3.8300000000000005,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#C9D1D9",
+   "visible": "abs(ph - 11) > 0.26"
+  },
+  {
+   "type": "text",
+   "text": "**صودا الغسيل**",
+   "position": [
+    -0.5,
+    3.8300000000000005,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#FFE08A",
+   "visible": "abs(ph - 11) <= 0.26"
+  },
+  {
+   "type": "text",
+   "text": "منظف الأفران",
+   "position": [
+    -0.5,
+    4.49,
+    0.2
+   ],
+   "size": 0.62,
+   "color": "#C9D1D9",
+   "visible": "abs(ph - 13) > 0.26"
+  },
+  {
+   "type": "text",
+   "text": "**منظف الأفران**",
+   "position": [
+    -0.5,
+    4.49,
+    0.2
+   ],
+   "size": 0.7,
+   "color": "#FFE08A",
+   "visible": "abs(ph - 13) <= 0.26"
+  },
+  {
+   "type": "cylinder",
+   "id": "beaker",
+   "radius": 0.8,
+   "height": 2.4,
+   "position": [
+    1.22,
+    1.4,
+    0
+   ],
+   "open": true,
+   "color": "#CFE8F5",
+   "opacity": 0.15
+  },
+  {
+   "type": "disc",
+   "radius": 0.8,
+   "axis": "y",
+   "position": [
+    1.22,
+    0.21,
+    0
+   ],
+   "color": "#CFE8F5",
+   "opacity": 0.2
+  },
+  {
+   "type": "cylinder",
+   "id": "liq",
+   "radius": 0.77,
+   "height": 1.9,
+   "position": [
+    1.22,
+    1.16,
+    0
+   ],
+   "opacity": 0.55,
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "المحلول بعد إضافة الكاشف العالمي: يدل لونه على الرقم الهيدروجيني.",
+   "visible": "(ph) < 3",
+   "color": {
+    "mix": [
+     "#C62828",
+     "#F57C00"
+    ],
+    "t": "((ph) - 0)/3"
+   }
+  },
+  {
+   "type": "cylinder",
+   "id": "liq",
+   "radius": 0.77,
+   "height": 1.9,
+   "position": [
+    1.22,
+    1.16,
+    0
+   ],
+   "opacity": 0.55,
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "المحلول بعد إضافة الكاشف العالمي: يدل لونه على الرقم الهيدروجيني.",
+   "visible": "(ph) >= 3 && (ph) < 5",
+   "color": {
+    "mix": [
+     "#F57C00",
+     "#FBC02D"
+    ],
+    "t": "((ph) - 3)/2"
+   }
+  },
+  {
+   "type": "cylinder",
+   "id": "liq",
+   "radius": 0.77,
+   "height": 1.9,
+   "position": [
+    1.22,
+    1.16,
+    0
+   ],
+   "opacity": 0.55,
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "المحلول بعد إضافة الكاشف العالمي: يدل لونه على الرقم الهيدروجيني.",
+   "visible": "(ph) >= 5 && (ph) < 7",
+   "color": {
+    "mix": [
+     "#FBC02D",
+     "#43A047"
+    ],
+    "t": "((ph) - 5)/2"
+   }
+  },
+  {
+   "type": "cylinder",
+   "id": "liq",
+   "radius": 0.77,
+   "height": 1.9,
+   "position": [
+    1.22,
+    1.16,
+    0
+   ],
+   "opacity": 0.55,
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "المحلول بعد إضافة الكاشف العالمي: يدل لونه على الرقم الهيدروجيني.",
+   "visible": "(ph) >= 7 && (ph) < 10",
+   "color": {
+    "mix": [
+     "#43A047",
+     "#1E5BB8"
+    ],
+    "t": "((ph) - 7)/3"
+   }
+  },
+  {
+   "type": "cylinder",
+   "id": "liq",
+   "radius": 0.77,
+   "height": 1.9,
+   "position": [
+    1.22,
+    1.16,
+    0
+   ],
+   "opacity": 0.55,
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "المحلول بعد إضافة الكاشف العالمي: يدل لونه على الرقم الهيدروجيني.",
+   "visible": "(ph) >= 10",
+   "color": {
+    "mix": [
+     "#1E5BB8",
+     "#6A1B9A"
+    ],
+    "t": "((ph) - 10)/4"
+   }
+  },
+  {
+   "type": "particles",
+   "id": "hions",
+   "count": 150,
+   "shape": "sphere",
+   "size": 0.045,
+   "color": "#FF5252",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "position": [
+    "1.22 + 0.68*sqrt(rand(i + 11))*cos(6.2832*rand(i + 12)) + 0.03*sin(2*t + i)",
+    "i < nH ? 0.32 + 1.65*rand(i + 13) + 0.03*sin(1.7*t + 2*i) : -60",
+    "0.68*sqrt(rand(i + 11))*sin(6.2832*rand(i + 12))"
+   ],
+   "info": "أيونات الهيدروجين $H^{+}$."
+  },
+  {
+   "type": "particles",
+   "id": "ohions",
+   "count": 150,
+   "shape": "sphere",
+   "size": 0.045,
+   "color": "#40C4FF",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "position": [
+    "1.22 + 0.68*sqrt(rand(i + 31))*cos(6.2832*rand(i + 32)) + 0.03*sin(2*t + i)",
+    "i < nOH ? 0.32 + 1.65*rand(i + 33) + 0.03*sin(1.7*t + 2*i) : -60",
+    "0.68*sqrt(rand(i + 31))*sin(6.2832*rand(i + 32))"
+   ],
+   "info": "أيونات الهيدروكسيد $OH^{-}$."
+  },
+  {
+   "type": "text",
+   "text": "**حمضي قوي**",
+   "position": [
+    1.22,
+    2.95,
+    0
+   ],
+   "size": 0.95,
+   "color": "#EF5350",
+   "visible": "ph < 3"
+  },
+  {
+   "type": "text",
+   "text": "**حمضي ضعيف**",
+   "position": [
+    1.22,
+    2.95,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFB74D",
+   "visible": "ph >= 3 && ph < 7"
+  },
+  {
+   "type": "text",
+   "text": "**متعادل**",
+   "position": [
+    1.22,
+    2.95,
+    0
+   ],
+   "size": 0.95,
+   "color": "#81C784",
+   "visible": "ph == 7"
+  },
+  {
+   "type": "text",
+   "text": "**قاعدي ضعيف**",
+   "position": [
+    1.22,
+    2.95,
+    0
+   ],
+   "size": 0.95,
+   "color": "#64B5F6",
+   "visible": "ph > 7 && ph <= 11"
+  },
+  {
+   "type": "text",
+   "text": "**قاعدي قوي**",
+   "position": [
+    1.22,
+    2.95,
+    0
+   ],
+   "size": 0.95,
+   "color": "#B388FF",
+   "visible": "ph > 11"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "pH",
+   "expr": "ph",
+   "digits": 1
+  },
+  {
+   "label": "أيونات H⁺ أكثر من الماء المقطر بـ",
+   "expr": "pow(10, 7 - ph)",
+   "unit": "مرة",
+   "digits": 0,
+   "visible": "ph < 7"
+  },
+  {
+   "label": "أيونات OH⁻ أكثر من الماء المقطر بـ",
+   "expr": "pow(10, ph - 7)",
+   "unit": "مرة",
+   "digits": 0,
+   "visible": "ph > 7"
+  },
+  {
+   "label": "تركيز H⁺ = تركيز OH⁻",
+   "expr": "1",
+   "unit": "",
+   "digits": 0,
+   "visible": "ph == 7"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#FF5252",
+   "label": "أيون H⁺"
+  },
+  {
+   "color": "#40C4FF",
+   "label": "أيون OH⁻"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الماء المقطر: pH = ٧",
+   "text": "الماء المقطر **متعادل**: تركيز أيونات $H^{+}$ يساوي تركيز أيونات $OH^{-}$، ولون الكاشف العالمي فيه **أخضر**.",
+   "params": {
+    "ph": 7
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "beaker"
+   ]
+  },
+  {
+   "title": "حمض قوي: pH نحو ١",
+   "text": "حمض الهيدروكلوريك: pH نحو **١**، لون الكاشف **أحمر**، وأيونات $H^{+}$ كثيرة جداً (أكثر من الماء المقطر بمليون مرة).",
+   "params": {
+    "ph": 1
+   },
+   "playing": true
+  },
+  {
+   "title": "حمض ضعيف: pH نحو ٣",
+   "text": "الخل (حمض الخليك) pH له نحو **٣**: لونه **برتقالي**، فهو حمضي لكنه أضعف من حمض الهيدروكلوريك لأن رقمه أقرب إلى ٧.",
+   "params": {
+    "ph": 3
+   },
+   "playing": true,
+   "highlight": [
+    "pointer"
+   ]
+  },
+  {
+   "title": "قاعدة قوية: pH نحو ١٣",
+   "text": "منظف الأفران (هيدروكسيد الصوديوم) pH له نحو **١٣**: لونه **بنفسجي**، وأيونات $OH^{-}$ هي الكثيرة. كلما **ابتعد** الرقم عن ٧ زادت قوة الحمض أو القاعدة.",
+   "params": {
+    "ph": 13
+   },
+   "playing": true
+  },
+  {
+   "title": "رتّب بنفسك",
+   "text": "حرّك المؤشر إلى ٢ ثم ٤ ثم ٦٫٥ ثم ١١: أيها حمضي وأيها قاعدي؟ وأي الحمضين أقوى: عصير الليمون أم الزبادي؟",
+   "params": {
+    "ph": 11
+   },
+   "playing": true
+  }
+ ]
+}

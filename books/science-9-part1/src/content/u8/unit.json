@@ -1,0 +1,30 @@
+{
+ "id": "u8",
+ "number": 8,
+ "title": "أمراض الجهازين البولي والتناسلي",
+ "titleEn": "Diseases of the Urinary and Reproductive Systems",
+ "color": "#D08A12",
+ "pages": [
+  145,
+  169
+ ],
+ "objectives": [
+  "اذكر بعض الأمراض التي تصيب الجهاز البولي والجهاز التناسلي؟",
+  "وضح كيف تنتقل أمراض الجهاز البولي والجهاز التناسلي؟",
+  "بين طرق وأساليب المحافظة على صحة وسلامة الجهاز البولي؟",
+  "كيف تحافظ على صحة وسلامة الجهاز التناسلي؟"
+ ],
+ "image": "fig:p145-2",
+ "lessons": [
+  {
+   "include": "content/u8/l1.json"
+  },
+  {
+   "include": "content/u8/l2.json"
+  },
+  {
+   "include": "content/u8/l3.json"
+  }
+ ],
+ "questions": "content/u8/review.json"
+}

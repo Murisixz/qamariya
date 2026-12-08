@@ -1,0 +1,822 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "بطاقات الجبر: تحليل المقدار الثلاثي",
+ "description": "كل حد من المقدار بطاقة: **س²** مربع ضلعه س (أزرق)، و**س** شريط بعداه س و ١ (أخضر)، و**١** مربع صغير (برتقالي). فعّل **رتّب في مستطيل** فتنتقل البطاقات إلى مستطيل واحد، وبعداه هما **عاملا** المقدار. فعّل **جزّئ الحد الأوسط** لترى الشرائط نوعين: م شريطاً أفقياً و ن شريطاً رأسياً، حيث م × ن = معامل س² × الحد المطلق و م + ن = معامل الحد الأوسط، كما في طريقة الكتاب. (طول س في المشهد اختياري ولا يساوي عدداً صحيحاً من المربعات الصغيرة.)",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   20.5
+  ],
+  "target": [
+   0,
+   0.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "expr",
+   "label": "المقدار",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "س² + ٥س + ٦",
+     "value": 1
+    },
+    {
+     "label": "س² + ٧س + ١٠",
+     "value": 2
+    },
+    {
+     "label": "٢س² + ٧س + ٦",
+     "value": 3
+    },
+    {
+     "label": "٣س² + ٥س + ٢",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "label": "رتّب في مستطيل",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "split",
+   "label": "جزّئ الحد الأوسط",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "ra": "(expr == 1 ? 1 : (expr == 2 ? 1 : (expr == 3 ? 2 : 3)))",
+  "p": "(expr == 1 ? 3 : (expr == 2 ? 5 : (expr == 3 ? 3 : 2)))",
+  "rb": "(expr == 1 ? 1 : (expr == 2 ? 1 : (expr == 3 ? 1 : 1)))",
+  "q": "(expr == 1 ? 2 : (expr == 2 ? 2 : (expr == 3 ? 2 : 1)))",
+  "NA": "ra*rb",
+  "NV": "p*rb",
+  "NH": "ra*q",
+  "NU": "p*q",
+  "W": "(ra*3.2 + p)*0.5",
+  "H": "(rb*3.2 + q)*0.5",
+  "done": "build && t > 4.3 ? 1 : 0",
+  "RXv": "-W/2",
+  "T1": "-NA*1.75/2 + 0.075",
+  "T2": "-(NV + NH)*0.62/2 + 0.06",
+  "T3": "-min(NU, 5)*0.6/2 + 0.04"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "build ? 100000 : 0.001"
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "id": "blue",
+   "count": 3,
+   "template": {
+    "type": "group",
+    "position": [
+     "lerp(T1 + i*1.75 + 0.8, RXv + (mod(i, ra) + 0.5)*1.6, (build ? smoothstep(0.2 + 0.3*i, 0.2 + 0.3*i + 0.7, t) : 0))",
+     "lerp(2.7, -1.65 - (floor(i/ra) + 0.5)*1.6, (build ? smoothstep(0.2 + 0.3*i, 0.2 + 0.3*i + 0.7, t) : 0))",
+     "0.45*sin(pi*(build ? smoothstep(0.2 + 0.3*i, 0.2 + 0.3*i + 0.7, t) : 0))"
+    ],
+    "visible": "i < NA",
+    "children": [
+     {
+      "type": "box",
+      "size": [
+       1.6,
+       1.6,
+       0.12
+      ],
+      "color": "#4C7BD9",
+      "info": "بطاقة س²: مربع ضلعه س."
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -0.8,
+        -0.8,
+        0.065
+       ],
+       [
+        0.8,
+        -0.8,
+        0.065
+       ],
+       [
+        0.8,
+        0.8,
+        0.065
+       ],
+       [
+        -0.8,
+        0.8,
+        0.065
+       ]
+      ],
+      "closed": true,
+      "color": "#0E1626",
+      "width": 1.5
+     },
+     {
+      "type": "text",
+      "text": "$س^{٢}$",
+      "position": [
+       0,
+       0,
+       0.08
+      ],
+      "size": 0.8,
+      "color": "#FFF6E6"
+     }
+    ]
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "gv",
+   "count": 5,
+   "template": {
+    "type": "group",
+    "position": [
+     "lerp(T2 + i*0.62 + 0.25, RXv + ra*1.6 + (mod(i, p) + 0.5)*0.5, (build ? smoothstep(1.1 + 0.15*i, 1.1 + 0.15*i + 0.7, t) : 0))",
+     "lerp(0.7500000000000001, -1.65 - (floor(i/p) + 0.5)*1.6, (build ? smoothstep(1.1 + 0.15*i, 1.1 + 0.15*i + 0.7, t) : 0))",
+     "0.45*sin(pi*(build ? smoothstep(1.1 + 0.15*i, 1.1 + 0.15*i + 0.7, t) : 0))"
+    ],
+    "visible": "i < NV",
+    "children": [
+     {
+      "type": "box",
+      "size": [
+       0.5,
+       1.6,
+       0.12
+      ],
+      "color": {
+       "mix": [
+        "#3E9A5E",
+        "#3E9A5E"
+       ],
+       "t": 0
+      },
+      "info": "شريط س: مستطيل بعداه س و ١."
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -0.25,
+        -0.8,
+        0.065
+       ],
+       [
+        0.25,
+        -0.8,
+        0.065
+       ],
+       [
+        0.25,
+        0.8,
+        0.065
+       ],
+       [
+        -0.25,
+        0.8,
+        0.065
+       ]
+      ],
+      "closed": true,
+      "color": "#0E1626",
+      "width": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "gh",
+   "count": 4,
+   "template": {
+    "type": "group",
+    "position": [
+     "lerp(T2 + (NV + i)*0.62 + 0.25, RXv + (mod(i, ra) + 0.5)*1.6, (build ? smoothstep(1.9 + 0.15*i, 1.9 + 0.15*i + 0.7, t) : 0))",
+     "lerp(0.7500000000000001, -1.65 - rb*1.6 - (floor(i/ra) + 0.5)*0.5, (build ? smoothstep(1.9 + 0.15*i, 1.9 + 0.15*i + 0.7, t) : 0))",
+     "0.45*sin(pi*(build ? smoothstep(1.9 + 0.15*i, 1.9 + 0.15*i + 0.7, t) : 0))"
+    ],
+    "visible": "i < NH",
+    "children": [
+     {
+      "type": "box",
+      "size": [
+       1.6,
+       0.5,
+       0.12
+      ],
+      "color": {
+       "mix": [
+        "#3E9A5E",
+        "#9BD17A"
+       ],
+       "t": "split"
+      },
+      "info": "شريط س: مستطيل بعداه س و ١."
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -0.8,
+        -0.25,
+        0.065
+       ],
+       [
+        0.8,
+        -0.25,
+        0.065
+       ],
+       [
+        0.8,
+        0.25,
+        0.065
+       ],
+       [
+        -0.8,
+        0.25,
+        0.065
+       ]
+      ],
+      "closed": true,
+      "color": "#0E1626",
+      "width": 1.5
+     }
+    ],
+    "rotation": [
+     0,
+     0,
+     "(1 - (build ? smoothstep(1.9 + 0.15*i, 1.9 + 0.15*i + 0.7, t) : 0))*pi/2"
+    ]
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "units",
+   "count": 10,
+   "template": {
+    "type": "group",
+    "position": [
+     "lerp(T3 + mod(i, 5)*0.6 + 0.25, RXv + ra*1.6 + (mod(i, p) + 0.5)*0.5, (build ? smoothstep(2.6 + 0.1*i, 2.6 + 0.1*i + 0.6, t) : 0))",
+     "lerp(-0.5499999999999999 - floor(i/5)*0.6, -1.65 - rb*1.6 - (floor(i/p) + 0.5)*0.5, (build ? smoothstep(2.6 + 0.1*i, 2.6 + 0.1*i + 0.6, t) : 0))",
+     "0.45*sin(pi*(build ? smoothstep(2.6 + 0.1*i, 2.6 + 0.1*i + 0.6, t) : 0))"
+    ],
+    "visible": "i < NU",
+    "children": [
+     {
+      "type": "box",
+      "size": [
+       0.5,
+       0.5,
+       0.12
+      ],
+      "color": "#E0A030",
+      "info": "مربع الوحدة: ضلعه ١."
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -0.25,
+        -0.25,
+        0.065
+       ],
+       [
+        0.25,
+        -0.25,
+        0.065
+       ],
+       [
+        0.25,
+        0.25,
+        0.065
+       ],
+       [
+        -0.25,
+        0.25,
+        0.065
+       ]
+      ],
+      "closed": true,
+      "color": "#0E1626",
+      "width": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "type": "line",
+   "id": "rect",
+   "points": [
+    [
+     "RXv",
+     -1.65,
+     0.1
+    ],
+    [
+     "RXv + W",
+     -1.65,
+     0.1
+    ],
+    [
+     "RXv + W",
+     "-1.65 - H",
+     0.1
+    ],
+    [
+     "RXv",
+     "-1.65 - H",
+     0.1
+    ]
+   ],
+   "closed": true,
+   "color": "#E3A33B",
+   "width": 2.5,
+   "visible": "done"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "RXv",
+     -1.3499999999999999,
+     0
+    ],
+    [
+     "RXv + W",
+     -1.3499999999999999,
+     0
+    ]
+   ],
+   "color": "#E3A33B",
+   "width": 2,
+   "visible": "done"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "RXv - 0.3",
+     -1.65,
+     0
+    ],
+    [
+     "RXv - 0.3",
+     "-1.65 - H",
+     0
+    ]
+   ],
+   "color": "#E3A33B",
+   "width": 2,
+   "visible": "done"
+  },
+  {
+   "type": "text",
+   "text": "**س + ٣**",
+   "position": [
+    "RXv + W/2",
+    -1.0499999999999998,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 1)"
+  },
+  {
+   "type": "text",
+   "text": "**س + ٢**",
+   "position": [
+    "RXv - 0.85",
+    "-1.65 - H/2",
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 1)"
+  },
+  {
+   "type": "text",
+   "text": "$س^{٢} + ٥س + ٦$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 1)*(split == 0)"
+  },
+  {
+   "type": "text",
+   "text": "$س^{٢} + ٢س + ٣س + ٦$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 1)*split"
+  },
+  {
+   "type": "text",
+   "text": "$= (س + ٣)(س + ٢)$",
+   "position": [
+    0,
+    "0.1",
+    0
+   ],
+   "size": 1.15,
+   "color": "#7FD69A",
+   "visible": "done*(expr == 1)"
+  },
+  {
+   "type": "text",
+   "text": "**س + ٥**",
+   "position": [
+    "RXv + W/2",
+    -1.0499999999999998,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 2)"
+  },
+  {
+   "type": "text",
+   "text": "**س + ٢**",
+   "position": [
+    "RXv - 0.85",
+    "-1.65 - H/2",
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 2)"
+  },
+  {
+   "type": "text",
+   "text": "$س^{٢} + ٧س + ١٠$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 2)*(split == 0)"
+  },
+  {
+   "type": "text",
+   "text": "$س^{٢} + ٢س + ٥س + ١٠$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 2)*split"
+  },
+  {
+   "type": "text",
+   "text": "$= (س + ٥)(س + ٢)$",
+   "position": [
+    0,
+    "0.1",
+    0
+   ],
+   "size": 1.15,
+   "color": "#7FD69A",
+   "visible": "done*(expr == 2)"
+  },
+  {
+   "type": "text",
+   "text": "**٢س + ٣**",
+   "position": [
+    "RXv + W/2",
+    -1.0499999999999998,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 3)"
+  },
+  {
+   "type": "text",
+   "text": "**س + ٢**",
+   "position": [
+    "RXv - 0.85",
+    "-1.65 - H/2",
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 3)"
+  },
+  {
+   "type": "text",
+   "text": "$٢س^{٢} + ٧س + ٦$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 3)*(split == 0)"
+  },
+  {
+   "type": "text",
+   "text": "$٢س^{٢} + ٤س + ٣س + ٦$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 3)*split"
+  },
+  {
+   "type": "text",
+   "text": "$= (٢س + ٣)(س + ٢)$",
+   "position": [
+    0,
+    "0.1",
+    0
+   ],
+   "size": 1.15,
+   "color": "#7FD69A",
+   "visible": "done*(expr == 3)"
+  },
+  {
+   "type": "text",
+   "text": "**٣س + ٢**",
+   "position": [
+    "RXv + W/2",
+    -1.0499999999999998,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 4)"
+  },
+  {
+   "type": "text",
+   "text": "**س + ١**",
+   "position": [
+    "RXv - 0.85",
+    "-1.65 - H/2",
+    0
+   ],
+   "size": 1.0,
+   "color": "#E3A33B",
+   "visible": "done*(expr == 4)"
+  },
+  {
+   "type": "text",
+   "text": "$٣س^{٢} + ٥س + ٢$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 4)*(split == 0)"
+  },
+  {
+   "type": "text",
+   "text": "$٣س^{٢} + ٣س + ٢س + ٢$",
+   "position": [
+    0,
+    "done ? 0.85 : 4.75",
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "(expr == 4)*split"
+  },
+  {
+   "type": "text",
+   "text": "$= (٣س + ٢)(س + ١)$",
+   "position": [
+    0,
+    "0.1",
+    0
+   ],
+   "size": 1.15,
+   "color": "#7FD69A",
+   "visible": "done*(expr == 4)"
+  },
+  {
+   "type": "text",
+   "text": "٢س",
+   "position": [
+    "RXv + ra*1.6/2",
+    "-1.65 - H - 0.45",
+    0
+   ],
+   "size": 0.95,
+   "color": "#9BD17A",
+   "visible": "done*split*(expr == 1)"
+  },
+  {
+   "type": "text",
+   "text": "٣س",
+   "position": [
+    "RXv + W + 0.5",
+    "-1.65 - rb*1.6/2",
+    0
+   ],
+   "size": 0.95,
+   "color": "#7FD69A",
+   "visible": "done*split*(expr == 1)"
+  },
+  {
+   "type": "text",
+   "text": "٢س",
+   "position": [
+    "RXv + ra*1.6/2",
+    "-1.65 - H - 0.45",
+    0
+   ],
+   "size": 0.95,
+   "color": "#9BD17A",
+   "visible": "done*split*(expr == 2)"
+  },
+  {
+   "type": "text",
+   "text": "٥س",
+   "position": [
+    "RXv + W + 0.5",
+    "-1.65 - rb*1.6/2",
+    0
+   ],
+   "size": 0.95,
+   "color": "#7FD69A",
+   "visible": "done*split*(expr == 2)"
+  },
+  {
+   "type": "text",
+   "text": "٤س",
+   "position": [
+    "RXv + ra*1.6/2",
+    "-1.65 - H - 0.45",
+    0
+   ],
+   "size": 0.95,
+   "color": "#9BD17A",
+   "visible": "done*split*(expr == 3)"
+  },
+  {
+   "type": "text",
+   "text": "٣س",
+   "position": [
+    "RXv + W + 0.5",
+    "-1.65 - rb*1.6/2",
+    0
+   ],
+   "size": 0.95,
+   "color": "#7FD69A",
+   "visible": "done*split*(expr == 3)"
+  },
+  {
+   "type": "text",
+   "text": "٣س",
+   "position": [
+    "RXv + ra*1.6/2",
+    "-1.65 - H - 0.45",
+    0
+   ],
+   "size": 0.95,
+   "color": "#9BD17A",
+   "visible": "done*split*(expr == 4)"
+  },
+  {
+   "type": "text",
+   "text": "٢س",
+   "position": [
+    "RXv + W + 0.5",
+    "-1.65 - rb*1.6/2",
+    0
+   ],
+   "size": 0.95,
+   "color": "#7FD69A",
+   "visible": "done*split*(expr == 4)"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "معامل س² × الحد المطلق",
+   "expr": "NA*NU",
+   "digits": 0
+  },
+  {
+   "label": "م × ن",
+   "expr": "NH*NV",
+   "digits": 0
+  },
+  {
+   "label": "م + ن = معامل الحد الأوسط",
+   "expr": "NH + NV",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "س²"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "س"
+  },
+  {
+   "color": "#E0A030",
+   "label": "١"
+  }
+ ],
+ "steps": [
+  {
+   "title": "بطاقات المقدار",
+   "text": "هذه بطاقات المقدار $س^{٢} + ٥س + ٦$: مربع واحد $س^{٢}$ وخمسة شرائط س وستة مربعات صغيرة.",
+   "params": {
+    "expr": 1,
+    "build": 0,
+    "split": 0
+   }
+  },
+  {
+   "title": "نرتّبها في مستطيل",
+   "text": "نضع المربع في الركن ثم الشرائط حوله، فتكوّن المربعات الصغيرة الستة مستطيلاً ٣ × ٢ ، و ٣ + ٢ = ٥ هو عدد الشرائط.",
+   "params": {
+    "expr": 1,
+    "build": 1,
+    "split": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "units"
+   ]
+  },
+  {
+   "title": "بعدا المستطيل هما العاملان",
+   "text": "طول المستطيل (س + ٣) وعرضه (س + ٢)، إذن $س^{٢} + ٥س + ٦ = (س + ٣)(س + ٢)$، كما في الكتاب: العددان ٣ و ٢ حاصل ضربهما ٦ ومجموعهما ٥.",
+   "params": {
+    "expr": 1,
+    "build": 1,
+    "split": 0
+   },
+   "time": 5,
+   "highlight": [
+    "rect"
+   ]
+  },
+  {
+   "title": "مقدار غير بسيط: ٢س² + ٧س + ٦",
+   "text": "هنا مربعان $س^{٢}$. معامل $س^{٢}$ × الحد المطلق = ٢ × ٦ = ١٢ ، فنجزّئ الحد الأوسط ٧س إلى ٤س + ٣س لأن ٤ × ٣ = ١٢ و ٤ + ٣ = ٧ (مثال ٥).",
+   "params": {
+    "expr": 3,
+    "build": 0,
+    "split": 1
+   }
+  },
+  {
+   "title": "التحليل بالمستطيل",
+   "text": "نرتّب البطاقات: المستطيل (٢س + ٣)(س + ٢)، وهو التحليل نفسه الذي أعطته طريقة المقص: $٢س^{٢} + ٧س + ٦ = (س + ٢)(٢س + ٣)$.",
+   "params": {
+    "expr": 3,
+    "build": 1,
+    "split": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "rect"
+   ]
+  }
+ ]
+}

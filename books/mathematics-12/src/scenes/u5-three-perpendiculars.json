@@ -1,0 +1,760 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "العمود والمائل ومبرهنة الأعمدة الثلاثة",
+ "description": "$\\overline{أ ب}$ عمود على المستوى $س$ و $\\overline{أ جـ}$ مائل. **مبرهنة العمود والمائل (٥ – ٧):** المائل الذي قدمه أبعد عن $ب$ أطول، والمائلان المتساويان قدماهما على بُعدين متساويين من $ب$ ، أي على دائرة مركزها $ب$ . **مبرهنة الأعمدة الثلاثة (٥ – ٦):** إذا كان $\\overleftrightarrow{جـ ء}$ في $س$ عمودياً على $\\overline{ب جـ}$ فهو عمودي على المائل $\\overline{جـ أ}$ . شغّل الحركة لتدور $جـ$ حول $ب$ .",
+ "camera": {
+  "position": [
+   9.6,
+   8.05,
+   14.6
+  ],
+  "target": [
+   0,
+   1.15,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "h",
+   "label": "طول العمود |أ ب|",
+   "min": 1,
+   "max": 12,
+   "step": 0.01,
+   "value": 8,
+   "unit": "سم"
+  },
+  {
+   "id": "r",
+   "label": "|ب جـ|",
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "value": 4,
+   "unit": "سم"
+  },
+  {
+   "id": "r2",
+   "label": "|ب جـ٢|",
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "value": 7,
+   "unit": "سم"
+  },
+  {
+   "id": "tp",
+   "label": "مبرهنة الأعمدة الثلاثة",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "H": "h*0.32",
+  "th": "(35 + 30*t)*deg",
+  "th2": "th + 90*deg",
+  "cx": "r*0.32*cos(th)",
+  "cy": "r*0.32*sin(th)",
+  "c2x": "r2*0.32*cos(th2)",
+  "c2y": "r2*0.32*sin(th2)",
+  "dAC": "sqrt(h^2 + r^2)",
+  "dAC2": "sqrt(h^2 + r2^2)",
+  "la": "max(sqrt(cx^2 + cy^2 + H^2), 0.000001)",
+  "ax": "-cx/la",
+  "ay": "-cy/la",
+  "az": "H/la",
+  "dotD": "ax*(-sin(th)) + ay*cos(th)",
+  "angD": "acos(clamp(dotD, -1, 1))/deg",
+  "cmp": "abs(r - r2) < 0.001 ? 0 : (r < r2 ? -1 : 1)"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": 12
+ },
+ "objects": [
+  {
+   "type": "surface",
+   "x": "(u)*(7.0) + -3.5",
+   "y": "0.0",
+   "z": "-((v)*(7.0) + -3.5)",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    2,
+    2
+   ],
+   "color": "#D9D9D9",
+   "opacity": 0.2,
+   "id": "plane",
+   "info": "المستوى $س$ ."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.5,
+     0,
+     3.5
+    ],
+    [
+     3.5,
+     0.0,
+     3.5
+    ],
+    [
+     3.5,
+     0.0,
+     -3.5
+    ],
+    [
+     -3.5,
+     0.0,
+     -3.5
+    ]
+   ],
+   "color": "#AEB6C2",
+   "width": 1.5,
+   "closed": true
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    3.05,
+    0.05,
+    3.05
+   ],
+   "size": 1.3,
+   "color": "#C9D1DC"
+  },
+  {
+   "type": "curve",
+   "x": "r*0.32*cos(u)",
+   "y": "0.005",
+   "z": "-(r*0.32*sin(u))",
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 96,
+   "width": 2,
+   "color": "#3B9BF2",
+   "dashed": true,
+   "visible": "!tp && r > 0",
+   "id": "circle",
+   "info": "دائرة مركزها $ب$ ونصف قطرها $|ب جـ|$ : كل نقطة عليها قدم لمائل طوله $|أ جـ|$ ."
+  },
+  {
+   "type": "line",
+   "id": "square",
+   "points": [
+    [
+     "r*0.32*cos(th + 0*deg)",
+     0.006,
+     "-(r*0.32*sin(th + 0*deg))"
+    ],
+    [
+     "r*0.32*cos(th + 90*deg)",
+     0.006,
+     "-(r*0.32*sin(th + 90*deg))"
+    ],
+    [
+     "r*0.32*cos(th + 180*deg)",
+     0.006,
+     "-(r*0.32*sin(th + 180*deg))"
+    ],
+    [
+     "r*0.32*cos(th + 270*deg)",
+     0.006,
+     "-(r*0.32*sin(th + 270*deg))"
+    ]
+   ],
+   "closed": true,
+   "dashed": true,
+   "width": 2,
+   "color": "#E9D8A6",
+   "visible": "!tp && r > 0 && abs(r - r2) < 0.001",
+   "info": "مربع رؤوسه على الدائرة التي مركزها $ب$ : المائلات من $أ$ إلى رؤوسه الأربعة متساوية [مثال (٥ – ٥)]."
+  },
+  {
+   "type": "surface",
+   "x": "(u*v)*((cx))",
+   "y": "(H) + (u)*((-1)*(H))",
+   "z": "-((u*v)*((cy)))",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    8,
+    2
+   ],
+   "color": "#BEE3F8",
+   "opacity": 0.45,
+   "visible": "tp",
+   "id": "tABC",
+   "info": "المثلث $أ ب جـ$ : مستواه عمودي على $\\overleftrightarrow{جـ ء}$ ."
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "H",
+    0
+   ],
+   "radius": 0.045,
+   "color": "#ECE6DA",
+   "id": "ab",
+   "info": "العمود $\\overline{أ ب}$ على المستوى $س$ ."
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "cx",
+    0,
+    "-(cy)"
+   ],
+   "radius": 0.035,
+   "color": "#ECE6DA",
+   "visible": "r > 0"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    "H",
+    0
+   ],
+   "to": [
+    "cx",
+    0,
+    "-(cy)"
+   ],
+   "radius": 0.05,
+   "color": "#3B9BF2",
+   "id": "ac",
+   "visible": "r > 0",
+   "info": "المائل $\\overline{أ جـ}$ : يقطع المستوى $س$ وليس عمودياً عليه."
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "c2x",
+    0,
+    "-(c2y)"
+   ],
+   "radius": 0.035,
+   "color": "#ECE6DA",
+   "visible": "!tp && r2 > 0"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    "H",
+    0
+   ],
+   "to": [
+    "c2x",
+    0,
+    "-(c2y)"
+   ],
+   "radius": 0.05,
+   "color": "#E3A33B",
+   "id": "ac2",
+   "visible": "!tp && r2 > 0",
+   "info": "المائل $\\overline{أ جـ_{٢}}$ ."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.07,
+   "position": [
+    "c2x",
+    0,
+    "-(c2y)"
+   ],
+   "color": "#FFF6E6",
+   "visible": "!tp"
+  },
+  {
+   "type": "text",
+   "text": "$جـ_{٢}$",
+   "position": [
+    "(c2x) + (0.3)*(cos(th2))",
+    -0.15,
+    "-((c2y) + (0.3)*(sin(th2)))"
+   ],
+   "size": 1.05,
+   "color": "#E3A33B",
+   "visible": "!tp"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "(cx) + (-2.4)*(-sin(th))",
+    0.0,
+    "-((cy) + (-2.4)*(cos(th)))"
+   ],
+   "to": [
+    "(cx) + (2.4)*(-sin(th))",
+    0.0,
+    "-((cy) + (2.4)*(cos(th)))"
+   ],
+   "radius": 0.04,
+   "color": "#2FA39A",
+   "id": "cd",
+   "visible": "tp",
+   "info": "المستقيم $\\overleftrightarrow{جـ ء}$ في $س$ عمودي على $\\overline{ب جـ}$ ."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.06,
+   "position": [
+    "(cx) + (1.9)*(-sin(th))",
+    0.0,
+    "-((cy) + (1.9)*(cos(th)))"
+   ],
+   "color": "#FFF6E6",
+   "visible": "tp"
+  },
+  {
+   "type": "text",
+   "text": "ء",
+   "position": [
+    "(cx) + (1.9)*(-sin(th))",
+    -0.32,
+    "-((cy) + (1.9)*(cos(th)))"
+   ],
+   "size": 1.1,
+   "color": "#2FA39A",
+   "visible": "tp"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(cx) + (0.3)*(-cos(th))",
+     0.0,
+     "-((cy) + (0.3)*(-sin(th)))"
+    ],
+    [
+     "(cx) + (0.3)*(-cos(th)) + (0.3)*(-sin(th))",
+     0.0,
+     "-((cy) + (0.3)*(-sin(th)) + (0.3)*(cos(th)))"
+    ],
+    [
+     "(cx) + (0.3)*(-sin(th))",
+     0.0,
+     "-((cy) + (0.3)*(cos(th)))"
+    ]
+   ],
+   "color": "#F28C28",
+   "width": 3,
+   "visible": "tp && r > 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(cx) + (0.36)*(ax)",
+     "(0.36)*(az)",
+     "-((cy) + (0.36)*(ay))"
+    ],
+    [
+     "(cx) + (0.36)*(ax) + (0.36)*(-sin(th))",
+     "(0.36)*(az)",
+     "-((cy) + (0.36)*(ay) + (0.36)*(cos(th)))"
+    ],
+    [
+     "(cx) + (0.36)*(-sin(th))",
+     0.0,
+     "-((cy) + (0.36)*(cos(th)))"
+    ]
+   ],
+   "color": "#E3A33B",
+   "width": 3.4,
+   "visible": "tp && r > 0",
+   "id": "rACD"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.3)*(cos(th))",
+     0.0,
+     "-((0.3)*(sin(th)))"
+    ],
+    [
+     "(0.3)*(cos(th))",
+     0.3,
+     "-((0.3)*(sin(th)))"
+    ],
+    [
+     0.0,
+     0.3,
+     0
+    ]
+   ],
+   "color": "#F28C28",
+   "width": 3,
+   "visible": "r > 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.07,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    -0.25,
+    -0.25,
+    0.25
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.07,
+   "position": [
+    0,
+    "H",
+    0
+   ],
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    0.0,
+    "(H) + 0.35",
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.07,
+   "position": [
+    "cx",
+    0,
+    "-(cy)"
+   ],
+   "color": "#FFF6E6",
+   "id": "c",
+   "info": "النقطة $جـ$ : تدور حول $ب$ عند تشغيل الحركة."
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    "(cx) + (0.3)*(cos(th))",
+    -0.15,
+    "-((cy) + (0.3)*(sin(th)))"
+   ],
+   "size": 1.1,
+   "color": "#3B9BF2"
+  },
+  {
+   "type": "text",
+   "text": "$|أ جـ| < |أ جـ_{٢}|$",
+   "position": [
+    0,
+    4.6,
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "!tp && cmp == -1",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "$|أ جـ| = |أ جـ_{٢}|$",
+   "position": [
+    0,
+    4.6,
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "!tp && cmp == 0",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "$|أ جـ| > |أ جـ_{٢}|$",
+   "position": [
+    0,
+    4.6,
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "visible": "!tp && cmp == 1",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "$\\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ أ}$",
+   "position": [
+    0,
+    4.6,
+    0
+   ],
+   "size": 1.15,
+   "color": "#E3A33B",
+   "visible": "tp",
+   "background": "rgba(14,22,38,0.75)"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|أ جـ|",
+   "expr": "dAC",
+   "unit": "سم",
+   "digits": 2
+  },
+  {
+   "label": "|أ جـ٢|",
+   "expr": "tp ? 0/0 : dAC2",
+   "unit": "سم",
+   "digits": 2
+  },
+  {
+   "label": "ق(∢ أ جـ ء)",
+   "expr": "tp && r > 0 ? angD : 0/0",
+   "unit": "°",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#ECE6DA",
+   "label": "العمود أ ب"
+  },
+  {
+   "color": "#3B9BF2",
+   "label": "المائل أ جـ"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "المائل أ جـ٢ / الزاوية أ جـ ء"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "المستقيم جـ ء"
+  }
+ ],
+ "steps": [
+  {
+   "title": "العمود والمائل",
+   "text": "$\\overline{أ ب}$ عمود على المستوى $س$ ، و $\\overline{أ جـ}$ ، $\\overline{أ جـ_{٢}}$ مائلان: كل منهما يقطع $س$ وليس عمودياً عليه [تعريف (٥ – ١)]. ومن النقطة $ب$ لا يوجد إلا عمود واحد على $س$ .",
+   "params": {
+    "h": 8,
+    "r": 4,
+    "r2": 7,
+    "tp": 0
+   },
+   "time": 0,
+   "playing": false,
+   "camera": {
+    "position": [
+     9.6,
+     8.05,
+     14.6
+    ],
+    "target": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "ab"
+   ]
+  },
+  {
+   "title": "القدم الأبعد يعطي مائلاً أطول",
+   "text": "هنا $|ب جـ| < |ب جـ_{٢}|$ ، لذلك $|أ جـ| < |أ جـ_{٢}|$ لأن $|أ جـ|^{٢} = |أ ب|^{٢} + |ب جـ|^{٢}$ [مبرهنة (٥ – ٧)]. حرّك منزلق $|ب جـ|$ ولاحظ متى يصبح $\\overline{أ جـ}$ أطول.",
+   "params": {
+    "h": 8,
+    "r": 4,
+    "r2": 7,
+    "tp": 0
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "ac",
+    "ac2"
+   ],
+   "camera": {
+    "position": [
+     9.6,
+     8.05,
+     14.6
+    ],
+    "target": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "مائلان متساويان",
+   "text": "$|أ ب| = ٨$ و $|ب جـ| = |ب جـ_{٢}| = ٦$ : المائلان متساويان وطول كل منهما $١٠$ سم. القدمان تدوران الآن على الدائرة المتقطعة التي مركزها $ب$ ونصف قطرها $٦$ ، والطول لا يتغير. رؤوس المربع المتقطع على الدائرة نفسها، فالمائلات إليها متساوية أيضاً.",
+   "params": {
+    "h": 8,
+    "r": 6,
+    "r2": 6,
+    "tp": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "circle"
+   ],
+   "camera": {
+    "position": [
+     9.6,
+     8.05,
+     14.6
+    ],
+    "target": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "مثال (٥ – ٥)",
+   "text": "مربع طول ضلعه $٤$ سم (المتقطع) وقدم العمود $ب$ في مركزه: بُعد كل رأس عن المركز $٢\\sqrt{٢} \\approx ٢٫٨٣$ ، فالرؤوس على دائرة مركزها قدم العمود، والمائلات إليها متساوية. وإذا كان طول العمود $٢\\sqrt{٢}$ أيضاً فطول كل مائل $\\sqrt{٨ + ٨} = ٤$ سم.",
+   "params": {
+    "h": 2.83,
+    "r": 2.83,
+    "r2": 2.83,
+    "tp": 0
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "ac",
+    "ac2",
+    "square"
+   ],
+   "camera": {
+    "position": [
+     5.0,
+     4.6,
+     7.6
+    ],
+    "target": [
+     0,
+     0.55,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "مبرهنة الأعمدة الثلاثة",
+   "text": "$\\overline{أ ب} \\perp س$ ، والمستقيم $\\overleftrightarrow{جـ ء}$ في $س$ عمودي على $\\overline{ب جـ}$ ، فهو عمودي أيضاً على المائل $\\overline{جـ أ}$ [مبرهنة (٥ – ٦)]. $جـ$ تدور الآن والقراءة $ق(∢ أ جـ ء)$ تبقى $٩٠°$ ؛ غيّر $|أ ب|$ و $|ب جـ|$ وتأكد.",
+   "params": {
+    "h": 8,
+    "r": 4,
+    "tp": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "rACD"
+   ],
+   "camera": {
+    "position": [
+     9.6,
+     8.05,
+     14.6
+    ],
+    "target": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "حساب طول المائل",
+   "text": "$|أ ب| = ١٢$ ، $|ب جـ| = ٥$ ، و $\\overline{أ ب} \\perp \\overline{ب جـ}$ :\n$|أ جـ| = \\sqrt{١٢^{٢} + ٥^{٢}} = \\sqrt{١٦٩} = ١٣$ سم",
+   "params": {
+    "h": 12,
+    "r": 5,
+    "tp": 1
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "ac"
+   ],
+   "camera": {
+    "position": [
+     9.6,
+     8.05,
+     14.6
+    ],
+    "target": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 40
+   }
+  }
+ ]
+}

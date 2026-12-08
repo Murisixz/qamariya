@@ -1,0 +1,874 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "جمع وطرح الأعداد المركبة",
+ "description": "في مستوى آرجاند يمثَّل العدد $ع = س + ت ص$ بمتجه من نقطة الأصل إلى النقطة $(س ، ص)$ . مجموع عددين $ع_{١} + ع_{٢} = (س_{١} + س_{٢}) + ت (ص_{١} + ص_{٢})$ هو قطر متوازي الأضلاع المنشأ على متجهيهما، والفرق $ع_{١} - ع_{٢} = ع_{١} + (-ع_{٢})$ هو قطر متوازي الأضلاع المنشأ على $ع_{١}$ و $-ع_{٢}$ . حرّك الأجزاء الحقيقية والتخيلية وشغّل الحركة لترى نقل $ع_{٢}$ إلى رأس $ع_{١}$ .",
+ "camera": {
+  "position": [
+   0,
+   -1.2,
+   35
+  ],
+  "target": [
+   0,
+   0.35,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "x1",
+   "label": "س١ (الجزء الحقيقي لـ ع١)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "value": 3
+  },
+  {
+   "id": "y1",
+   "label": "ص١ (الجزء التخيلي لـ ع١)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "value": 1
+  },
+  {
+   "id": "x2",
+   "label": "س٢ (الجزء الحقيقي لـ ع٢)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "value": 2
+  },
+  {
+   "id": "y2",
+   "label": "ص٢ (الجزء التخيلي لـ ع٢)",
+   "min": -3,
+   "max": 3,
+   "step": 0.5,
+   "value": 3
+  },
+  {
+   "id": "op",
+   "label": "العملية",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "ع١ + ع٢",
+     "value": 0
+    },
+    {
+     "label": "ع١ − ع٢",
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "sg": "op == 0 ? 1 : -1",
+  "rx": "x1 + sg*x2",
+  "ry": "y1 + sg*y2",
+  "bx": "sg*x2",
+  "by": "sg*y2",
+  "p": "clamp(fract(t/4)*1.3, 0, 1)",
+  "cr": "x1*by - y1*bx",
+  "k1": "cr >= 0 ? -0.55 : 0.55",
+  "k2": "cr >= 0 ? -0.55 : 0.55",
+  "l1": "max(hypot(x1, y1), 0.001)",
+  "l2": "max(hypot(x2, y2), 0.001)",
+  "lr": "max(hypot(rx, ry), 0.001)"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": 4
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 13,
+   "var": "gi",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       -6,
+       "gi - 6",
+       0
+      ],
+      [
+       6,
+       "gi - 6",
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "gi - 6",
+       -6,
+       0
+      ],
+      [
+       "gi - 6",
+       6,
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -6.2,
+    0,
+    0
+   ],
+   "to": [
+    6.4,
+    0,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -6.2,
+    0
+   ],
+   "to": [
+    0,
+    6.4,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    1,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -0.3,
+    1,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -1,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -0.3,
+    -1,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    2,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.3,
+    2,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٢",
+   "position": [
+    -2,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٢",
+   "position": [
+    -0.3,
+    -2,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    3,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -0.3,
+    3,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٣",
+   "position": [
+    -3,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٣",
+   "position": [
+    -0.3,
+    -3,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    4,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.3,
+    4,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٤",
+   "position": [
+    -4,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٤",
+   "position": [
+    -0.3,
+    -4,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    5,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    -0.3,
+    5,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٥",
+   "position": [
+    -5,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٥",
+   "position": [
+    -0.3,
+    -5,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "حقيقي",
+   "position": [
+    5.4,
+    0.42,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "تخيلي",
+   "position": [
+    0.62,
+    6.3,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "و",
+   "position": [
+    -0.28,
+    -0.3,
+    0
+   ],
+   "size": 0.9,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.06,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "line",
+   "id": "par",
+   "points": [
+    [
+     "x1",
+     "y1",
+     0
+    ],
+    [
+     "rx",
+     "ry",
+     0
+    ],
+    [
+     "bx",
+     "by",
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#95A5A6",
+   "width": 1.8
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "x2",
+     "y2",
+     0
+    ],
+    [
+     "-x2",
+     "-y2",
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#3E9A5E",
+   "width": 1.2,
+   "opacity": 0.6,
+   "visible": "op == 1"
+  },
+  {
+   "type": "arrow",
+   "id": "negz2",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "-x2",
+    "-y2",
+    0
+   ],
+   "color": "#3E9A5E",
+   "thickness": 0.045,
+   "headSize": 0.17,
+   "visible": "op == 1 && l2 > 0.01",
+   "info": "$-ع_{٢} = -س_{٢} - ت ص_{٢}$ : نظير $ع_{٢}$ ، له الطول نفسه والاتجاه المعاكس."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "-x2",
+    "-y2",
+    0.02
+   ],
+   "color": "#3E9A5E",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "visible": "op == 1"
+  },
+  {
+   "type": "text",
+   "text": "$-ع_{٢}$",
+   "position": [
+    "0.62*(-x2) - -k2*(-y2)/l2",
+    "0.62*(-y2) + -k2*(-x2)/l2",
+    0
+   ],
+   "size": 1.05,
+   "color": "#3E9A5E",
+   "background": "#0A101Ca6",
+   "visible": "op == 1 && l2 > 0.8"
+  },
+  {
+   "type": "arrow",
+   "id": "z1",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "x1",
+    "y1",
+    0
+   ],
+   "color": "#4C7BD9",
+   "thickness": 0.055,
+   "headSize": 0.17,
+   "info": "$ع_{١} = س_{١} + ت ص_{١}$ : متجه من نقطة الأصل و إلى النقطة أ$(س_{١} ، ص_{١})$ ."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "x1",
+    "y1",
+    0.02
+   ],
+   "color": "#4C7BD9",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "id": "A"
+  },
+  {
+   "type": "text",
+   "text": "$ع_{١}$",
+   "position": [
+    "0.62*(x1) - k1*(y1)/l1",
+    "0.62*(y1) + k1*(x1)/l1",
+    0
+   ],
+   "size": 1.05,
+   "color": "#4C7BD9",
+   "background": "#0A101Ca6",
+   "visible": "l1 > 0.8"
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    "clamp((x1) + 0.5*(x1)/l1, -5.8, 5.8)",
+    "(y1) + 0.5*(y1)/l1",
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "l1 > 0.3"
+  },
+  {
+   "type": "arrow",
+   "id": "z2",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "x2",
+    "y2",
+    0
+   ],
+   "color": "#E0A030",
+   "thickness": 0.055,
+   "headSize": 0.17,
+   "info": "$ع_{٢} = س_{٢} + ت ص_{٢}$ : متجه من نقطة الأصل إلى النقطة ب$(س_{٢} ، ص_{٢})$ ."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "x2",
+    "y2",
+    0.02
+   ],
+   "color": "#E0A030",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "id": "B"
+  },
+  {
+   "type": "text",
+   "text": "$ع_{٢}$",
+   "position": [
+    "0.62*(x2) - (op == 0 ? -k2 : k2)*(y2)/l2",
+    "0.62*(y2) + (op == 0 ? -k2 : k2)*(x2)/l2",
+    0
+   ],
+   "size": 1.05,
+   "color": "#E0A030",
+   "background": "#0A101Ca6",
+   "visible": "l2 > 0.8"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "clamp((x2) + 0.5*(x2)/l2, -5.8, 5.8)",
+    "(y2) + 0.5*(y2)/l2",
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "l2 > 0.3"
+  },
+  {
+   "type": "arrow",
+   "id": "res",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "rx",
+    "ry",
+    0
+   ],
+   "color": "#E0574F",
+   "thickness": 0.065,
+   "headSize": 0.17,
+   "visible": "lr > 0.01",
+   "info": "الناتج: قطر متوازي الأضلاع المنشأ على المتجهين، من نقطة الأصل إلى الرأس المقابل جـ."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "rx",
+    "ry",
+    0.02
+   ],
+   "color": "#E0574F",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "id": "C"
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    "clamp((rx) + 0.5*(rx)/lr, -5.8, 5.8)",
+    "(ry) + 0.5*(ry)/lr",
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "visible": "lr > 0.3"
+  },
+  {
+   "type": "text",
+   "text": "جـ $= ع_{١} + ع_{٢}$",
+   "position": [
+    -3.3,
+    7.1,
+    0
+   ],
+   "size": 1.15,
+   "color": "#E0574F",
+   "background": "#0A101Ca6",
+   "visible": "op == 0"
+  },
+  {
+   "type": "text",
+   "text": "جـ $= ع_{١} - ع_{٢}$",
+   "position": [
+    -3.3,
+    7.1,
+    0
+   ],
+   "size": 1.15,
+   "color": "#E0574F",
+   "background": "#0A101Ca6",
+   "visible": "op == 1"
+  },
+  {
+   "type": "arrow",
+   "id": "ba",
+   "from": [
+    "x2",
+    "y2",
+    0.01
+   ],
+   "to": [
+    "x1",
+    "y1",
+    0.01
+   ],
+   "color": "#E0574F",
+   "thickness": 0.03,
+   "headSize": 0.13,
+   "opacity": 0.7,
+   "visible": "op == 1 && hypot(x1 - x2, y1 - y2) > 0.05",
+   "info": "المتجه من ب إلى أ يساوي $ع_{١} - ع_{٢}$ : له طول الناتج واتجاهه نفسهما."
+  },
+  {
+   "type": "arrow",
+   "id": "ghost",
+   "from": [
+    "p*x1",
+    "p*y1",
+    0.02
+   ],
+   "to": [
+    "p*x1 + bx",
+    "p*y1 + by",
+    0.02
+   ],
+   "color": {
+    "mix": [
+     "#E0A030",
+     "#3E9A5E"
+    ],
+    "t": "op"
+   },
+   "thickness": 0.05,
+   "headSize": 0.16,
+   "opacity": 0.85,
+   "visible": "p > 0.01"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الجزء الحقيقي للناتج",
+   "expr": "rx",
+   "digits": 1
+  },
+  {
+   "label": "الجزء التخيلي للناتج",
+   "expr": "ry",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "ع١"
+  },
+  {
+   "color": "#E0A030",
+   "label": "ع٢"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "−ع٢"
+  },
+  {
+   "color": "#E0574F",
+   "label": "الناتج"
+  }
+ ],
+ "steps": [
+  {
+   "title": "العدد المركب متجه",
+   "text": "كل عدد مركب $س + ت ص$ يمثله متجه من نقطة الأصل و إلى النقطة $(س ، ص)$ . هنا $ع_{١} = ٣ + ت$ يمثله المتجه من و إلى أ .",
+   "params": {
+    "x1": 3,
+    "y1": 1,
+    "x2": 2,
+    "y2": 3,
+    "op": 0
+   },
+   "time": 0,
+   "playing": false,
+   "camera": {
+    "position": [
+     0,
+     -1.2,
+     35
+    ],
+    "target": [
+     0,
+     0.35,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "z1",
+    "A"
+   ]
+  },
+  {
+   "title": "مثال (١ – ٧) أ من الكتاب",
+   "text": "$ع_{١} = ٣ + ت$ ، $ع_{٢} = ٢ + ٣ ت$ . نجمع الجزأين الحقيقيين ثم التخيليين:\n$ع_{١} + ع_{٢} = (٣ + ٢) + (١ + ٣) ت = ٥ + ٤ ت$\nوهو القطر من و إلى جـ في متوازي الأضلاع المنشأ على المتجهين [شكل (١ – ٤)].",
+   "params": {
+    "x1": 3,
+    "y1": 1,
+    "x2": 2,
+    "y2": 3,
+    "op": 0
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "res",
+    "par"
+   ]
+  },
+  {
+   "title": "رأس بذيل",
+   "text": "انقل $ع_{٢}$ دون أن تغيّر طوله أو اتجاهه حتى يبدأ من رأس $ع_{١}$ : رأسه الجديد هو جـ ، أي المجموع. غيّر الأعداد بالمنزلقات وراقب القطر.",
+   "params": {
+    "x1": 3,
+    "y1": 1,
+    "x2": 2,
+    "y2": 3,
+    "op": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "ghost"
+   ]
+  },
+  {
+   "title": "الطرح جمع النظير: مثال (١ – ٧) ب",
+   "text": "$ع_{١} - ع_{٢} = ع_{١} + (-ع_{٢}) = (٣ - ٢) + (١ - ٣) ت = ١ - ٢ ت$\nالمتجه $-ع_{٢}$ (الأخضر) يعاكس $ع_{٢}$ ، والفرق قطر متوازي الأضلاع المنشأ على $ع_{١}$ و $-ع_{٢}$ [شكل (١ – ٥)]، ويساوي المتجه من ب إلى أ .",
+   "params": {
+    "x1": 3,
+    "y1": 1,
+    "x2": 2,
+    "y2": 3,
+    "op": 1
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "res",
+    "negz2",
+    "ba"
+   ]
+  },
+  {
+   "title": "الجمع تبديلي",
+   "text": "بدّلنا العددين: $ع_{١} = ٢ + ٣ ت$ ، $ع_{٢} = ٣ + ت$ . متوازي الأضلاع نفسه والقطر نفسه، فـ $ع_{١} + ع_{٢} = ع_{٢} + ع_{١}$ . اختر الطرح الآن: الناتج يعكس اتجاهه، $ع_{٢} - ع_{١} = -(ع_{١} - ع_{٢})$ .",
+   "params": {
+    "x1": 2,
+    "y1": 3,
+    "x2": 3,
+    "y2": 1,
+    "op": 0
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "res"
+   ]
+  }
+ ]
+}

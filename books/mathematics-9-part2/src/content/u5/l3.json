@@ -1,0 +1,95 @@
+{
+ "id": "u5l3",
+ "title": "أوتار الدائرة",
+ "titleEn": "Chords of a Circle",
+ "pages": [18, 23],
+ "keyTerms": ["الأوتار المتطابقة", "بعد الوتر عن المركز", "الدوائر المتطابقة"],
+ "blocks": [
+  {"type": "paragraph", "text": "تأمل الشكل (٥ – ١٥): ماذا تلاحظ؟", "page": 18},
+  {"type": "image", "src": "crop:18:0.118,0.613,0.416,0.844", "caption": "شكل (٥ – ١٥)", "alt": "دائرة مركزها م فيها ثلاثة أوتار متطابقة أ ب، جـ ء، هـ و، والأعمدة من م عليها م س، م ص، م ع.", "width": 0.5, "page": 18},
+  {"type": "paragraph", "text": "تلاحظ أن:\n$\\overline{أ ب}$ ، $\\overline{جـ ء}$ ، $\\overline{هـ و}$ ثلاثة أوتار متطابقة في الدائرة م ، $\\overline{أ ب}$ يبعد عن مركز الدائرة مسافة قدرها $\\lvert م س \\rvert$ ، $\\overline{جـ ء}$ يبعد عن مركز الدائرة مسافة قدرها $\\lvert م ص \\rvert$ ، $\\overline{هـ و}$ يبعد عن مركز الدائرة مسافة قدرها $\\lvert م ع \\rvert$ ،\nهل هناك علاقة بين طول الوتر وبعده عن مركز الدائرة؟\nأوجد أطوال الأوتار الثلاثة وأبعادها عن مركز الدائرة، ثم قارن؟ ماذا تستنتج؟ تلاحظ أن:\nهناك علاقة بين طول الوتر وبعده عن مركز الدائرة، وعليه يمكن استنتاج المبرهنة التالية:", "page": 19},
+  {"type": "callout", "variant": "law", "title": "مبرهنة (٥ – ٢)", "text": "الأوتار المتطابقة في الدائرة على أبعاد متساوية عن مركزها.", "page": 19},
+  {"type": "example", "title": "برهان المبرهنة (٥ – ٢)", "problem": "**المعطيات:** $\\overline{أ ب}$ ، $\\overline{جـ ء}$ وتران في الدائرة م ، $\\lvert أ ب \\rvert = \\lvert جـ ء \\rvert$ ، $\\overline{م ص} \\perp \\overline{جـ ء}$ ، $\\overline{م س} \\perp \\overline{أ ب}$ [انظر شكل (٥ – ١٦)].\n**المطلوب:** إثبات أن: $\\lvert م س \\rvert = \\lvert م ص \\rvert$ .\n**العمل:** نرسم $\\overline{م أ}$ ، $\\overline{م جـ}$ .", "solution": [
+   {"type": "image", "src": "crop:19:0.118,0.32,0.366,0.503", "caption": "شكل (٥ – ١٦)", "alt": "دائرة مركزها م فيها وتران متطابقان أ ب وجـ ء، والعمودان م س، م ص عليهما، ونصفا القطرين م أ، م جـ منقطان.", "width": 0.45, "page": 19},
+   {"type": "paragraph", "text": "**البرهان:**", "page": 19},
+   {"type": "equation", "tex": "\\because \\overline{م س} \\perp \\overline{أ ب} \\qquad \\therefore \\lvert أ س \\rvert = \\frac{١}{٢} \\lvert أ ب \\rvert \\quad \\text{(عكس مبرهنة).}", "page": 19},
+   {"type": "equation", "tex": "\\because \\overline{م ص} \\perp \\overline{جـ ء} \\qquad \\therefore \\lvert جـ ص \\rvert = \\frac{١}{٢} \\lvert جـ ء \\rvert \\quad \\text{(عكس مبرهنة).}", "page": 19},
+   {"type": "equation", "tex": "\\because \\lvert أ ب \\rvert = \\lvert جـ ء \\rvert \\qquad \\therefore \\lvert أ س \\rvert = \\lvert جـ ص \\rvert .", "page": 19},
+   {"type": "paragraph", "text": "$\\therefore$ $\\triangle\\triangle$ أ س م ، جـ ص م فيهما:", "page": 19},
+   {"type": "equation", "tex": "\\begin{aligned} & \\lvert أ م \\rvert = \\lvert جـ م \\rvert = نق \\\\ & \\lvert أ س \\rvert = \\lvert جـ ص \\rvert \\quad \\text{(برهاناً)} \\\\ & ق(\\measuredangle أ س م) = ق(\\measuredangle جـ ص م) \\quad \\text{(معطى)} \\end{aligned}", "page": 19},
+   {"type": "equation", "tex": "\\therefore \\triangle أ س م \\cong \\triangle جـ ص م \\text{ ،}", "page": 19},
+   {"type": "equation", "tex": "\\text{منه ينتج أن: } \\lvert م س \\rvert = \\lvert م ص \\rvert \\qquad \\text{وهو المطلوب.}", "page": 19}
+  ], "page": 19},
+  {"type": "heading", "level": 3, "text": "نتيجة:", "page": 20},
+  {"type": "image", "src": "crop:20:0.137,0.09,0.51,0.213", "caption": "شكل (٥ – ١٧)", "alt": "دائرتان متطابقتان مركزاهما م ون، في الأولى الوتر أ ب والعمود م س عليه، وفي الثانية الوتر جـ ء والعمود ن ص عليه.", "width": 0.55, "page": 20},
+  {"type": "paragraph", "text": "في الشكل (٥ – ١٧):\nالدائرتان م ، ن متطابقتان (أي أن $\\lvert م أ \\rvert = \\lvert ن جـ \\rvert$) ،\n$\\lvert أ ب \\rvert = \\lvert جـ ء \\rvert$ ، $\\overline{م س} \\perp \\overline{أ ب}$ ، $\\overline{ن ص} \\perp \\overline{جـ ء}$ ،\n$\\therefore \\lvert م س \\rvert = \\lvert ن ص \\rvert$ .", "page": 20},
+  {"type": "callout", "variant": "law", "title": "عكس المبرهنة (٥ – ٢)", "text": "الأوتار التي على أبعاد متساوية عن مركز الدائرة تكون متطابقة.", "page": 20},
+  {"type": "example", "title": "مثال (١)", "problem": "دائرتان متحدتان في المركز م ، رسم $\\overline{أ ب}$ وتراً في الدائرة الكبرى فقطع الدائرة الصغرى في جـ ، ء ، ورسم $\\overline{س ص}$ وتراً في الدائرة الكبرى فقطع الدائرة الصغرى في ع ، ل ، إذا كان $\\lvert أ ب \\rvert = \\lvert س ص \\rvert$ ، فأثبت أن: $\\lvert جـ ء \\rvert = \\lvert ع ل \\rvert$ .", "solution": [
+   {"type": "paragraph", "text": "**المعطيات:** $\\overline{أ ب}$ يقطع الدائرة الصغرى في جـ ، ء ،\n$\\overline{س ص}$ يقطع الدائرة الصغرى في ع ، ل ، $\\lvert أ ب \\rvert = \\lvert س ص \\rvert$ .\n**المطلوب:** إثبات أن : $\\lvert جـ ء \\rvert = \\lvert ع ل \\rvert$ .\n**العمل:** نرسم $\\overline{م و} \\perp \\overline{أ ب}$ ، $\\overline{م هـ} \\perp \\overline{س ص}$ [انظر الشكل (٥ – ١٨)] ،", "page": 20},
+   {"type": "image", "src": "crop:20:0.118,0.688,0.4,0.851", "caption": "شكل (٥ – ١٨)", "alt": "دائرتان متحدتا المركز م، الوتر أ ب في الكبرى يقطع الصغرى في جـ وء، والوتر س ص في الكبرى يقطع الصغرى في ع ول، والعمودان م و، م هـ على الوترين.", "width": 0.5, "page": 20},
+   {"type": "paragraph", "text": "**البرهان:** في الدائرة الكبرى:", "page": 20},
+   {"type": "equation", "tex": "\\because \\lvert أ ب \\rvert = \\lvert س ص \\rvert \\quad \\text{(معطى)}", "page": 21},
+   {"type": "equation", "tex": "، \\because \\overline{م و} \\perp \\overline{أ ب} \\text{ ، } \\overline{م هـ} \\perp \\overline{س ص} \\quad \\text{(عملاً)}", "page": 21},
+   {"type": "equation", "tex": "\\therefore \\lvert م و \\rvert = \\lvert م هـ \\rvert \\quad \\text{(مبرهنة)}", "page": 21},
+   {"type": "paragraph", "text": "في الدائرة الصغرى", "page": 21},
+   {"type": "equation", "tex": "\\because \\lvert م و \\rvert = \\lvert م هـ \\rvert \\quad \\text{(برهاناً)}", "page": 21},
+   {"type": "equation", "tex": "، \\because \\overline{م و} \\perp \\overline{جـ ء} \\text{ ، } \\overline{م هـ} \\perp \\overline{ع ل} \\quad \\text{(عملاً)}", "page": 21},
+   {"type": "equation", "tex": "\\therefore \\lvert جـ ء \\rvert = \\lvert ع ل \\rvert \\quad \\text{(عكس المبرهنة)} \\qquad \\text{وهو المطلوب.}", "page": 21}
+  ], "page": 20},
+  {"type": "example", "title": "مثال (٢)", "problem": "في الشكل (٥ – ١٩): $\\overline{أ ب}$ ، $\\overline{جـ ء}$ وتران متساويان في الطول في الدائرة م ، والنقطتان س ، ص منتصفا $\\overline{أ ب}$ ، $\\overline{جـ ء}$ على الترتيب، رسم $\\overleftrightarrow{س ص}$ فقطع الدائرة في هـ ، و ، برهن أن $\\lvert س هـ \\rvert = \\lvert ص و \\rvert$ .", "solution": [
+   {"type": "image", "src": "crop:21:0.113,0.607,0.4,0.849", "caption": "شكل (٥ – ١٩)", "alt": "دائرة مركزها م فيها الوتران المتساويان أ ب وجـ ء ومنتصفاهما س وص، والمستقيم س ص يقطع الدائرة في هـ وو، والعمود م ل عليه.", "width": 0.5, "page": 21},
+   {"type": "paragraph", "text": "**المعطيات:** $\\lvert أ ب \\rvert = \\lvert جـ ء \\rvert$ ، س منتصف $\\overline{أ ب}$ ، ص منتصف $\\overline{جـ ء}$ .\n**المطلوب:** إثبات أن : $\\lvert س هـ \\rvert = \\lvert ص و \\rvert$ .\n**العمل:** نسقط $\\overline{م ل} \\perp \\overleftrightarrow{س ص}$ ، ونرسم $\\overline{م س}$ ، $\\overline{م ص}$ .\n**البرهان:**", "page": 21},
+   {"type": "equation", "tex": "\\because \\overline{م ل} \\perp \\overline{هـ و}", "page": 21},
+   {"type": "equation", "tex": "\\therefore \\lvert ل هـ \\rvert = \\lvert ل و \\rvert \\; .... (١) \\text{ ،}", "page": 21},
+   {"type": "equation", "tex": "\\because \\text{س منتصف } \\overline{أ ب} \\quad \\text{(معطى)}", "page": 21},
+   {"type": "equation", "tex": "\\therefore \\overline{م س} \\perp \\overline{أ ب} \\text{ ،}", "page": 21},
+   {"type": "equation", "tex": "\\because \\text{ص منتصف } \\overline{جـ ء} \\quad \\text{(معطى).}", "page": 21},
+   {"type": "equation", "tex": "\\therefore \\overline{م ص} \\perp \\overline{جـ ء} \\text{ ،}", "page": 22},
+   {"type": "equation", "tex": "\\because \\lvert أ ب \\rvert = \\lvert جـ ء \\rvert", "page": 22},
+   {"type": "equation", "tex": "\\therefore \\lvert م س \\rvert = \\lvert م ص \\rvert", "page": 22},
+   {"type": "equation", "tex": "\\therefore \\triangle م س ص \\text{ فيه } \\lvert م س \\rvert = \\lvert م ص \\rvert \\text{ ، } \\overline{م ل} \\perp \\overline{س ص} \\text{ ،}", "page": 22},
+   {"type": "equation", "tex": "\\therefore \\lvert ل س \\rvert = \\lvert ل ص \\rvert \\; .... (٢)", "page": 22},
+   {"type": "paragraph", "text": "بطرح (٢) من (١) ينتج أن:", "page": 22},
+   {"type": "equation", "tex": "\\lvert س هـ \\rvert = \\lvert ص و \\rvert \\qquad \\text{وهو المطلوب.}", "page": 22},
+   {"type": "callout", "variant": "think", "origin": "added", "text": "من أين جاءت (١) و(٢)؟ في (١): $\\overline{هـ و}$ وتر في الدائرة و $\\overline{م ل}$ عمودي عليه فينصّفه (عكس المبرهنة ٥ – ١). وفي (٢): المثلث م س ص متساوي الساقين، والعمود النازل من رأسه م على القاعدة $\\overline{س ص}$ ينصّفها. وعند الطرح: $\\lvert ل هـ \\rvert - \\lvert ل س \\rvert = \\lvert س هـ \\rvert$ و $\\lvert ل و \\rvert - \\lvert ل ص \\rvert = \\lvert ص و \\rvert$.", "page": 22}
+  ], "page": 21}
+ ],
+ "questions": [
+  {"id": "u5l3-q01", "type": "open", "stem": "في الشكل (٥ – ١٥): $\\overline{أ ب}$ ، $\\overline{جـ ء}$ ، $\\overline{هـ و}$ ثلاثة أوتار متطابقة في الدائرة م ، وأبعادها عن المركز $\\lvert م س \\rvert$ ، $\\lvert م ص \\rvert$ ، $\\lvert م ع \\rvert$ . قارن بين أبعاد الأوتار الثلاثة عن المركز. ماذا تستنتج؟", "image": "crop:18:0.118,0.613,0.416,0.844", "modelAnswer": "عند القياس نجد أن $\\lvert م س \\rvert = \\lvert م ص \\rvert = \\lvert م ع \\rvert$ ، أي أن الأوتار المتطابقة تكون على أبعاد متساوية عن مركز الدائرة (مبرهنة ٥ – ٢).", "explanation": "هذا ما يقود إلى المبرهنة (٥ – ٢).", "difficulty": 1, "page": 19, "source": {"kind": "book", "ref": "سؤال في متن الدرس"}},
+  {"id": "u5l3-q02", "type": "open", "stem": "في الشكل (٥ – ٢٠): $\\overline{أ ب}$ ، $\\overline{أ جـ}$ وتران متطابقان في دائرة م ، أثبت أن $\\overline{م أ}$ ينصّف $\\measuredangle ب أ جـ$ .", "image": "crop:22:0.113,0.408,0.336,0.549", "modelAnswer": [
+   {"type": "paragraph", "text": "**العمل:** نرسم $\\overline{م ء} \\perp \\overline{أ ب}$ ، $\\overline{م هـ} \\perp \\overline{أ جـ}$ .\n**البرهان:**"},
+   {"type": "equation", "tex": "\\because \\lvert أ ب \\rvert = \\lvert أ جـ \\rvert \\qquad \\therefore \\lvert م ء \\rvert = \\lvert م هـ \\rvert \\quad \\text{(مبرهنة ٥ – ٢)}"},
+   {"type": "paragraph", "text": "$\\triangle\\triangle$ م ء أ ، م هـ أ فيهما: $\\overline{م أ}$ ضلع مشترك (وتر في المثلثين القائمين)، $\\lvert م ء \\rvert = \\lvert م هـ \\rvert$ (برهاناً)، $ق(\\measuredangle م ء أ) = ق(\\measuredangle م هـ أ) = ٩٠^\\circ$ (عملاً)."},
+   {"type": "equation", "tex": "\\therefore \\triangle م ء أ \\cong \\triangle م هـ أ \\qquad \\therefore ق(\\measuredangle م أ ء) = ق(\\measuredangle م أ هـ)"},
+   {"type": "paragraph", "text": "أي أن $\\overline{م أ}$ ينصّف $\\measuredangle ب أ جـ$ . وهو المطلوب."}
+  ], "explanation": "الوتران المتطابقان على بعدين متساويين من المركز، ثم تطابق مثلثين قائمين.", "difficulty": 2, "page": 22, "source": {"kind": "book", "ref": "تمارين ومسائل — السؤال ١"}},
+  {"id": "u5l3-q03", "type": "numeric", "stem": "إذا كان $\\overline{أ ب}$ ، $\\overline{جـ ء}$ وترين في الدائرة م ، النقطتين س ، ص منتصفي $\\overline{أ ب}$ ، $\\overline{جـ ء}$ على الترتيب، وكان $\\lvert م س \\rvert = \\lvert م ص \\rvert$ ، $\\lvert أ ب \\rvert = ٦$ سم ، فإن $\\lvert جـ ص \\rvert = ....$ سم.", "value": 3, "tolerance": 0.001, "unit": "سم", "explanation": "الوتران على بعدين متساويين من المركز فهما متطابقان (عكس المبرهنة ٥ – ٢): $\\lvert جـ ء \\rvert = ٦$ سم، وص منتصفه، إذن $\\lvert جـ ص \\rvert = ٣$ سم.", "difficulty": 1, "page": 22, "source": {"kind": "book", "ref": "تمارين ومسائل — السؤال ٢"}},
+  {"id": "u5l3-q04", "type": "open", "stem": "في الشكل (٥ – ٢١): الدائرتان م ، ن تتقاطعان في أ ، ب ، رسم $\\overleftrightarrow{هـ و}$ يمر بالنقطة أ ، ويقطع الدائرتين في هـ ، و على الترتيب، أُنزل العمودان $\\overline{م س}$ ، $\\overline{ن ص}$ على $\\overline{هـ و}$ ، برهن أن: $\\lvert س ص \\rvert = \\frac{١}{٢} \\lvert هـ و \\rvert$ .", "image": "crop:22:0.113,0.713,0.415,0.84", "modelAnswer": [
+   {"type": "paragraph", "text": "**البرهان:**"},
+   {"type": "equation", "tex": "\\overline{أ هـ} \\text{ وتر في الدائرة م ، } \\overline{م س} \\perp \\overline{أ هـ} \\qquad \\therefore \\lvert س أ \\rvert = \\frac{١}{٢} \\lvert هـ أ \\rvert \\quad \\text{(عكس المبرهنة ٥ – ١)}"},
+   {"type": "equation", "tex": "\\overline{أ و} \\text{ وتر في الدائرة ن ، } \\overline{ن ص} \\perp \\overline{أ و} \\qquad \\therefore \\lvert أ ص \\rvert = \\frac{١}{٢} \\lvert أ و \\rvert \\quad \\text{(عكس المبرهنة ٥ – ١)}"},
+   {"type": "paragraph", "text": "بالجمع:"},
+   {"type": "equation", "tex": "\\lvert س ص \\rvert = \\lvert س أ \\rvert + \\lvert أ ص \\rvert = \\frac{١}{٢} (\\lvert هـ أ \\rvert + \\lvert أ و \\rvert) = \\frac{١}{٢} \\lvert هـ و \\rvert \\qquad \\text{وهو المطلوب.}"}
+  ], "explanation": "كل عمود من المركز ينصّف الوتر الخاص بدائرته، والنقطة أ تقع بين س وص.", "difficulty": 2, "page": 22, "source": {"kind": "book", "ref": "تمارين ومسائل — السؤال ٣"}},
+  {"id": "u5l3-q05", "type": "open", "stem": "في الشكل (٥ – ٢٢): $\\overline{أ ب}$ ، $\\overline{أ جـ}$ وتران متطابقان في الدائرة م ، س ، ص منتصفا $\\overline{أ ب}$ ، $\\overline{أ جـ}$ على الترتيب، رسم $\\overleftrightarrow{س ص}$ فقطع الدائرة في هـ ، و ، أثبت أن $\\lvert س هـ \\rvert = \\lvert ص و \\rvert$ .", "image": "crop:23:0.182,0.104,0.395,0.296", "modelAnswer": [
+   {"type": "paragraph", "text": "**العمل:** نسقط $\\overline{م ل} \\perp \\overleftrightarrow{س ص}$ ونرسم $\\overline{م س}$ ، $\\overline{م ص}$ .\n**البرهان:** (كما في مثال ٢)"},
+   {"type": "equation", "tex": "\\because \\overline{م ل} \\perp \\overline{هـ و} \\qquad \\therefore \\lvert ل هـ \\rvert = \\lvert ل و \\rvert \\; .... (١)"},
+   {"type": "equation", "tex": "\\because \\lvert أ ب \\rvert = \\lvert أ جـ \\rvert \\text{ ، س ، ص منتصفاهما} \\qquad \\therefore \\lvert م س \\rvert = \\lvert م ص \\rvert \\quad \\text{(مبرهنة ٥ – ٢)}"},
+   {"type": "equation", "tex": "\\triangle م س ص \\text{ متساوي الساقين و } \\overline{م ل} \\perp \\overline{س ص} \\qquad \\therefore \\lvert ل س \\rvert = \\lvert ل ص \\rvert \\; .... (٢)"},
+   {"type": "paragraph", "text": "بطرح (٢) من (١): $\\lvert س هـ \\rvert = \\lvert ص و \\rvert$ . وهو المطلوب."}
+  ], "explanation": "التمرين هو مثال (٢) مع وترين يشتركان في الطرف أ.", "difficulty": 2, "page": 23, "source": {"kind": "book", "ref": "تمارين ومسائل — السؤال ٤"}},
+  {"id": "u5l3-q06", "type": "numeric", "stem": "أ ب جـ مثلث مرسوم داخل دائرة م ؛ فيه $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert$ ، رسم $\\overline{م س} \\perp \\overline{أ ب}$ يقطعه في س ، ورسم $\\overline{م ص} \\perp \\overline{أ جـ}$ يقطعه في ص فإذا كان $\\lvert م س \\rvert = ٥$ سم ، $\\lvert ص جـ \\rvert = ١٢$ سم ، أوجد طول نصف قطر الدائرة م .", "value": 13, "tolerance": 0.001, "unit": "سم", "explanation": "الوتران أ ب، أ جـ متطابقان فهما على بعدين متساويين من المركز: $\\lvert م ص \\rvert = \\lvert م س \\rvert = ٥$ سم. والمثلث م ص جـ قائم في ص: نق = $\\lvert م جـ \\rvert = \\sqrt{٥^{٢} + ١٢^{٢}} = \\sqrt{١٦٩} = ١٣$ سم.", "difficulty": 2, "page": 23, "source": {"kind": "book", "ref": "تمارين ومسائل — السؤال ٥"}},
+  {"id": "u5l3-q07", "type": "open", "stem": "في الشكل (٥ – ٢٣): م ، ن مركزا دائرتين متطابقتين وغير متقاطعتين نصف $\\overline{م ن}$ في هـ ورسم المستقيم س ص جـ ء يمر بالنقطة هـ ويقطع الدائرة م في س ، ص وقطع الدائرة ن في جـ ، ء ، حيث $\\overline{م أ} \\perp \\overline{س ص}$ ، $\\overline{ن ب} \\perp \\overline{جـ ء}$ . أثبت أن $\\lvert س ص \\rvert = \\lvert جـ ء \\rvert$ .", "image": "crop:23:0.222,0.632,0.829,0.824", "modelAnswer": [
+   {"type": "paragraph", "text": "**البرهان:** $\\triangle\\triangle$ م أ هـ ، ن ب هـ فيهما:"},
+   {"type": "equation", "tex": "\\begin{aligned} & \\lvert م هـ \\rvert = \\lvert ن هـ \\rvert \\quad \\text{(هـ منتصف } \\overline{م ن} \\text{)} \\\\ & ق(\\measuredangle م هـ أ) = ق(\\measuredangle ن هـ ب) \\quad \\text{(متقابلتان بالرأس)} \\\\ & ق(\\measuredangle م أ هـ) = ق(\\measuredangle ن ب هـ) = ٩٠^\\circ \\quad \\text{(معطى)} \\end{aligned}"},
+   {"type": "equation", "tex": "\\therefore \\triangle م أ هـ \\cong \\triangle ن ب هـ \\qquad \\therefore \\lvert م أ \\rvert = \\lvert ن ب \\rvert"},
+   {"type": "paragraph", "text": "أي أن الوترين $\\overline{س ص}$ ، $\\overline{جـ ء}$ في دائرتين متطابقتين على بعدين متساويين من مركزيهما، إذن $\\lvert س ص \\rvert = \\lvert جـ ء \\rvert$ (عكس المبرهنة ٥ – ٢ في الدوائر المتطابقة). وهو المطلوب."}
+  ], "explanation": "يمكن أيضاً: $\\lvert س ص \\rvert = ٢ \\sqrt{نق^{٢} - \\lvert م أ \\rvert^{٢}}$ و $\\lvert جـ ء \\rvert = ٢ \\sqrt{نق^{٢} - \\lvert ن ب \\rvert^{٢}}$ ، ونصفا القطرين متساويان والبعدان متساويان.", "difficulty": 3, "page": 23, "source": {"kind": "book", "ref": "تمارين ومسائل — السؤال ٦"}},
+  {"id": "u5l3-g08", "type": "mcq", "stem": "وتران متطابقان في دائرة، يبعد أحدهما عن المركز ٤ سم. فإن الوتر الآخر يبعد عن المركز:", "choices": ["٤ سم", "٨ سم", "٢ سم", "لا يمكن تحديده"], "answer": 0, "explanation": "الأوتار المتطابقة في الدائرة على أبعاد متساوية عن مركزها (مبرهنة ٥ – ٢).", "difficulty": 1, "page": 19, "source": {"kind": "generated"}},
+  {"id": "u5l3-g09", "type": "truefalse", "stem": "الأوتار التي على أبعاد متساوية عن مركز الدائرة تكون متطابقة.", "answer": true, "explanation": "هذا نص عكس المبرهنة (٥ – ٢).", "difficulty": 1, "page": 20, "source": {"kind": "generated"}},
+  {"id": "u5l3-g10", "type": "numeric", "stem": "في دائرة نصف قطرها ١٠ سم، وتران متطابقان طول كل منهما ١٢ سم. احسب بعد كل منهما عن المركز.", "value": 8, "tolerance": 0.001, "unit": "سم", "explanation": "نصف الوتر ٦ سم، والبعد = $\\sqrt{١٠^{٢} - ٦^{٢}} = \\sqrt{٦٤} = ٨$ سم، وهو نفسه للوترين.", "difficulty": 2, "page": 19, "source": {"kind": "generated"}},
+  {"id": "u5l3-g11", "type": "mcq", "stem": "في دائرة واحدة، وتر يبعد عن المركز ٣ سم ووتر آخر يبعد عنه ٥ سم. أي العبارات صحيحة؟", "choices": ["الوتر الأقرب إلى المركز أطول", "الوتر الأبعد عن المركز أطول", "الوتران متساويان في الطول", "لا علاقة بين طول الوتر وبعده عن المركز"], "answer": 0, "explanation": "طول الوتر = $٢\\sqrt{نق^{٢} - ف^{٢}}$ حيث ف بعده عن المركز؛ فكلما قل البعد زاد الطول (وأطول وتر هو القطر وبعده صفر).", "difficulty": 3, "page": 19, "source": {"kind": "generated"}},
+  {"id": "u5l3-g12", "type": "truefalse", "stem": "في دائرتين متطابقتين، إذا تساوى وتران في الطول فإنهما على بعدين متساويين من مركزي الدائرتين.", "answer": true, "explanation": "هذه النتيجة الواردة بعد المبرهنة (٥ – ٢) (الشكل ٥ – ١٧).", "difficulty": 2, "page": 20, "source": {"kind": "generated"}},
+  {"id": "u5l3-g13", "type": "fill", "stem": "$\\overline{أ ب}$ ، $\\overline{جـ ء}$ وتران في الدائرة م ، والعمودان من م عليهما $\\lvert م س \\rvert = \\lvert م ص \\rvert = ٦$ سم، و $\\lvert أ ب \\rvert = ١٦$ سم. إذن $\\lvert جـ ء \\rvert = ____$ سم، ونصف قطر الدائرة = ____ سم.", "accept": [["١٦", "16"], ["١٠", "10"]], "explanation": "الوتران على بعدين متساويين فهما متطابقان: ١٦ سم. ونق = $\\sqrt{٨^{٢} + ٦^{٢}} = ١٠$ سم.", "difficulty": 2, "page": 20, "source": {"kind": "generated"}}
+ ]
+}

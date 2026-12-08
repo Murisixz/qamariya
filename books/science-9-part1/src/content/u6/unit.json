@@ -1,0 +1,35 @@
+{
+ "id": "u6",
+ "number": 6,
+ "title": "الإخراج في الكائنات الحية",
+ "titleEn": "Excretion in Living Organisms",
+ "color": "#2E7D4F",
+ "pages": [
+  110,
+  126
+ ],
+ "objectives": [
+  "كيف يتم التخلص من الفضلات في الأميبا؟",
+  "وضح طرق الإخراج في النبات؟",
+  "وضح تركيب الجهاز البولي في الإنسان؟",
+  "كيف يتم الإخراج عن طريق الجلد؟",
+  "بين أهمية أجهزة الإخراج للكائنات الحية.",
+  "ارسم الجهاز البولي ووضح البيانات عليه."
+ ],
+ "image": "crop:110:0.195,0.378,0.81,0.608",
+ "lessons": [
+  {
+   "include": "content/u6/l1.json"
+  },
+  {
+   "include": "content/u6/l2.json"
+  },
+  {
+   "include": "content/u6/l3.json"
+  },
+  {
+   "include": "content/u6/l4.json"
+  }
+ ],
+ "questions": "content/u6/review.json"
+}

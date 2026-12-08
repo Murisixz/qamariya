@@ -1,0 +1,768 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "المماس ونصف القطر",
+ "description": "مبرهنة (٥ – ١٠): ==مماس الدائرة يكون عمودياً على نصف القطر المار بنقطة التماس==. ومبرهنة (٥ – ١١): ==المماسان المرسومان لدائرة من نقطة خارجها متطابقان==، والقطعة الواصلة من المركز إلى تلك النقطة تنصف الزاوية بين المماسين.",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   22
+  ],
+  "target": [
+   0,
+   0.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "الحالة",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "مماس عند نقطة"
+    },
+    {
+     "value": 1,
+     "label": "مماسان من نقطة خارجية"
+    }
+   ],
+   "value": 0
+  },
+  {
+   "id": "r",
+   "label": "نصف القطر نق",
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "value": 3,
+   "unit": "سم"
+  },
+  {
+   "id": "be",
+   "label": "موضع النقطة ب على الدائرة",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "value": 60,
+   "unit": "°"
+  },
+  {
+   "id": "psi",
+   "label": "الزاوية بين المستقيم و م ب",
+   "min": 10,
+   "max": 170,
+   "step": 1,
+   "value": 50,
+   "unit": "°"
+  },
+  {
+   "id": "sp",
+   "label": "موضع النقطة س على المستقيم",
+   "min": -5,
+   "max": 5,
+   "step": 0.1,
+   "value": 0,
+   "unit": "سم"
+  },
+  {
+   "id": "Dd",
+   "label": "بعد النقطة أ عن المركز",
+   "min": 3.2,
+   "max": 12,
+   "step": 0.01,
+   "value": 6,
+   "unit": "سم"
+  }
+ ],
+ "vars": {
+  "K": "mode == 1 ? min(0.75, 8.4/(Dd + r)) : 0.65",
+  "Dr": "max(Dd, r + 0.2)",
+  "ox": "mode == 1 ? -0.5*K*(Dd - r) : 0",
+  "cb": "mode == 1 ? 1 : cos(be*deg)",
+  "sb": "mode == 1 ? 0 : sin(be*deg)",
+  "tang": "abs(psi - 90) < 0.6 ? 1 : 0",
+  "pe": "tang == 1 ? 90 : psi",
+  "dlx": "cos(be*deg + pe*deg)",
+  "dly": "sin(be*deg + pe*deg)",
+  "sc": "-2*r*cos(pe*deg)",
+  "MS": "sqrt(r*r + sp*sp + 2*r*sp*cos(pe*deg))",
+  "th1": "acos(r/Dr)",
+  "Ld": "sqrt(Dr*Dr - r*r)",
+  "angA": "2*asin(r/Dr)/deg"
+ },
+ "time": {
+  "autoplay": false
+ },
+ "objects": [
+  {
+   "type": "curve",
+   "x": "ox + K*r*cos(u)",
+   "y": "0 + K*r*sin(u)",
+   "z": "0",
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 160,
+   "color": "#FFF6E6",
+   "width": 2.2,
+   "id": "circ",
+   "info": "**الدائرة م**."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "ox",
+    "0",
+    0.02
+   ],
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "م",
+   "position": [
+    "ox + -0.3*cb",
+    "0 + -0.3*sb",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox",
+     "0",
+     0.0
+    ],
+    [
+     "ox + K*r*cb",
+     "K*r*sb",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 2.5,
+   "visible": "mode == 0",
+   "id": "rad",
+   "info": "**نصف القطر م ب**."
+  },
+  {
+   "type": "arrow",
+   "id": "line",
+   "from": [
+    "ox + K*r*cb",
+    "K*r*sb",
+    0
+   ],
+   "to": [
+    "ox + K*r*cb + 6*dlx",
+    "K*r*sb + 6*dly",
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C9D1D9",
+     "#E0A030"
+    ],
+    "t": "tang"
+   },
+   "thickness": 0.03,
+   "headSize": 0.18,
+   "visible": "mode == 0"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "ox + K*r*cb",
+    "K*r*sb",
+    0
+   ],
+   "to": [
+    "ox + K*r*cb - 6*dlx",
+    "K*r*sb - 6*dly",
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C9D1D9",
+     "#E0A030"
+    ],
+    "t": "tang"
+   },
+   "thickness": 0.03,
+   "headSize": 0.18,
+   "visible": "mode == 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox + K*r*cb",
+     "K*r*sb",
+     0.08
+    ],
+    [
+     "ox + K*r*cb + K*sc*dlx",
+     "K*r*sb + K*sc*dly",
+     0.08
+    ]
+   ],
+   "color": "#E0704F",
+   "width": 5,
+   "visible": "mode == 0 && tang == 0",
+   "id": "chord"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "ox + K*r*cb + K*sc*dlx",
+    "K*r*sb + K*sc*dly",
+    0.02
+   ],
+   "color": "#E0704F",
+   "visible": "mode == 0 && tang == 0"
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    "ox + K*r*cb + K*sc*dlx + 0.4*(cos(atan2(K*r*sb + K*sc*dly, ox + K*r*cb + K*sc*dlx - ox)))",
+    "K*r*sb + K*sc*dly + 0.4*(sin(atan2(K*r*sb + K*sc*dly, ox + K*r*cb + K*sc*dlx - ox)))",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#E0704F",
+   "visible": "mode == 0 && tang == 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.1,
+   "position": [
+    "ox + K*r*cb",
+    "K*r*sb",
+    0.02
+   ],
+   "color": "#E0A030",
+   "id": "B",
+   "visible": "mode == 0"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "ox + K*r*cb + 0.42*cb",
+    "K*r*sb + 0.42*sb",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "mode == 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox + K*r*cb + 0.25*(-cb)",
+     "K*r*sb + 0.25*(-sb)",
+     0.01
+    ],
+    [
+     "ox + K*r*cb + 0.25*(-cb) + 0.25*(dlx)",
+     "K*r*sb + 0.25*(-sb) + 0.25*(dly)",
+     0.01
+    ],
+    [
+     "ox + K*r*cb + 0.25*(dlx)",
+     "K*r*sb + 0.25*(dly)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "mode == 0 && tang == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox",
+     "0",
+     0.0
+    ],
+    [
+     "ox + K*r*cb + K*sp*dlx",
+     "K*r*sb + K*sp*dly",
+     0.0
+    ]
+   ],
+   "color": "#8FB0FF",
+   "width": 2.2,
+   "dashed": true,
+   "visible": "mode == 0 && abs(sp) > 0.1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "ox + K*r*cb + K*sp*dlx",
+    "K*r*sb + K*sp*dly",
+    0.02
+   ],
+   "color": "#8FB0FF",
+   "visible": "mode == 0 && abs(sp) > 0.1",
+   "id": "S",
+   "info": "**النقطة س** على المستقيم."
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    "ox + K*r*cb + K*sp*dlx + 0.35*cb",
+    "K*r*sb + K*sp*dly + 0.35*sb",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#8FB0FF",
+   "visible": "mode == 0 && abs(sp) > 0.1"
+  },
+  {
+   "type": "text",
+   "text": "المستقيم عمودي على م ب: مماس عند ب",
+   "position": [
+    0,
+    4.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E0A030",
+   "background": "#1A2A45",
+   "visible": "mode == 0 && tang == 1"
+  },
+  {
+   "type": "text",
+   "text": "المستقيم غير عمودي على م ب: يقطع الدائرة في نقطتين",
+   "position": [
+    0,
+    4.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "mode == 0 && tang == 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox + K*Dd",
+     "0",
+     0.0
+    ],
+    [
+     "ox + K*r*cos(th1)",
+     "K*r*sin(th1)",
+     0.0
+    ]
+   ],
+   "color": "#E0A030",
+   "width": 3.5,
+   "visible": "mode == 1",
+   "id": "AB"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox + K*Dd",
+     "0",
+     0.0
+    ],
+    [
+     "ox + K*r*cos(th1)",
+     "-K*r*sin(th1)",
+     0.0
+    ]
+   ],
+   "color": "#E0A030",
+   "width": 3.5,
+   "visible": "mode == 1",
+   "id": "AC"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox + K*Dd",
+     "0",
+     0.0
+    ],
+    [
+     "ox",
+     "0",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2.2,
+   "dashed": true,
+   "visible": "mode == 1",
+   "id": "AM",
+   "info": "**أ م** ينصف الزاوية بين المماسين."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox",
+     "0",
+     0.0
+    ],
+    [
+     "ox + K*r*cos(th1)",
+     "K*r*sin(th1)",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 2.2,
+   "dashed": true,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox",
+     "0",
+     0.0
+    ],
+    [
+     "ox + K*r*cos(th1)",
+     "-K*r*sin(th1)",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 2.2,
+   "dashed": true,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox + K*r*cos(th1) + 0.22*(-cos(th1))",
+     "K*r*sin(th1) + 0.22*(-sin(th1))",
+     0.01
+    ],
+    [
+     "ox + K*r*cos(th1) + 0.22*(-cos(th1)) + 0.22*((Dd - r*cos(th1))/Ld)",
+     "K*r*sin(th1) + 0.22*(-sin(th1)) + 0.22*(-r*sin(th1)/Ld)",
+     0.01
+    ],
+    [
+     "ox + K*r*cos(th1) + 0.22*((Dd - r*cos(th1))/Ld)",
+     "K*r*sin(th1) + 0.22*(-r*sin(th1)/Ld)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "ox + K*r*cos(th1) + 0.22*(-cos(th1))",
+     "-K*r*sin(th1) + 0.22*(sin(th1))",
+     0.01
+    ],
+    [
+     "ox + K*r*cos(th1) + 0.22*(-cos(th1)) + 0.22*((Dd - r*cos(th1))/Ld)",
+     "-K*r*sin(th1) + 0.22*(sin(th1)) + 0.22*(r*sin(th1)/Ld)",
+     0.01
+    ],
+    [
+     "ox + K*r*cos(th1) + 0.22*((Dd - r*cos(th1))/Ld)",
+     "-K*r*sin(th1) + 0.22*(r*sin(th1)/Ld)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(ox + K*Dd + ox + K*r*cos(th1))/2 + 0.0*(-(Dd - r*cos(th1))/Ld) - 0.14*(r*sin(th1)/Ld)",
+     "K*r*sin(th1)/2 + 0.0*(r*sin(th1)/Ld) + 0.14*(-(Dd - r*cos(th1))/Ld)",
+     0.01
+    ],
+    [
+     "(ox + K*Dd + ox + K*r*cos(th1))/2 + 0.0*(-(Dd - r*cos(th1))/Ld) + 0.14*(r*sin(th1)/Ld)",
+     "K*r*sin(th1)/2 + 0.0*(r*sin(th1)/Ld) - 0.14*(-(Dd - r*cos(th1))/Ld)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(ox + K*Dd + ox + K*r*cos(th1))/2 + 0.0*(-(Dd - r*cos(th1))/Ld) - 0.14*(-r*sin(th1)/Ld)",
+     "-K*r*sin(th1)/2 + 0.0*(-r*sin(th1)/Ld) + 0.14*(-(Dd - r*cos(th1))/Ld)",
+     0.01
+    ],
+    [
+     "(ox + K*Dd + ox + K*r*cos(th1))/2 + 0.0*(-(Dd - r*cos(th1))/Ld) + 0.14*(-r*sin(th1)/Ld)",
+     "-K*r*sin(th1)/2 + 0.0*(-r*sin(th1)/Ld) - 0.14*(-(Dd - r*cos(th1))/Ld)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "curve",
+   "x": "ox + K*Dd + 0.7*cos(pi - asin(r/Dd) + u*(2*asin(r/Dd)))",
+   "y": "0 + 0.7*sin(pi - asin(r/Dd) + u*(2*asin(r/Dd)))",
+   "z": "0.01",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 40,
+   "color": "#E0A030",
+   "width": 3,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "curve",
+   "x": "ox + 0.5*cos(-th1 + u*(2*th1))",
+   "y": "0 + 0.5*sin(-th1 + u*(2*th1))",
+   "z": "0.01",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 40,
+   "color": "#2FA39A",
+   "width": 3,
+   "visible": "mode == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.1,
+   "position": [
+    "ox + K*Dd",
+    "0",
+    0.02
+   ],
+   "color": "#E0A030",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    "ox + K*Dd + 0.4",
+    "0 + 0",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "ox + K*r*cos(th1)",
+    "K*r*sin(th1)",
+    0.02
+   ],
+   "color": "#E0A030",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "ox + K*r*cos(th1) + 0.4*cos(th1)",
+    "K*r*sin(th1) + 0.4*sin(th1)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "ox + K*r*cos(th1)",
+    "-K*r*sin(th1)",
+    0.02
+   ],
+   "color": "#E0A030",
+   "visible": "mode == 1"
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    "ox + K*r*cos(th1) + 0.4*cos(th1)",
+    "-K*r*sin(th1) + -0.4*sin(th1)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "mode == 1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الزاوية بين المستقيم و م ب",
+   "expr": "pe",
+   "unit": "°",
+   "digits": 0,
+   "visible": "mode == 0"
+  },
+  {
+   "label": "عدد النقاط المشتركة",
+   "expr": "tang == 1 ? 1 : 2",
+   "unit": "",
+   "digits": 0,
+   "visible": "mode == 0"
+  },
+  {
+   "label": "|م س|",
+   "expr": "MS",
+   "unit": "سم",
+   "digits": 2,
+   "visible": "mode == 0"
+  },
+  {
+   "label": "|ب جـ|",
+   "expr": "abs(sc)",
+   "unit": "سم",
+   "digits": 2,
+   "visible": "mode == 0 && tang == 0"
+  },
+  {
+   "label": "|أ ب| = |أ جـ|",
+   "expr": "Ld",
+   "unit": "سم",
+   "digits": 2,
+   "visible": "mode == 1"
+  },
+  {
+   "label": "ق(∡ ب أ جـ)",
+   "expr": "angA",
+   "unit": "°",
+   "digits": 0,
+   "visible": "mode == 1"
+  },
+  {
+   "label": "ق(∡ ب م جـ)",
+   "expr": "180 - angA",
+   "unit": "°",
+   "digits": 0,
+   "visible": "mode == 1"
+  },
+  {
+   "label": "مجموعهما",
+   "expr": "180",
+   "unit": "°",
+   "digits": 0,
+   "visible": "mode == 1"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0A030",
+   "label": "المماس"
+  },
+  {
+   "color": "#E0704F",
+   "label": "وتر عند القطع"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "علامات وأ م"
+  },
+  {
+   "color": "#8FB0FF",
+   "label": "النقطة س"
+  }
+ ],
+ "steps": [
+  {
+   "title": "أدِر المستقيم حول ب",
+   "text": "مستقيم يمر بالنقطة ب على الدائرة ويصنع زاوية مع نصف القطر م ب. حرّك منزلق الزاوية: ==يقطع الدائرة في نقطتين== (ب ، جـ) ما لم يكن عمودياً على م ب.",
+   "params": {
+    "mode": 0,
+    "r": 3,
+    "be": 60,
+    "psi": 50,
+    "sp": 0
+   }
+  },
+  {
+   "title": "المماس عمودي على نصف القطر",
+   "text": "عند الزاوية ٩٠° تلتقي النقطتان: ==نقطة مشتركة واحدة== هي نقطة التماس ب. حرّك س على المستقيم: $\\lvert م س \\rvert$ ==أكبر من نصف القطر== دائماً، فكل نقطة أخرى من المماس خارج الدائرة.",
+   "params": {
+    "mode": 0,
+    "psi": 90,
+    "sp": 2.5
+   },
+   "highlight": [
+    "line"
+   ]
+  },
+  {
+   "title": "مماسان من نقطة خارجية",
+   "text": "من النقطة أ خارج الدائرة نرسم المماسين أ ب ، أ جـ. لاحظ علامتي التساوي: ==المماسان متطابقان==، و أ م ==ينصف الزاوية== بينهما. حرّك بعد أ عن المركز.",
+   "params": {
+    "mode": 1,
+    "r": 3,
+    "Dd": 6
+   },
+   "highlight": [
+    "AM"
+   ]
+  },
+  {
+   "title": "مثال (٢) من الكتاب",
+   "text": "ق(∡ ب أ جـ) = ٧٠°، والزاويتان عند ب و جـ قائمتان، ومجموع زوايا الشكل الرباعي ٣٦٠°: $ق(\\measuredangle ب م جـ) = ٣٦٠^\\circ - (٧٠^\\circ + ٩٠^\\circ + ٩٠^\\circ) = ١١٠^\\circ$.",
+   "params": {
+    "mode": 1,
+    "r": 3,
+    "Dd": 5.23
+   }
+  }
+ ]
+}

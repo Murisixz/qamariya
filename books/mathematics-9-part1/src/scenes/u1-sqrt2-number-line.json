@@ -1,0 +1,1192 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تمثيل جذر ٢ على خط الأعداد",
+ "description": "خطوات الشكل (١ – ٣٣): نقيم عند النقطة أ عموداً أ ب طوله وحدة واحدة، فيكون طول الوتر و ب هو $\\sqrt{٢}$. نركّز الفرجار في و بفتحة |و ب| وندوّره حتى يقطع خط الأعداد في جـ، فتمثل جـ العدد $\\sqrt{٢}$. المكبّر في الأعلى يبيّن أن جـ تقع بين ١,٤١ و١,٤٢ ولا تقع على أي منهما. غيّر طول القاعدة لتمثيل $\\sqrt{٣}$ و$\\sqrt{٥}$، أو دوّر الفرجار يساراً لتمثيل $-\\sqrt{٢}$.",
+ "camera": {
+  "position": [
+   0,
+   1.75,
+   21.5
+  ],
+  "target": [
+   0,
+   1.75,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "sweep",
+   "label": "دوران الفرجار",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "value": 1
+  },
+  {
+   "id": "bch",
+   "label": "طول القاعدة و أ",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "١ (يعطي جذر ٢)",
+     "value": 1
+    },
+    {
+     "label": "جذر ٢ (يعطي جذر ٣)",
+     "value": 2
+    },
+    {
+     "label": "٢ (يعطي جذر ٥)",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "side",
+   "label": "الجهة",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "يمين الصفر",
+     "value": 1
+    },
+    {
+     "label": "يسار الصفر",
+     "value": -1
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "bb": "bch == 1 ? 1 : (bch == 2 ? sqrt(2) : 2)",
+  "r": "sqrt(bb^2 + 1)",
+  "R": "r*1.25",
+  "B": "bb*1.25",
+  "th": "atan2(1, bb)",
+  "sw": "clamp(sweep, 0, 1)",
+  "ph": "th*(1 - sw)",
+  "PX": "side*R*cos(ph)",
+  "PY": "R*sin(ph)",
+  "AX": "PX/2 - side*1.25*sin(ph)",
+  "AY": "PY/2 + 1.25*cos(ph)",
+  "lo0": "floor(r*100)/100 - 0.01",
+  "zm": "-3.4 + (r - lo0)/0.03*6.8",
+  "done": "sw > 0.995 ? 1 : 0"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": 10
+ },
+ "objects": [
+  {
+   "type": "line",
+   "points": [
+    [
+     -4.4375,
+     0,
+     0
+    ],
+    [
+     4.4375,
+     0,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2.5
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.25,
+   "axis": "x",
+   "position": [
+    4.5,
+    0,
+    0
+   ],
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "cone",
+   "radius": 0.08,
+   "height": 0.25,
+   "axis": "x",
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    -4.5,
+    0,
+    0
+   ],
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.75,
+     -0.14,
+     0
+    ],
+    [
+     -3.75,
+     0.14,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "-٣",
+   "position": [
+    -3.75,
+    -0.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.5,
+     -0.14,
+     0
+    ],
+    [
+     -2.5,
+     0.14,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "-٢",
+   "position": [
+    -2.5,
+    -0.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.25,
+     -0.14,
+     0
+    ],
+    [
+     -1.25,
+     0.14,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -1.25,
+    -0.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.0,
+     -0.14,
+     0
+    ],
+    [
+     0.0,
+     0.14,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "٠",
+   "position": [
+    0.0,
+    -0.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.25,
+     -0.14,
+     0
+    ],
+    [
+     1.25,
+     0.14,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    1.25,
+    -0.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.5,
+     -0.14,
+     0
+    ],
+    [
+     2.5,
+     0.14,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    2.5,
+    -0.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     3.75,
+     -0.14,
+     0
+    ],
+    [
+     3.75,
+     0.14,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    3.75,
+    -0.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "**و**",
+   "position": [
+    "-side*0.28",
+    0.3,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1.25,
+     1.25,
+     0
+    ]
+   ],
+   "color": "#E3A33B",
+   "opacity": 0.35,
+   "width": 1.5,
+   "dashed": true,
+   "visible": "bch == 2",
+   "scale": [
+    "side",
+    1,
+    1
+   ]
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.25,
+     0,
+     0
+    ],
+    [
+     1.25,
+     1.25,
+     0
+    ]
+   ],
+   "color": "#3E9A5E",
+   "opacity": 0.35,
+   "width": 1.5,
+   "dashed": true,
+   "visible": "bch == 2",
+   "scale": [
+    "side",
+    1,
+    1
+   ]
+  },
+  {
+   "type": "curve",
+   "x": "side*1.7678*cos(u)",
+   "y": "1.7678*sin(u)",
+   "z": "0",
+   "range": [
+    0,
+    0.7853981633974483
+   ],
+   "samples": 40,
+   "color": "#E3A33B",
+   "width": 1.5,
+   "dashed": true,
+   "visible": "bch == 2"
+  },
+  {
+   "type": "rod",
+   "id": "base",
+   "from": [
+    0,
+    0,
+    0.01
+   ],
+   "to": [
+    "side*B",
+    0,
+    0.01
+   ],
+   "radius": 0.06,
+   "color": "#4C7BD9",
+   "info": "القاعدة و أ على خط الأعداد."
+  },
+  {
+   "type": "rod",
+   "id": "perp",
+   "from": [
+    "side*B",
+    0,
+    0
+   ],
+   "to": [
+    "side*B",
+    1.25,
+    0
+   ],
+   "radius": 0.05,
+   "color": "#3E9A5E",
+   "info": "العمود أ ب طوله وحدة واحدة."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "side*(B - 0.22)",
+     0,
+     0
+    ],
+    [
+     "side*(B - 0.22)",
+     0.22,
+     0
+    ],
+    [
+     "side*B",
+     0.22,
+     0
+    ]
+   ],
+   "color": "#3E9A5E",
+   "width": 2
+  },
+  {
+   "type": "rod",
+   "id": "hyp",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "side*B",
+    1.25,
+    0
+   ],
+   "radius": 0.05,
+   "color": "#E3A33B",
+   "info": "الوتر و ب: طوله يساوي الجذر التربيعي لمجموع مربعي الضلعين."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "side*B",
+    0,
+    0
+   ],
+   "color": "#4C7BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "side*B",
+    1.25,
+    0
+   ],
+   "color": "#3E9A5E"
+  },
+  {
+   "type": "text",
+   "text": "**أ**",
+   "position": [
+    "side*(B + 0.3)",
+    0.3,
+    0
+   ],
+   "size": 1.0,
+   "color": "#8FB0F0"
+  },
+  {
+   "type": "text",
+   "text": "**ب**",
+   "position": [
+    "side*(B + 0.3)",
+    1.45,
+    0
+   ],
+   "size": 1.0,
+   "color": "#7FD69A"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    "side*(B + 0.3)",
+    0.625,
+    0
+   ],
+   "size": 0.9,
+   "color": "#7FD69A"
+  },
+  {
+   "type": "curve",
+   "id": "arc",
+   "x": "side*R*cos(th*(1 - sw*u))",
+   "y": "R*sin(th*(1 - sw*u))",
+   "z": "0",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 60,
+   "color": "#E05A4F",
+   "width": 3,
+   "visible": "sw > 0.01"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    0,
+    0.05
+   ],
+   "to": [
+    "AX",
+    "AY",
+    0.05
+   ],
+   "radius": 0.035,
+   "color": "#C9D1D9",
+   "opacity": 0.85
+  },
+  {
+   "type": "rod",
+   "from": [
+    "AX",
+    "AY",
+    0.05
+   ],
+   "to": [
+    "PX",
+    "PY",
+    0.05
+   ],
+   "radius": 0.035,
+   "color": "#C9D1D9",
+   "opacity": 0.85
+  },
+  {
+   "type": "sphere",
+   "id": "compass",
+   "radius": 0.08,
+   "position": [
+    "AX",
+    "AY",
+    0.05
+   ],
+   "color": "#C9D1D9",
+   "info": "الفرجار: سنّه في و وفتحته بطول و ب."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "AX",
+    "AY",
+    0.05
+   ],
+   "to": [
+    "AX",
+    "AY + 0.35",
+    0.05
+   ],
+   "radius": 0.05,
+   "color": "#8A94A6"
+  },
+  {
+   "type": "sphere",
+   "id": "pencil",
+   "radius": 0.08,
+   "position": [
+    "PX",
+    "PY",
+    0.06
+   ],
+   "color": "#E05A4F",
+   "emissive": true,
+   "emissiveIntensity": 0.5
+  },
+  {
+   "type": "sphere",
+   "id": "C",
+   "radius": 0.13,
+   "position": [
+    "side*R",
+    0,
+    0.03
+   ],
+   "color": "#E05A4F",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "visible": "done",
+   "info": "النقطة جـ: |و جـ| = |و ب|، فهي تمثل العدد على خط الأعداد."
+  },
+  {
+   "type": "text",
+   "text": "**جـ**",
+   "position": [
+    "side*R",
+    -0.95,
+    0
+   ],
+   "size": 1.05,
+   "color": "#F28B82",
+   "visible": "done"
+  },
+  {
+   "type": "text",
+   "text": "$\\sqrt{٢}$",
+   "position": [
+    "side*R",
+    -1.45,
+    0
+   ],
+   "size": 1.15,
+   "color": "#F28B82",
+   "visible": "done*(bch == 1)*(side == 1)"
+  },
+  {
+   "type": "text",
+   "text": "$-\\sqrt{٢}$",
+   "position": [
+    "side*R",
+    -1.45,
+    0
+   ],
+   "size": 1.15,
+   "color": "#F28B82",
+   "visible": "done*(bch == 1)*(side == -1)"
+  },
+  {
+   "type": "text",
+   "text": "$|و ب| = \\sqrt{٢}$",
+   "position": [
+    "side*(B + 0.45)",
+    2.0,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B",
+   "visible": "bch == 1"
+  },
+  {
+   "type": "text",
+   "text": "$\\sqrt{٣}$",
+   "position": [
+    "side*R",
+    -1.45,
+    0
+   ],
+   "size": 1.15,
+   "color": "#F28B82",
+   "visible": "done*(bch == 2)*(side == 1)"
+  },
+  {
+   "type": "text",
+   "text": "$-\\sqrt{٣}$",
+   "position": [
+    "side*R",
+    -1.45,
+    0
+   ],
+   "size": 1.15,
+   "color": "#F28B82",
+   "visible": "done*(bch == 2)*(side == -1)"
+  },
+  {
+   "type": "text",
+   "text": "$|و ب| = \\sqrt{٣}$",
+   "position": [
+    "side*(B + 0.45)",
+    2.0,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B",
+   "visible": "bch == 2"
+  },
+  {
+   "type": "text",
+   "text": "$\\sqrt{٥}$",
+   "position": [
+    "side*R",
+    -1.45,
+    0
+   ],
+   "size": 1.15,
+   "color": "#F28B82",
+   "visible": "done*(bch == 3)*(side == 1)"
+  },
+  {
+   "type": "text",
+   "text": "$-\\sqrt{٥}$",
+   "position": [
+    "side*R",
+    -1.45,
+    0
+   ],
+   "size": 1.15,
+   "color": "#F28B82",
+   "visible": "done*(bch == 3)*(side == -1)"
+  },
+  {
+   "type": "text",
+   "text": "$|و ب| = \\sqrt{٥}$",
+   "position": [
+    "side*(B + 0.45)",
+    2.0,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B",
+   "visible": "bch == 3"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.4,
+     3.75,
+     0
+    ],
+    [
+     3.4,
+     3.75,
+     0
+    ]
+   ],
+   "color": "#C9D1D9",
+   "width": 2,
+   "id": "zoom"
+  },
+  {
+   "type": "repeat",
+   "count": 31,
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      "-3.4 + i*0.22667",
+      3.75,
+      0
+     ],
+     [
+      "-3.4 + i*0.22667",
+      "3.75 + (mod(i, 10) == 0 ? 0.3 : (mod(i, 5) == 0 ? 0.2 : 0.1))",
+      0
+     ]
+    ],
+    "color": "#C9D1D9",
+    "width": 1.2
+   }
+  },
+  {
+   "type": "text",
+   "text": "مكبّر: المسافة من و (كل تدريجة صغيرة ٠,٠٠١)",
+   "position": [
+    0,
+    4.6,
+    0
+   ],
+   "size": 0.8,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "text",
+   "text": "١,٤٠",
+   "position": [
+    -3.4,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 1"
+  },
+  {
+   "type": "text",
+   "text": "١,٤١",
+   "position": [
+    -1.1333333333333333,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 1"
+  },
+  {
+   "type": "text",
+   "text": "١,٤٢",
+   "position": [
+    1.1333333333333333,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 1"
+  },
+  {
+   "type": "text",
+   "text": "١,٤٣",
+   "position": [
+    3.4,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 1"
+  },
+  {
+   "type": "text",
+   "text": "$(١,٤١)^{٢} = ١,٩٨٨١ < ٢ < ٢,٠١٦٤ = (١,٤٢)^{٢}$",
+   "position": [
+    0,
+    2.9,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B",
+   "visible": "done*(bch == 1)"
+  },
+  {
+   "type": "text",
+   "text": "١,٧٢",
+   "position": [
+    -3.4,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 2"
+  },
+  {
+   "type": "text",
+   "text": "١,٧٣",
+   "position": [
+    -1.1333333333333333,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 2"
+  },
+  {
+   "type": "text",
+   "text": "١,٧٤",
+   "position": [
+    1.1333333333333333,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 2"
+  },
+  {
+   "type": "text",
+   "text": "١,٧٥",
+   "position": [
+    3.4,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 2"
+  },
+  {
+   "type": "text",
+   "text": "$(١,٧٣)^{٢} = ٢,٩٩٢٩ < ٣ < ٣,٠٢٧٦ = (١,٧٤)^{٢}$",
+   "position": [
+    0,
+    2.9,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B",
+   "visible": "done*(bch == 2)"
+  },
+  {
+   "type": "text",
+   "text": "٢,٢٢",
+   "position": [
+    -3.4,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 3"
+  },
+  {
+   "type": "text",
+   "text": "٢,٢٣",
+   "position": [
+    -1.1333333333333333,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 3"
+  },
+  {
+   "type": "text",
+   "text": "٢,٢٤",
+   "position": [
+    1.1333333333333333,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 3"
+  },
+  {
+   "type": "text",
+   "text": "٢,٢٥",
+   "position": [
+    3.4,
+    3.4,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "bch == 3"
+  },
+  {
+   "type": "text",
+   "text": "$(٢,٢٣)^{٢} = ٤,٩٧٢٩ < ٥ < ٥,٠١٧٦ = (٢,٢٤)^{٢}$",
+   "position": [
+    0,
+    2.9,
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B",
+   "visible": "done*(bch == 3)"
+  },
+  {
+   "type": "cone",
+   "id": "zmark",
+   "radius": 0.12,
+   "height": 0.3,
+   "rotation": [
+    0,
+    0,
+    3.141592653589793
+   ],
+   "position": [
+    "zm",
+    4.25,
+    0
+   ],
+   "color": "#E05A4F",
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "visible": "done"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "zm",
+     3.75,
+     0
+    ],
+    [
+     "zm",
+     4.1,
+     0
+    ]
+   ],
+   "color": "#E05A4F",
+   "width": 2.5,
+   "visible": "done"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "side*R - 0.12",
+     0.15,
+     0
+    ],
+    [
+     -3.4,
+     2.6,
+     0
+    ]
+   ],
+   "color": "#E05A4F",
+   "opacity": 0.35,
+   "dashed": true,
+   "width": 1,
+   "visible": "done"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "side*R + 0.12",
+     0.15,
+     0
+    ],
+    [
+     3.4,
+     2.6,
+     0
+    ]
+   ],
+   "color": "#E05A4F",
+   "opacity": 0.35,
+   "dashed": true,
+   "width": 1,
+   "visible": "done"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|و ب|",
+   "expr": "r",
+   "digits": 5
+  },
+  {
+   "label": "مربع الطول",
+   "expr": "r^2",
+   "digits": 4
+  },
+  {
+   "label": "مربع ١,٤١",
+   "expr": "1.41^2",
+   "digits": 4,
+   "visible": "bch == 1"
+  },
+  {
+   "label": "مربع ١,٤٢",
+   "expr": "1.42^2",
+   "digits": 4,
+   "visible": "bch == 1"
+  },
+  {
+   "label": "مربع ١,٧٣",
+   "expr": "1.73^2",
+   "digits": 4,
+   "visible": "bch == 2"
+  },
+  {
+   "label": "مربع ١,٧٤",
+   "expr": "1.74^2",
+   "digits": 4,
+   "visible": "bch == 2"
+  },
+  {
+   "label": "مربع ٢,٢٣",
+   "expr": "2.23^2",
+   "digits": 4,
+   "visible": "bch == 3"
+  },
+  {
+   "label": "مربع ٢,٢٤",
+   "expr": "2.24^2",
+   "digits": 4,
+   "visible": "bch == 3"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "القاعدة و أ"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "العمود أ ب"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الوتر و ب"
+  },
+  {
+   "color": "#E05A4F",
+   "label": "قوس الفرجار"
+  }
+ ],
+ "steps": [
+  {
+   "title": "نقيم العمود أ ب",
+   "text": "عند النقطة أ (العدد ١) نقيم العمود أ ب بحيث |و أ| = |أ ب| = ١ وحدة، كما في الشكل (١ – ٣٣).",
+   "params": {
+    "bch": 1,
+    "side": 1,
+    "sweep": 0
+   }
+  },
+  {
+   "title": "طول الوتر و ب",
+   "text": "طول الوتر و ب يساوي $\\sqrt{٢}$ (ستتعلم السبب في دروس الهندسة). نركّز الفرجار في و ونفتحه بطول و ب. حرّك منزلق **دوران الفرجار** ببطء.",
+   "params": {
+    "bch": 1,
+    "side": 1,
+    "sweep": 0.35
+   },
+   "highlight": [
+    "hyp"
+   ]
+  },
+  {
+   "title": "النقطة جـ تمثل جذر ٢",
+   "text": "يقطع القوس خط الأعداد في جـ، فيكون |و جـ| = |و ب| = $\\sqrt{٢}$. في المكبّر تقع جـ بين ١,٤١ و١,٤٢ كما في التدريب: $(١,٤١)^{٢} = ١,٩٨٨١ < ٢ < ٢,٠١٦٤ = (١,٤٢)^{٢}$، ولن تقع على أي كسر عشري منتهٍ لأن $\\sqrt{٢}$ عدد غير نسبي.",
+   "params": {
+    "bch": 1,
+    "side": 1,
+    "sweep": 1
+   },
+   "highlight": [
+    "C",
+    "zmark"
+   ]
+  },
+  {
+   "title": "كرّر لتمثيل جذر ٣",
+   "text": "نقيم العمود الجديد عند جـ ($\\sqrt{٢}$) بطول وحدة واحدة: الوتر الجديد طوله $\\sqrt{٣}$ لأن ٢ + ١ = ٣. ومع قاعدة طولها ٢ نحصل على $\\sqrt{٥}$.",
+   "params": {
+    "bch": 2,
+    "side": 1,
+    "sweep": 1
+   },
+   "highlight": [
+    "hyp",
+    "C"
+   ]
+  },
+  {
+   "title": "تمثيل سالب جذر ٢",
+   "text": "إذا رسمنا المثلث نفسه يسار الصفر ودوّرنا الفرجار نحو اليسار، تمثل النقطة جـ العدد $-\\sqrt{٢}$.",
+   "params": {
+    "bch": 1,
+    "side": -1,
+    "sweep": 1
+   },
+   "highlight": [
+    "C"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "u2",
+ "number": 2,
+ "title": "الحموض والقواعد",
+ "titleEn": "Acids and Bases",
+ "color": "#B5383A",
+ "pages": [
+  22,
+  48
+ ],
+ "objectives": [
+  "ماذا يُقصد بالحموض والقواعد؟",
+  "ما فوائد الحموض والقواعد؟",
+  "أين توجد الحموض والقواعد؟",
+  "كيف تفرق بين الحموض والقواعد؟"
+ ],
+ "image": "crop:22:0.19,0.385,0.81,0.663",
+ "lessons": [
+  {
+   "include": "content/u2/l1.json"
+  },
+  {
+   "include": "content/u2/l2.json"
+  }
+ ],
+ "questions": "content/u2/review.json"
+}

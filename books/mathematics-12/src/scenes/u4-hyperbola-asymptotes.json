@@ -1,0 +1,1151 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "القطع الزائد ومستقيماه المقاربان",
+ "description": "القطع الزائد مجموعة النقاط ن التي الفرق بين بُعديها عن البؤرتين و١ ، و٢ يساوي ٢أ (تعريف (٤-٥)). البؤرتان $(\\pm جـ ، ٠)$ حيث $جـ = \\sqrt{أ^{٢} + ب^{٢}}$ ، والتخالف المركزي $ى = \\frac{جـ}{أ} > ١$ . المستقيمان المقاربان (الأخضران) قطرا المستطيل المساعد الذي رؤوسه $(\\pm أ ، \\pm ب)$ ، ونحصل عليهما بوضع الطرف الأيمن للمعادلة القياسية صفراً. فعّل «النظر من بعيد» لترى الفرعين يقتربان من المقاربين دون أن يلتقيا. وحدة مربعات الشبكة ١ (و ٥ في النظر من بعيد).",
+ "camera": {
+  "position": [
+   0,
+   -0.25,
+   17.4
+  ],
+  "target": [
+   0,
+   -0.25,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "أ",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.05,
+   "value": 4
+  },
+  {
+   "id": "b",
+   "label": "ب",
+   "min": 0.5,
+   "max": 8,
+   "step": 0.05,
+   "value": 3
+  },
+  {
+   "id": "orient",
+   "label": "الوضع",
+   "type": "choice",
+   "options": [
+    {
+     "label": "أفقي (٤-٧)",
+     "value": 0
+    },
+    {
+     "label": "رأسي (٤-٨)",
+     "value": 1
+    }
+   ],
+   "value": 0
+  },
+  {
+   "id": "pos",
+   "label": "موضع ن على الفرع",
+   "min": -3,
+   "max": 3,
+   "step": 0.01,
+   "value": 0.8
+  },
+  {
+   "id": "aux",
+   "label": "المستطيل المساعد والمقاربان",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "dir",
+   "label": "الدليلان",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "far",
+   "label": "النظر من بعيد",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "kk": "far ? 0.0680 : 0.34",
+  "gs": "far ? 5 : 1",
+  "R": "10*gs",
+  "c": "sqrt(a^2 + b^2)",
+  "ec": "c/a",
+  "vr": "orient",
+  "Ax": "vr ? b : a",
+  "Ay": "vr ? a : b",
+  "U": "min(ln(R/a + sqrt((R/a)^2 - 1)), ln(R/b + sqrt((R/b)^2 + 1)))",
+  "tp": "clamp(pos, -U, U)",
+  "Px": "vr ? b*sinh(tp) : a*cosh(tp)",
+  "Py": "vr ? a*cosh(tp) : b*sinh(tp)",
+  "F1x": "vr ? 0 : c",
+  "F1y": "vr ? c : 0",
+  "d1": "sqrt((Px - F1x)^2 + (Py - F1y)^2)",
+  "d2": "sqrt((Px + F1x)^2 + (Py + F1y)^2)",
+  "dAs": "min(abs(Ay*Px - Ax*Py), abs(Ay*Px + Ax*Py))/c",
+  "sA": "R/max(Ax, Ay)",
+  "D": "a/ec"
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 21,
+   "var": "g",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       "(g - 10)*gs*kk",
+       "-10*gs*kk",
+       -0.02
+      ],
+      [
+       "(g - 10)*gs*kk",
+       "10*gs*kk",
+       -0.02
+      ]
+     ],
+     "color": "#1C2A42",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "-10*gs*kk",
+       "(g - 10)*gs*kk",
+       -0.02
+      ],
+      [
+       "10*gs*kk",
+       "(g - 10)*gs*kk",
+       -0.02
+      ]
+     ],
+     "color": "#1C2A42",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -3.4000000000000004,
+    0,
+    0
+   ],
+   "to": [
+    3.5500000000000003,
+    0,
+    0
+   ],
+   "color": "#8A9BB3",
+   "thickness": 0.02,
+   "headSize": 0.15
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -3.4000000000000004,
+    0
+   ],
+   "to": [
+    0,
+    3.5500000000000003,
+    0
+   ],
+   "color": "#8A9BB3",
+   "thickness": 0.02,
+   "headSize": 0.15
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    3.3,
+    0.24,
+    0
+   ],
+   "size": 0.9,
+   "color": "#8A9BB3"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    0.3,
+    3.45,
+    0
+   ],
+   "size": 0.9,
+   "color": "#8A9BB3"
+  },
+  {
+   "type": "text",
+   "text": "٨-",
+   "position": [
+    -2.72,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٨-",
+   "position": [
+    -0.22,
+    -2.72,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٦-",
+   "position": [
+    -2.04,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٦-",
+   "position": [
+    -0.22,
+    -2.04,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٤-",
+   "position": [
+    -1.36,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٤-",
+   "position": [
+    -0.22,
+    -1.36,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٢-",
+   "position": [
+    -0.68,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٢-",
+   "position": [
+    -0.22,
+    -0.68,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    0.68,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.22,
+    0.68,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    1.36,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.22,
+    1.36,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    2.04,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -0.22,
+    2.04,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    2.72,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    -0.22,
+    2.72,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "٤٠-",
+   "position": [
+    -2.72,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "text",
+   "text": "٤٠-",
+   "position": [
+    -0.25,
+    -2.72,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "text",
+   "text": "٢٠-",
+   "position": [
+    -1.36,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "text",
+   "text": "٢٠-",
+   "position": [
+    -0.25,
+    -1.36,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "text",
+   "text": "٢٠",
+   "position": [
+    1.36,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "text",
+   "text": "٢٠",
+   "position": [
+    -0.25,
+    1.36,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "text",
+   "text": "٤٠",
+   "position": [
+    2.72,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "text",
+   "text": "٤٠",
+   "position": [
+    -0.25,
+    2.72,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C",
+   "visible": "far"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Ax*kk",
+     "Ay*kk",
+     0.01
+    ],
+    [
+     "-Ax*kk",
+     "Ay*kk",
+     0.01
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.6,
+   "visible": "aux"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "-Ax*kk",
+     "Ay*kk",
+     0.01
+    ],
+    [
+     "-Ax*kk",
+     "-Ay*kk",
+     0.01
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.6,
+   "visible": "aux"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "-Ax*kk",
+     "-Ay*kk",
+     0.01
+    ],
+    [
+     "Ax*kk",
+     "-Ay*kk",
+     0.01
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.6,
+   "visible": "aux"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Ax*kk",
+     "-Ay*kk",
+     0.01
+    ],
+    [
+     "Ax*kk",
+     "Ay*kk",
+     0.01
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.6,
+   "visible": "aux"
+  },
+  {
+   "type": "line",
+   "id": "asymp",
+   "points": [
+    [
+     "-sA*Ax*kk",
+     "-sA*Ay*kk",
+     0.015
+    ],
+    [
+     "sA*Ax*kk",
+     "sA*Ay*kk",
+     0.015
+    ]
+   ],
+   "dashed": true,
+   "color": "#2FB35A",
+   "width": 2.6,
+   "visible": "aux",
+   "info": "مستقيم مقارب: قطر المستطيل المساعد، يقترب منه فرع القطع كلما ابتعدنا عن المركز دون أن يلتقيا."
+  },
+  {
+   "type": "line",
+   "id": "asymn",
+   "points": [
+    [
+     "-sA*Ax*kk",
+     "sA*Ay*kk",
+     0.015
+    ],
+    [
+     "sA*Ax*kk",
+     "-sA*Ay*kk",
+     0.015
+    ]
+   ],
+   "dashed": true,
+   "color": "#2FB35A",
+   "width": 2.6,
+   "visible": "aux",
+   "info": "مستقيم مقارب: قطر المستطيل المساعد، يقترب منه فرع القطع كلما ابتعدنا عن المركز دون أن يلتقيا."
+  },
+  {
+   "type": "text",
+   "text": "$ص = \\frac{ب}{أ} س$",
+   "position": [
+    "min(sA*Ax, 8.5*gs)*kk*0.82 + 0.1",
+    "min(sA*Ay, 8.5*gs)*kk*0.82 + 0.35",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#2FB35A",
+   "visible": "aux && !vr"
+  },
+  {
+   "type": "text",
+   "text": "$ص = - \\frac{ب}{أ} س$",
+   "position": [
+    "-min(sA*Ax, 8.5*gs)*kk*0.82 - 0.1",
+    "min(sA*Ay, 8.5*gs)*kk*0.82 + 0.35",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#2FB35A",
+   "visible": "aux && !vr"
+  },
+  {
+   "type": "text",
+   "text": "$ص = \\frac{أ}{ب} س$",
+   "position": [
+    "min(sA*Ax, 8.5*gs)*kk*0.82 + 0.1",
+    "min(sA*Ay, 8.5*gs)*kk*0.82 + 0.35",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#2FB35A",
+   "visible": "aux && vr"
+  },
+  {
+   "type": "text",
+   "text": "$ص = - \\frac{أ}{ب} س$",
+   "position": [
+    "-min(sA*Ax, 8.5*gs)*kk*0.82 - 0.1",
+    "min(sA*Ay, 8.5*gs)*kk*0.82 + 0.35",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#2FB35A",
+   "visible": "aux && vr"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "vr ? -10*gs*kk : D*kk",
+     "vr ? D*kk : -10*gs*kk",
+     0.02
+    ],
+    [
+     "vr ? 10*gs*kk : D*kk",
+     "vr ? D*kk : 10*gs*kk",
+     0.02
+    ]
+   ],
+   "dashed": true,
+   "color": "#F28C28",
+   "width": 2.6,
+   "visible": "dir"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "vr ? -10*gs*kk : -D*kk",
+     "vr ? -D*kk : -10*gs*kk",
+     0.02
+    ],
+    [
+     "vr ? 10*gs*kk : -D*kk",
+     "vr ? -D*kk : 10*gs*kk",
+     0.02
+    ]
+   ],
+   "dashed": true,
+   "color": "#F28C28",
+   "width": 2.6,
+   "visible": "dir"
+  },
+  {
+   "type": "text",
+   "text": "$\\pm \\frac{أ}{ى}$",
+   "position": [
+    "vr ? -8.6*gs*kk : D*kk + 0.32",
+    "vr ? D*kk + 0.22 : -8.6*gs*kk",
+    0.05
+   ],
+   "size": 0.8,
+   "color": "#F28C28",
+   "visible": "dir"
+  },
+  {
+   "type": "curve",
+   "id": "branchR",
+   "x": "kk*(vr ? b*sinh(u) : a*cosh(u))",
+   "y": "kk*(vr ? a*cosh(u) : b*sinh(u))",
+   "z": 0.03,
+   "range": [
+    "-U",
+    "U"
+   ],
+   "samples": 180,
+   "width": 4,
+   "color": "#1E88E5"
+  },
+  {
+   "type": "curve",
+   "id": "branchL",
+   "x": "kk*(vr ? b*sinh(u) : -a*cosh(u))",
+   "y": "kk*(vr ? -a*cosh(u) : b*sinh(u))",
+   "z": 0.03,
+   "range": [
+    "-U",
+    "U"
+   ],
+   "samples": 180,
+   "width": 4,
+   "color": "#1E88E5"
+  },
+  {
+   "type": "sphere",
+   "id": "F١",
+   "radius": 0.08,
+   "position": [
+    "F1x*kk",
+    "F1y*kk",
+    0.04
+   ],
+   "color": "#D9342B",
+   "info": "البؤرة و١، وتبعد عن المركز جـ."
+  },
+  {
+   "type": "text",
+   "text": "و١",
+   "position": [
+    "F1x*kk + (vr ? -0.3 : 0)",
+    "F1y*kk + (vr ? 0 : -0.27)",
+    0
+   ],
+   "size": 0.95,
+   "color": "#FF8A80"
+  },
+  {
+   "type": "sphere",
+   "id": "F٢",
+   "radius": 0.08,
+   "position": [
+    "-F1x*kk",
+    "-F1y*kk",
+    0.04
+   ],
+   "color": "#D9342B",
+   "info": "البؤرة و٢، وتبعد عن المركز جـ."
+  },
+  {
+   "type": "text",
+   "text": "و٢",
+   "position": [
+    "-F1x*kk + (vr ? -0.3 : 0)",
+    "-F1y*kk + (vr ? 0 : -0.27)",
+    0
+   ],
+   "size": 0.95,
+   "color": "#FF8A80"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? 0 : a)*kk",
+    "(vr ? a : 0)*kk",
+    0.03
+   ],
+   "color": "#A97FD0",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "هـ١",
+   "position": [
+    "(vr ? 0 : a)*kk + ((vr ? 0 : a) > 0 ? -0.3 : ((vr ? 0 : a) < 0 ? 0.3 : 0.25))",
+    "(vr ? a : 0)*kk + ((vr ? a : 0) > 0 ? -0.22 : ((vr ? a : 0) < 0 ? 0.22 : 0.2))",
+    0
+   ],
+   "size": 0.8,
+   "color": "#C9B3E6",
+   "visible": "!far"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? 0 : -a)*kk",
+    "(vr ? -a : 0)*kk",
+    0.03
+   ],
+   "color": "#A97FD0",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "هـ٢",
+   "position": [
+    "(vr ? 0 : -a)*kk + ((vr ? 0 : -a) > 0 ? -0.3 : ((vr ? 0 : -a) < 0 ? 0.3 : 0.25))",
+    "(vr ? -a : 0)*kk + ((vr ? -a : 0) > 0 ? -0.22 : ((vr ? -a : 0) < 0 ? 0.22 : 0.2))",
+    0
+   ],
+   "size": 0.8,
+   "color": "#C9B3E6",
+   "visible": "!far"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? b : 0)*kk",
+    "(vr ? 0 : b)*kk",
+    0.03
+   ],
+   "color": "#A97FD0",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "ع١",
+   "position": [
+    "(vr ? b : 0)*kk + ((vr ? b : 0) > 0 ? -0.3 : ((vr ? b : 0) < 0 ? 0.3 : 0.25))",
+    "(vr ? 0 : b)*kk + ((vr ? 0 : b) > 0 ? -0.22 : ((vr ? 0 : b) < 0 ? 0.22 : 0.2))",
+    0
+   ],
+   "size": 0.8,
+   "color": "#C9B3E6",
+   "visible": "!far"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? -b : 0)*kk",
+    "(vr ? 0 : -b)*kk",
+    0.03
+   ],
+   "color": "#A97FD0",
+   "visible": "!far"
+  },
+  {
+   "type": "text",
+   "text": "ع٢",
+   "position": [
+    "(vr ? -b : 0)*kk + ((vr ? -b : 0) > 0 ? -0.3 : ((vr ? -b : 0) < 0 ? 0.3 : 0.25))",
+    "(vr ? 0 : -b)*kk + ((vr ? 0 : -b) > 0 ? -0.22 : ((vr ? 0 : -b) < 0 ? 0.22 : 0.2))",
+    0
+   ],
+   "size": 0.8,
+   "color": "#C9B3E6",
+   "visible": "!far"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px*kk",
+     "Py*kk",
+     0.05
+    ],
+    [
+     "F1x*kk",
+     "F1y*kk",
+     0.05
+    ]
+   ],
+   "color": "#D9342B",
+   "width": 2.6
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px*kk",
+     "Py*kk",
+     0.05
+    ],
+    [
+     "-F1x*kk",
+     "-F1y*kk",
+     0.05
+    ]
+   ],
+   "color": "#FF8A80",
+   "width": 2.6,
+   "dashed": true
+  },
+  {
+   "type": "sphere",
+   "id": "pointD",
+   "radius": 0.09,
+   "position": [
+    "Px*kk",
+    "Py*kk",
+    0.07
+   ],
+   "color": "#FFF6E6",
+   "info": "النقطة ن على القطع: الفرق بين بُعديها عن البؤرتين يساوي ٢أ دائماً."
+  },
+  {
+   "type": "text",
+   "text": "ن",
+   "position": [
+    "Px*kk + (vr ? 0.25 : 0.22)",
+    "Py*kk + (vr ? 0.1 : 0.25)",
+    0.07
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "$\\frac{س^{٢}}{أ^{٢}} - \\frac{ص^{٢}}{ب^{٢}} = ١$",
+   "position": [
+    -2.108,
+    -3.06,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "!vr"
+  },
+  {
+   "type": "text",
+   "text": "$\\frac{ص^{٢}}{أ^{٢}} - \\frac{س^{٢}}{ب^{٢}} = ١$",
+   "position": [
+    -2.108,
+    -3.06,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.85)",
+   "visible": "vr"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|ن و٢| − |ن و١|",
+   "expr": "abs(d2 - d1)",
+   "digits": 3
+  },
+  {
+   "label": "جـ",
+   "expr": "c",
+   "digits": 3
+  },
+  {
+   "label": "ى = جـ ÷ أ",
+   "expr": "ec",
+   "digits": 3
+  },
+  {
+   "label": "ميل المقارب",
+   "expr": "Ay/Ax",
+   "digits": 3
+  },
+  {
+   "label": "بُعد ن عن المقارب",
+   "expr": "dAs",
+   "digits": 3
+  }
+ ],
+ "legend": [
+  {
+   "color": "#1E88E5",
+   "label": "القطع"
+  },
+  {
+   "color": "#D9342B",
+   "label": "البؤرتان"
+  },
+  {
+   "color": "#2FB35A",
+   "label": "المقاربان"
+  },
+  {
+   "color": "#F28C28",
+   "label": "الدليلان"
+  }
+ ],
+ "steps": [
+  {
+   "title": "فرق البعدين ثابت",
+   "params": {
+    "a": 4,
+    "b": 3,
+    "orient": 0,
+    "pos": 0.8,
+    "aux": 1,
+    "dir": 0,
+    "far": 0
+   },
+   "highlight": [
+    "pointD"
+   ],
+   "text": "حرّك منزلق «موضع ن»: يتغير البعدان $|ن و_{١}|$ و $|ن و_{٢}|$ ، لكن الفرق بينهما يبقى $٨ = ٢أ$ كما في القراءة الأولى. هذا تعريف القطع الزائد.",
+   "camera": {
+    "position": [
+     0,
+     -0.25,
+     17.4
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ]
+   }
+  },
+  {
+   "title": "مثال (٤-١٥) من الكتاب",
+   "params": {
+    "a": 4,
+    "b": 3,
+    "orient": 0,
+    "pos": 0.8,
+    "aux": 1,
+    "dir": 0,
+    "far": 0
+   },
+   "text": "$٩س^{٢} - ١٦ص^{٢} = ١٤٤$ أي $\\frac{س^{٢}}{١٦} - \\frac{ص^{٢}}{٩} = ١$ : الرأسان $(\\pm ٤ ، ٠)$ ، $جـ^{٢} = ١٦ + ٩ = ٢٥$ فالبؤرتان $(\\pm ٥ ، ٠)$ و $ى = \\frac{٥}{٤}$ ، والمقاربان $ص = \\pm \\frac{٣}{٤} س$ .",
+   "camera": {
+    "position": [
+     0,
+     -0.25,
+     17.4
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ]
+   }
+  },
+  {
+   "title": "المقاربان في مثال الكتاب",
+   "params": {
+    "a": 3,
+    "b": 4,
+    "orient": 0,
+    "pos": 0.8,
+    "aux": 1,
+    "dir": 0,
+    "far": 0
+   },
+   "text": "$١٦س^{٢} - ٩ص^{٢} = ١٤٤$ أي $\\frac{س^{٢}}{٩} - \\frac{ص^{٢}}{١٦} = ١$ ، وبوضع الطرف الأيمن صفراً: $ص = \\pm \\frac{٤}{٣} س$ (ميل ١٫٣٣٣)، وهما قطرا المستطيل الذي رؤوسه $(\\pm ٣ ، \\pm ٤)$ .",
+   "camera": {
+    "position": [
+     0,
+     -0.25,
+     17.4
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ]
+   }
+  },
+  {
+   "title": "القطع الزائد القائم",
+   "params": {
+    "a": 3,
+    "b": 3,
+    "orient": 0,
+    "pos": 0.8,
+    "aux": 1,
+    "dir": 0,
+    "far": 0
+   },
+   "text": "عندما $أ = ب$ يصبح المستطيل مربعاً، فالمقاربان $ص = \\pm س$ متعامدان، و $ى = \\sqrt{٢} \\approx ١٫٤١٤$ .",
+   "camera": {
+    "position": [
+     0,
+     -0.25,
+     17.4
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ]
+   }
+  },
+  {
+   "title": "الوضع الرأسي: مثال (٤-١٤)",
+   "params": {
+    "a": 6,
+    "b": 8,
+    "orient": 1,
+    "pos": 0.5,
+    "aux": 1,
+    "dir": 1,
+    "far": 0
+   },
+   "text": "الرأسان $(٠ ، \\pm ٦)$ و $ى = \\frac{٥}{٣}$ : $جـ = ١٠$ و $ب^{٢} = ١٠٠ - ٣٦ = ٦٤$ ، فالمعادلة $\\frac{ص^{٢}}{٣٦} - \\frac{س^{٢}}{٦٤} = ١$ ، والبؤرتان $(٠ ، \\pm ١٠)$ والدليلان $ص = \\pm \\frac{١٨}{٥}$ (البرتقاليان).",
+   "camera": {
+    "position": [
+     0,
+     -0.25,
+     19.6
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ]
+   }
+  },
+  {
+   "title": "النظر من بعيد",
+   "params": {
+    "a": 4,
+    "b": 3,
+    "orient": 0,
+    "pos": 2.8,
+    "aux": 1,
+    "dir": 0,
+    "far": 1
+   },
+   "text": "من بعيد يكاد الفرعان ينطبقان على المقاربين. حرّك ن بعيداً عن الرأس وراقب «بُعد ن عن المقارب» يقترب من الصفر دون أن يصل إليه.",
+   "camera": {
+    "position": [
+     0,
+     -0.25,
+     17.4
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ]
+   }
+  }
+ ]
+}

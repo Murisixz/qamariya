@@ -1,0 +1,1175 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "التباديل في صف وحول طاولة مستديرة",
+ "description": "ن من الأشخاص (أعمدة ملونة مرقمة) يجلسون في صف مستقيم أو حول طاولة مستديرة. منزلق «رقم الترتيب» يعرض الترتيبات بالترتيب المعجمي (عند ٥ أشخاص فأكثر تُعرض أول ٢٤ ترتيباً فقط). حول الطاولة: أدرها مقعداً أو أكثر؛ يبقى لكل شخص الجاران أنفسهما، فهو الترتيب الدائري نفسه، لكن قراءة الجالسين من «المقعد المميز» تعطي ترتيباً مختلفاً في صف. لكل ترتيب دائري ن ترتيباً في صف، لذلك عدد الترتيبات الدائرية $\\frac{\\fact{ن}}{ن} = \\fact{ن - ١}$ .",
+ "camera": {
+  "position": [
+   0,
+   9.6,
+   12.6
+  ],
+  "target": [
+   0,
+   0.1,
+   1.0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "np",
+   "label": "عدد الأشخاص ن",
+   "min": 3,
+   "max": 7,
+   "step": 1,
+   "value": 4
+  },
+  {
+   "id": "mode",
+   "label": "طريقة الجلوس",
+   "type": "choice",
+   "options": [
+    {
+     "label": "صف مستقيم",
+     "value": 0
+    },
+    {
+     "label": "طاولة مستديرة",
+     "value": 1
+    }
+   ],
+   "value": 0
+  },
+  {
+   "id": "k",
+   "label": "رقم الترتيب",
+   "min": 1,
+   "max": 24,
+   "step": 1,
+   "value": 1
+  },
+  {
+   "id": "rot",
+   "label": "تدوير الطاولة (بعدد المقاعد)",
+   "min": 0,
+   "max": 6,
+   "step": 1,
+   "value": 0
+  }
+ ],
+ "vars": {
+  "N": "np",
+  "fn": "N == 3 ? 6 : N == 4 ? 24 : N == 5 ? 120 : N == 6 ? 720 : 5040",
+  "fn1": "fn/N",
+  "kk": "min(k, min(fn, 24))",
+  "m": "kk - 1",
+  "d0": "floor(m/6)",
+  "d1": "floor(mod(m, 6)/2)",
+  "d2": "mod(m, 2)",
+  "s0": "d0",
+  "s1": "d1 + (d1 >= s0 ? 1 : 0)",
+  "lo": "min(s0, s1)",
+  "hi": "max(s0, s1)",
+  "x2": "d2 + (d2 >= lo ? 1 : 0)",
+  "s2": "x2 + (x2 >= hi ? 1 : 0)",
+  "s3": "6 - s0 - s1 - s2",
+  "b0": "N - 4",
+  "cm": "mode",
+  "rr": "cm ? mod(rot, N) : 0",
+  "ph": "smoothstep(0.8, 2.6, t)",
+  "Rs": "2.0",
+  "dr": "0.82",
+  "ds": "0.62",
+  "zs": "Rs + 1.55",
+  "p0": "0 < b0 ? 0 : b0 + (s0 == 0 - b0 ? 0 : s1 == 0 - b0 ? 1 : s2 == 0 - b0 ? 2 : 3)",
+  "p1": "1 < b0 ? 1 : b0 + (s0 == 1 - b0 ? 0 : s1 == 1 - b0 ? 1 : s2 == 1 - b0 ? 2 : 3)",
+  "p2": "2 < b0 ? 2 : b0 + (s0 == 2 - b0 ? 0 : s1 == 2 - b0 ? 1 : s2 == 2 - b0 ? 2 : 3)",
+  "p3": "3 < b0 ? 3 : b0 + (s0 == 3 - b0 ? 0 : s1 == 3 - b0 ? 1 : s2 == 3 - b0 ? 2 : 3)",
+  "p4": "4 < b0 ? 4 : b0 + (s0 == 4 - b0 ? 0 : s1 == 4 - b0 ? 1 : s2 == 4 - b0 ? 2 : 3)",
+  "p5": "5 < b0 ? 5 : b0 + (s0 == 5 - b0 ? 0 : s1 == 5 - b0 ? 1 : s2 == 5 - b0 ? 2 : 3)",
+  "p6": "6 < b0 ? 6 : b0 + (s0 == 6 - b0 ? 0 : s1 == 6 - b0 ? 1 : s2 == 6 - b0 ? 2 : 3)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 6,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "id": "table",
+   "radius": 1.25,
+   "height": 0.12,
+   "position": [
+    0,
+    0.62,
+    0
+   ],
+   "color": "#9C6B3E",
+   "visible": "cm",
+   "info": "طاولة مستديرة: لا يوجد عليها مقعد «أول»، فالمهم من يجلس بجوار من."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.12,
+   "height": 0.6,
+   "position": [
+    0,
+    0.3,
+    0
+   ],
+   "color": "#6E4A2A",
+   "visible": "cm"
+  },
+  {
+   "type": "repeat",
+   "count": "N",
+   "var": "j",
+   "template": [
+    {
+     "type": "cylinder",
+     "radius": 0.3,
+     "height": 0.08,
+     "position": [
+      "-Rs*sin(j*tau/N)",
+      0.04,
+      "Rs*cos(j*tau/N)"
+     ],
+     "color": "#5d6f86",
+     "visible": "cm"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6,
+      0.08,
+      0.45
+     ],
+     "position": [
+      "((N - 1)/2 - j)*dr",
+      0.04,
+      0
+     ],
+     "color": "#5d6f86",
+     "visible": "!cm"
+    }
+   ]
+  },
+  {
+   "type": "ring",
+   "id": "mark",
+   "innerRadius": 0.34,
+   "outerRadius": 0.44,
+   "position": [
+    0,
+    0.09,
+    "Rs"
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "visible": "cm",
+   "info": "المقعد المميز: نقرأ منه ترتيب الجالسين في اتجاه واحد لنحصل على ترتيب في صف."
+  },
+  {
+   "type": "repeat",
+   "id": "slots",
+   "count": "N",
+   "var": "j",
+   "template": [
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.05,
+      0.42
+     ],
+     "position": [
+      "((N - 1)/2 - j)*ds",
+      0.025,
+      "zs"
+     ],
+     "color": "#3a4a63",
+     "visible": "cm"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "ترتيب الصف المقابل (يُقرأ من المقعد المميز)",
+   "position": [
+    0,
+    -0.1,
+    "zs + 0.95"
+   ],
+   "size": 0.8,
+   "color": "#E3A33B",
+   "visible": "cm"
+  },
+  {
+   "type": "group",
+   "id": "people",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      "cm ? -Rs*sin((p0 + rr*ph)*tau/N) : ((N - 1)/2 - p0)*dr",
+      0,
+      "cm ? Rs*cos((p0 + rr*ph)*tau/N) : 0"
+     ],
+     "visible": "0 < N",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#2E86DE"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#2E86DE"
+      }
+     ],
+     "label": {
+      "text": "١",
+      "offset": [
+       0,
+       1.35,
+       0
+      ]
+     },
+     "info": "الشخص ١. عند تدوير الطاولة يبقى بجوار الجارين أنفسهما."
+    },
+    {
+     "type": "group",
+     "position": [
+      "cm ? -Rs*sin((p1 + rr*ph)*tau/N) : ((N - 1)/2 - p1)*dr",
+      0,
+      "cm ? Rs*cos((p1 + rr*ph)*tau/N) : 0"
+     ],
+     "visible": "1 < N",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#E67E22"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#E67E22"
+      }
+     ],
+     "label": {
+      "text": "٢",
+      "offset": [
+       0,
+       1.35,
+       0
+      ]
+     },
+     "info": "الشخص ٢. عند تدوير الطاولة يبقى بجوار الجارين أنفسهما."
+    },
+    {
+     "type": "group",
+     "position": [
+      "cm ? -Rs*sin((p2 + rr*ph)*tau/N) : ((N - 1)/2 - p2)*dr",
+      0,
+      "cm ? Rs*cos((p2 + rr*ph)*tau/N) : 0"
+     ],
+     "visible": "2 < N",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#27AE60"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#27AE60"
+      }
+     ],
+     "label": {
+      "text": "٣",
+      "offset": [
+       0,
+       1.35,
+       0
+      ]
+     },
+     "info": "الشخص ٣. عند تدوير الطاولة يبقى بجوار الجارين أنفسهما."
+    },
+    {
+     "type": "group",
+     "position": [
+      "cm ? -Rs*sin((p3 + rr*ph)*tau/N) : ((N - 1)/2 - p3)*dr",
+      0,
+      "cm ? Rs*cos((p3 + rr*ph)*tau/N) : 0"
+     ],
+     "visible": "3 < N",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#B5383A"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#B5383A"
+      }
+     ],
+     "label": {
+      "text": "٤",
+      "offset": [
+       0,
+       1.35,
+       0
+      ]
+     },
+     "info": "الشخص ٤. عند تدوير الطاولة يبقى بجوار الجارين أنفسهما."
+    },
+    {
+     "type": "group",
+     "position": [
+      "cm ? -Rs*sin((p4 + rr*ph)*tau/N) : ((N - 1)/2 - p4)*dr",
+      0,
+      "cm ? Rs*cos((p4 + rr*ph)*tau/N) : 0"
+     ],
+     "visible": "4 < N",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#8E5CC0"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#8E5CC0"
+      }
+     ],
+     "label": {
+      "text": "٥",
+      "offset": [
+       0,
+       1.35,
+       0
+      ]
+     },
+     "info": "الشخص ٥. عند تدوير الطاولة يبقى بجوار الجارين أنفسهما."
+    },
+    {
+     "type": "group",
+     "position": [
+      "cm ? -Rs*sin((p5 + rr*ph)*tau/N) : ((N - 1)/2 - p5)*dr",
+      0,
+      "cm ? Rs*cos((p5 + rr*ph)*tau/N) : 0"
+     ],
+     "visible": "5 < N",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#E3C93B"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#E3C93B"
+      }
+     ],
+     "label": {
+      "text": "٦",
+      "offset": [
+       0,
+       1.35,
+       0
+      ]
+     },
+     "info": "الشخص ٦. عند تدوير الطاولة يبقى بجوار الجارين أنفسهما."
+    },
+    {
+     "type": "group",
+     "position": [
+      "cm ? -Rs*sin((p6 + rr*ph)*tau/N) : ((N - 1)/2 - p6)*dr",
+      0,
+      "cm ? Rs*cos((p6 + rr*ph)*tau/N) : 0"
+     ],
+     "visible": "6 < N",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#2FA39A"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#2FA39A"
+      }
+     ],
+     "label": {
+      "text": "٧",
+      "offset": [
+       0,
+       1.35,
+       0
+      ]
+     },
+     "info": "الشخص ٧. عند تدوير الطاولة يبقى بجوار الجارين أنفسهما."
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "ghosts",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      "-0.82*sin(p0*tau/N)",
+      0.68,
+      "0.82*cos(p0*tau/N)"
+     ],
+     "visible": "0 < N && cm && rr != 0",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#2E86DE",
+       "opacity": 0.55
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#2E86DE",
+       "opacity": 0.55
+      }
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "group",
+     "position": [
+      "-0.82*sin(p1*tau/N)",
+      0.68,
+      "0.82*cos(p1*tau/N)"
+     ],
+     "visible": "1 < N && cm && rr != 0",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#E67E22",
+       "opacity": 0.55
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#E67E22",
+       "opacity": 0.55
+      }
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "group",
+     "position": [
+      "-0.82*sin(p2*tau/N)",
+      0.68,
+      "0.82*cos(p2*tau/N)"
+     ],
+     "visible": "2 < N && cm && rr != 0",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#27AE60",
+       "opacity": 0.55
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#27AE60",
+       "opacity": 0.55
+      }
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "group",
+     "position": [
+      "-0.82*sin(p3*tau/N)",
+      0.68,
+      "0.82*cos(p3*tau/N)"
+     ],
+     "visible": "3 < N && cm && rr != 0",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#B5383A",
+       "opacity": 0.55
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#B5383A",
+       "opacity": 0.55
+      }
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "group",
+     "position": [
+      "-0.82*sin(p4*tau/N)",
+      0.68,
+      "0.82*cos(p4*tau/N)"
+     ],
+     "visible": "4 < N && cm && rr != 0",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#8E5CC0",
+       "opacity": 0.55
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#8E5CC0",
+       "opacity": 0.55
+      }
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "group",
+     "position": [
+      "-0.82*sin(p5*tau/N)",
+      0.68,
+      "0.82*cos(p5*tau/N)"
+     ],
+     "visible": "5 < N && cm && rr != 0",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#E3C93B",
+       "opacity": 0.55
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#E3C93B",
+       "opacity": 0.55
+      }
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "group",
+     "position": [
+      "-0.82*sin(p6*tau/N)",
+      0.68,
+      "0.82*cos(p6*tau/N)"
+     ],
+     "visible": "6 < N && cm && rr != 0",
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.55
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.55
+      }
+     ],
+     "scale": 0.5
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "strip",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      "((N - 1)/2 - mod(p0 + round(rr*ph), N))*ds",
+      0.05,
+      "zs"
+     ],
+     "visible": "0 < N && cm",
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#2E86DE"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#2E86DE"
+      }
+     ],
+     "label": {
+      "text": "١",
+      "offset": [
+       0,
+       -0.55,
+       0.35
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "position": [
+      "((N - 1)/2 - mod(p1 + round(rr*ph), N))*ds",
+      0.05,
+      "zs"
+     ],
+     "visible": "1 < N && cm",
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#E67E22"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#E67E22"
+      }
+     ],
+     "label": {
+      "text": "٢",
+      "offset": [
+       0,
+       -0.55,
+       0.35
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "position": [
+      "((N - 1)/2 - mod(p2 + round(rr*ph), N))*ds",
+      0.05,
+      "zs"
+     ],
+     "visible": "2 < N && cm",
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#27AE60"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#27AE60"
+      }
+     ],
+     "label": {
+      "text": "٣",
+      "offset": [
+       0,
+       -0.55,
+       0.35
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "position": [
+      "((N - 1)/2 - mod(p3 + round(rr*ph), N))*ds",
+      0.05,
+      "zs"
+     ],
+     "visible": "3 < N && cm",
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#B5383A"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#B5383A"
+      }
+     ],
+     "label": {
+      "text": "٤",
+      "offset": [
+       0,
+       -0.55,
+       0.35
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "position": [
+      "((N - 1)/2 - mod(p4 + round(rr*ph), N))*ds",
+      0.05,
+      "zs"
+     ],
+     "visible": "4 < N && cm",
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#8E5CC0"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#8E5CC0"
+      }
+     ],
+     "label": {
+      "text": "٥",
+      "offset": [
+       0,
+       -0.55,
+       0.35
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "position": [
+      "((N - 1)/2 - mod(p5 + round(rr*ph), N))*ds",
+      0.05,
+      "zs"
+     ],
+     "visible": "5 < N && cm",
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#E3C93B"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#E3C93B"
+      }
+     ],
+     "label": {
+      "text": "٦",
+      "offset": [
+       0,
+       -0.55,
+       0.35
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "position": [
+      "((N - 1)/2 - mod(p6 + round(rr*ph), N))*ds",
+      0.05,
+      "zs"
+     ],
+     "visible": "6 < N && cm",
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "cylinder",
+       "radiusTop": 0.2,
+       "radiusBottom": 0.27,
+       "height": 0.62,
+       "position": [
+        0,
+        0.31,
+        0
+       ],
+       "color": "#2FA39A"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.19,
+       "position": [
+        0,
+        0.84,
+        0
+       ],
+       "color": "#2FA39A"
+      }
+     ],
+     "label": {
+      "text": "٧",
+      "offset": [
+       0,
+       -0.55,
+       0.35
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "هذا الترتيب الدائري نفسه: لكل شخص الجاران أنفسهما",
+   "position": [
+    0,
+    2.2,
+    -1.2
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(181,56,58,0.85)",
+   "visible": "cm && rr != 0 && ph > 0.99"
+  },
+  {
+   "type": "text",
+   "text": "في الصف لكل مقعد موضع مميز: الأول ، الثاني ، …",
+   "position": [
+    0,
+    1.9,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "!cm"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الترتيبات في صف ن!",
+   "expr": "fn",
+   "digits": 0
+  },
+  {
+   "label": "الترتيبات حول الطاولة (ن − ١)!",
+   "expr": "fn1",
+   "digits": 0
+  },
+  {
+   "label": "ترتيبات صف لكل ترتيب دائري",
+   "expr": "N",
+   "digits": 0
+  },
+  {
+   "label": "رقم الترتيب المعروض",
+   "expr": "kk",
+   "digits": 0
+  }
+ ],
+ "steps": [
+  {
+   "title": "في صف مستقيم",
+   "params": {
+    "np": 4,
+    "mode": 0,
+    "k": 1,
+    "rot": 0
+   },
+   "text": "في الصف لكل مقعد موضع مميز (الأول ، الثاني ، …)، فعدد ترتيبات ن من الأشخاص $\\fact{ن}$ ؛ لأربعة أشخاص $\\fact{٤} = ٢٤$ ترتيباً. حرّك منزلق «رقم الترتيب» وشاهد الترتيبات المختلفة."
+  },
+  {
+   "title": "حول طاولة مستديرة",
+   "params": {
+    "np": 4,
+    "mode": 1,
+    "k": 1,
+    "rot": 1
+   },
+   "time": 0,
+   "playing": true,
+   "text": "انقل الأشخاص إلى طاولة مستديرة وأدرها مقعداً واحداً (النسخ الصغيرة الباهتة على الطاولة تبين أماكن الجلوس قبل التدوير): بقي كل شخص بجوار جاريه نفسيهما، فالترتيب الدائري لم يتغير."
+  },
+  {
+   "title": "ن ترتيباً في صف لترتيب دائري واحد",
+   "params": {
+    "np": 4,
+    "mode": 1,
+    "rot": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "mark"
+   ],
+   "text": "لكن قراءة الجالسين من المقعد المميز تعطي ترتيباً مختلفاً في صف (الصف الصغير في الأمام). غيّر التدوير من ٠ إلى ٣: أربعة ترتيبات صف مختلفة لترتيب دائري واحد؛ لذلك نقسم: $\\frac{\\fact{ن}}{ن} = \\fact{ن - ١}$ ، أي $\\frac{٢٤}{٤} = ٦$ ."
+  },
+  {
+   "title": "مثال (٢ – ٩) من الكتاب",
+   "params": {
+    "np": 7,
+    "mode": 1,
+    "rot": 0
+   },
+   "text": "سبعة أشخاص: في صف $\\fact{٧} = ٥٠٤٠$ تبديلة، وحول طاولة مستديرة $\\fact{٧ - ١} = \\fact{٦} = ٧٢٠$ تبديلة ($\\frac{٥٠٤٠}{٧} = ٧٢٠$). قارن بالقراءات."
+  },
+  {
+   "title": "جرّب بنفسك",
+   "params": {
+    "np": 6,
+    "mode": 1,
+    "rot": 0
+   },
+   "text": "ستة أشخاص حول طاولة مستديرة: كم ترتيباً؟ احسب $\\fact{٥}$ ثم تحقق من القراءة (١٢٠). ثم بدّل إلى الصف وقارن ($\\fact{٦} = ٧٢٠$)."
+  }
+ ]
+}

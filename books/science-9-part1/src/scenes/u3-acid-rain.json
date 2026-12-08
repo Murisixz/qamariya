@@ -1,0 +1,774 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "كيف يتكون المطر الحمضي؟",
+ "description": "مصنع يحرق وقوداً فيه **كبريت**: يتحد الكبريت مع الأكسجين ($SO_{2}$) ثم يتأكسد في الجو ($SO_{3}$)، وتختلط الأكاسيد ببخار الماء في السحب فيتكون **حمض الكبريتيك** ويسقط مع المطر: الأمطار الحمضية. أما المطر الطبيعي فيذوب فيه قليل من $CO_{2}$ فقط فيكون ضعيف الحموضة (pH نحو ٥٫٦، أي حوالي ٦).\n**ملاحظة:** نموذج توضيحي ليس بمقياس حقيقي: افترضنا أن تركيز أيونات الهيدروجين في المطر يزداد بنسبة الكبريت في الوقود، وأن مرشحات المداخن تزيل ٩٠٪ من أكاسيد الكبريت، وأن الضرر يتراكم مع عدد السنوات.",
+ "camera": {
+  "position": [
+   0.0,
+   5.7,
+   22.2
+  ],
+  "target": [
+   0.0,
+   2.35,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "S",
+   "label": "نسبة الكبريت في الوقود",
+   "min": 0,
+   "max": 4,
+   "step": 0.1,
+   "value": 0,
+   "unit": "٪"
+  },
+  {
+   "id": "filter",
+   "label": "تنقية غازات المداخن",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "years",
+   "label": "عدد السنوات",
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "value": 0,
+   "unit": "سنة"
+  }
+ ],
+ "vars": {
+  "Se": "S*(filter == 1 ? 0.1 : 1)",
+  "pH": "-log10(0.0000025 + 0.0001*Se)",
+  "acid": "clamp((5.6 - pH)/2.1, 0, 1)",
+  "dmg": "clamp(years/15*pow(acid, 1.5), 0, 1)",
+  "nSO": "round(10*Se)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 60
+ },
+ "objects": [
+  {
+   "type": "plane",
+   "size": [
+    8.2,
+    4.6
+   ],
+   "position": [
+    0,
+    0,
+    0.3
+   ],
+   "axis": "y",
+   "color": {
+    "mix": [
+     "#3F6B3A",
+     "#6B5A3A"
+    ],
+    "t": "dmg"
+   }
+  },
+  {
+   "type": "group",
+   "id": "factory",
+   "position": [
+    -2.75,
+    0,
+    -0.3
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      1.1,
+      1
+     ],
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "#6E7F96"
+    },
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      0.12,
+      1.05
+     ],
+     "position": [
+      0,
+      1.15,
+      0
+     ],
+     "color": "#5D6F86"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 2.4,
+     "position": [
+      -0.35,
+      1.2,
+      -0.2
+     ],
+     "color": "#8A6A5A"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 2.4,
+     "position": [
+      0.35,
+      1.2,
+      -0.2
+     ],
+     "color": "#8A6A5A"
+    },
+    {
+     "type": "torus",
+     "radius": 0.2,
+     "tube": 0.07,
+     "position": [
+      -0.35,
+      2.3,
+      -0.2
+     ],
+     "rotation": [
+      1.5708,
+      0,
+      0
+     ],
+     "color": "#2FB5A8",
+     "visible": "filter == 1",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "torus",
+     "radius": 0.2,
+     "tube": 0.07,
+     "position": [
+      0.35,
+      2.3,
+      -0.2
+     ],
+     "rotation": [
+      1.5708,
+      0,
+      0
+     ],
+     "color": "#2FB5A8",
+     "visible": "filter == 1",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.26,
+      0.25,
+      0.02
+     ],
+     "position": [
+      -0.45,
+      0.6,
+      0.51
+     ],
+     "color": "#FFD27A",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    },
+    {
+     "type": "box",
+     "size": [
+      0.26,
+      0.25,
+      0.02
+     ],
+     "position": [
+      0,
+      0.6,
+      0.51
+     ],
+     "color": "#FFD27A",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    },
+    {
+     "type": "box",
+     "size": [
+      0.26,
+      0.25,
+      0.02
+     ],
+     "position": [
+      0.45,
+      0.6,
+      0.51
+     ],
+     "color": "#FFD27A",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    }
+   ],
+   "info": "مصنع يحرق وقوداً صخرياً قد يحتوي على الكبريت، فيتصاعد من مداخنه $SO_{2}$ مع الدخان."
+  },
+  {
+   "type": "text",
+   "text": "مصنع",
+   "position": [
+    -2.75,
+    -0.35,
+    0.6
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "مرشحات لتنقية الغازات",
+   "position": [
+    -2.75,
+    2.85,
+    -0.3
+   ],
+   "size": 0.6,
+   "color": "#2FB5A8",
+   "visible": "filter == 1"
+  },
+  {
+   "type": "particles",
+   "count": 36,
+   "size": 0.2,
+   "color": "#8B95A3",
+   "opacity": 0.45,
+   "position": [
+    "(i < 18 ? -3.1 : -2.4) + 1.3*fract(0.12*t + rand(i)) + 0.15*sin(3*fract(0.12*t + rand(i)) + i)",
+    "2.15 + 1.1*fract(0.12*t + rand(i))",
+    "-0.5 + 0.2*(2*rand(i + 4) - 1)"
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "so2",
+   "count": 40,
+   "size": 0.12,
+   "color": {
+    "mix": [
+     "#F2E15A",
+     "#F28C38"
+    ],
+    "t": "fract(0.09*t + rand(i + 11))"
+   },
+   "position": [
+    "lerp(i < 20 ? -3.1 : -2.4, -0.1 + 1.6*rand(i + 21), fract(0.09*t + rand(i + 11)))",
+    "(i < nSO ? 2.2 + 2.0*fract(0.09*t + rand(i + 11)) + 0.35*sin(3.1416*fract(0.09*t + rand(i + 11))) : -60)",
+    "lerp(-0.5, 0, fract(0.09*t + rand(i + 11))) + 0.25*(2*rand(i + 13) - 1)"
+   ],
+   "info": "أكاسيد الكبريت: $SO_{2}$ (أصفر) يتأكسد في الجو إلى $SO_{3}$ (برتقالي) في طريقه إلى السحب."
+  },
+  {
+   "type": "group",
+   "id": "cloud",
+   "position": [
+    0.45,
+    4.3,
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.45,
+     "position": [
+      -0.75,
+      0,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#E8EEF5",
+       "#A9A58C"
+      ],
+      "t": "acid"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.6,
+     "position": [
+      -0.15,
+      0.15,
+      0.1
+     ],
+     "color": {
+      "mix": [
+       "#E8EEF5",
+       "#A9A58C"
+      ],
+      "t": "acid"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.58,
+     "position": [
+      0.55,
+      0.1,
+      -0.1
+     ],
+     "color": {
+      "mix": [
+       "#E8EEF5",
+       "#A9A58C"
+      ],
+      "t": "acid"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.47,
+     "position": [
+      1.15,
+      0,
+      0.05
+     ],
+     "color": {
+      "mix": [
+       "#E8EEF5",
+       "#A9A58C"
+      ],
+      "t": "acid"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.47,
+     "position": [
+      0.25,
+      -0.12,
+      0.3
+     ],
+     "color": {
+      "mix": [
+       "#E8EEF5",
+       "#A9A58C"
+      ],
+      "t": "acid"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.36,
+     "position": [
+      1.6,
+      -0.08,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#E8EEF5",
+       "#A9A58C"
+      ],
+      "t": "acid"
+     }
+    }
+   ],
+   "info": "السحب: تختلط فيها الغازات ببخار الماء فتتكون حموض مخففة تسقط مع المطر."
+  },
+  {
+   "type": "particles",
+   "id": "rain",
+   "count": 90,
+   "size": 0.06,
+   "color": {
+    "mix": [
+     "#7FC8FF",
+     "#E8C547"
+    ],
+    "t": "acid"
+   },
+   "position": [
+    "-0.35 + 2.5*rand(i)",
+    "3.95 - 3.95*fract(0.7*t + rand(i + 3))",
+    "-0.7 + 2.2*rand(i + 5)"
+   ],
+   "info": "قطرات المطر: زرقاء إذا كان المطر طبيعياً، وتصفرّ كلما زادت حموضتها."
+  },
+  {
+   "type": "disc",
+   "radius": 0.8,
+   "position": [
+    0.45,
+    0.02,
+    1.5
+   ],
+   "color": {
+    "mix": [
+     "#2E7DBA",
+     "#6E7F5A"
+    ],
+    "t": "dmg"
+   },
+   "id": "lake",
+   "info": "بحيرة: المطر الحمضي يزيد حموضة مائها فتموت الأسماك."
+  },
+  {
+   "type": "group",
+   "position": [
+    "0.45 + 0.42*cos(0.8*t)",
+    0.1,
+    "1.5 - 0.42*sin(0.8*t)"
+   ],
+   "rotation": [
+    0,
+    "0.8*t + 1.5708",
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#F29E4C",
+     "scale": [
+      1.8,
+      0.8,
+      0.6
+     ]
+    },
+    {
+     "type": "cone",
+     "radius": 0.1,
+     "height": 0.16,
+     "position": [
+      -0.27,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "color": "#F29E4C"
+    }
+   ],
+   "visible": "dmg < 0.6"
+  },
+  {
+   "type": "text",
+   "text": "بحيرة",
+   "position": [
+    0.45,
+    -0.3,
+    2.35
+   ],
+   "size": 0.7,
+   "color": "#8FC7F0"
+  },
+  {
+   "type": "group",
+   "id": "tree",
+   "position": [
+    2.05,
+    0,
+    -0.6
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 1.1,
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "#6B4A2E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.72,
+     "position": [
+      0,
+      1.6,
+      0
+     ],
+     "scale": [
+      "1 - 0.35*dmg",
+      "1 - 0.35*dmg",
+      "1 - 0.35*dmg"
+     ],
+     "color": {
+      "mix": [
+       "#3E9A5E",
+       "#8A6A3A"
+      ],
+      "t": "dmg"
+     }
+    }
+   ],
+   "info": "شجرة: المطر الحمضي يتلف الأوراق والتربة، فله أثر سلبي في الزراعة."
+  },
+  {
+   "type": "group",
+   "id": "statue",
+   "position": [
+    2.95,
+    0,
+    1.0
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.7,
+      0.4,
+      0.7
+     ],
+     "position": [
+      0,
+      0.2,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#E8E0CC",
+       "#9C927C"
+      ],
+      "t": "dmg"
+     }
+    },
+    {
+     "type": "cylinder",
+     "radiusTop": 0.13,
+     "radiusBottom": 0.2,
+     "height": 0.85,
+     "position": [
+      0,
+      0.82,
+      0
+     ],
+     "scale": [
+      1,
+      "1 - 0.25*dmg",
+      1
+     ],
+     "color": {
+      "mix": [
+       "#E8E0CC",
+       "#9C927C"
+      ],
+      "t": "dmg"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      0,
+      "1.38 - 0.2*dmg",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#E8E0CC",
+       "#9C927C"
+      ],
+      "t": "dmg"
+     },
+     "scale": [
+      1,
+      "1 - 0.3*dmg",
+      1
+     ]
+    }
+   ],
+   "info": "تمثال من الحجر الجيري (كربونات الكالسيوم): يتآكل لأن الحمض يتفاعل مع الكربونات."
+  },
+  {
+   "type": "text",
+   "text": "تمثال جيري",
+   "position": [
+    2.95,
+    -0.3,
+    1.8
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "$CO_{2} + H_{2}O \\rightleftharpoons H_{2}CO_{3}$",
+   "position": [
+    2.35,
+    5.75,
+    0
+   ],
+   "size": 0.72,
+   "color": "#8FC7F0"
+  },
+  {
+   "type": "text",
+   "text": "$S + O_{2} \\longrightarrow SO_{2}$",
+   "position": [
+    -2.35,
+    5.75,
+    0
+   ],
+   "size": 0.72,
+   "color": "#F2E15A",
+   "visible": "Se > 0.02"
+  },
+  {
+   "type": "text",
+   "text": "$2SO_{2} + O_{2} \\longrightarrow 2SO_{3}$",
+   "position": [
+    -2.35,
+    5.3,
+    0
+   ],
+   "size": 0.72,
+   "color": "#F2B04C",
+   "visible": "Se > 0.02"
+  },
+  {
+   "type": "text",
+   "text": "$SO_{3} + H_{2}O \\longrightarrow H_{2}SO_{4}$",
+   "position": [
+    -2.35,
+    4.85,
+    0
+   ],
+   "size": 0.72,
+   "color": "#F28C38",
+   "visible": "Se > 0.02"
+  },
+  {
+   "type": "text",
+   "text": "مطر طبيعي ضعيف الحموضة",
+   "position": [
+    0.2,
+    -1,
+    2.6
+   ],
+   "size": 0.8,
+   "color": "#7FC8FF",
+   "visible": "acid < 0.2"
+  },
+  {
+   "type": "text",
+   "text": "أمطار حمضية (حمض الكبريتيك)",
+   "position": [
+    0.2,
+    -1,
+    2.6
+   ],
+   "size": 0.8,
+   "color": "#F2B04C",
+   "visible": "acid >= 0.2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "pH ماء المطر",
+   "expr": "pH",
+   "digits": 2
+  },
+  {
+   "label": "حموضته مقارنة بالمطر الطبيعي",
+   "expr": "pow(10, 5.6 - pH)",
+   "unit": "ضعفاً",
+   "digits": 0
+  },
+  {
+   "label": "مدى الضرر",
+   "expr": "100*dmg",
+   "unit": "٪",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#F2E15A",
+   "label": "SO₂"
+  },
+  {
+   "color": "#F28C38",
+   "label": "SO₃"
+  },
+  {
+   "color": "#7FC8FF",
+   "label": "مطر طبيعي"
+  },
+  {
+   "color": "#E8C547",
+   "label": "مطر حمضي"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مطر طبيعي",
+   "text": "إذا كان الوقود خالياً من الكبريت يذوب في ماء المطر قليل من $CO_{2}$ فقط:\n$CO_{2} + H_{2}O \\rightleftharpoons H_{2}CO_{3}$\nفيكون المطر ضعيف الحموضة (pH ≈ ٥٫٦، حوالي ٦). وجود هذا الحمض لا يؤثر على الإنسان والبيئة بل قد يكون مفيداً.",
+   "params": {
+    "S": 0,
+    "filter": 0,
+    "years": 0
+   },
+   "highlight": [
+    "cloud"
+   ]
+  },
+  {
+   "title": "وقود فيه كبريت",
+   "text": "بنسبة كبريت ٣٪ يتحد الكبريت مع الأكسجين، ثم يتأكسد $SO_{2}$ في الجو إلى $SO_{3}$ الذي يتحد ببخار الماء في السحب فيتكون **حمض الكبريتيك** $H_{2}SO_{4}$ (المعادلات أعلى اليسار). تنخفض قيمة pH إلى نحو ٣٫٥: حموضة المطر أكبر بنحو ١٢٠ ضعفاً من الطبيعي. هذه هي **الأمطار الحمضية**.",
+   "params": {
+    "S": 3,
+    "filter": 0,
+    "years": 0
+   },
+   "highlight": [
+    "factory",
+    "so2"
+   ]
+  },
+  {
+   "title": "أثر المطر الحمضي",
+   "text": "بعد ١٥ سنة: تذبل الشجرة وتتلف التربة (أثر سلبي في الزراعة)، وتموت الأسماك في البحيرة (خطر على حياة الإنسان والحيوان)، ويتآكل التمثال الجيري لأن الحمض يتفاعل مع كربونات الكالسيوم.",
+   "params": {
+    "S": 3,
+    "filter": 0,
+    "years": 15
+   }
+  },
+  {
+   "title": "كيف نتفادى الأمطار الحمضية؟",
+   "text": "بتركيب **مرشحات لتنقية غازات المداخن** (أو باستخدام وقود قليل الكبريت) تقل أكاسيد الكبريت عشر مرات، فيرتفع pH المطر بنحو درجة واحدة إلى ٤٫٥ ويقل الضرر كثيراً. جرّب أيضاً تقليل نسبة الكبريت.",
+   "params": {
+    "S": 3,
+    "filter": 1,
+    "years": 15
+   },
+   "highlight": [
+    "factory"
+   ]
+  }
+ ]
+}

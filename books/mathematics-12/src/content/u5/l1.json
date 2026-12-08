@@ -1,0 +1,1176 @@
+{
+ "id": "u5l1",
+ "title": "المستقيم العمودي على مستوى",
+ "pages": [
+  135,
+  143
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "٥ – ١ المستقيم العمودي على مستوى",
+   "level": 2,
+   "page": 135
+  },
+  {
+   "type": "heading",
+   "text": "الزاوية بين مستقيمين :",
+   "level": 3,
+   "page": 135
+  },
+  {
+   "type": "paragraph",
+   "text": "إن الزاوية بين أي مستقيمين $ل_{١}$ ، $ل_{٢}$ في الفضاء هي الزاوية بين المستقيمين $ق_{١}$ ، $ق_{٢}$ المرسومين من أي نقطة $م$ في الفضاء والموازيين للمستقيمين $ل_{١}$ ، $ل_{٢}$ . [شكل (٥ – ١)] .",
+   "page": 135
+  },
+  {
+   "type": "image",
+   "src": "crop:135:0.17,0.385,0.82,0.552",
+   "caption": "شكل (٥ – ١)",
+   "alt": "إلى اليسار مستقيمان ل١ رأسي ول٢ مائل لا يلتقيان في الفضاء، وإلى اليمين المستقيمان ق١ وق٢ المرسومان من النقطة م موازيين لهما، وبينهما الزاوية هـ.",
+   "page": 135
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-angle-between-lines.json",
+   "title": "الزاوية بين مستقيمين في الفضاء",
+   "caption": "مستقيمان متخالفان $ل_{١}$ ، $ل_{٢}$ لا يلتقيان: أدر $ل_{٢}$ ، وحرّك النقطة $م$ في الفضاء أو ضعها على أحد المستقيمين، وشاهد أن الموازيين $ق_{١}$ ، $ق_{٢}$ المرسومين من $م$ يصنعان الزاوية $هـ$ نفسها أينما كانت $م$ ، وأننا نأخذ غير المنفرجة من الزاويتين المتكاملتين.",
+   "page": 135,
+   "origin": "added",
+   "poster": "images/posters/u5-angle-between-lines.webp"
+  },
+  {
+   "type": "paragraph",
+   "text": "ومن الشكل يمكن أن نلاحظ أن :",
+   "page": 135
+  },
+  {
+   "type": "list",
+   "style": "number",
+   "items": [
+    "قياس الزاوية بين المستقيمين لايتأثر بموقع النقطة $م$ فيمكن أن تكون النقطة $م$ على أحد المستقيمين .",
+    "المستقيمين ( غير المنطبقين ) يصنعان زاويتين بينهما ، كلٌّ منهما تكمل الأخرى ؛ وتُعد الزاوية بين المستقيمين هي الزاوية غير المنفرجة ."
+   ],
+   "page": 135
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "حقيقة (٥ – ١)",
+   "text": "إذا كان $\\overleftrightarrow{ل}$ عمودياً على جميع مستقيمات المستوى $ے$ ، فإنه عمودي على المستوى $ے$ .",
+   "page": 136
+  },
+  {
+   "type": "paragraph",
+   "text": "من الواضح أن التحقُّق من تعامد مستقيم ومستوى بحسب هذه الحقيقة أمر شاق للغاية ، ولذا ينبغي أن نبحث عن شروط أيسر لضمان التعامد .",
+   "page": 136
+  },
+  {
+   "type": "paragraph",
+   "text": "تأمل [ الشكل ( ٥ – ٢ ) ] .",
+   "page": 136
+  },
+  {
+   "type": "image",
+   "src": "crop:136:0.095,0.27,0.46,0.51",
+   "caption": "شكل (٥ – ٢)",
+   "alt": "كتاب مفتوح قائم على طاولة تمثل المستوى ے، أوراقه مستطيلات تلتقي في الحافة أب العمودية على الطاولة عند النقطة ب.",
+   "page": 136
+  },
+  {
+   "type": "paragraph",
+   "text": "فالشكل عبارة عن كتاب مفتوح موضوع على طاولة بحيث ترتكز عليها أوراق الكتاب ، كلّ ورقة في الكتاب تمثل مستوياً يقطع مستوى الطاولة $ے$ في مستقيم تمثّله الحافة السفلى للورقة . إذا كانت $\\overline{أ ب}$ هي القطعة المستقيمة التي تلتقي عندها أوراق الكتاب [ المستطيلات ] فإن $\\overline{أ ب}$ عمودية على جميع هذه المستقيمات ، وذلك لأن أوراق الكتاب على شكل مستطيلات إذا قمنا بتحريك أوراق الكتاب حول $\\overline{أ ب}$ [ نعتبر $\\overline{أ ب}$ محوراً ] ؛",
+   "page": 136
+  },
+  {
+   "type": "paragraph",
+   "text": "إذن سيبقى $\\overline{أ ب}$ عمودياً على كل مستقيم في $ے$ وماراً بالنقطة $ب$ .",
+   "page": 136
+  },
+  {
+   "type": "paragraph",
+   "text": "هذا يعني أن تعامد $\\overline{أ ب}$ والمستقيمين الممثلين بحافتي الغلافين السفليين يقتضى تعامد $\\overline{أ ب}$ مع جميع المستقيمات المحتواة في $ے$ وهذا يقودنا إلى عكس الحقيقة السابقة:",
+   "page": 136
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "عكس حقيقة (٥ – ١)",
+   "text": "إذا كان $\\overleftrightarrow{ل}$ عمودياً على مستوى $ے$ ، فإن $\\overleftrightarrow{ل}$ عمودي على جميع مستقيمات المستوى $ے$ .",
+   "page": 136
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-line-perpendicular-plane.json",
+   "title": "المستقيم العمودي على مستوى",
+   "caption": "افتح أوراق الكتاب حول الحافة $\\overline{أ ب}$ وشاهد أنها تبقى عمودية على الحافة السفلى لكل ورقة، ثم انتقل إلى مبرهنة (٥ – ١): أدر المستقيم $ق$ داخل المستوى $ے$ لترى أن $ل$ العمودي على المستقيمين المتقاطعين $ق_{١}$ ، $ق_{٢}$ يبقى عمودياً على $ق$ في كل وضع، وأمِل $ل$ لترى متى لا يكون عمودياً على $ے$ .",
+   "page": 136,
+   "origin": "added",
+   "poster": "images/posters/u5-line-perpendicular-plane.webp"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ١)",
+   "text": "المستقيم العمودي على مستقيمين غير متوازيين من المستوى $ے$ عمودي على $ے$ .",
+   "page": 137
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $\\overleftrightarrow{ق}_{١} \\subset ے$ ، $\\overleftrightarrow{ق}_{٢} \\subset ے$ ، $\\overleftrightarrow{ل} \\cap ے = \\{م\\}$ . $\\overleftrightarrow{ق}_{١} \\nparallel \\overleftrightarrow{ق}_{٢}$ ، $\\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{١}$ ، $\\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{٢}$ ، شكل (٥ – ٣)",
+   "page": 137
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن : $\\overleftrightarrow{ل} \\perp ے$ .",
+   "page": 137
+  },
+  {
+   "type": "paragraph",
+   "text": "**فكرة البرهان :** إثبات أن $\\overleftrightarrow{ل}$ عمودي على أي مستقيم آخر في المستوى $ے$ وليكن $\\overleftrightarrow{ق} \\subset ے$ .",
+   "page": 137
+  },
+  {
+   "type": "image",
+   "src": "crop:137:0.09,0.16,0.57,0.612",
+   "caption": "شكل (٥ – ٣)",
+   "alt": "المستقيم ل يقطع المستوى ے في م، وعليه النقطتان أ فوق المستوى وأ١ تحته على بعدين متساويين من م. في المستوى النقاط ب، ء، جـ على مستقيم واحد، و م ب // ق١ ، م جـ // ق٢ ، م ء // ق، وقطع متقطعة تصل أ١ بالنقاط ب، ء، جـ.",
+   "page": 137
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :** نرسم $\\overline{م ب} \\parallel \\overleftrightarrow{ق}_{١}$ ، $\\overline{م جـ} \\parallel \\overleftrightarrow{ق}_{٢}$ ، $\\overline{م ء} \\parallel \\overleftrightarrow{ق}$ ، ثم نأخذ على $\\overleftrightarrow{ل}$ النقطتين $أ$ ، $أ_{١}$ بحيث يكون $\\lvert م أ \\rvert = \\lvert م أ_{١} \\rvert$ .",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overline{ب م} \\text{متوسط وارتفاع في المثلث} ب أ أ_{١}",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert ب أ \\rvert = \\lvert ب أ_{١} \\rvert \\text{ وايضاً بالمثل نجد } \\lvert جـ أ \\rvert = \\lvert جـ أ_{١} \\rvert",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\triangle أ ب جـ \\cong \\triangle أ_{١} ب جـ \\quad \\text{(بثلاثة اضلاع)}",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore ق(\\measuredangle أ ب جـ) = ق(\\measuredangle أ_{١} ب جـ)",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\triangle أ ء ب \\cong \\triangle أ_{١} ء ب \\quad \\text{( بضلعين وزاوية محصورة بينهما )}",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert أ ء \\rvert = \\lvert أ_{١} ء \\rvert",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\because م \\text{ منتصف } \\overline{أ أ_{١}} \\quad \\therefore \\overline{م ء} \\text{ ارتفاع في المثلث } أ أ_{١} ء",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overline{م ء} \\perp \\overline{أ م} \\quad \\therefore \\overleftrightarrow{ل} \\perp \\overline{م ء} \\quad ، \\because \\overline{م ء} \\parallel \\overleftrightarrow{ق}",
+   "page": 137
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق} \\quad \\therefore \\overleftrightarrow{ل} \\perp ے",
+   "page": 137
+  },
+  {
+   "type": "paragraph",
+   "text": "وهو المطلوب .",
+   "page": 137
+  },
+  {
+   "type": "image",
+   "src": "crop:138:0.15,0.155,0.47,0.39",
+   "caption": "شكل (٥ – ٤)",
+   "alt": "المثلث ب جـ ء القائم في ب في مستوٍ، والنقطة أ خارجه بحيث ب أ عمودي على ب جـ، والوجه أ ب ء مظلل.",
+   "page": 138
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ١)",
+   "problem": "$ب جـ ء$ مثلث قائم في $ب$ ، $أ$ نقطة خارج المستوى $(ب جـ ء)$ ، $\\overline{ب أ} \\perp \\overline{ب جـ}$ . أثبت أن :\n١) $\\overline{جـ ب} \\perp \\text{المستوى} (أ ب ء)$ .\n٢) $\\overline{جـ ب} \\perp \\overline{أ ء}$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $\\triangle ب جـ ء$ قائم في $ب$ ، $\\overline{ب أ} \\perp \\overline{ب جـ}$ [ شكل (٥ – ٤) ] .",
+     "page": 138
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن :\n١) $\\overline{جـ ب} \\perp \\text{المستوى} (أ ب ء)$\n٢) $\\overline{جـ ب} \\perp \\overline{أ ء}$ .",
+     "page": 138
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 138
+    },
+    {
+     "type": "equation",
+     "tex": "١) \\because \\triangle ب جـ ء \\text{ قائم في } ب \\quad ، \\therefore \\overline{جـ ب} \\perp \\overline{ب ء}",
+     "page": 138
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{جـ ب} \\perp \\overline{أ ب} \\quad \\text{(معطى)} \\quad ، \\therefore \\overline{جـ ب} \\text{ عمودي على مستويهما }",
+     "page": 138
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{جـ ب} \\perp \\text{المستوى} (أ ب ء) \\quad \\text{( وهو المطلوب أولاً )}",
+     "page": 138
+    },
+    {
+     "type": "equation",
+     "tex": "٢) \\because \\overline{أ ء} \\subset \\text{المستوى} (أ ب ء)",
+     "page": 138
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{جـ ب} \\perp \\overline{أ ء}",
+     "page": 138
+    },
+    {
+     "type": "paragraph",
+     "text": "( وهو المطلوب ثانياً ).",
+     "page": 138
+    }
+   ],
+   "page": 138
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٢)",
+   "text": "المستقيم العمودي على أحد مستويين متوازيين عمودي على الآخر .",
+   "page": 138
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $س_{١} \\parallel س_{٢}$ ، $\\overleftrightarrow{ل} \\perp س_{١}$ [شكل (٥ – ٥)]",
+   "page": 138
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $\\overleftrightarrow{ل} \\perp س_{٢}$ .",
+   "page": 138
+  },
+  {
+   "type": "image",
+   "src": "crop:139:0.15,0.063,0.44,0.362",
+   "caption": "شكل (٥ – ٥)",
+   "alt": "مستويان متوازيان س١ (أعلى) وس٢ (أسفل) يقطعهما المستقيم ل، ويمر بـ ل مستويان ص١ وص٢ يقطعان س١ في ق١ ، ق٣ ويقطعان س٢ في ق٢ ، ق٤.",
+   "page": 139
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :** نرسم المستويين $ص_{١}$ ، $ص_{٢}$ المتقاطعين في $\\overleftrightarrow{ل}$ بحيث $ص_{١}$ يقطع $س_{١}$ ، $س_{٢}$ في $\\overleftrightarrow{ق}_{١}$ ، $\\overleftrightarrow{ق}_{٢}$ ، $ص_{٢}$ يقطع $س_{١}$ ، $س_{٢}$ في $\\overleftrightarrow{ق}_{٣}$ ، $\\overleftrightarrow{ق}_{٤}$ .",
+   "page": 138
+  },
+  {
+   "type": "equation",
+   "tex": "\\because س_{١} \\parallel س_{٢} \\quad ، ص_{١} \\text{ قاطع لهما في } \\overleftrightarrow{ق}_{١} ، \\overleftrightarrow{ق}_{٢}",
+   "page": 138
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ق}_{١} \\parallel \\overleftrightarrow{ق}_{٢} \\quad ، \\because \\overleftrightarrow{ل} \\perp س_{١}",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{١}",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{٢}",
+   "page": 139
+  },
+  {
+   "type": "paragraph",
+   "text": "بالمثل نجد أن : $\\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{٤}$",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ق}_{٢} ، \\overleftrightarrow{ق}_{٤} \\text{ متقاطعان في المستوى } س_{٢}",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل} \\perp س_{٢} \\quad \\text{( وهو المطلوب )}",
+   "page": 139
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٣)",
+   "text": "المستويان العموديان على مستقيم واحد متوازيان .",
+   "page": 139
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $\\overleftrightarrow{ل} \\perp س_{١}$ ، $\\overleftrightarrow{ل} \\perp س_{٢}$ [شكل (٥ – ٦)]",
+   "page": 139
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $س_{١} \\parallel س_{٢}$ .",
+   "page": 139
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :** نرسم المستويين $ص_{١}$ ، $ص_{٢}$ المتقاطعين في $\\overleftrightarrow{ل}$ بحيث $ص_{١}$ يقطع $س_{١}$ ، $س_{٢}$ في $\\overleftrightarrow{ق}_{١}$ ، $\\overleftrightarrow{ق}_{٢}$ على التوالي ، $ص_{٢}$ يقطع $س_{١}$ ، $س_{٢}$ في $\\overleftrightarrow{ق}_{٣}$ ، $\\overleftrightarrow{ق}_{٤}$ على التوالي .",
+   "page": 139
+  },
+  {
+   "type": "image",
+   "src": "crop:139:0.13,0.462,0.385,0.815",
+   "caption": "شكل (٥ – ٦)",
+   "alt": "المستقيم ل عمودي على مستويين س١ وس٢، ويمر به مستويان ص١ وص٢ يقطعان س١ في ق١ ، ق٣ ويقطعان س٢ في ق٢ ، ق٤.",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ل} \\perp س_{١} \\quad ، \\overleftrightarrow{ل} \\perp س_{٢}",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{١} \\quad ، \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{٢}",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ق}_{١} ، \\overleftrightarrow{ق}_{٢} ، \\overleftrightarrow{ل} \\text{ يجمعهم مستوى واحد هو } ص_{١}",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ق}_{١} \\parallel \\overleftrightarrow{ق}_{٢} \\quad \\ldots (١)",
+   "page": 139
+  },
+  {
+   "type": "equation",
+   "tex": "\\text{وبالمثل نجد} \\quad \\overleftrightarrow{ق}_{٣} \\parallel \\overleftrightarrow{ق}_{٤} \\quad \\ldots (٢)",
+   "page": 139
+  },
+  {
+   "type": "paragraph",
+   "text": "من (١) ، (٢) ينتج أن : $س_{١} \\parallel س_{٢}$ (وهو المطلوب).",
+   "page": 139
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (١)",
+   "text": "المستويات العمودية على مستقيم واحد متوازية .",
+   "page": 139
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٤)",
+   "text": "المستوى العمودي على أحد مستقيمين متوازيين عمودي على الآخر .",
+   "page": 140
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $\\overleftrightarrow{ل}_{١} \\parallel \\overleftrightarrow{ل}_{٢}$ ، $\\overleftrightarrow{ل}_{١} \\perp ے$ [شكل (٥ – ٧)]",
+   "page": 140
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $\\overleftrightarrow{ل}_{٢} \\perp ے$ .",
+   "page": 140
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :** نرسم في المستوى $ے$ مستقيمين غير متوازيين $\\overleftrightarrow{ق}_{١}$ ، $\\overleftrightarrow{ق}_{٢}$ .",
+   "page": 140
+  },
+  {
+   "type": "image",
+   "src": "crop:140:0.113,0.186,0.458,0.452",
+   "caption": "شكل (٥ – ٧)",
+   "alt": "مستقيمان متوازيان ل١ ، ل٢ يخترقان المستوى ے، وفي المستوى مستقيمان غير متوازيين ق١ ، ق٢.",
+   "page": 140
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ل}_{١} \\perp ے",
+   "page": 140
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل}_{١} \\perp \\overleftrightarrow{ق}_{١} \\quad ، \\overleftrightarrow{ل}_{١} \\perp \\overleftrightarrow{ق}_{٢}",
+   "page": 140
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ل}_{١} \\parallel \\overleftrightarrow{ل}_{٢} \\quad \\text{(معطى)}",
+   "page": 140
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل}_{٢} \\perp \\overleftrightarrow{ق}_{١} \\quad ، \\overleftrightarrow{ل}_{٢} \\perp \\overleftrightarrow{ق}_{٢}",
+   "page": 140
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل}_{٢} \\perp ے \\quad \\text{(وهو المطلوب)}",
+   "page": 140
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتائج",
+   "text": "(٢) من نقطة $ب$ لايمكن رسم سوى مستوى واحد عمودي على مستقيم مفروض $\\overleftrightarrow{ل}$ .\n(٣) إذا كان $\\overleftrightarrow{ل}$ مستقيماً عمودياً على $ے$ ، $ب \\in ے$ ، فإن جميع المستقيمات المارة بالنقطة $ب$ وعمودية على $\\overleftrightarrow{ل}$ تقع في $ے$ .\n(٤) جميع المستقيمات المرسومة من نقطة واحدة وعمودية على مستقيم $\\overleftrightarrow{ل}$ تقع في مستوى واحد عمودي على المستقيم $\\overleftrightarrow{ل}$ .\n(٥) من نقطة $ب$ لايمكن رسم سوى مستقيم واحد عمودي على المستوى $ے$ (نقطة $ب$ قد تنتمي للمستوى $ے$ وقد تقع خارجه) .",
+   "page": 140
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٥)",
+   "text": "المستقيمان العموديان على مستوى واحد متوازيان .",
+   "page": 140
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $\\overleftrightarrow{ل}_{١} \\perp س$ ، $\\overleftrightarrow{ل}_{٢} \\perp س$ [شكل (٥ – ٨)]",
+   "page": 140
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $\\overleftrightarrow{ل}_{١} \\parallel \\overleftrightarrow{ل}_{٢}$ .",
+   "page": 140
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :** نفرض $\\overleftrightarrow{ل}_{١} \\nparallel \\overleftrightarrow{ل}_{٢}$ ولنأخذ نقطة $ب \\in \\overleftrightarrow{ل}_{٢}$ ونرسم منها المستقيم $\\overleftrightarrow{ق} \\parallel \\overleftrightarrow{ل}_{١}$",
+   "page": 140
+  },
+  {
+   "type": "image",
+   "src": "crop:141:0.095,0.07,0.474,0.378",
+   "caption": "شكل (٥ – ٨)",
+   "alt": "مستقيمان ل١ ، ل٢ عموديان على المستوى س، ومستقيم ق مائل مرسوم من النقطة ب الواقعة على ل٢.",
+   "page": 141
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ل}_{١} \\perp س",
+   "page": 141
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ق} \\perp س \\quad [ \\text{مبرهنة (٥ – ٤)} ]",
+   "page": 141
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ل}_{٢} \\perp س",
+   "page": 141
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ق} \\text{ منطبق على } \\overleftrightarrow{ل}_{٢} \\quad [ \\text{نتيجة (٥ – ٤)} ]",
+   "page": 141
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ق} \\parallel \\overleftrightarrow{ل}_{١}",
+   "page": 141
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل}_{١} \\parallel \\overleftrightarrow{ل}_{٢} \\quad \\text{( وهو المطلوب )}",
+   "page": 141
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "title": "ملاحظة على الإحالة",
+   "text": "الإحالة «نتيجة (٥ – ٤)» في هذا البرهان يُقصد بها النتيجة (٥): من نقطة $ب$ لا يمكن رسم سوى مستقيم واحد عمودي على المستوى؛ فالمستقيمان $\\overleftrightarrow{ق}$ ، $\\overleftrightarrow{ل}_{٢}$ العموديان على $س$ من النقطة $ب$ نفسها منطبقان.",
+   "page": 141,
+   "origin": "added"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (٦)",
+   "text": "المستقيمات العمودية على مستوى واحد متوازية",
+   "page": 141
+  },
+  {
+   "type": "image",
+   "src": "fig:p141-2",
+   "caption": "شكل (٥ – ٩)",
+   "alt": "المستويان ك١ ، ك٢ يتقاطعان في المستقيم ل المار بالنقطة ب من المستوى ے، وفي ے المستقيمان ق١ ، ق٢ المتقاطعان في ب.",
+   "page": 141
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٢)",
+   "problem": "إذا كان $\\overleftrightarrow{ق}_{١}$ ، $\\overleftrightarrow{ق}_{٢}$ مستقيمين واقعين في $ے$ ، ومتقاطعين في النقطة $ب$ . والمستويان $ك_{١}$ ، $ك_{٢}$ يمران بالنقطة $ب$ ، بحيث $\\overleftrightarrow{ق}_{١} \\perp ك_{١}$ ، $\\overleftrightarrow{ق}_{٢} \\perp ك_{٢}$ [شكل (٥ – ٩)] .\nأثبت أن الفاصل المشترك للمستويين $ك_{١}$ ، $ك_{٢}$ عمودي على $ے$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $\\overleftrightarrow{ق}_{١} \\subset ے$ ، $\\overleftrightarrow{ق}_{٢} \\subset ے$ ، $\\overleftrightarrow{ق}_{١} \\cap \\overleftrightarrow{ق}_{٢} = \\{ب\\}$ .\n$ك_{١} \\cap ك_{٢} = \\overleftrightarrow{ل}$ ، $ب \\in \\overleftrightarrow{ل}$ .\n$\\overleftrightarrow{ق}_{١} \\perp ك_{١}$ ، $\\overleftrightarrow{ق}_{٢} \\perp ك_{٢}$ .",
+     "page": 141
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن: $\\overleftrightarrow{ل} \\perp ے$ .",
+     "page": 141
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 141
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overleftrightarrow{ق}_{١} \\perp ك_{١}",
+     "page": 141
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overleftrightarrow{ق}_{١} \\perp \\overleftrightarrow{ل}",
+     "page": 141
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overleftrightarrow{ق}_{٢} \\perp ك_{٢}",
+     "page": 141
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overleftrightarrow{ق}_{٢} \\perp \\overleftrightarrow{ل}",
+     "page": 141
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overleftrightarrow{ق}_{١} ، \\overleftrightarrow{ق}_{٢} \\text{ يجمعهم } ے",
+     "page": 141
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overleftrightarrow{ل} \\perp ے",
+     "page": 141
+    },
+    {
+     "type": "paragraph",
+     "text": "وهو المطلوب .",
+     "page": 141
+    }
+   ],
+   "page": 141
+  },
+  {
+   "type": "image",
+   "src": "crop:142:0.095,0.18,0.44,0.432",
+   "caption": "شكل (٥ – ١٠)",
+   "alt": "مكعب قاعدته أ ب جـ ء ووجهه العلوي أ١ ب١ جـ١ ء١، طول حرفه س، والمثلث القائم أ جـ جـ١ مظلل ويمر بالقطر أ جـ١.",
+   "page": 142
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-cube-diagonal.json",
+   "title": "قطر المكعب",
+   "caption": "غيّر طول حرف المكعب $س$ وشاهد المثلثين القائمين $أ ب جـ$ و $أ جـ جـ_{١}$ اللذين يعطيان طول القطر $|أ جـ_{١}| = \\sqrt{٣}\\, س$ ، ثم فعّل «متوازي مستطيلات» وغيّر أبعاده لتحسب قطره بالطريقة نفسها (مثلاً ٣ ، ٤ ، ١٢ سم).",
+   "page": 142,
+   "origin": "added",
+   "poster": "images/posters/u5-cube-diagonal.webp"
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٣)",
+   "problem": "يبيّن الشكل (٥ – ١٠) مكعباً $أ ب جـ ء أ_{١} ب_{١} جـ_{١} ء_{١}$ طول حرفه $(س)$ . أوجد $\\lvert أ جـ_{١} \\rvert$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $أ ب جـ ء أ_{١} ب_{١} جـ_{١} ء_{١}$ مكعب ، طول حرفه $س$ .",
+     "page": 142
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إيجاد $\\lvert أ جـ_{١} \\rvert$ .",
+     "page": 142
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{جـ جـ_{١}} \\perp \\overline{ء جـ}",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "، \\overline{جـ جـ_{١}} \\perp \\overline{ب جـ} \\quad \\text{(لأن الأوجه مربعات)}",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{جـ جـ_{١}} \\perp \\text{المستوى} (أ ب جـ ء)",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{جـ_{١} جـ} \\perp \\overline{أ جـ}",
+     "page": 142
+    },
+    {
+     "type": "paragraph",
+     "text": "نطبق مبرهنة فيثاغورث على $\\triangle جـ_{١} جـ أ$ القائم في $جـ$",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ جـ_{١} \\rvert^{٢} = \\lvert أ جـ \\rvert^{٢} + \\lvert جـ جـ_{١} \\rvert^{٢} \\quad \\ldots (١)",
+     "page": 142
+    },
+    {
+     "type": "paragraph",
+     "text": "$\\because \\overline{أ ب} \\perp \\overline{ب جـ}$ نطبق مبرهنة فيثاغورث على $\\triangle أ ب جـ$",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ جـ \\rvert^{٢} = \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ \\rvert^{٢} \\quad \\ldots (٢)",
+     "page": 142
+    },
+    {
+     "type": "paragraph",
+     "text": "من (١) ، (٢) نحصل على :",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert أ جـ_{١} \\rvert^{٢} = \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ \\rvert^{٢} + \\lvert جـ_{١} جـ \\rvert^{٢}",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ جـ_{١} \\rvert^{٢} = س^{٢} + س^{٢} + س^{٢}",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ جـ_{١} \\rvert^{٢} = ٣ س^{٢}",
+     "page": 142
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ جـ_{١} \\rvert = \\sqrt{٣} س \\quad \\text{وحدة طولية}",
+     "page": 142
+    },
+    {
+     "type": "paragraph",
+     "text": "(وهو المطلوب) .",
+     "page": 142
+    }
+   ],
+   "page": 142,
+   "answer": "$\\lvert أ جـ_{١} \\rvert = \\sqrt{٣} س$ وحدة طولية"
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٤)",
+   "problem": "$أ ب جـ$ مثلث قائم في $ب$ ، أقيم العمود $\\overline{ء ب}$ على مستواه . أثبت أن : $\\overline{أ ب} \\perp \\text{المستوى} (ء ب جـ)$",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $\\triangle أ ب جـ$ قائم في $ب$ ، $\\overline{ء ب} \\perp \\text{المستوى} (أ ب جـ)$ . [ شكل (٥ – ١١) ] .",
+     "page": 142
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن $\\overline{أ ب} \\perp \\text{المستوى} (ء ب جـ)$ .",
+     "page": 142
+    },
+    {
+     "type": "image",
+     "src": "crop:143:0.13,0.085,0.4,0.315",
+     "caption": "شكل (٥ – ١١)",
+     "alt": "المثلث أ ب جـ القائم في ب، والقطعة ء ب عمودية على مستواه، والمثلث ء ب جـ مظلل.",
+     "page": 143
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 143
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\triangle أ ب جـ \\text{ قائم في } ب",
+     "page": 143
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{أ ب} \\perp \\overline{ب جـ} \\quad \\ldots (١)",
+     "page": 143
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ء ب} \\perp \\text{المستوى} (أ ب جـ)",
+     "page": 143
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ء ب} \\perp \\overline{أ ب} \\quad \\ldots (٢)",
+     "page": 143
+    },
+    {
+     "type": "paragraph",
+     "text": "من (١) ، (٢) ينتج أن :",
+     "page": 143
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{أ ب} \\perp \\text{المستوى} (ء ب جـ)",
+     "page": 143
+    },
+    {
+     "type": "paragraph",
+     "text": "وهو المطلوب .",
+     "page": 143
+    }
+   ],
+   "page": 142
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l1-q01",
+   "type": "fill",
+   "stem": "المستقيم العمودي على أحد مستقيمين متوازيين ____ .",
+   "accept": [
+    [
+     "عمودي على الآخر",
+     "عمودياً على الآخر",
+     "يكون عمودياً على الآخر",
+     "عمودي على المستقيم الآخر",
+     "عمودي على الاخر"
+    ]
+   ],
+   "explanation": "الزاوية بين مستقيمين في الفضاء هي الزاوية بين موازيين لهما مرسومين من نقطة واحدة؛ فإذا كان المستقيم يصنع زاوية قائمة مع أحد المستقيمين المتوازيين فإنه يصنع الزاوية نفسها مع الآخر، أي أنه **عمودي على الآخر**.",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (أ)"
+   }
+  },
+  {
+   "id": "u5l1-q02",
+   "type": "fill",
+   "stem": "المستقيم العمودي على مستقيمين متقاطعين ____ .",
+   "accept": [
+    [
+     "عمودي على مستويهما",
+     "عمودياً على مستويهما",
+     "يكون عمودياً على مستويهما",
+     "عمودي على المستوى الذي يجمعهما",
+     "عمودي على مستواهما"
+    ]
+   ],
+   "explanation": "المستقيمان المتقاطعان غير متوازيين ويحددان مستوى واحداً، فحسب مبرهنة (٥ – ١) يكون المستقيم العمودي عليهما **عمودياً على مستويهما**.",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (ب)"
+   }
+  },
+  {
+   "id": "u5l1-q03",
+   "type": "fill",
+   "stem": "إذا كان $\\overleftrightarrow{ل} \\perp ے$ فإن $\\overleftrightarrow{ل}$ عمودي على ____ .",
+   "accept": [
+    [
+     "جميع مستقيمات المستوى ے",
+     "جميع مستقيمات المستوى",
+     "جميع المستقيمات في المستوى",
+     "كل مستقيمات المستوى",
+     "جميع المستقيمات الواقعة في المستوى",
+     "جميع مستقيمات ے",
+     "كل مستقيم في المستوى"
+    ]
+   ],
+   "explanation": "هذا هو عكس حقيقة (٥ – ١): إذا كان $\\overleftrightarrow{ل}$ عمودياً على المستوى $ے$ فإنه عمودي على **جميع مستقيمات المستوى** $ے$ .",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (جـ)"
+   }
+  },
+  {
+   "id": "u5l1-q04",
+   "type": "fill",
+   "stem": "المستوى العمودي على أحد مستقيمين متوازيين ____ .",
+   "accept": [
+    [
+     "عمودي على الآخر",
+     "عمودياً على الآخر",
+     "يكون عمودياً على الآخر",
+     "عمودي على المستقيم الآخر",
+     "عمودي على الاخر"
+    ]
+   ],
+   "explanation": "مبرهنة (٥ – ٤): المستوى العمودي على أحد مستقيمين متوازيين **عمودي على الآخر**.",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (د)"
+   }
+  },
+  {
+   "id": "u5l1-q05",
+   "type": "fill",
+   "stem": "المستويان العموديان على مستقيم واحد ____ .",
+   "accept": [
+    [
+     "متوازيان",
+     "متوازيين",
+     "يتوازيان"
+    ]
+   ],
+   "explanation": "مبرهنة (٥ – ٣): المستويان العموديان على مستقيم واحد **متوازيان**.",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (هـ)"
+   }
+  },
+  {
+   "id": "u5l1-q06",
+   "type": "fill",
+   "stem": "المستقيمات العمودية على مستوى واحد ____ .",
+   "accept": [
+    [
+     "متوازية",
+     "تكون متوازية",
+     "متوازيه"
+    ]
+   ],
+   "explanation": "نتيجة (٦) لمبرهنة (٥ – ٥): المستقيمات العمودية على مستوى واحد **متوازية**.",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (و)"
+   }
+  },
+  {
+   "id": "u5l1-q07",
+   "type": "fill",
+   "stem": "إذا توازى مستقيمان ، وكان أحدهما عمودياً على مستوٍ $ك$ فإن المستقيم الآخر ____ .",
+   "accept": [
+    [
+     "عمودي على ك",
+     "عمودياً على ك",
+     "يكون عمودياً على ك",
+     "عمودي على المستوى ك",
+     "عمودي عليه",
+     "عمودي على المستوى نفسه"
+    ]
+   ],
+   "explanation": "حسب مبرهنة (٥ – ٤) المستوى العمودي على أحد مستقيمين متوازيين عمودي على الآخر، فالمستقيم الآخر **عمودي على** $ك$ .",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (ز)"
+   }
+  },
+  {
+   "id": "u5l1-q08",
+   "type": "fill",
+   "stem": "جميع المستقيمات المرسومة من نقطة واحدة وعمودية على مستقيم مفروض تقع في ____ .",
+   "accept": [
+    [
+     "مستوى واحد عمودي على المستقيم المفروض",
+     "مستوى واحد عمودي على المستقيم",
+     "مستوى واحد",
+     "مستوى واحد عمودي عليه"
+    ]
+   ],
+   "explanation": "نتيجة (٤): جميع المستقيمات المرسومة من نقطة واحدة وعمودية على مستقيم $\\overleftrightarrow{ل}$ تقع في **مستوى واحد عمودي على المستقيم** $\\overleftrightarrow{ل}$ .",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (ح)"
+   }
+  },
+  {
+   "id": "u5l1-q09",
+   "type": "fill",
+   "stem": "يتعامد المستقيم $\\overleftrightarrow{ل}$ والمستوى $ے$ إذا كان ____ .",
+   "accept": [
+    [
+     "ل عمودياً على مستقيمين متقاطعين في ے",
+     "عمودياً على مستقيمين متقاطعين في المستوى",
+     "ل عمودي على مستقيمين متقاطعين في ے",
+     "عمودياً على مستقيمين غير متوازيين في المستوى",
+     "ل عمودياً على مستقيمين غير متوازيين في ے",
+     "عمودي على مستقيمين متقاطعين في المستوى",
+     "ل عمودياً على جميع مستقيمات المستوى ے",
+     "عمودياً على جميع مستقيمات المستوى"
+    ]
+   ],
+   "explanation": "حسب مبرهنة (٥ – ١) يكفي أن يكون $\\overleftrightarrow{ل}$ **عمودياً على مستقيمين متقاطعين (غير متوازيين) في** $ے$ (ويصح أيضاً حسب حقيقة (٥ – ١): عمودياً على جميع مستقيمات المستوى، لكنه شرط يصعب التحقق منه).",
+   "difficulty": 1,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ١ (ط)"
+   }
+  },
+  {
+   "id": "u5l1-q10",
+   "type": "open",
+   "stem": "أثبت أن كل مستقيم من ثلاثة مستقيمات متعامدة عمودي على مستوى المستقيمين الآخرين .",
+   "modelAnswer": "لتكن $\\overleftrightarrow{ل}_{١}$ ، $\\overleftrightarrow{ل}_{٢}$ ، $\\overleftrightarrow{ل}_{٣}$ ثلاثة مستقيمات متعامدة مثنى مثنى وتلتقي في النقطة $م$ .\n• $\\overleftrightarrow{ل}_{٢}$ ، $\\overleftrightarrow{ل}_{٣}$ متقاطعان في $م$ (فهما غير متوازيين) فيحددان مستوى واحداً، وليكن $ص_{١}$ .\n• $\\because \\overleftrightarrow{ل}_{١} \\perp \\overleftrightarrow{ل}_{٢}$ ، $\\overleftrightarrow{ل}_{١} \\perp \\overleftrightarrow{ل}_{٣}$ $\\therefore \\overleftrightarrow{ل}_{١} \\perp ص_{١}$ [مبرهنة (٥ – ١)] .\n• وبالمثل: $\\overleftrightarrow{ل}_{٢}$ عمودي على مستوى $\\overleftrightarrow{ل}_{١}$ ، $\\overleftrightarrow{ل}_{٣}$ لأنه عمودي على مستقيمين متقاطعين فيه، و $\\overleftrightarrow{ل}_{٣}$ عمودي على مستوى $\\overleftrightarrow{ل}_{١}$ ، $\\overleftrightarrow{ل}_{٢}$ .\nإذن كل مستقيم من الثلاثة عمودي على مستوى المستقيمين الآخرين.",
+   "explanation": "الفكرة: كل مستقيمين من الثلاثة متقاطعان فيحددان مستوى، والمستقيم الثالث عمودي على كليهما، فنطبق مبرهنة (٥ – ١) ثلاث مرات. (نفترض كما هو معتاد أن المستقيمات الثلاثة متلاقية في نقطة واحدة.)",
+   "difficulty": 2,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l1-q11",
+   "type": "open",
+   "stem": "$ك_{١}$ ، $ك_{٢}$ مستويان متوازيان فرضت النقطتان $أ$ ، $ب$ في المستوى $ك_{١}$ ، ثم رسم العمودان $\\overline{أ جـ}$ ، $\\overline{ب ء}$ على المستوى $ك_{٢}$ . أثبت أن الشكل $أ جـ ء ب$ مستطيل .",
+   "modelAnswer": "**المعطيات:** $ك_{١} \\parallel ك_{٢}$ ، $أ ، ب \\in ك_{١}$ ، $\\overline{أ جـ} \\perp ك_{٢}$ ، $\\overline{ب ء} \\perp ك_{٢}$ .\n**البرهان:**\n$\\because \\overline{أ جـ} \\perp ك_{٢}$ ، $\\overline{ب ء} \\perp ك_{٢}$ $\\therefore \\overline{أ جـ} \\parallel \\overline{ب ء}$ [مبرهنة (٥ – ٥)]، فهما يحددان مستوى واحداً هو المستوى $(أ جـ ء ب)$ .\nهذا المستوى يقطع المستويين المتوازيين $ك_{١}$ ، $ك_{٢}$ في $\\overline{أ ب}$ ، $\\overline{جـ ء}$ $\\therefore \\overline{أ ب} \\parallel \\overline{جـ ء}$ (من مبرهنات التوازي).\n$\\therefore$ الشكل $أ جـ ء ب$ متوازي أضلاع.\n$\\because \\overline{أ جـ} \\perp ك_{٢}$ ، $\\overline{جـ ء} \\subset ك_{٢}$ $\\therefore \\overline{أ جـ} \\perp \\overline{جـ ء}$ [عكس حقيقة (٥ – ١)] $\\therefore ق(\\measuredangle أ جـ ء) = ٩٠^{\\circ}$ .\nمتوازي أضلاع إحدى زواياه قائمة $\\therefore$ الشكل $أ جـ ء ب$ مستطيل .",
+   "explanation": "نثبت أولاً أن الشكل متوازي أضلاع (عمودان على مستوى واحد متوازيان، ومستوٍ يقطع مستويين متوازيين في مستقيمين متوازيين) ثم نثبت أن إحدى زواياه قائمة.",
+   "difficulty": 2,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5l1-q12",
+   "type": "open",
+   "stem": "$\\overleftrightarrow{ل}_{١}$ ، $\\overleftrightarrow{ل}_{٢}$ مستقيمان متوازيان ، $أ$ نقطة خارج مستويهما ؛ أنزل العمود $\\overline{أ ب}$ على $\\overleftrightarrow{ل}_{١}$ ، ومن $ب$ رسم $\\overline{ب جـ}$ عمودياً على $\\overleftrightarrow{ل}_{٢}$ ، أثبت أن $\\overleftrightarrow{ل}_{٢} \\perp \\overleftrightarrow{أ جـ}$ .",
+   "modelAnswer": "**البرهان:**\n$\\because \\overline{ب جـ} \\perp \\overleftrightarrow{ل}_{٢}$ ، $\\overleftrightarrow{ل}_{١} \\parallel \\overleftrightarrow{ل}_{٢}$ (وهما في مستوى واحد مع $\\overline{ب جـ}$) $\\therefore \\overline{ب جـ} \\perp \\overleftrightarrow{ل}_{١}$ … (١)\n$\\because \\overline{أ ب} \\perp \\overleftrightarrow{ل}_{١}$ (معطى) … (٢)\n$\\overline{أ ب}$ ، $\\overline{ب جـ}$ متقاطعان في $ب$ (لأن $أ$ خارج مستوى المستقيمين) ؛ من (١) ، (٢): $\\overleftrightarrow{ل}_{١} \\perp \\text{المستوى} (أ ب جـ)$ [مبرهنة (٥ – ١)] .\n$\\because \\overleftrightarrow{ل}_{٢} \\parallel \\overleftrightarrow{ل}_{١}$ $\\therefore \\overleftrightarrow{ل}_{٢} \\perp \\text{المستوى} (أ ب جـ)$ [مبرهنة (٥ – ٤)] .\n$\\because \\overleftrightarrow{أ جـ} \\subset \\text{المستوى} (أ ب جـ)$ $\\therefore \\overleftrightarrow{ل}_{٢} \\perp \\overleftrightarrow{أ جـ}$ [عكس حقيقة (٥ – ١)] .",
+   "explanation": "نثبت أن $\\overleftrightarrow{ل}_{١}$ عمودي على المستوى $(أ ب جـ)$ ثم ننقل التعامد إلى $\\overleftrightarrow{ل}_{٢}$ الموازي له، فيكون عمودياً على كل مستقيم في ذلك المستوى ومنه $\\overleftrightarrow{أ جـ}$ .",
+   "difficulty": 3,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l1-q13",
+   "type": "open",
+   "stem": "$ب$ ، $جـ$ ، $ء$ ثلاث نقاط على الدائرة $م$ ، أقيم $\\overline{م أ}$ عمودياً على مستوى الدائرة . أثبت أن $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert = \\lvert أ ء \\rvert$ .",
+   "modelAnswer": "**البرهان:**\n$\\because \\overline{م أ} \\perp$ مستوى الدائرة، و $\\overline{م ب}$ ، $\\overline{م جـ}$ ، $\\overline{م ء}$ واقعة في هذا المستوى\n$\\therefore \\overline{م أ} \\perp \\overline{م ب}$ ، $\\overline{م أ} \\perp \\overline{م جـ}$ ، $\\overline{م أ} \\perp \\overline{م ء}$ [عكس حقيقة (٥ – ١)]\nفالمثلثات $أ م ب$ ، $أ م جـ$ ، $أ م ء$ قائمة في $م$ ، وبتطبيق مبرهنة فيثاغورث:\n$\\lvert أ ب \\rvert^{٢} = \\lvert أ م \\rvert^{٢} + \\lvert م ب \\rvert^{٢}$ ، $\\lvert أ جـ \\rvert^{٢} = \\lvert أ م \\rvert^{٢} + \\lvert م جـ \\rvert^{٢}$ ، $\\lvert أ ء \\rvert^{٢} = \\lvert أ م \\rvert^{٢} + \\lvert م ء \\rvert^{٢}$\n$\\because \\lvert م ب \\rvert = \\lvert م جـ \\rvert = \\lvert م ء \\rvert$ (أنصاف أقطار الدائرة)\n$\\therefore \\lvert أ ب \\rvert = \\lvert أ جـ \\rvert = \\lvert أ ء \\rvert$ .",
+   "explanation": "العمود $\\overline{م أ}$ ضلع مشترك في ثلاثة مثلثات قائمة أضلاعها الأخرى أنصاف أقطار متساوية، فأوتارها متساوية.",
+   "difficulty": 2,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5l1-q14",
+   "type": "open",
+   "stem": "$ب جـ ء$ ، $ب جـ أ$ مثلثان لايجمعهما مستوى واحد بحيث $ق(\\measuredangle ء ب جـ) = ٩٠^{\\circ}$ ، $\\lvert أ ب \\rvert = \\lvert ء ب \\rvert$ ، $\\lvert أ جـ \\rvert = \\lvert ء جـ \\rvert$ ، اثبت أن $\\overline{ب جـ} \\perp \\overline{أ ء}$ .",
+   "modelAnswer": "**البرهان:**\nفي المثلثين $أ ب جـ$ ، $ء ب جـ$: $\\lvert أ ب \\rvert = \\lvert ء ب \\rvert$ ، $\\lvert أ جـ \\rvert = \\lvert ء جـ \\rvert$ (معطى) ، $\\overline{ب جـ}$ ضلع مشترك\n$\\therefore \\triangle أ ب جـ \\cong \\triangle ء ب جـ$ (بثلاثة أضلاع) $\\therefore ق(\\measuredangle أ ب جـ) = ق(\\measuredangle ء ب جـ) = ٩٠^{\\circ}$\n$\\therefore \\overline{ب جـ} \\perp \\overline{ب أ}$ ، $\\overline{ب جـ} \\perp \\overline{ب ء}$ ، و $\\overline{ب أ}$ ، $\\overline{ب ء}$ متقاطعان في $ب$\n$\\therefore \\overline{ب جـ} \\perp \\text{المستوى} (أ ب ء)$ [مبرهنة (٥ – ١)]\n$\\because \\overline{أ ء} \\subset \\text{المستوى} (أ ب ء)$ $\\therefore \\overline{ب جـ} \\perp \\overline{أ ء}$ [عكس حقيقة (٥ – ١)] .",
+   "explanation": "تطابق المثلثين يعطي زاوية قائمة ثانية عند $ب$ ، فيصبح $\\overline{ب جـ}$ عمودياً على مستقيمين متقاطعين في المستوى $(أ ب ء)$ .",
+   "difficulty": 3,
+   "page": 143,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ١) — السؤال ٦"
+   }
+  },
+  {
+   "id": "u5l1-g01",
+   "type": "mcq",
+   "stem": "مستقيمان في الفضاء يصنعان زاويتين قياساهما $٧٠^{\\circ}$ ، $١١٠^{\\circ}$ . قياس الزاوية بين المستقيمين هو:",
+   "choices": [
+    "$٧٠^{\\circ}$",
+    "$١١٠^{\\circ}$",
+    "$١٨٠^{\\circ}$",
+    "$٤٠^{\\circ}$"
+   ],
+   "answer": 0,
+   "explanation": "المستقيمان غير المنطبقين يصنعان زاويتين متكاملتين، وتُعدّ الزاوية بين المستقيمين هي الزاوية **غير المنفرجة**، أي $٧٠^{\\circ}$ .",
+   "difficulty": 1,
+   "page": 135,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g02",
+   "type": "truefalse",
+   "stem": "يتغير قياس الزاوية بين مستقيمين في الفضاء بتغير موقع النقطة $م$ التي نرسم منها الموازيين لهما.",
+   "answer": false,
+   "correction": "لا يتأثر قياس الزاوية بين المستقيمين بموقع النقطة $م$ .",
+   "explanation": "من ملاحظات الشكل (٥ – ١): قياس الزاوية بين المستقيمين لا يتأثر بموقع النقطة $م$ ، بل يمكن أن تكون $م$ على أحد المستقيمين.",
+   "difficulty": 1,
+   "page": 135,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g03",
+   "type": "truefalse",
+   "stem": "إذا كان المستقيم $\\overleftrightarrow{ل}$ عمودياً على مستقيمين متوازيين في المستوى $ے$ فإنه يكون عمودياً على $ے$ بالضرورة.",
+   "answer": false,
+   "correction": "يكون $\\overleftrightarrow{ل}$ عمودياً على $ے$ إذا كان عمودياً على مستقيمين **غير متوازيين** (متقاطعين) في $ے$ .",
+   "explanation": "مبرهنة (٥ – ١) تشترط أن يكون المستقيمان **غير متوازيين**. المستقيم العمودي على مستقيمين متوازيين قد يقع في المستوى نفسه أو يكون مائلاً عليه.",
+   "difficulty": 2,
+   "page": 137,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g04",
+   "type": "mcq",
+   "stem": "إذا كان $\\overleftrightarrow{ل} \\perp ے$ ، $\\overleftrightarrow{ق} \\subset ے$ فإن:",
+   "choices": [
+    "$\\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}$",
+    "$\\overleftrightarrow{ل} \\parallel \\overleftrightarrow{ق}$",
+    "$\\overleftrightarrow{ل}$ يقطع $\\overleftrightarrow{ق}$ دائماً",
+    "لا يمكن تحديد العلاقة بينهما"
+   ],
+   "answer": 0,
+   "explanation": "عكس حقيقة (٥ – ١): المستقيم العمودي على مستوى عمودي على جميع مستقيمات هذا المستوى، ولو لم يمر $\\overleftrightarrow{ق}$ بنقطة تقاطع $\\overleftrightarrow{ل}$ مع $ے$ (فالزاوية بين مستقيمين في الفضاء تُقاس بالموازيات).",
+   "difficulty": 1,
+   "page": 136,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g05",
+   "type": "numeric",
+   "stem": "مكعب طول حرفه $٤$ سم. أوجد طول قطره $\\lvert أ جـ_{١} \\rvert$ (لأقرب جزء من مئة).",
+   "value": 6.93,
+   "unit": "سم",
+   "tolerance": 0.01,
+   "explanation": "من مثال (٥ – ٣): $\\lvert أ جـ_{١} \\rvert = \\sqrt{٣} س = ٤\\sqrt{٣} \\approx ٦٫٩٣$ سم.",
+   "difficulty": 1,
+   "page": 142,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g06",
+   "type": "numeric",
+   "stem": "متوازي مستطيلات أبعاده $٣$ سم ، $٤$ سم ، $١٢$ سم. أوجد طول قطره.",
+   "value": 13,
+   "unit": "سم",
+   "absTolerance": 0.01,
+   "explanation": "بالطريقة نفسها في مثال (٥ – ٣): قطر القاعدة $\\sqrt{٣^{٢} + ٤^{٢}} = ٥$ ، والحرف الرأسي عمودي على مستوى القاعدة فهو عمودي على قطرها، ومنه القطر $= \\sqrt{٥^{٢} + ١٢^{٢}} = \\sqrt{١٦٩} = ١٣$ سم.",
+   "difficulty": 2,
+   "page": 142,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g07",
+   "type": "mcq",
+   "stem": "المستقيمان العموديان على مستوى واحد:",
+   "choices": [
+    "متوازيان",
+    "متقاطعان",
+    "متخالفان",
+    "متعامدان"
+   ],
+   "answer": 0,
+   "explanation": "مبرهنة (٥ – ٥): المستقيمان العموديان على مستوى واحد متوازيان.",
+   "difficulty": 1,
+   "page": 140,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g08",
+   "type": "numeric",
+   "stem": "في مثال (٥ – ٤): $أ ب جـ$ مثلث قائم في $ب$ و $\\overline{ء ب} \\perp \\text{المستوى} (أ ب جـ)$ . إذا كان $\\lvert ء ب \\rvert = ١٥$ سم ، $\\lvert ب جـ \\rvert = ٨$ سم فأوجد $\\lvert ء جـ \\rvert$ .",
+   "value": 17,
+   "unit": "سم",
+   "absTolerance": 0.01,
+   "explanation": "$\\because \\overline{ء ب} \\perp \\text{المستوى} (أ ب جـ)$ و $\\overline{ب جـ}$ في هذا المستوى $\\therefore \\overline{ء ب} \\perp \\overline{ب جـ}$ ، ومن مبرهنة فيثاغورث في المثلث $ء ب جـ$ القائم في $ب$: $\\lvert ء جـ \\rvert = \\sqrt{١٥^{٢} + ٨^{٢}} = \\sqrt{٢٨٩} = ١٧$ سم.",
+   "difficulty": 2,
+   "page": 143,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g09",
+   "type": "mcq",
+   "stem": "في المكعب $أ ب جـ ء أ_{١} ب_{١} جـ_{١} ء_{١}$ (شكل (٥ – ١٠)) قياس الزاوية بين المستقيمين $\\overleftrightarrow{أ جـ}$ ، $\\overleftrightarrow{أ_{١} ب_{١}}$ يساوي:",
+   "choices": [
+    "$٤٥^{\\circ}$",
+    "$٩٠^{\\circ}$",
+    "$٦٠^{\\circ}$",
+    "$١٣٥^{\\circ}$"
+   ],
+   "answer": 0,
+   "explanation": "المستقيمان $\\overleftrightarrow{أ جـ}$ ، $\\overleftrightarrow{أ_{١} ب_{١}}$ لا يلتقيان، فنرسم من $أ$ موازياً لـ $\\overleftrightarrow{أ_{١} ب_{١}}$ وهو $\\overleftrightarrow{أ ب}$ . الزاوية بين قطر المربع $أ جـ$ وضلعه $أ ب$ قياسها $٤٥^{\\circ}$ .",
+   "difficulty": 2,
+   "page": 142,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l1-g10",
+   "type": "fill",
+   "stem": "من نقطة معلومة لا يمكن رسم سوى ____ عمودي على مستوى معلوم.",
+   "accept": [
+    [
+     "مستقيم واحد",
+     "مستقيما واحدا",
+     "مستقيماً واحداً"
+    ]
+   ],
+   "explanation": "نتيجة (٥): من نقطة $ب$ لا يمكن رسم سوى مستقيم واحد عمودي على المستوى $ے$ ، سواء كانت $ب$ في المستوى أو خارجه.",
+   "difficulty": 1,
+   "page": 140,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

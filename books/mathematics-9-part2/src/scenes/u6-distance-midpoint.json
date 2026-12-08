@@ -1,0 +1,1005 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "البعد بين نقطتين ومنتصف القطعة",
+ "description": "البعد بين النقطتين أ(س١ ، ص١) و ب(س٢ ، ص٢) هو وتر المثلث القائم الذي ضلعاه يوازيان المحورين: $\\lvert أ ب \\rvert = \\sqrt{(س_{٢} - س_{١})^{٢} + (ص_{٢} - ص_{١})^{٢}}$. ومنتصف القطعة: $م(\\frac{س_{١} + س_{٢}}{٢} ، \\frac{ص_{١} + ص_{٢}}{٢})$. (حرّك النقطتين بمنزلقات الإحداثيات.)",
+ "camera": {
+  "position": [
+   0.5,
+   0.6,
+   20
+  ],
+  "target": [
+   0.5,
+   0.6,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "x1",
+   "label": "س١ (إحداثي أ السيني)",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 2
+  },
+  {
+   "id": "y1",
+   "label": "ص١ (إحداثي أ الصادي)",
+   "min": -8,
+   "max": 14,
+   "step": 0.5,
+   "value": 1
+  },
+  {
+   "id": "x2",
+   "label": "س٢ (إحداثي ب السيني)",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 6
+  },
+  {
+   "id": "y2",
+   "label": "ص٢ (إحداثي ب الصادي)",
+   "min": -8,
+   "max": 14,
+   "step": 0.5,
+   "value": 4
+  },
+  {
+   "id": "tri",
+   "label": "إظهار المثلث القائم",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "mid",
+   "label": "إظهار المنتصف",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "proj",
+   "label": "إظهار الإسقاطات على المحورين",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "Ax": "x1",
+  "Ay": "y1",
+  "Bx": "x2",
+  "By": "y2",
+  "Cx": "x2",
+  "Cy": "y1",
+  "dx": "x2 - x1",
+  "dy": "y2 - y1",
+  "d2": "dx*dx + dy*dy",
+  "dd": "sqrt(d2)",
+  "Mx": "(x1 + x2)/2",
+  "My": "(y1 + y2)/2",
+  "am": "hypot(Mx - x1, My - y1)",
+  "mb": "hypot(x2 - Mx, y2 - My)"
+ },
+ "time": {
+  "autoplay": false
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 21,
+   "var": "j",
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      "0.5*(-10 + j)",
+      -5.0,
+      -0.03
+     ],
+     [
+      "0.5*(-10 + j)",
+      8.0,
+      -0.03
+     ]
+    ],
+    "color": "#1E2C44",
+    "width": 1
+   }
+  },
+  {
+   "type": "repeat",
+   "count": 27,
+   "var": "j",
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      -5.0,
+      "0.5*(-10 + j)",
+      -0.03
+     ],
+     [
+      5.0,
+      "0.5*(-10 + j)",
+      -0.03
+     ]
+    ],
+    "color": "#1E2C44",
+    "width": 1
+   }
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -5.0,
+    0,
+    -0.02
+   ],
+   "to": [
+    5.35,
+    0,
+    -0.02
+   ],
+   "color": "#8E99A4",
+   "thickness": 0.018,
+   "headSize": 0.16
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -5.0,
+    -0.02
+   ],
+   "to": [
+    0,
+    8.35,
+    -0.02
+   ],
+   "color": "#8E99A4",
+   "thickness": 0.018,
+   "headSize": 0.16
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    5.35,
+    -0.35,
+    0
+   ],
+   "size": 0.85,
+   "color": "#8E99A4"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    0.35,
+    8.35,
+    0
+   ],
+   "size": 0.85,
+   "color": "#8E99A4"
+  },
+  {
+   "type": "text",
+   "text": "و",
+   "position": [
+    -0.25,
+    -0.28,
+    0
+   ],
+   "size": 0.8,
+   "color": "#8E99A4"
+  },
+  {
+   "type": "text",
+   "text": "$-٨$",
+   "position": [
+    -4.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٦$",
+   "position": [
+    -3.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٤$",
+   "position": [
+    -2.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٢$",
+   "position": [
+    -1.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٢$",
+   "position": [
+    1.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٤$",
+   "position": [
+    2.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٦$",
+   "position": [
+    3.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٨$",
+   "position": [
+    4.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٨$",
+   "position": [
+    -0.32,
+    -4.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٦$",
+   "position": [
+    -0.32,
+    -3.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٤$",
+   "position": [
+    -0.32,
+    -2.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٢$",
+   "position": [
+    -0.32,
+    -1.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٢$",
+   "position": [
+    -0.32,
+    1.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٤$",
+   "position": [
+    -0.32,
+    2.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٦$",
+   "position": [
+    -0.32,
+    3.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٨$",
+   "position": [
+    -0.32,
+    4.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$١٠$",
+   "position": [
+    -0.32,
+    5.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$١٢$",
+   "position": [
+    -0.32,
+    6.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$١٤$",
+   "position": [
+    -0.32,
+    7.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Ax)",
+     "0.5*(Ay)",
+     0.0
+    ],
+    [
+     "0.5*(Cx)",
+     "0.5*(Cy)",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2.2,
+   "dashed": true,
+   "visible": "tri == 1 && abs(dx) > 0.01"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Cx)",
+     "0.5*(Cy)",
+     0.0
+    ],
+    [
+     "0.5*(Bx)",
+     "0.5*(By)",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2.2,
+   "dashed": true,
+   "visible": "tri == 1 && abs(dy) > 0.01"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Cx) + 0.22*(sign(-dx))",
+     "0.5*(Cy) + 0.22*(0)",
+     0.01
+    ],
+    [
+     "0.5*(Cx) + 0.22*(sign(-dx)) + 0.22*(0)",
+     "0.5*(Cy) + 0.22*(0) + 0.22*(sign(dy))",
+     0.01
+    ],
+    [
+     "0.5*(Cx) + 0.22*(0)",
+     "0.5*(Cy) + 0.22*(sign(dy))",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "tri == 1 && abs(dx) > 0.6 && abs(dy) > 0.6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.06,
+   "position": [
+    "0.5*(Cx)",
+    "0.5*(Cy)",
+    0.02
+   ],
+   "color": "#2FA39A",
+   "visible": "tri == 1"
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    "0.5*(Cx) + 0.3*sign(dx)",
+    "0.5*(Cy) + -0.3*sign(dy)",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#2FA39A",
+   "visible": "tri == 1 && abs(dx) > 0.01 && abs(dy) > 0.01"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Ax)",
+     "0.5*(Ay)",
+     0.0
+    ],
+    [
+     "0.5*(Ax)",
+     "0",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 1.6,
+   "dashed": true,
+   "visible": "proj == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Ax)",
+     "0.5*(Ay)",
+     0.0
+    ],
+    [
+     "0",
+     "0.5*(Ay)",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 1.6,
+   "dashed": true,
+   "visible": "proj == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    "0.5*(Ax)",
+    "0",
+    0.02
+   ],
+   "color": "#8E99A4",
+   "visible": "proj == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    "0",
+    "0.5*(Ay)",
+    0.02
+   ],
+   "color": "#8E99A4",
+   "visible": "proj == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Bx)",
+     "0.5*(By)",
+     0.0
+    ],
+    [
+     "0.5*(Bx)",
+     "0",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 1.6,
+   "dashed": true,
+   "visible": "proj == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Bx)",
+     "0.5*(By)",
+     0.0
+    ],
+    [
+     "0",
+     "0.5*(By)",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 1.6,
+   "dashed": true,
+   "visible": "proj == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    "0.5*(Bx)",
+    "0",
+    0.02
+   ],
+   "color": "#8E99A4",
+   "visible": "proj == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    "0",
+    "0.5*(By)",
+    0.02
+   ],
+   "color": "#8E99A4",
+   "visible": "proj == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Mx)",
+     "0.5*(My)",
+     0.0
+    ],
+    [
+     "0.5*(Mx)",
+     "0",
+     0.0
+    ]
+   ],
+   "color": "#E0A030",
+   "width": 1.6,
+   "dashed": true,
+   "visible": "proj == 1 && mid == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Mx)",
+     "0.5*(My)",
+     0.0
+    ],
+    [
+     "0",
+     "0.5*(My)",
+     0.0
+    ]
+   ],
+   "color": "#E0A030",
+   "width": 1.6,
+   "dashed": true,
+   "visible": "proj == 1 && mid == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    "0.5*(Mx)",
+    "0",
+    0.02
+   ],
+   "color": "#E0A030",
+   "visible": "proj == 1 && mid == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    "0",
+    "0.5*(My)",
+    0.02
+   ],
+   "color": "#E0A030",
+   "visible": "proj == 1 && mid == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Ax)",
+     "0.5*(Ay)",
+     0.0
+    ],
+    [
+     "0.5*(Bx)",
+     "0.5*(By)",
+     0.0
+    ]
+   ],
+   "color": "#5CC48A",
+   "width": 4,
+   "id": "AB",
+   "info": "**القطعة أ ب**: طولها هو البعد بين النقطتين."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.1,
+   "position": [
+    "0.5*(Ax)",
+    "0.5*(Ay)",
+    0.02
+   ],
+   "color": "#FFF6E6",
+   "id": "A"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.1,
+   "position": [
+    "0.5*(Bx)",
+    "0.5*(By)",
+    0.02
+   ],
+   "color": "#FFF6E6",
+   "id": "B"
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    "0.5*(Ax) + -0.38*sign(dx + 0.001)",
+    "0.5*(Ay) + 0.3",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "0.5*(Bx) + 0.38*sign(dx + 0.001)",
+    "0.5*(By) + 0.3",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.1,
+   "position": [
+    "0.5*(Mx)",
+    "0.5*(My)",
+    0.02
+   ],
+   "color": "#E0A030",
+   "visible": "mid == 1",
+   "id": "M",
+   "info": "**منتصف القطعة** م."
+  },
+  {
+   "type": "text",
+   "text": "م",
+   "position": [
+    "0.5*(Mx) + -0.35*sign(dy + 0.001)",
+    "0.5*(My) + 0.35*sign(dx + 0.001)",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#E0A030",
+   "visible": "mid == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(Ax) + 0.5*(Mx))/2 + 0.0*(dx/max(dd, 0.01)) - 0.14*(dy/max(dd, 0.01))",
+     "(0.5*(Ay) + 0.5*(My))/2 + 0.0*(dy/max(dd, 0.01)) + 0.14*(dx/max(dd, 0.01))",
+     0.01
+    ],
+    [
+     "(0.5*(Ax) + 0.5*(Mx))/2 + 0.0*(dx/max(dd, 0.01)) + 0.14*(dy/max(dd, 0.01))",
+     "(0.5*(Ay) + 0.5*(My))/2 + 0.0*(dy/max(dd, 0.01)) - 0.14*(dx/max(dd, 0.01))",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "mid == 1 && dd > 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(Bx) + 0.5*(Mx))/2 + 0.0*(dx/max(dd, 0.01)) - 0.14*(dy/max(dd, 0.01))",
+     "(0.5*(By) + 0.5*(My))/2 + 0.0*(dy/max(dd, 0.01)) + 0.14*(dx/max(dd, 0.01))",
+     0.01
+    ],
+    [
+     "(0.5*(Bx) + 0.5*(Mx))/2 + 0.0*(dx/max(dd, 0.01)) + 0.14*(dy/max(dd, 0.01))",
+     "(0.5*(By) + 0.5*(My))/2 + 0.0*(dy/max(dd, 0.01)) - 0.14*(dx/max(dd, 0.01))",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "mid == 1 && dd > 1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "س٢ − س١",
+   "expr": "dx",
+   "unit": "",
+   "digits": 1
+  },
+  {
+   "label": "ص٢ − ص١",
+   "expr": "dy",
+   "unit": "",
+   "digits": 1
+  },
+  {
+   "label": "|أ ب|²",
+   "expr": "d2",
+   "unit": "",
+   "digits": 2
+  },
+  {
+   "label": "|أ ب|",
+   "expr": "dd",
+   "unit": "وحدة طولية",
+   "digits": 2
+  },
+  {
+   "label": "س(م)",
+   "expr": "Mx",
+   "unit": "",
+   "digits": 2,
+   "visible": "mid == 1"
+  },
+  {
+   "label": "ص(م)",
+   "expr": "My",
+   "unit": "",
+   "digits": 2,
+   "visible": "mid == 1"
+  },
+  {
+   "label": "|أ م|",
+   "expr": "am",
+   "unit": "",
+   "digits": 2,
+   "visible": "mid == 1"
+  },
+  {
+   "label": "|م ب|",
+   "expr": "mb",
+   "unit": "",
+   "digits": 2,
+   "visible": "mid == 1"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#5CC48A",
+   "label": "القطعة أ ب"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "ضلعا المثلث القائم"
+  },
+  {
+   "color": "#E0A030",
+   "label": "المنتصف م"
+  }
+ ],
+ "steps": [
+  {
+   "title": "المثلث القائم",
+   "text": "أ(٢ ، ١) و ب(٦ ، ٤): ضلعا المثلث القائم ٤ و ٣، فحسب فيثاغورس: $\\lvert أ ب \\rvert = \\sqrt{١٦ + ٩} = \\sqrt{٢٥} = ٥$ وحدات طولية.",
+   "params": {
+    "x1": 2,
+    "y1": 1,
+    "x2": 6,
+    "y2": 4,
+    "tri": 1,
+    "mid": 0,
+    "proj": 0
+   },
+   "highlight": [
+    "AB"
+   ],
+   "camera": {
+    "position": [
+     0.5,
+     0.6,
+     20
+    ],
+    "target": [
+     0.5,
+     0.6,
+     0
+    ],
+    "fov": 45
+   }
+  },
+  {
+   "title": "مثال (١) من الكتاب",
+   "text": "أ(٥ ، ٢) و ب(−٢ ، −٢): الفرقان −٧ و −٤، $\\lvert أ ب \\rvert = \\sqrt{(-٧)^{٢} + (-٤)^{٢}} = \\sqrt{٤٩ + ١٦} = \\sqrt{٦٥}$ ≈ ٨٫٠٦. ==الإشارة لا تؤثر== لأننا نربّع الفرق.",
+   "params": {
+    "x1": 5,
+    "y1": 2,
+    "x2": -2,
+    "y2": -2,
+    "tri": 1,
+    "mid": 0
+   },
+   "camera": {
+    "position": [
+     0.5,
+     0.6,
+     20
+    ],
+    "target": [
+     0.5,
+     0.6,
+     0
+    ],
+    "fov": 45
+   }
+  },
+  {
+   "title": "الترتيب لا يهم",
+   "text": "بدّلنا النقطتين: أ(−٢ ، −٢) و ب(٥ ، ٢). الفرقان الآن ٧ و ٤ لكن مربعيهما لم يتغيرا: $\\lvert ب أ \\rvert = \\lvert أ ب \\rvert = \\sqrt{٦٥}$.",
+   "params": {
+    "x1": -2,
+    "y1": -2,
+    "x2": 5,
+    "y2": 2
+   },
+   "camera": {
+    "position": [
+     0.5,
+     0.6,
+     20
+    ],
+    "target": [
+     0.5,
+     0.6,
+     0
+    ],
+    "fov": 45
+   }
+  },
+  {
+   "title": "منتصف القطعة (الدرس ٦ – ٢)",
+   "text": "مثال (١): أ(١ ، ٢) و ب(٦ ، ١٤): $م(\\frac{١ + ٦}{٢} ، \\frac{٢ + ١٤}{٢}) = م(٣٫٥ ، ٨)$. أظهر الإسقاطات: كل إحداثي للمنتصف هو ==متوسط الإحداثيين المناظرين==.",
+   "params": {
+    "x1": 1,
+    "y1": 2,
+    "x2": 6,
+    "y2": 14,
+    "mid": 1,
+    "proj": 1,
+    "tri": 0
+   },
+   "highlight": [
+    "M"
+   ],
+   "camera": {
+    "position": [
+     1.5,
+     4.0,
+     20
+    ],
+    "target": [
+     1.5,
+     4.0,
+     0
+    ],
+    "fov": 45
+   }
+  },
+  {
+   "title": "تحقق بالبعد",
+   "text": "$\\lvert أ م \\rvert = \\lvert م ب \\rvert = \\sqrt{٢٫٥^{٢} + ٦^{٢}} = ٦٫٥$، و $\\lvert أ ب \\rvert = \\sqrt{٢٥ + ١٤٤} = ١٣$: المنتصف ==على البعد نفسه من الطرفين==.",
+   "params": {
+    "x1": 1,
+    "y1": 2,
+    "x2": 6,
+    "y2": 14,
+    "mid": 1,
+    "proj": 0,
+    "tri": 1
+   },
+   "camera": {
+    "position": [
+     1.5,
+     4.0,
+     20
+    ],
+    "target": [
+     1.5,
+     4.0,
+     0
+    ],
+    "fov": 45
+   }
+  }
+ ]
+}

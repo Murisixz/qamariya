@@ -1,0 +1,33 @@
+{
+ "id": "u7",
+ "number": 7,
+ "title": "التكامل",
+ "titleEn": "Integration",
+ "color": "#A33F6B",
+ "pages": [
+  212,
+  259
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u7/l1.json"
+  },
+  {
+   "include": "content/u7/l2.json"
+  },
+  {
+   "include": "content/u7/l3.json"
+  },
+  {
+   "include": "content/u7/l4.json"
+  },
+  {
+   "include": "content/u7/l5.json"
+  },
+  {
+   "include": "content/u7/l6.json"
+  }
+ ],
+ "questions": "content/u7/review.json"
+}

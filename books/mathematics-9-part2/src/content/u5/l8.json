@@ -1,0 +1,1178 @@
+{
+ "id": "u5l8",
+ "title": "المماس",
+ "titleEn": "The Tangent",
+ "pages": [
+  45,
+  54
+ ],
+ "keyTerms": [
+  "المماس",
+  "نقطة التماس",
+  "وتر التماس",
+  "الزاوية المماسية",
+  "المماسان من نقطة خارج الدائرة"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "سبق أن تعرفت على الحالات الثلاث للأوضاع النسبية بين مستقيم ودائرة وهي:",
+   "page": 45
+  },
+  {
+   "type": "list",
+   "style": "number",
+   "items": [
+    "أن يقطع المستقيم الدائرة في نقطتين.",
+    "لاتوجد أية نقطة مشتركة بين المستقيم والدائرة.",
+    "توجد فقط نقطة واحدة مشتركة بين المستقيم والدائرة"
+   ],
+   "page": 45
+  },
+  {
+   "type": "paragraph",
+   "text": "وفي الحالة الثالثة يسمى المستقيم **مماساً للدائرة** وتسمى النقطة المشتركة **نقطة التماس**.",
+   "page": 45
+  },
+  {
+   "type": "image",
+   "src": "crop:45:0.124,0.704,0.334,0.841",
+   "caption": "شكل (٥ – ٦٧)",
+   "alt": "دائرة مركزها م ومستقيم رأسي ل يمسها في النقطة أ.",
+   "width": 0.35,
+   "page": 45
+  },
+  {
+   "type": "paragraph",
+   "text": "انظر الشكل (٥ – ٦٧):\nالمستقيم ل مماس للدائرة (م)، أ هي نقطة التماس.",
+   "page": 45
+  },
+  {
+   "type": "activity",
+   "title": "نشاط",
+   "steps": [
+    "ارسم دائرة مركزها (م).",
+    "حدد نقطة مثل (ب) على محيط الدائرة فيكون $\\overline{م ب}$ نصف قطر في الدائرة.",
+    "ارسم المستقيم ل عمودياً على $\\overline{م ب}$ عند النقطة ب .",
+    "هل $\\overleftrightarrow{ل}$ مماس للدائرة في نقطة (ب)؟",
+    "للإجابة عن ذلك خذ نقطة أخرى مثل $جـ \\in \\overleftrightarrow{ل}$ ثم صل النقطة جـ بمركز الدائرة (م). ماذا تلاحظ؟"
+   ],
+   "page": 46
+  },
+  {
+   "type": "image",
+   "src": "crop:46:0.131,0.15,0.359,0.311",
+   "caption": "شكل (٥ – ٦٨)",
+   "alt": "دائرة مركزها م ونصف القطر م ب، والمستقيم ل عمودي على م ب عند ب، والنقطة جـ على ل موصولة بالمركز م.",
+   "width": 0.38,
+   "page": 46
+  },
+  {
+   "type": "paragraph",
+   "text": "ستلاحظ أن:",
+   "page": 46
+  },
+  {
+   "type": "equation",
+   "tex": "\\lvert م جـ \\rvert > \\lvert م ب \\rvert .",
+   "page": 46
+  },
+  {
+   "type": "equation",
+   "tex": "\\text{لكن } \\lvert م ب \\rvert = \\text{نق} .",
+   "page": 46
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert م جـ \\rvert > \\text{نق} .",
+   "page": 46
+  },
+  {
+   "type": "paragraph",
+   "text": "إذن نقطة جـ لاتنتمي للدائرة (م)، وهكذا كل نقطة تنتمي للمستقيم ل غير النقطة ب يكون البعد بينها وبين مركز الدائرة دائماً أكبر من نصف قطر الدائرة أي أن: ب هي النقطة الوحيدة التي تنتمي إلى كل من المستقيم ل والدائرة. مما سبق يمكن القول أن:",
+   "page": 46
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "text": "المستقيم العمودي على نصف قطر دائرة من نقطة نهايته على الدائرة يكون مماساً للدائرة عند هذه النقطة.",
+   "page": 46
+  },
+  {
+   "type": "callout",
+   "variant": "think",
+   "origin": "added",
+   "text": "لماذا $\\lvert م جـ \\rvert > \\lvert م ب \\rvert$ ؟ لأن المثلث م ب جـ قائم الزاوية في ب ، و $\\overline{م جـ}$ هو الوتر فيه، والوتر أطول أضلاع المثلث القائم.",
+   "page": 46
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ١٠)",
+   "text": "مماس الدائرة يكون عمودياً على نصف القطر المار بنقطة التماس.",
+   "page": 47
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ١٠)",
+   "problem": "**المعطيات:** $\\overleftrightarrow{أ ب}$ يمس الدائرة (م) في نقطة جـ ، $\\overline{م جـ}$ نصف قطر. [انظر الشكل (٥ – ٦٩)].\n**المطلوب:** إثبات أن: $\\overline{م جـ} \\perp \\overleftrightarrow{أ ب}$\n**العمل:** نأخذ نقطة مثل س على $\\overleftrightarrow{أ ب}$ ونصل $\\overline{م س}$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:47:0.115,0.235,0.463,0.408",
+     "caption": "شكل (٥ – ٦٩)",
+     "alt": "دائرة مركزها م يمسها المستقيم أ ب في جـ، ونصف القطر م جـ، والنقطة س على المماس موصولة بالمركز بخط منقط.",
+     "width": 0.5,
+     "page": 47
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 47
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overleftrightarrow{أ ب} \\text{ يمس الدائرة في جـ .}",
+     "page": 47
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{كل نقطة على المماس غير نقطة جـ تقع خارج الدائرة ، لذلك نقطة س تقع خارج الدائرة .}",
+     "page": 47
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert م س \\rvert > \\lvert م جـ \\rvert .",
+     "page": 47
+    },
+    {
+     "type": "paragraph",
+     "text": "لكن $\\overline{م جـ}$ نصف قطر في الدائرة.",
+     "page": 47
+    },
+    {
+     "type": "paragraph",
+     "text": "وبالمثل يمكن إثبات أن $\\overline{م جـ}$ أصغر من أي مستقيم واصل من المركز (م) إلى أي نقطة على $\\overleftrightarrow{أ ب}$ غير جـ .",
+     "page": 47
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م جـ} \\text{ أقصر القطع المستقيمة الواصلة من م إلى } \\overleftrightarrow{أ ب} .",
+     "page": 47
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م جـ} \\perp \\overleftrightarrow{أ ب} \\qquad \\text{وهو المطلوب .}",
+     "page": 47
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "اعتمد البرهان على حقيقة معروفة: أقصر قطعة مستقيمة من نقطة إلى مستقيم هي العمود النازل من النقطة على المستقيم.",
+     "page": 47
+    }
+   ],
+   "page": 47
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-tangent-radius.json",
+   "title": "المماس ونصف القطر",
+   "caption": "أدِر مستقيماً حول نقطة على الدائرة لترى أنه يصبح مماساً عندما يتعامد مع نصف القطر، ثم ارسم مماسين من نقطة خارجية وتحقق من مثال الكتاب (٧٠° و١١٠°).",
+   "page": 47,
+   "origin": "added",
+   "poster": "images/posters/u5-tangent-radius.webp"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (١)",
+   "text": "لا يمكن رسم أكثر من مماس واحد لدائرة من نقطة عليها.",
+   "page": 47
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (٢)",
+   "text": "العمود المقام على مماس دائرة من نقطة التماس يمر بمركزها.",
+   "page": 48
+  },
+  {
+   "type": "example",
+   "title": "مثال",
+   "problem": "$\\overline{أ ب}$ قطر في الدائرة (م)، $\\overleftrightarrow{ب جـ}$ مماس للدائرة م ، رسم $\\overline{جـ أ}$ فقطع المحيط في (ء)، أثبت أن: $ق(\\measuredangle ء م أ) = ٢ ق(\\measuredangle أ جـ ب)$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:48:0.118,0.339,0.393,0.552",
+     "caption": "شكل (٥ – ٧٠)",
+     "alt": "دائرة مركزها م وقطرها أ ب، والمماس عند ب يمر بالنقطة جـ، والقطعة أ جـ تقطع الدائرة في ء، والزوايا مرقمة من ١ إلى ٧.",
+     "width": 0.45,
+     "page": 48
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** $\\overline{أ ب}$ قطر في الدائرة (م)، $\\overleftrightarrow{ب جـ}$ مماس لها، $\\overline{أ جـ}$ يقطع الدائرة في (ء)\n**المطلوب:** إثبات أن: $ق(\\measuredangle ء م أ) = ٢ ق(\\measuredangle أ جـ ب)$\n**العمل:** نرسم $\\overline{ب ء}$ .\n**البرهان:** انظر الشكل (٥ – ٧٠)",
+     "page": 48
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle م أ ء : ق(\\measuredangle ١) = ق(\\measuredangle ٢) \\quad (\\text{لأن } \\lvert م أ \\rvert = \\lvert م ء \\rvert) \\quad —— (١)",
+     "page": 48
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle م ب ء : ق(\\measuredangle ٥) = ق(\\measuredangle ٦) \\quad (\\text{لأن } \\lvert م ء \\rvert = \\lvert م ب \\rvert) \\quad —— (٢)",
+     "page": 48
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle أ ب جـ \\text{ القائم في ب} : ق(\\measuredangle ١) + ق(\\measuredangle ٧) = ٩٠^\\circ \\quad —— (٣)",
+     "page": 48
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{بالمثل } ق(\\measuredangle ١) + ق(\\measuredangle ٦) = ٩٠^\\circ \\quad —— (٤)",
+     "page": 48
+    },
+    {
+     "type": "paragraph",
+     "text": "من (٣)، (٤) ينتج أن:",
+     "page": 48
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ١) + ق(\\measuredangle ٧) = ق(\\measuredangle ١) + ق(\\measuredangle ٦)",
+     "page": 48
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ٧) = ق(\\measuredangle ٦)",
+     "page": 48
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ولكن } \\measuredangle ٤ \\text{ تكمل } \\measuredangle ٣",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ق(\\measuredangle ٣) = ق(\\measuredangle ٥) + ق(\\measuredangle ٦) \\text{ ،}",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\measuredangle ٤ \\text{ تكمل } ٢ ق(\\measuredangle ٦) \\text{ ،}",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ق(\\measuredangle ٦) = ق(\\measuredangle ٧)",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ٣) = ٢ ق(\\measuredangle ٧)",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ م ء) = ٢ ق(\\measuredangle أ جـ ب) \\qquad \\text{وهو المطلوب .}",
+     "page": 49
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "في السطر (٤): الزاوية أ ء ب مرسومة في نصف دائرة فهي قائمة، لذلك مجموع الزاويتين ١ ، ٦ في المثلث أ ء ب يساوي ٩٠°. وفي الكتاب شُطب $ق(\\measuredangle ١)$ من الطرفين للحصول على $ق(\\measuredangle ٧) = ق(\\measuredangle ٦)$ . والزاوية ٣ خارجة عن المثلث م ب ء ، فقياسها يساوي $ق(\\measuredangle ٥) + ق(\\measuredangle ٦) = ٢ ق(\\measuredangle ٦)$ .",
+     "page": 49
+    }
+   ],
+   "page": 48
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ١١)",
+   "text": "المماسان المرسومان لدائرة من نقطة خارجها متطابقان.",
+   "page": 49
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ١١)",
+   "problem": "**المعطيات:** في الشكل (٥ – ٧١): أ نقطة خارج الدائرة (م). $\\overline{أ ب}$ ، $\\overline{أ جـ}$ مماسان لها عند النقطتين ب ، جـ على التوالي.\n**المطلوب:** إثبات أن: $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert$ .\n**العمل:** نرسم $\\overline{أ م}$ ، $\\overline{جـ م}$ ، $\\overline{ب م}$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:49:0.124,0.466,0.54,0.64",
+     "caption": "شكل (٥ – ٧١)",
+     "alt": "دائرة مركزها م والنقطة أ خارجها، والمماسان أ ب، أ جـ يمسانها في ب، جـ، وأنصاف الأقطار م ب، م جـ والقطعة أ م منقطة.",
+     "width": 0.6,
+     "page": 49
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle أ ب م ، \\triangle أ جـ م : \\quad \\begin{aligned} & ق(\\measuredangle أ ب م) = ق(\\measuredangle أ جـ م) = ٩٠^\\circ \\quad \\text{(مبرهنة)} \\\\ & \\lvert ب م \\rvert = \\lvert جـ م \\rvert = \\text{نق} \\\\ & \\overline{أ م} \\text{ ضلع مشترك .} \\end{aligned}",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle أ ب م \\cong \\triangle أ جـ م",
+     "page": 49
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ومن ذلك ينتج أن } \\lvert أ ب \\rvert = \\lvert أ جـ \\rvert \\qquad \\text{وهو المطلوب .}",
+     "page": 49
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "المثلثان قائمان، وفيهما وتر مشترك وضلع قائمة متساوٍ (نصف القطر)، فهما متطابقان.",
+     "page": 49
+    }
+   ],
+   "page": 49
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (١)",
+   "text": "المماسان المرسومان من نقطة خارج دائرة يقابلان زاويتين مركزيتين متطابقتين.",
+   "page": 50
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (٢)",
+   "text": "القطعة المستقيمة الواصلة بين مركز دائرة ونقطة خارجها تنصف الزاوية التي ضلعاها مماسا الدائرة من تلك النقطة.",
+   "page": 50
+  },
+  {
+   "type": "example",
+   "title": "مثال (٢)",
+   "problem": "النقطة أ خارج الدائرة م ، رسم المماسان $\\overline{أ ب}$ ، $\\overline{أ جـ}$ يمسان الدائرة في ب ، جـ . فإذا كان $ق(\\measuredangle ب أ جـ) = ٧٠^\\circ$ ، فأوجد $ق(\\measuredangle ب م جـ)$ انظر الشكل (٥ – ٧٢).",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:50:0.118,0.314,0.543,0.466",
+     "caption": "شكل (٥ – ٧٢)",
+     "alt": "دائرة مركزها م والمماسان أ ب، أ جـ من النقطة أ، وقياس الزاوية ب أ جـ ٧٠°، ونصفا القطرين م ب، م جـ منقطان.",
+     "width": 0.6,
+     "page": 50
+    },
+    {
+     "type": "paragraph",
+     "text": "**الحل:**\n**المعطيات:** أ نقطة خارج الدائرة م ، $\\overline{أ ب}$ ، $\\overline{أ جـ}$ مماسان لدائرة، $ق(\\measuredangle ب أ جـ) = ٧٠^\\circ$ .\n**المطلوب:** إيجاد $ق(\\measuredangle ب م جـ)$\nأ ب م جـ شكل رباعي.",
+     "page": 50
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ أ ب) + ق(\\measuredangle أ ب م) + ق(\\measuredangle ب م جـ) + ق(\\measuredangle م جـ أ) = ٣٦٠^\\circ",
+     "page": 50
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ٧٠^\\circ + ٩٠^\\circ + ق(\\measuredangle ب م جـ) + ٩٠^\\circ = ٣٦٠^\\circ",
+     "page": 50
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب م جـ) = ٣٦٠^\\circ - (٧٠^\\circ + ٩٠^\\circ + ٩٠^\\circ)",
+     "page": 50
+    },
+    {
+     "type": "equation",
+     "tex": "= ٣٦٠^\\circ - ٢٥٠^\\circ = ١١٠^\\circ .",
+     "page": 50
+    }
+   ],
+   "answer": "$ق(\\measuredangle ب م جـ) = ١١٠^\\circ$",
+   "page": 50
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ١٢)",
+   "text": "«قياس الزاوية المحصورة بين المماس والوتر المار بنقطة التماس يساوي قياس الزاوية المحيطية المقابلة لوتر التماس من الجهة الأخرى».",
+   "page": 51
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ١٢)",
+   "problem": "**المعطيات:** $\\overleftrightarrow{أ جـ}$ مماس للدائرة (م) عند النقطة (ب)، $\\overline{ب ء}$ وتر فيها، $\\measuredangle$ ب هـ ء محيطية فيها.\n**المطلوب:** إثبات أن: $ق(\\measuredangle جـ ب ء) = ق(\\measuredangle ب هـ ء)$ .\n**العمل:** نرسم القطر $\\overline{ب و}$ ، ثم نرسم $\\overline{و هـ}$ ، $\\overline{و ء}$ [انظر الشكل (٥ – ٧٣)].",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:51:0.118,0.224,0.556,0.409",
+     "caption": "شكل (٥ – ٧٣)",
+     "alt": "دائرة مركزها م يمسها المستقيم أ جـ في ب، والوتر ب ء، والزاوية المحيطية ب هـ ء، والقطر ب و منقط، والزوايا مرقمة ١، ٢ عند ب و٣، ٤ عند هـ.",
+     "width": 0.6,
+     "page": 51
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 51
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ب و} \\perp \\overleftrightarrow{أ جـ} \\qquad \\text{(مبرهنة)}",
+     "page": 51
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ١) + ق(\\measuredangle ٢) = ٩٠^\\circ",
+     "page": 51
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ٣) + ق(\\measuredangle ٤) = ٩٠^\\circ \\qquad \\text{(مبرهنة)}",
+     "page": 51
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ١) + ق(\\measuredangle ٢) = ق(\\measuredangle ٣) + ق(\\measuredangle ٤) \\quad ...... (١)",
+     "page": 51
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ولكن } ق(\\measuredangle ٤) = ق(\\measuredangle ٢) \\quad \\text{(محيطيتان تقابلان نفس القوس)} \\quad ..... (٢)",
+     "page": 51
+    },
+    {
+     "type": "paragraph",
+     "text": "بمقارنة (١)، (٢) ينتج أن:",
+     "page": 51
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ٣) = ق(\\measuredangle ١)",
+     "page": 51
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{أي أن : } ق(\\measuredangle ب هـ ء) = ق(\\measuredangle جـ ب ء) \\qquad \\text{وهو المطلوب .}",
+     "page": 51
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "الزاوية و هـ ب (أي الزاويتان ٣ و٤ معاً) محيطية مرسومة في نصف دائرة لأن $\\overline{ب و}$ قطر، لذلك قياسها ٩٠°. والزاويتان ٢ (و ب ء) و٤ (و هـ ء) محيطيتان تقابلان القوس و ء نفسه.",
+     "page": 51
+    }
+   ],
+   "page": 51
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (٣)",
+   "text": "«إذا رسم مستقيم من إحدى نهايتي وتر في دائرة يصنع معه زاوية تساوي بالقياس الزاوية المحيطية المقابلة للوتر من الجهة الأخرى كان ذلك المستقيم مماساً للدائرة».",
+   "page": 52
+  },
+  {
+   "type": "example",
+   "title": "مثال (٣)",
+   "problem": "$\\overline{أ ب}$ وتر في الدائرة (م)، $\\overrightarrow{أ ء}$ مماس لها في أ ، رسم $\\overline{ب ء}$ فقطع محيط الدائرة في جـ . أثبت أن: $ق(\\measuredangle أ جـ ء) = ق(\\measuredangle ب أ ء)$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:52:0.115,0.392,0.52,0.572",
+     "caption": "شكل (٥ – ٧٤)",
+     "alt": "دائرة مركزها م والوتر أ ب، والمماس من أ يمر بالنقطة ء، والقطعة ب ء تقطع الدائرة في جـ، والزوايا مرقمة ١ و٢ عند أ و٣ عند ب و٤ عند جـ.",
+     "width": 0.55,
+     "page": 52
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** $\\overline{أ ب}$ وتر في الدائرة م ، $\\overrightarrow{أ ء}$ مماس لها\n$\\overline{ب ء}$ يقطع الدائرة في جـ [انظر الشكل (٥ – ٧٤)]\n**المطلوب:** إثبات أن: $ق(\\measuredangle أ جـ ء) = ق(\\measuredangle ب أ ء)$ .\n**البرهان:**",
+     "page": 52
+    },
+    {
+     "type": "equation",
+     "tex": "\\overrightarrow{أ ء} \\text{ مماساً ، } \\overline{أ جـ} \\text{ وتر التماس} \\qquad \\text{(معطى)}",
+     "page": 52
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ١) = ق(\\measuredangle ٣) \\quad —— (١) \\quad \\text{(مبرهنة ٥ – ١٢)}",
+     "page": 52
+    },
+    {
+     "type": "equation",
+     "tex": "\\measuredangle ٤ \\text{ خارجه عن المثلث أ ب جـ}",
+     "page": 52
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ٤) = ق(\\measuredangle ٢) + ق(\\measuredangle ٣) \\quad —— (٢) \\quad \\text{(مبرهنة)}",
+     "page": 52
+    },
+    {
+     "type": "paragraph",
+     "text": "من (١)، (٢) ينتج أن:",
+     "page": 52
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ٤) = ق(\\measuredangle ٢) + ق(\\measuredangle ١)",
+     "page": 52
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{أي أن : } ق(\\measuredangle أ جـ ء) = ق(\\measuredangle ب أ ء) \\qquad \\text{وهو المطلوب .}",
+     "page": 52
+    }
+   ],
+   "page": 52
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l8-q01",
+   "type": "open",
+   "stem": "م دائرة، $\\overline{أ ب}$ قطر فيها، جـ نقطة على محيطها، مد $\\overline{ب أ}$ إلى النقطة «ء»، ثم وصل $\\overline{ء جـ}$ . فإذا كان $ق(\\measuredangle أ جـ م) = ٦٠^\\circ$ وكان $\\overline{ء جـ}$ مماساً للدائرة. فأثبت أن المثلث أ جـ ء متساوي الساقين.",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:** في المثلث م أ جـ :",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert م أ \\rvert = \\lvert م جـ \\rvert = \\text{نق} \\qquad \\therefore ق(\\measuredangle م أ جـ) = ق(\\measuredangle م جـ أ) = ٦٠^\\circ",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ء جـ} \\text{ مماس} \\qquad \\therefore ق(\\measuredangle م جـ ء) = ٩٠^\\circ \\quad \\text{(مبرهنة ٥ – ١٠)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ جـ ء) = ٩٠^\\circ - ٦٠^\\circ = ٣٠^\\circ",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle جـ أ ء) = ١٨٠^\\circ - ق(\\measuredangle م أ جـ) = ١٨٠^\\circ - ٦٠^\\circ = ١٢٠^\\circ \\quad \\text{(ب ، أ ، ء على استقامة واحدة)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ ء جـ) = ١٨٠^\\circ - (١٢٠^\\circ + ٣٠^\\circ) = ٣٠^\\circ",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ جـ ء) = ق(\\measuredangle أ ء جـ) \\qquad \\therefore \\lvert أ جـ \\rvert = \\lvert أ ء \\rvert",
+     "page": 53
+    },
+    {
+     "type": "paragraph",
+     "text": "إذن المثلث أ جـ ء متساوي الساقين. وهو المطلوب.",
+     "page": 53
+    }
+   ],
+   "explanation": "المثلث م أ جـ متساوي الأضلاع (فيه زاويتان ٦٠°)، والمماس عمودي على نصف القطر م جـ ، فنحصل على زاويتين قياس كل منهما ٣٠° في المثلث أ جـ ء.",
+   "difficulty": 3,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١"
+   }
+  },
+  {
+   "id": "u5l8-q02",
+   "type": "open",
+   "stem": "م دائرة قطرها $\\overline{أ ب}$ فرضت نقطة جـ على محيطها بحيث كان $\\lvert جـ أ \\rvert = \\lvert جـ ب \\rvert$ ، ثم رسم لها مماساً من النقطة (أ) لاقى امتداد $\\overline{ب جـ}$ في النقطة «هـ»، أثبت أن: $\\lvert أ جـ \\rvert = \\lvert هـ جـ \\rvert$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle أ جـ ب) = ٩٠^\\circ \\quad \\text{(محيطية مرسومة في نصف دائرة)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert جـ أ \\rvert = \\lvert جـ ب \\rvert \\qquad \\therefore ق(\\measuredangle جـ ب أ) = ق(\\measuredangle جـ أ ب) = ٤٥^\\circ",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{أ هـ} \\text{ مماس} \\qquad \\therefore ق(\\measuredangle هـ أ ب) = ٩٠^\\circ \\quad \\text{(مبرهنة ٥ – ١٠)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ أ هـ) = ٩٠^\\circ - ٤٥^\\circ = ٤٥^\\circ",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{وفي } \\triangle أ ب هـ : ق(\\measuredangle أ هـ ب) = ١٨٠^\\circ - (٩٠^\\circ + ٤٥^\\circ) = ٤٥^\\circ",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ أ هـ) = ق(\\measuredangle جـ هـ أ) \\qquad \\therefore \\lvert أ جـ \\rvert = \\lvert هـ جـ \\rvert",
+     "page": 53
+    },
+    {
+     "type": "paragraph",
+     "text": "وهو المطلوب.",
+     "page": 53
+    }
+   ],
+   "explanation": "الزاوية جـ قائمة لأنها في نصف دائرة، والمثلث أ جـ ب متساوي الساقين فزاويتاه ٤٥°، والمماس عند أ عمودي على القطر.",
+   "difficulty": 3,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l8-q03",
+   "type": "open",
+   "stem": "$\\overline{أ ب}$ قطر في دائرة، $\\overline{أ جـ}$ ، $\\overline{أ ء}$ وتران في جهة واحدة من $\\overline{أ ب}$ ، مدّا كل من $\\overline{أ جـ}$ ، $\\overline{أ ء}$ حتى لاقيا المماس المرسوم من النقطة ب في النقطتين س ، ص على الترتيب، أثبت أن الشكل س جـ ء ص رباعي دائري.",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**العمل:** نصل $\\overline{ب جـ}$ ، $\\overline{جـ ء}$ .\n**البرهان:**",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle أ ب س) = ٩٠^\\circ \\quad \\text{(المماس عمودي على القطر)} \\qquad \\therefore ق(\\measuredangle أ س ب) = ٩٠^\\circ - ق(\\measuredangle ب أ جـ)",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle أ جـ ب) = ٩٠^\\circ \\quad \\text{(في نصف دائرة)} \\qquad \\therefore ق(\\measuredangle أ ب جـ) = ٩٠^\\circ - ق(\\measuredangle ب أ جـ)",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ س ب) = ق(\\measuredangle أ ب جـ)",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ولكن } ق(\\measuredangle أ ء جـ) = ق(\\measuredangle أ ب جـ) \\quad \\text{(محيطيتان تقابلان القوس أ جـ)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ ء جـ) = ق(\\measuredangle جـ س ص)",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{و } ق(\\measuredangle جـ ء ص) = ١٨٠^\\circ - ق(\\measuredangle أ ء جـ) \\qquad \\therefore ق(\\measuredangle جـ ء ص) + ق(\\measuredangle جـ س ص) = ١٨٠^\\circ",
+     "page": 53
+    },
+    {
+     "type": "paragraph",
+     "text": "الزاويتان س ، ء متقابلتان في الشكل س جـ ء ص ومتكاملتان، إذن س جـ ء ص رباعي دائري (عكس المبرهنة ٥ – ٨). وهو المطلوب.",
+     "page": 53
+    }
+   ],
+   "explanation": "الزاوية الخارجة أ ء جـ عن الشكل س جـ ء ص تساوي الزاوية الداخلة المقابلة لمجاورتها (∡ س)، وهذا يكفي ليكون الشكل رباعياً دائرياً.",
+   "difficulty": 3,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5l8-q04",
+   "type": "numeric",
+   "stem": "استعن بالشكل (٥ – ٧٥) لإيجاد $\\lvert أ ب \\rvert$ (الدائرة م تمس أضلاع المثلث أ ب جـ في ء ، هـ ، و).",
+   "image": "crop:53:0.118,0.459,0.458,0.661",
+   "value": 7,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "المماسان من نقطة خارج الدائرة متطابقان: |أ هـ| = |أ ء| = ٣ سم ، |ب هـ| = |ب و| = ٤ سم . إذن |أ ب| = ٣ + ٤ = ٧ سم .",
+   "difficulty": 2,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l8-q05",
+   "type": "numeric",
+   "stem": "استعن بالشكل (٥ – ٧٥) لإيجاد $\\lvert ب جـ \\rvert$ (الدائرة م تمس أضلاع المثلث أ ب جـ في ء ، هـ ، و).",
+   "image": "crop:53:0.118,0.459,0.458,0.661",
+   "value": 10,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "|ب و| = ٤ سم ، و |جـ و| = |جـ ء| = ٦ سم (مماسان من جـ). إذن |ب جـ| = ٤ + ٦ = ١٠ سم .",
+   "difficulty": 2,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l8-q06",
+   "type": "numeric",
+   "stem": "استعن بالشكل (٥ – ٧٥) لإيجاد $\\lvert أ جـ \\rvert$ (الدائرة م تمس أضلاع المثلث أ ب جـ في ء ، هـ ، و).",
+   "image": "crop:53:0.118,0.459,0.458,0.661",
+   "value": 9,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "|أ ء| = |أ هـ| = ٣ سم ، |جـ ء| = ٦ سم . إذن |أ جـ| = ٣ + ٦ = ٩ سم .",
+   "difficulty": 2,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l8-q07",
+   "type": "numeric",
+   "stem": "استعن بالشكل (٥ – ٧٥) لإيجاد $ق(\\measuredangle هـ م و)$ .",
+   "image": "crop:53:0.118,0.459,0.458,0.661",
+   "value": 120,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "في الشكل الرباعي ب هـ م و : الزاويتان عند هـ ، و قائمتان (المماس عمودي على نصف القطر)، و ق(∡ ب) = ٦٠°. إذن ق(∡ هـ م و) = ٣٦٠° − (٩٠° + ٩٠° + ٦٠°) = ١٢٠°.",
+   "difficulty": 2,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l8-q08",
+   "type": "open",
+   "stem": "رسم القطر $\\overline{أ ب}$ في الدائرة (م) وفرضت النقطة جـ على الدائرة، ثم رسم منها مماساً للدائرة، فإذا رسمت $\\overline{أ ء}$ عمودية على المماس، برهن أن: $\\overline{أ جـ}$ ينصف $\\measuredangle$ ب أ ء .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**العمل:** نرسم $\\overline{م جـ}$ .\n**البرهان:**",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{م جـ} \\perp \\text{المماس} \\quad \\text{(مبرهنة ٥ – ١٠)} ، \\quad \\overline{أ ء} \\perp \\text{المماس} \\quad \\text{(معطى)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م جـ} \\parallel \\overline{أ ء} \\qquad \\therefore ق(\\measuredangle ء أ جـ) = ق(\\measuredangle أ جـ م) \\quad \\text{(بالتبادل)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert م أ \\rvert = \\lvert م جـ \\rvert \\qquad \\therefore ق(\\measuredangle أ جـ م) = ق(\\measuredangle م أ جـ) = ق(\\measuredangle ب أ جـ)",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ء أ جـ) = ق(\\measuredangle ب أ جـ)",
+     "page": 53
+    },
+    {
+     "type": "paragraph",
+     "text": "أي أن $\\overline{أ جـ}$ ينصف $\\measuredangle$ ب أ ء . وهو المطلوب.",
+     "page": 53
+    }
+   ],
+   "explanation": "طريقة أخرى: الزاوية بين المماس والوتر جـ أ تساوي المحيطية أ ب جـ (مبرهنة ٥ – ١٢)، ثم نستخدم المثلثين القائمين أ ء جـ و أ جـ ب .",
+   "difficulty": 3,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5l8-q09",
+   "type": "open",
+   "stem": "$\\overline{أ ب}$ وتر في دائرة مركزها (م)، $\\overline{ب س}$ مماساً لها، جـ نقطة على $\\overline{ب س}$ بحيث $\\lvert أ ب \\rvert = \\lvert ب جـ \\rvert$ ، رُسم $\\overline{جـ أ}$ فقطع محيط الدائرة في ء ، أثبت أن $\\triangle$ ب ء جـ متساوي الساقين.",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert أ ب \\rvert = \\lvert ب جـ \\rvert \\qquad \\therefore ق(\\measuredangle ب أ جـ) = ق(\\measuredangle ب جـ أ)",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle جـ ب ء) = ق(\\measuredangle ب أ ء) \\quad \\text{(زاوية مماسية ومحيطية تقابلان القوس ب ء — مبرهنة ٥ – ١٢)}",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ ب ء) = ق(\\measuredangle ب جـ ء)",
+     "page": 53
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ء ب \\rvert = \\lvert ء جـ \\rvert",
+     "page": 53
+    },
+    {
+     "type": "paragraph",
+     "text": "إذن $\\triangle$ ب ء جـ متساوي الساقين. وهو المطلوب.",
+     "page": 53
+    }
+   ],
+   "explanation": "الزاوية بين المماس ب جـ والوتر ب ء تساوي الزاوية المحيطية ب أ ء ، وهذه تساوي الزاوية جـ في المثلث المتساوي الساقين أ ب جـ .",
+   "difficulty": 3,
+   "page": 53,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٦"
+   }
+  },
+  {
+   "id": "u5l8-q10",
+   "type": "open",
+   "stem": "$\\overline{أ ب}$ قطر في الدائرة (م)، $\\overline{ب جـ}$ وتر فيها، رسم من النقطة جـ مماس للدائرة، ثم رسم $\\overline{م ء}$ ينصف $\\measuredangle$ جـ م ب ، ويلاقي المماس في النقطة (ء). فإذا كان $ق(\\measuredangle م جـ ب) = ٣٠^\\circ$ ، فأثبت أن: أولاً: $ق(\\measuredangle ء جـ ب) = ق(\\measuredangle ء م ب) = ٦٠^\\circ$ .",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert م جـ \\rvert = \\lvert م ب \\rvert \\qquad \\therefore ق(\\measuredangle م ب جـ) = ق(\\measuredangle م جـ ب) = ٣٠^\\circ",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ م ب) = ١٨٠^\\circ - ٦٠^\\circ = ١٢٠^\\circ \\qquad \\therefore ق(\\measuredangle ء م ب) = \\frac{١٢٠^\\circ}{٢} = ٦٠^\\circ \\quad \\text{(م ء ينصفها)}",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle م جـ ء) = ٩٠^\\circ \\quad \\text{(مبرهنة ٥ – ١٠)} \\qquad \\therefore ق(\\measuredangle ء جـ ب) = ٩٠^\\circ - ٣٠^\\circ = ٦٠^\\circ",
+     "page": 54
+    },
+    {
+     "type": "paragraph",
+     "text": "إذن $ق(\\measuredangle ء جـ ب) = ق(\\measuredangle ء م ب) = ٦٠^\\circ$ . وهو المطلوب أولاً.",
+     "page": 54
+    }
+   ],
+   "explanation": "المثلث م جـ ب متساوي الساقين، والمماس عمودي على نصف القطر م جـ .",
+   "difficulty": 2,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٧ (أولاً)"
+   }
+  },
+  {
+   "id": "u5l8-q11",
+   "type": "open",
+   "stem": "$\\overline{أ ب}$ قطر في الدائرة (م)، $\\overline{ب جـ}$ وتر فيها، رسم من النقطة جـ مماس للدائرة، ثم رسم $\\overline{م ء}$ ينصف $\\measuredangle$ جـ م ب ، ويلاقي المماس في النقطة (ء). فإذا كان $ق(\\measuredangle م جـ ب) = ٣٠^\\circ$ ، فأثبت أن: ثانياً: الشكل ء ب م جـ رباعي دائري.",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle ء م جـ ، \\triangle ء م ب : \\lvert م جـ \\rvert = \\lvert م ب \\rvert ، \\; ق(\\measuredangle ء م جـ) = ق(\\measuredangle ء م ب) ، \\; \\overline{م ء} \\text{ مشترك}",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle ء م جـ \\cong \\triangle ء م ب \\qquad \\therefore ق(\\measuredangle م ب ء) = ق(\\measuredangle م جـ ء) = ٩٠^\\circ",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle م جـ ء) + ق(\\measuredangle م ب ء) = ١٨٠^\\circ",
+     "page": 54
+    },
+    {
+     "type": "paragraph",
+     "text": "الزاويتان جـ ، ب متقابلتان في الشكل ء ب م جـ ومتكاملتان، إذن ء ب م جـ رباعي دائري (عكس المبرهنة ٥ – ٨). وهو المطلوب ثانياً.",
+     "page": 54
+    }
+   ],
+   "explanation": "يمكن أيضاً ملاحظة أن الزاويتين ء جـ ب ، ء م ب متساويتان (٦٠°) وترتكزان على القطعة ء ب من جهة واحدة.",
+   "difficulty": 3,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٧ (ثانياً)"
+   }
+  },
+  {
+   "id": "u5l8-q12",
+   "type": "open",
+   "stem": "$\\overline{أ ب}$ قطر في الدائرة (م)، $\\overline{ب جـ}$ وتر فيها، رسم من النقطة جـ مماس للدائرة، ثم رسم $\\overline{م ء}$ ينصف $\\measuredangle$ جـ م ب ، ويلاقي المماس في النقطة (ء). فإذا كان $ق(\\measuredangle م جـ ب) = ٣٠^\\circ$ ، فأثبت أن: ثالثاً: $\\overline{ء ب}$ مماس للدائرة في ب .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "من تطابق المثلثين ء م جـ ، ء م ب (في الجزء الثاني):",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle م ب ء) = ق(\\measuredangle م جـ ء) = ٩٠^\\circ \\qquad \\therefore \\overline{ء ب} \\perp \\overline{م ب}",
+     "page": 54
+    },
+    {
+     "type": "paragraph",
+     "text": "و $\\overline{م ب}$ نصف قطر، والمستقيم العمودي على نصف القطر من نقطة نهايته على الدائرة يكون مماساً للدائرة، إذن $\\overline{ء ب}$ مماس للدائرة في ب . وهو المطلوب ثالثاً.",
+     "page": 54
+    }
+   ],
+   "explanation": "طريقة أخرى: |ء ب| = |ء جـ| من التطابق، وهو ما نتوقعه من مماسين مرسومين من النقطة ء .",
+   "difficulty": 3,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٧ (ثالثاً)"
+   }
+  },
+  {
+   "id": "u5l8-q13",
+   "type": "open",
+   "stem": "$\\overline{أ ب}$ ، $\\overline{أ جـ}$ وتران متطابقان في دائرة، $\\overrightarrow{أ هـ}$ مماس لها. برهن أن: $\\overrightarrow{أ هـ} \\parallel \\overline{ب جـ}$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "نفرض أن هـ في جهة ب من القطر المار بأ .\n**البرهان:**",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle هـ أ ب) = ق(\\measuredangle أ جـ ب) \\quad \\text{(مبرهنة ٥ – ١٢)}",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert أ ب \\rvert = \\lvert أ جـ \\rvert \\qquad \\therefore ق(\\measuredangle أ جـ ب) = ق(\\measuredangle أ ب جـ)",
+     "page": 54
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle هـ أ ب) = ق(\\measuredangle أ ب جـ)",
+     "page": 54
+    },
+    {
+     "type": "paragraph",
+     "text": "وهما زاويتان متبادلتان بالنسبة للقاطع $\\overline{أ ب}$ ، إذن $\\overrightarrow{أ هـ} \\parallel \\overline{ب جـ}$ . وهو المطلوب.",
+     "page": 54
+    }
+   ],
+   "explanation": "طريقة أخرى: القطر المار بأ يكون عمودياً على الوتر ب جـ (لأن أ منتصف القوس ب جـ) وعمودياً على المماس، فالمستقيمان متوازيان.",
+   "difficulty": 3,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٨"
+   }
+  },
+  {
+   "id": "u5l8-q14",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٧٦): أوجد مع البرهان: $ق(\\measuredangle ء ب جـ)$ .",
+   "image": "crop:54:0.159,0.3,0.586,0.467",
+   "value": 77,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "|أ ب| = |أ جـ| (مماسان) فـ ق(∡ أ ب جـ) = (١٨٠° − ٤٤°) ÷ ٢ = ٦٨°، ومن مبرهنة (٥ – ١٢): ق(∡ ب ء جـ) = ق(∡ أ ب جـ) = ٦٨°. والزاوية المحيطية ب جـ ء = ½ × ٧٠° = ٣٥°. إذن في المثلث ء ب جـ : ق(∡ ء ب جـ) = ١٨٠° − (٦٨° + ٣٥°) = ٧٧°.",
+   "difficulty": 3,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٩"
+   }
+  },
+  {
+   "id": "u5l8-q15",
+   "type": "numeric",
+   "stem": "أ ب جـ ء رباعي دائري، رسم من النقطتين أ ، ب المماسان $\\overrightarrow{أ هـ}$ ، $\\overrightarrow{ب هـ}$ فتقاطعا في النقطة (هـ)، فإذا كان: $ق(\\measuredangle أ هـ ب) = ٧٠^\\circ$ ، $ق(\\measuredangle ء أ جـ) = ٤٠^\\circ$ ، $ق(\\measuredangle أ ب ء) = ٣٩^\\circ$ ، فأوجد قياس زاوية المثلث أ ب جـ عند الرأس أ .",
+   "value": 46,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "ق(∡ ب أ جـ) = ١٨٠° − (٥٥° + ٧٩°) = ٤٦°.",
+   "difficulty": 3,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١٠"
+   }
+  },
+  {
+   "id": "u5l8-q16",
+   "type": "numeric",
+   "stem": "أ ب جـ ء رباعي دائري، رسم من النقطتين أ ، ب المماسان $\\overrightarrow{أ هـ}$ ، $\\overrightarrow{ب هـ}$ فتقاطعا في النقطة (هـ)، فإذا كان: $ق(\\measuredangle أ هـ ب) = ٧٠^\\circ$ ، $ق(\\measuredangle ء أ جـ) = ٤٠^\\circ$ ، $ق(\\measuredangle أ ب ء) = ٣٩^\\circ$ ، فأوجد قياس زاوية المثلث أ ب جـ عند الرأس ب .",
+   "value": 79,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "ق(∡ ء ب جـ) = ق(∡ ء أ جـ) = ٤٠° (محيطيتان تقابلان القوس ء جـ)، إذن ق(∡ أ ب جـ) = ق(∡ أ ب ء) + ق(∡ ء ب جـ) = ٣٩° + ٤٠° = ٧٩°.",
+   "difficulty": 3,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١٠"
+   }
+  },
+  {
+   "id": "u5l8-q17",
+   "type": "numeric",
+   "stem": "أ ب جـ ء رباعي دائري، رسم من النقطتين أ ، ب المماسان $\\overrightarrow{أ هـ}$ ، $\\overrightarrow{ب هـ}$ فتقاطعا في النقطة (هـ)، فإذا كان: $ق(\\measuredangle أ هـ ب) = ٧٠^\\circ$ ، $ق(\\measuredangle ء أ جـ) = ٤٠^\\circ$ ، $ق(\\measuredangle أ ب ء) = ٣٩^\\circ$ ، فأوجد قياس زاوية المثلث أ ب جـ عند الرأس جـ .",
+   "value": 55,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "|هـ أ| = |هـ ب| (مماسان) فـ ق(∡ هـ أ ب) = (١٨٠° − ٧٠°) ÷ ٢ = ٥٥°، ومن مبرهنة (٥ – ١٢): ق(∡ أ جـ ب) = ق(∡ هـ أ ب) = ٥٥°.",
+   "difficulty": 3,
+   "page": 54,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١٠"
+   }
+  },
+  {
+   "id": "u5l8-g18",
+   "type": "mcq",
+   "stem": "المستقيم الذي يشترك مع الدائرة في نقطة واحدة فقط يسمى:",
+   "choices": [
+    "مماساً للدائرة",
+    "وتراً في الدائرة",
+    "قاطعاً للدائرة",
+    "قطراً في الدائرة"
+   ],
+   "answer": 0,
+   "explanation": "هذه هي الحالة الثالثة من الأوضاع النسبية بين مستقيم ودائرة، وتسمى النقطة المشتركة نقطة التماس.",
+   "difficulty": 1,
+   "page": 45,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l8-g19",
+   "type": "numeric",
+   "stem": "من نقطة أ تبعد ١٣ سم عن مركز دائرة نصف قطرها ٥ سم رُسم مماس يمس الدائرة في ب . أوجد طول المماس |أ ب| .",
+   "value": 12,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "المماس عمودي على نصف القطر م ب ، فالمثلث م ب أ قائم في ب : |أ ب| = √(١٣² − ٥²) = √(١٦٩ − ٢٥) = √١٤٤ = ١٢ سم .",
+   "difficulty": 2,
+   "page": 47,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l8-g20",
+   "type": "truefalse",
+   "stem": "يمكن رسم مماسين مختلفين لدائرة من نقطة واقعة عليها.",
+   "answer": false,
+   "correction": "لا يمكن رسم أكثر من مماس واحد لدائرة من نقطة عليها (نتيجة (١) للمبرهنة ٥ – ١٠)، أما من نقطة خارجها فيمكن رسم مماسين.",
+   "explanation": "المماس عند نقطة على الدائرة هو المستقيم الوحيد العمودي على نصف القطر عند تلك النقطة.",
+   "difficulty": 1,
+   "page": 47,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l8-g21",
+   "type": "numeric",
+   "stem": "رُسم من نقطة أ خارج دائرة مركزها م مماسان يمسانها في ب ، جـ . إذا كان ق(∡ ب م جـ) = ١٣٠° فأوجد ق(∡ ب أ جـ) .",
+   "value": 50,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "في الشكل الرباعي أ ب م جـ الزاويتان عند ب ، جـ قائمتان: ق(∡ ب أ جـ) = ٣٦٠° − (٩٠° + ٩٠° + ١٣٠°) = ٥٠°. لاحظ أن الزاويتين أ ، م متكاملتان دائماً.",
+   "difficulty": 2,
+   "page": 50,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l8-g22",
+   "type": "fill",
+   "stem": "رُسم من نقطة أ خارج دائرة المماسان أ ب ، أ جـ . إذا كان |أ ب| = ٨ سم فإن |أ جـ| = ____ سم ، والقطعة أ م (م المركز) تنصف الزاوية ____ .",
+   "accept": [
+    [
+     "٨",
+     "8"
+    ],
+    [
+     "ب أ جـ",
+     "جـ أ ب",
+     "ب أ ج",
+     "ج أ ب"
+    ]
+   ],
+   "explanation": "المماسان من نقطة خارج الدائرة متطابقان (مبرهنة ٥ – ١١)، والقطعة من المركز إلى تلك النقطة تنصف الزاوية بين المماسين (نتيجة (٢)).",
+   "difficulty": 1,
+   "page": 50,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l8-g23",
+   "type": "numeric",
+   "stem": "أ جـ مماس للدائرة عند ب ، و ب ء وتر فيها. إذا كان قياس القوس ب ء (الواقع داخل الزاوية جـ ب ء) يساوي ١٠٤° فأوجد ق(∡ جـ ب ء) .",
+   "value": 52,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية المماسية تساوي الزاوية المحيطية المقابلة للوتر ب ء من الجهة الأخرى (مبرهنة ٥ – ١٢)، والمحيطية قياسها نصف قياس القوس: ½ × ١٠٤° = ٥٢°.",
+   "difficulty": 2,
+   "page": 51,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l8-g24",
+   "type": "mcq",
+   "stem": "أ ب ، أ جـ مماسان لدائرة من النقطة أ ، و ق(∡ ب أ جـ) = ٦٠°. فإن المثلث أ ب جـ :",
+   "choices": [
+    "متساوي الأضلاع",
+    "قائم الزاوية",
+    "متساوي الساقين فقط وزاوية رأسه ١٢٠°",
+    "مختلف الأضلاع"
+   ],
+   "answer": 0,
+   "explanation": "|أ ب| = |أ جـ| فالزاويتان عند ب ، جـ متساويتان وقياس كل منهما (١٨٠° − ٦٠°) ÷ ٢ = ٦٠°، فالمثلث متساوي الأضلاع.",
+   "difficulty": 2,
+   "page": 50,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l8-g25",
+   "type": "open",
+   "stem": "دائرة تمس أضلاع المثلث أ ب جـ من الداخل في النقاط س على أ ب ، ص على ب جـ ، ع على أ جـ . إذا كان |أ س| = ٥ سم ، |ب ص| = ٣ سم ، |جـ ع| = ٤ سم ، فأوجد محيط المثلث أ ب جـ .",
+   "modelAnswer": "المماسان من كل رأس متطابقان: |أ ع| = |أ س| = ٥ ، |ب س| = |ب ص| = ٣ ، |جـ ص| = |جـ ع| = ٤ . المحيط = ٢ × (٥ + ٣ + ٤) = ٢٤ سم .",
+   "explanation": "محيط المثلث يساوي ضعف مجموع أطوال المماسات الثلاثة المختلفة، كما في التمرين ٤.",
+   "difficulty": 2,
+   "page": 53,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

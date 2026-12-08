@@ -1,0 +1,972 @@
+{
+ "id": "u5l9",
+ "title": "الأوضاع النسبية لدائرتين",
+ "titleEn": "Relative Positions of Two Circles",
+ "pages": [
+  54,
+  62
+ ],
+ "keyTerms": [
+  "دائرتان متباعدتان",
+  "دائرتان متماستان من الداخل",
+  "دائرتان متماستان من الخارج",
+  "دائرتان متقاطعتان",
+  "خط المركزين",
+  "الوتر المشترك",
+  "المماس المشترك"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "هناك ثلاث حالات للأوضاع النسبية لدائرتين وهي:",
+   "page": 54
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "أولاً: دائرتان منفصلتان:",
+   "page": 54
+  },
+  {
+   "type": "paragraph",
+   "text": "في هذه الحالة لاتوجد أي نقطة مشتركة بين الدائرتين أي أن: $م_{١} \\cap م_{٢} = \\emptyset$ ويقال عنهما دائرتان منفصلتان وفيهما حالتان هما:",
+   "page": 54
+  },
+  {
+   "type": "image",
+   "src": "crop:55:0.115,0.089,0.453,0.235",
+   "caption": "شكل (٥ – ٧٧)",
+   "alt": "دائرتان متباعدتان مركزاهما م١ و م٢ ونصفا قطريهما نق١ و نق٢، وخط المركزين يصل بينهما.",
+   "width": 0.55,
+   "page": 55
+  },
+  {
+   "type": "paragraph",
+   "text": "**الحالة الأولى:** الدائرتان متباعدتان وأن خط المركزين (البعد بين المركزين) $\\overline{م_{١} م_{٢}}$ يكون: أكبر من مجموع طولي نصفي القطرين للدائرتين. أي أن $\\lvert م_{١} م_{٢} \\rvert > \\text{نق}_{١} + \\text{نق}_{٢}$ [انظر الشكل (٥ – ٧٧)].",
+   "page": 55
+  },
+  {
+   "type": "paragraph",
+   "text": "**الحالة الثانية:** إحداهما تحوى الأخرى وبالتالي.",
+   "page": 55
+  },
+  {
+   "type": "image",
+   "src": "crop:55:0.189,0.339,0.363,0.466",
+   "caption": "شكل (٥ – ٧٨)",
+   "alt": "دائرتان متحدتا المركز م إحداهما داخل الأخرى.",
+   "width": 0.32,
+   "page": 55
+  },
+  {
+   "type": "paragraph",
+   "text": "إما أن تشتركا في المركز، وفي هذه الحالة نجد أن خط المركزين يكون: $\\lvert م_{١} م_{٢} \\rvert = \\text{صفراً}$ [انظر الشكل (٥ – ٧٨)].",
+   "page": 55
+  },
+  {
+   "type": "image",
+   "src": "crop:55:0.129,0.529,0.401,0.724",
+   "caption": "شكل (٥ – ٧٩)",
+   "alt": "دائرة صغيرة مركزها م٢ داخل دائرة كبيرة مركزها م١ ومختلفتا المركز، مع نصفي القطرين نق١ و نق٢.",
+   "width": 0.45,
+   "page": 55
+  },
+  {
+   "type": "paragraph",
+   "text": "وإما أنهما مختلفتا المركزين، وفي هذه الحالة خط المركزين يكون أصغر من مجموع نصفي قطريهما أي أن: $\\lvert م_{١} م_{٢} \\rvert < \\text{نق}_{١} + \\text{نق}_{٢}$ [انظر الشكل (٥ – ٧٩)].",
+   "page": 55
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "origin": "added",
+   "text": "الشرط الدقيق لهذه الحالة (دائرة داخل أخرى دون أن تتماسا) هو أن يكون البعد بين المركزين أصغر من **الفرق** بين نصفي القطرين: $\\lvert م_{١} م_{٢} \\rvert < \\text{نق}_{١} - \\text{نق}_{٢}$ (حيث $\\text{نق}_{١} > \\text{نق}_{٢}$). أما «أصغر من المجموع» فيتحقق أيضاً في الدائرتين المتقاطعتين، فلا يكفي وحده للتمييز.",
+   "page": 55,
+   "title": "تنبيه"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "ثانياً: دائرتان متماستان:",
+   "page": 55
+  },
+  {
+   "type": "paragraph",
+   "text": "في هذه الحالة توجد نقطة واحدة مشتركة (نقطة تماس) بين الدائرتين $م_{١}$ ، $م_{٢}$ أي أن: $م_{١} \\cap م_{٢} = \\{أ\\}$ حيث أ نقطة التماس، وفي هذه الحالة يقال أن الدائرتين متماستان وهناك حالتان هما:",
+   "page": 55
+  },
+  {
+   "type": "image",
+   "src": "crop:56:0.123,0.089,0.352,0.248",
+   "caption": "شكل (٥ – ٨٠)",
+   "alt": "دائرة صغيرة مركزها م٢ تمس من الداخل دائرة كبيرة مركزها م١ في النقطة أ، مع نصفي القطرين نق١ و نق٢.",
+   "width": 0.4,
+   "page": 56
+  },
+  {
+   "type": "paragraph",
+   "text": "**الحالة الأولى:** الدائرتان متماستان من الداخل في نقطة أ [انظر الشكل (٥ – ٨٠)] فيكون $\\lvert م_{١} م_{٢} \\rvert = \\text{نق}_{١} - \\text{نق}_{٢}$",
+   "page": 56
+  },
+  {
+   "type": "image",
+   "src": "crop:56:0.12,0.277,0.419,0.417",
+   "caption": "شكل (٥ – ٨١)",
+   "alt": "دائرتان متماستان من الخارج في النقطة أ، وخط المركزين م١ م٢ يمر بنقطة التماس.",
+   "width": 0.5,
+   "page": 56
+  },
+  {
+   "type": "paragraph",
+   "text": "**الحالة الثانية:** الدائرتان متماستان من الخارج في نقطة أ [انظر الشكل (٥ – ٨١)] فيكون $\\lvert م_{١} م_{٢} \\rvert = \\text{نق}_{١} + \\text{نق}_{٢}$",
+   "page": 56
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "ثالثاً: دائرتان متقاطعتان:",
+   "page": 56
+  },
+  {
+   "type": "paragraph",
+   "text": "في هذه الحالة توجد نقطتان مشتركتان أو أكثر بين الدائرتين، وفيها حالتان:",
+   "page": 56
+  },
+  {
+   "type": "image",
+   "src": "crop:56:0.12,0.568,0.41,0.71",
+   "caption": "شكل (٥ – ٨٢)",
+   "alt": "دائرتان متقاطعتان في أ و ب، والوتر المشترك أ ب، وخط المركزين م١ م٢، ونصفا القطرين نق١ و نق٢ إلى النقطة أ.",
+   "width": 0.5,
+   "page": 56
+  },
+  {
+   "type": "paragraph",
+   "text": "**الحالة الأولى:** الدائرتان المتقاطعتان بنقطتين فقط هما أ ، ب [انظر الشكل (٥ – ٨٢)]، $م_{١} \\cap م_{٢} = \\{أ ، ب\\}$ حيث أ ، ب نقطتا التقاطع ويكون: $\\lvert م_{١} م_{٢} \\rvert < \\text{نق}_{١} + \\text{نق}_{٢}$\nويسمى $\\overline{أ ب}$ وتر مشترك للدائرتين.",
+   "page": 56
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "origin": "added",
+   "text": "يجب أيضاً أن يكون البعد بين المركزين أكبر من الفرق بين نصفي القطرين، أي: $\\text{نق}_{١} - \\text{نق}_{٢} < \\lvert م_{١} م_{٢} \\rvert < \\text{نق}_{١} + \\text{نق}_{٢}$ ، وإلا كانت إحدى الدائرتين داخل الأخرى أو تمسها من الداخل.",
+   "page": 56,
+   "title": "تنبيه"
+  },
+  {
+   "type": "paragraph",
+   "text": "**الحالة الثانية:** الدائرتان متقاطعتان بأكثر من نقطتين، فهما متطابقتان، أي أن: $م_{١} \\cap م_{٢} = م_{١} \\cup م_{٢}$ ، ويكون $\\lvert م_{١} م_{٢} \\rvert = \\text{صفراً}$",
+   "page": 56
+  },
+  {
+   "type": "callout",
+   "variant": "remember",
+   "origin": "added",
+   "text": "ملخص للمقارنة بين البعد بين المركزين $\\lvert م_{١} م_{٢} \\rvert$ ونصفي القطرين (حيث $\\text{نق}_{١} \\geq \\text{نق}_{٢}$):\n• متباعدتان: $\\lvert م_{١} م_{٢} \\rvert > \\text{نق}_{١} + \\text{نق}_{٢}$\n• متماستان من الخارج: $\\lvert م_{١} م_{٢} \\rvert = \\text{نق}_{١} + \\text{نق}_{٢}$\n• متقاطعتان في نقطتين: $\\text{نق}_{١} - \\text{نق}_{٢} < \\lvert م_{١} م_{٢} \\rvert < \\text{نق}_{١} + \\text{نق}_{٢}$\n• متماستان من الداخل: $\\lvert م_{١} م_{٢} \\rvert = \\text{نق}_{١} - \\text{نق}_{٢}$\n• إحداهما داخل الأخرى: $\\lvert م_{١} م_{٢} \\rvert < \\text{نق}_{١} - \\text{نق}_{٢}$ (ومتحدتا المركز عندما يكون البعد صفراً)",
+   "page": 56,
+   "title": "تذكّر"
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-two-circles.json",
+   "title": "الأوضاع النسبية لدائرتين",
+   "caption": "غيّر نصفي القطرين والبعد بين المركزين، وقارن البعد بمجموع نصفي القطرين وبالفرق بينهما لترى متى تتباعد الدائرتان أو تتماسان أو تتقاطعان.",
+   "page": 56,
+   "origin": "added",
+   "poster": "images/posters/u5-two-circles.webp"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "text": "نقطة التماس لدائرتين تقع على خط المركزين.",
+   "page": 57,
+   "title": "مبرهنة (٥ – ١٣)"
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ١٣)",
+   "problem": "**المعطيات:** م ، ن دائرتان متماستان في النقطة أ [انظر الشكلين (٥ – ٨٣ أ، ب)].\n**المطلوب:** إثبات أن: م، أ، ن على استقامة واحدة",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:57:0.321,0.229,0.509,0.337",
+     "caption": "شكل (٥ – ٨٣ أ)",
+     "alt": "دائرتان م و ن متماستان من الخارج في أ، والمماس المشترك عند أ مستقيم رأسي تقع عليه النقطة ب.",
+     "width": 0.35,
+     "page": 57
+    },
+    {
+     "type": "image",
+     "src": "crop:57:0.12,0.216,0.315,0.367",
+     "caption": "شكل (٥ – ٨٣ ب)",
+     "alt": "دائرة صغيرة مركزها ن تمس من الداخل دائرة مركزها م في أ، والمماس المشترك عند أ مستقيم رأسي تقع عليه النقطة ب.",
+     "width": 0.35,
+     "page": 57
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overrightarrow{أ ب} \\text{ مماس مشترك للدائرتين عند أ}",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب أ ن) = ٩٠^\\circ",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب أ م) = ٩٠^\\circ",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب أ ن) + ق(\\measuredangle ب أ م) = ١٨٠^\\circ \\quad \\text{[انظر الشكل (٥ – ٨٣ أ)]}",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\measuredangle ب أ ن \\text{ منطبقة على } \\measuredangle ب أ م \\quad \\text{[انظر الشكل (٥ – ٨٣ ب)]}",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{م ، أ ، ن على استقامة واحدة ،}",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{وحيث أن } \\overline{ن م} \\text{ هو خط المركزين ،}",
+     "page": 57
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{النقطة أ (نقطة التماس) تقع على خط المركزين .} \\qquad \\text{وهو المطلوب .}",
+     "page": 57
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "السطر «مجموع الزاويتين ١٨٠°» يخص التماس من الخارج (شكل ٥ – ٨٣ أ): الزاويتان متجاورتان على جانبي المماس فتكوّنان زاوية مستقيمة. والسطر «منطبقة» يخص التماس من الداخل (شكل ٥ – ٨٣ ب): المركزان في جهة واحدة من المماس، فالعمودان على المماس عند أ هما المستقيم نفسه.",
+     "page": 57
+    }
+   ],
+   "page": 57
+  },
+  {
+   "type": "example",
+   "title": "مثال (١)",
+   "problem": "م ، ن دائرتان متماستان من الخارج في نقطة أ . رسم $\\overline{س ص}$ يمر بالنقطة أ بحيث يقطع الدائرة م في س ، الدائرة ن في ص ، أثبت أن: $\\overline{س م} \\parallel \\overline{ص ن}$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:58:0.127,0.102,0.4,0.223",
+     "caption": "شكل (٥ – ٨٤)",
+     "alt": "دائرتان م و ن متماستان من الخارج في أ، والقطعة س ص تمر بأ، والقطعتان م س و ن ص مرسومتان.",
+     "width": 0.45,
+     "page": 58
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** م ، ن دائرتان متماستان من الخارج في نقطة أ ، $\\overline{س ص}$ يمر بالنقطة أ ، يقطع م في س ، ن في ص .\n**المطلوب:** إثبات أن: $\\overline{س م} \\parallel \\overline{ص ن}$ .\n**العمل:** نرسم خط المركزين $\\overline{م ن}$ [انظر الشكل (٥ – ٨٤)].",
+     "page": 58
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{البرهان : } \\lvert أ م \\rvert = \\lvert م س \\rvert = \\text{نق}",
+     "page": 58
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle م س أ) = ق(\\measuredangle م أ س) \\quad ...(١) \\quad [\\triangle م س أ \\text{ متساوي الساقين}]",
+     "page": 58
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{بالمثل } ق(\\measuredangle ن ص أ) = ق(\\measuredangle ن أ ص) \\quad ...(٢) \\quad [\\triangle ن ص أ \\text{ متساوي الساقين}]",
+     "page": 58
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ولكن } ق(\\measuredangle م أ س) = ق(\\measuredangle ن أ ص) \\quad ...(٣) \\quad \\text{(بالتقابل بالرأس)}",
+     "page": 58
+    },
+    {
+     "type": "paragraph",
+     "text": "بمقارنة (١)، (٢)، (٣) نحصل على أن:",
+     "page": 58
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle م س أ) = ق(\\measuredangle ن ص أ) \\qquad \\text{وهما متبادلتان .}",
+     "page": 58
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{س م} \\parallel \\overline{ص ن} \\qquad \\text{وهو المطلوب .}",
+     "page": 58
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "الزاويتان م أ س ، ن أ ص متقابلتان بالرأس لأن النقاط م ، أ ، ن على استقامة واحدة (مبرهنة ٥ – ١٣) والنقاط س ، أ ، ص على استقامة واحدة.",
+     "page": 58
+    }
+   ],
+   "page": 57
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "text": "خط المركزين لدائرتين متقاطعتين يكون عمودياً على الوتر المشترك وينصفه.",
+   "page": 58,
+   "title": "مبرهنة (٥ – ١٤)"
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ١٤)",
+   "problem": "**المعطيات:** م، ن دائرتان متقاطعتان في أ ، ب ، $\\overline{م ن}$ يقطع الوتر المشترك $\\overline{أ ب}$ في س .\n**المطلوب:** إثبات أن: $\\overline{م ن} \\perp \\overline{أ ب}$ وينصفه.\n**العمل:** نرسم $\\overline{أ م}$ ، $\\overline{ب م}$ ، $\\overline{أ ن}$ ، $\\overline{ب ن}$ [انظر الشكل (٥ – ٨٥)].",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:58:0.118,0.7221,0.465,0.86",
+     "caption": "شكل (٥ – ٨٥)",
+     "alt": "دائرتان م و ن متقاطعتان في أ و ب، وخط المركزين م ن يقطع الوتر المشترك أ ب في س، والقطع أ م، ب م، أ ن، ب ن مرسومة.",
+     "width": 0.55,
+     "page": 58
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{البرهان : } \\triangle أ م ن ، \\triangle ب م ن \\text{ فيهما } \\begin{cases} \\lvert أ م \\rvert = \\lvert ب م \\rvert = \\text{نق}_{١} & \\\\ \\lvert أ ن \\rvert = \\lvert ب ن \\rvert = \\text{نق}_{٢} & \\\\ \\overline{م ن} \\text{ ضلع مشترك} & \\end{cases}",
+     "page": 59
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle أ م ن \\cong \\triangle ب م ن .",
+     "page": 59
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ م ن) = ق(\\measuredangle ب م ن)",
+     "page": 59
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\triangle أ م ب \\text{ متساوي الساقين فيه } (\\lvert أ م \\rvert = \\lvert ب م \\rvert) \\text{ ، } \\overline{م س} \\text{ منصف زاوية الرأس م .}",
+     "page": 59
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م س} \\perp \\overline{أ ب} \\text{ وينصّفه} \\qquad \\text{(مبرهنة)}",
+     "page": 59
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م ن} \\perp \\overline{أ ب} \\text{ وينصّفه} \\qquad \\text{وهو المطلوب .}",
+     "page": 59
+    }
+   ],
+   "page": 58
+  },
+  {
+   "type": "example",
+   "title": "مثال (٢)",
+   "problem": "الدائرتان م ، ن متقاطعتان في ب ، جـ ، رسم $\\overleftrightarrow{ء هـ}$ يمر بالنقطة ب ، ويوازي $\\overline{م ن}$ فقطع الدائرتين م ، ن في ء ، هـ على التوالي. أثبت أن: ١) $\\overline{ب جـ} \\perp \\overline{ء هـ}$ ٢) $\\lvert ء هـ \\rvert = ٢ \\lvert م ن \\rvert$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:59:0.124,0.678,0.393,0.786",
+     "caption": "شكل (٥ – ٨٦)",
+     "alt": "دائرتان م و ن متقاطعتان في ب و جـ، والمستقيم ء هـ يمر بب ويوازي خط المركزين م ن، والوتر المشترك ب جـ عمودي عليهما.",
+     "width": 0.5,
+     "page": 59
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** م، ن دائرتان متقاطعتان في ب ، جـ ، $\\overline{ء هـ}$ يمر بالنقطة ب ويقطع م في ء ، ن في هـ ، $\\overline{ء هـ} \\parallel \\overline{م ن}$ [انظر الشكل (٥ – ٨٦)].\n**المطلوب:** إثبات أن: أولاً: $\\overline{ب جـ} \\perp \\overline{ء هـ}$ ثانياً: $\\lvert ء هـ \\rvert = ٢ \\lvert م ن \\rvert$ .",
+     "page": 59
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{البرهان : } \\because \\overline{ب جـ} \\text{ وتر مشترك} \\qquad \\text{(معطى)}",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م ن} \\perp \\overline{ب جـ} \\text{ وينصّفه} \\qquad \\text{(مبرهنة)}",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{م ن} \\parallel \\overline{ء هـ} \\qquad \\text{(معطى)}",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ب جـ} \\perp \\overline{ء هـ} \\qquad \\text{(وهو المطلوب أولاً) .}",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle جـ ء هـ : \\overline{م ن} \\parallel \\overline{ء هـ} \\text{ ، } \\overline{م ن} \\text{ ينصف } \\overline{ء جـ} \\text{ ، } \\overline{جـ هـ}",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert م ن \\rvert = \\frac{١}{٢} \\lvert ء هـ \\rvert .",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ء هـ \\rvert = ٢ \\lvert م ن \\rvert \\qquad \\text{وهو المطلوب ثانياً .}",
+     "page": 60
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "لماذا يمر $\\overline{م ن}$ بمنتصفي $\\overline{ء جـ}$ و $\\overline{جـ هـ}$ ؟ لأن $ق(\\measuredangle ء ب جـ) = ٩٠^\\circ$ (من المطلوب أولاً)، والزاوية المحيطية القائمة تقابل قطراً، فـ $\\overline{ء جـ}$ قطر في الدائرة م ومنتصفه المركز م ، وبالمثل $\\overline{جـ هـ}$ قطر في الدائرة ن ومنتصفه ن . والقطعة الواصلة بين منتصفي ضلعين في مثلث توازي الضلع الثالث وطولها نصف طوله.",
+     "page": 60
+    }
+   ],
+   "page": 59
+  },
+  {
+   "type": "example",
+   "title": "مثال (٣)",
+   "problem": "م ، ن دائرتان متقاطعتان في س ، ص ، رسم $\\overline{م ن}$ فقطع $\\overline{س ص}$ في ع بحيث كان $\\lvert م ع \\rvert = ٢ \\lvert ع ن \\rvert$ ، ثم رسم $\\overleftrightarrow{س ن}$ ومد حتى لاقى محيط الدائرة ن في ل . أثبت أن: الشكل م ص ل ع متوازي أضلاع.",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:60:0.118,0.522,0.409,0.658",
+     "caption": "شكل (٥ – ٨٧)",
+     "alt": "دائرتان م و ن متقاطعتان في س و ص، وخط المركزين يقطع الوتر المشترك في ع، والقطر س ل في الدائرة ن، والقطع ص ل و م ص و ل ع مرسومة.",
+     "width": 0.5,
+     "page": 60
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** م ، ن دائرتان متقاطعتان في س ، ص ، $\\overline{م ن}$ ، $\\overline{س ص}$ يتقاطعان في ع ، $\\lvert م ع \\rvert = ٢ \\lvert ع ن \\rvert$\nرسم $\\overline{س ن}$ ومد حتى لاقى محيط الدائرة ن في ل [انظر الشكل (٥ – ٨٧)].\n**المطلوب:** إثبات أن: الشكل م ص ل ع متوازي أضلاع.\n**البرهان:**",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{م ن} \\perp \\overline{س ص} \\text{ وينصّفه} \\qquad \\text{(مبرهنة)}",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert س ع \\rvert = \\lvert ع ص \\rvert",
+     "page": 60
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle س ص ل : \\overline{ع ن} \\text{ ينصف } \\overline{س ص} \\text{ ، } \\overline{س ل}",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ع ن} \\parallel \\overline{ص ل} \\text{ ، } \\lvert ع ن \\rvert = \\frac{١}{٢} \\lvert ص ل \\rvert",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م ن} \\parallel \\overline{ص ل} \\quad .... (١)",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert م ع \\rvert = ٢ \\lvert ع ن \\rvert \\qquad \\text{(معطى)}",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert م ع \\rvert = \\lvert ص ل \\rvert \\quad .... (٢)",
+     "page": 61
+    },
+    {
+     "type": "paragraph",
+     "text": "في الشكل م ص ل ع :",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{من (١) : } \\overline{م ع} \\parallel \\overline{ص ل}",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ومن (٢) } \\lvert م ع \\rvert = \\lvert ص ل \\rvert .",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{الشكل م ص ل ع متوازي أضلاع} \\qquad \\text{وهو المطلوب .}",
+     "page": 61
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "origin": "added",
+     "text": "ن منتصف $\\overline{س ل}$ لأن $\\overline{س ل}$ قطر في الدائرة ن . والشكل الرباعي الذي فيه ضلعان متقابلان متوازيان ومتساويان في الطول متوازي أضلاع.",
+     "page": 61
+    }
+   ],
+   "page": 60
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l9-q01",
+   "type": "numeric",
+   "stem": "دائرتان متماستان، نصف قطريهما ٣سم ، ٢سم ، ما المسافة بين مركزيهما إذا كانتا متماستين من الداخل؟",
+   "value": 1,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "في التماس من الداخل: البعد بين المركزين = نق١ − نق٢ = ٣ − ٢ = ١ سم .",
+   "difficulty": 1,
+   "page": 61,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (أ)"
+   }
+  },
+  {
+   "id": "u5l9-q02",
+   "type": "numeric",
+   "stem": "دائرتان متماستان، نصف قطريهما ٣سم ، ٢سم ، ما المسافة بين مركزيهما إذا كانتا متماستين من الخارج؟",
+   "value": 5,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "في التماس من الخارج: البعد بين المركزين = نق١ + نق٢ = ٣ + ٢ = ٥ سم .",
+   "difficulty": 1,
+   "page": 61,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١ (ب)"
+   }
+  },
+  {
+   "id": "u5l9-q03",
+   "type": "open",
+   "stem": "م ، ن دائرتان متماستان من الخارج في ب ، س نقطة خارجهما رسم منها المماس المشترك $\\overline{س ب}$ والمماس $\\overline{س أ}$ للدائرة م ، والمماس $\\overline{س جـ}$ للدائرة ن . أثبت أن: $\\lvert س أ \\rvert = \\lvert س ب \\rvert = \\lvert س جـ \\rvert$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:** $\\overline{س ب}$ مماس مشترك للدائرتين عند ب .",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{س أ} \\text{ ، } \\overline{س ب} \\text{ مماسان للدائرة م من النقطة س} \\qquad \\therefore \\lvert س أ \\rvert = \\lvert س ب \\rvert \\quad \\text{(مبرهنة ٥ – ١١)}",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{س جـ} \\text{ ، } \\overline{س ب} \\text{ مماسان للدائرة ن من النقطة س} \\qquad \\therefore \\lvert س جـ \\rvert = \\lvert س ب \\rvert \\quad \\text{(مبرهنة ٥ – ١١)}",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert س أ \\rvert = \\lvert س ب \\rvert = \\lvert س جـ \\rvert \\qquad \\text{وهو المطلوب .}",
+     "page": 61
+    }
+   ],
+   "explanation": "المماس المشترك س ب مماس لكل من الدائرتين، فيُقارَن مرة مع مماس الدائرة م ومرة مع مماس الدائرة ن .",
+   "difficulty": 2,
+   "page": 61,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l9-q04",
+   "type": "open",
+   "stem": "م ، ن دائرتان متماستان من الخارج في أ ، رسم $\\overline{ب جـ}$ المماس المشترك لهما مس ن في ب ، ومس م في جـ . أثبت أن: المماس المشترك للدائرتين عند أ ينصف $\\overline{ب جـ}$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**العمل:** نفرض أن المماس المشترك عند أ يقطع $\\overline{ب جـ}$ في ء .\n**البرهان:**",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{ء ب} \\text{ ، } \\overline{ء أ} \\text{ مماسان للدائرة ن من ء} \\qquad \\therefore \\lvert ء ب \\rvert = \\lvert ء أ \\rvert",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{ء جـ} \\text{ ، } \\overline{ء أ} \\text{ مماسان للدائرة م من ء} \\qquad \\therefore \\lvert ء جـ \\rvert = \\lvert ء أ \\rvert",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ء ب \\rvert = \\lvert ء جـ \\rvert",
+     "page": 61
+    },
+    {
+     "type": "paragraph",
+     "text": "أي أن المماس المشترك عند أ ينصف $\\overline{ب جـ}$ . وهو المطلوب.",
+     "page": 61
+    }
+   ],
+   "explanation": "نستخدم مبرهنة (٥ – ١١) مرتين من نقطة تقاطع المماسين.",
+   "difficulty": 2,
+   "page": 61,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣ (أ)"
+   }
+  },
+  {
+   "id": "u5l9-q05",
+   "type": "open",
+   "stem": "م ، ن دائرتان متماستان من الخارج في أ ، رسم $\\overline{ب جـ}$ المماس المشترك لهما مس ن في ب ، ومس م في جـ . أثبت أن: $ق(\\measuredangle ب أ جـ) = ٩٠^\\circ$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "من الجزء (أ): $\\lvert ء أ \\rvert = \\lvert ء ب \\rvert = \\lvert ء جـ \\rvert$ .",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ء أ ب) = ق(\\measuredangle ء ب أ) \\text{ ، } ق(\\measuredangle ء أ جـ) = ق(\\measuredangle ء جـ أ)",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle أ ب جـ : ق(\\measuredangle ء ب أ) + ق(\\measuredangle ء جـ أ) + ق(\\measuredangle ب أ جـ) = ١٨٠^\\circ",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ء أ ب) + ق(\\measuredangle ء أ جـ) + ق(\\measuredangle ب أ جـ) = ١٨٠^\\circ \\qquad \\therefore ٢ ق(\\measuredangle ب أ جـ) = ١٨٠^\\circ",
+     "page": 61
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب أ جـ) = ٩٠^\\circ \\qquad \\text{وهو المطلوب .}",
+     "page": 61
+    }
+   ],
+   "explanation": "النقطة ء تبعد مسافات متساوية عن أ ، ب ، جـ ، فالنقطة أ تقع على الدائرة التي قطرها ب جـ ، والزاوية المرسومة في نصف دائرة قائمة.",
+   "difficulty": 3,
+   "page": 61,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣ (ب)"
+   }
+  },
+  {
+   "id": "u5l9-q06",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٨٨): م ، ن دائرتان متقاطعتان في أ ، ب ، $\\overleftrightarrow{جـ ء}$ مماس مشترك لهما، وخط المركزين $\\overline{م ن}$ يقطع الوتر المشترك $\\overline{أ ب}$ في النقطة س . أثبت أن: $ق(\\measuredangle جـ أ ء) + ق(\\measuredangle جـ ب ء) = ١٨٠^\\circ$ .",
+   "image": "crop:62:0.118,0.106,0.484,0.267",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "المماس يمس الدائرة ن في ء والدائرة م في جـ .\n**البرهان:**",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب ء جـ) = ق(\\measuredangle ء أ ب) \\quad \\text{(مماسية ومحيطية في الدائرة ن — مبرهنة ٥ – ١٢)}",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب جـ ء) = ق(\\measuredangle جـ أ ب) \\quad \\text{(مماسية ومحيطية في الدائرة م — مبرهنة ٥ – ١٢)}",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ أ ء) = ق(\\measuredangle ء أ ب) + ق(\\measuredangle ب أ جـ) = ق(\\measuredangle ب ء جـ) + ق(\\measuredangle ب جـ ء)",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{وفي } \\triangle ب ء جـ : ق(\\measuredangle ب ء جـ) + ق(\\measuredangle ب جـ ء) = ١٨٠^\\circ - ق(\\measuredangle جـ ب ء)",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle جـ أ ء) + ق(\\measuredangle جـ ب ء) = ١٨٠^\\circ \\qquad \\text{وهو المطلوب .}",
+     "page": 62
+    }
+   ],
+   "explanation": "أي أن الشكل أ ء ب جـ رباعي دائري. المفتاح هو مبرهنة الزاوية المماسية (٥ – ١٢) في كل من الدائرتين.",
+   "difficulty": 3,
+   "page": 62,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l9-q07",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٨٩): م ، ن دائرتان متقاطعتان في أ ، ب ، رسم الوتر $\\overline{ء جـ}$ في الدائرة الصغرى ن موازٍ $\\overline{أ ب}$ حيث $\\overline{أ ب}$ ، $\\overline{ء جـ}$ في جهتين مختلفتين من ن مركز الدائرة الصغرى. رسم $\\overline{م أ}$ ومد حتى لاقى امتداد $\\overline{جـ ء}$ في س ، ورسم $\\overline{م ب}$ ومد حتى لاقى امتداد $\\overline{ء جـ}$ في ص ، أثبت أن: أولاً: امتداد $\\overline{م ن}$ ينصف $\\overline{جـ ء}$ .",
+   "image": "crop:62:0.118,0.346,0.419,0.572",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\overline{م ن} \\perp \\overline{أ ب} \\quad \\text{(مبرهنة ٥ – ١٤)} \\text{ ، } \\overline{ء جـ} \\parallel \\overline{أ ب} \\qquad \\therefore \\text{امتداد } \\overline{م ن} \\perp \\overline{ء جـ}",
+     "page": 62
+    },
+    {
+     "type": "paragraph",
+     "text": "نفرض أن امتداد $\\overline{م ن}$ يقطع $\\overline{ء جـ}$ في هـ . إذن $\\overline{ن هـ}$ عمود نازل من مركز الدائرة ن على الوتر $\\overline{ء جـ}$ ، فهو ينصفه (مبرهنة ٥ – ١): $\\lvert هـ ء \\rvert = \\lvert هـ جـ \\rvert$ . وهو المطلوب أولاً.",
+     "page": 62
+    }
+   ],
+   "explanation": "العمود على أحد مستقيمين متوازيين عمودي على الآخر، والعمود من المركز على الوتر ينصفه.",
+   "difficulty": 3,
+   "page": 62,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥ (أولاً)"
+   }
+  },
+  {
+   "id": "u5l9-q08",
+   "type": "open",
+   "stem": "في الشكل (٥ – ٨٩): م ، ن دائرتان متقاطعتان في أ ، ب ، رسم الوتر $\\overline{ء جـ}$ في الدائرة الصغرى ن موازٍ $\\overline{أ ب}$ حيث $\\overline{أ ب}$ ، $\\overline{ء جـ}$ في جهتين مختلفتين من ن مركز الدائرة الصغرى. رسم $\\overline{م أ}$ ومد حتى لاقى امتداد $\\overline{جـ ء}$ في س ، ورسم $\\overline{م ب}$ ومد حتى لاقى امتداد $\\overline{ء جـ}$ في ص ، أثبت أن: ثانياً: $\\lvert ء س \\rvert = \\lvert جـ ص \\rvert$ .",
+   "image": "crop:62:0.118,0.346,0.419,0.572",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "لتكن هـ نقطة تقاطع امتداد $\\overline{م ن}$ مع $\\overline{س ص}$ (من الجزء الأول).",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\triangle أ م ن \\cong \\triangle ب م ن \\quad \\text{(كما في برهان المبرهنة ٥ – ١٤)} \\qquad \\therefore ق(\\measuredangle س م هـ) = ق(\\measuredangle ص م هـ)",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle س م هـ ، \\triangle ص م هـ : ق(\\measuredangle م هـ س) = ق(\\measuredangle م هـ ص) = ٩٠^\\circ \\text{ ، } \\overline{م هـ} \\text{ مشترك}",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle س م هـ \\cong \\triangle ص م هـ \\qquad \\therefore \\lvert هـ س \\rvert = \\lvert هـ ص \\rvert",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{ولكن } \\lvert هـ ء \\rvert = \\lvert هـ جـ \\rvert \\quad \\text{(أولاً)} \\qquad \\therefore \\lvert هـ س \\rvert - \\lvert هـ ء \\rvert = \\lvert هـ ص \\rvert - \\lvert هـ جـ \\rvert",
+     "page": 62
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ء س \\rvert = \\lvert جـ ص \\rvert \\qquad \\text{وهو المطلوب ثانياً .}",
+     "page": 62
+    }
+   ],
+   "explanation": "هـ منتصف كل من س ص و ء جـ ، فالقطعتان الباقيتان على الطرفين متساويتان.",
+   "difficulty": 3,
+   "page": 62,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥ (ثانياً)"
+   }
+  },
+  {
+   "id": "u5l9-q09",
+   "type": "open",
+   "stem": "م ، ن دائرتان متقاطعتان في أ ، ب ، فإذا كان: $\\text{نق}_{م} = ٣ \\text{سم}$ ، $\\text{نق}_{ن} = ٤ \\text{سم}$ ، والبعد المركزي لهما = ٥سم . برهن أن: $\\overline{أ م}$ مماس للدائرة ن .",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\lvert أ م \\rvert^{٢} + \\lvert أ ن \\rvert^{٢} = ٣^{٢} + ٤^{٢} = ٩ + ١٦ = ٢٥ = ٥^{٢} = \\lvert م ن \\rvert^{٢}",
+     "page": 62
+    },
+    {
+     "type": "paragraph",
+     "text": "إذن المثلث أ م ن قائم الزاوية في أ (عكس مبرهنة فيثاغورس)، أي $\\overline{أ م} \\perp \\overline{أ ن}$ .",
+     "page": 62
+    },
+    {
+     "type": "paragraph",
+     "text": "و $\\overline{أ ن}$ نصف قطر في الدائرة ن ، والمستقيم العمودي على نصف القطر من نقطة نهايته على الدائرة يكون مماساً لها، إذن $\\overline{أ م}$ مماس للدائرة ن عند أ . وهو المطلوب.",
+     "page": 62
+    }
+   ],
+   "explanation": "أطوال أضلاع المثلث أ م ن هي ٣ ، ٤ ، ٥ فهو قائم في أ .",
+   "difficulty": 3,
+   "page": 62,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٦ (أ)"
+   }
+  },
+  {
+   "id": "u5l9-q10",
+   "type": "open",
+   "stem": "م ، ن دائرتان متقاطعتان في أ ، ب ، فإذا كان: $\\text{نق}_{م} = ٣ \\text{سم}$ ، $\\text{نق}_{ن} = ٤ \\text{سم}$ ، والبعد المركزي لهما = ٥سم . برهن أن: $\\overline{ن أ}$ مماس للدائرة م .",
+   "modelAnswer": "من الجزء (أ): المثلث أ م ن قائم في أ ، أي أن ن أ عمودي على أ م ، و أ م نصف قطر في الدائرة م ، فالمستقيم ن أ العمودي على نصف القطر عند نهايته أ يكون مماساً للدائرة م . وهو المطلوب.",
+   "explanation": "نفس الزاوية القائمة عند أ تجعل كل نصف قطر مماساً للدائرة الأخرى.",
+   "difficulty": 2,
+   "page": 62,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٦ (ب)"
+   }
+  },
+  {
+   "id": "u5l9-g11",
+   "type": "mcq",
+   "stem": "دائرتان نصفا قطريهما ٧ سم و ٤ سم ، والبعد بين مركزيهما ١٢ سم . فإن الدائرتين:",
+   "choices": [
+    "متباعدتان",
+    "متماستان من الخارج",
+    "متقاطعتان",
+    "متماستان من الداخل"
+   ],
+   "answer": 0,
+   "explanation": "مجموع نصفي القطرين = ٧ + ٤ = ١١ سم ، والبعد ١٢ > ١١ ، فلا توجد نقطة مشتركة والدائرتان متباعدتان.",
+   "difficulty": 1,
+   "page": 55,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l9-g12",
+   "type": "mcq",
+   "stem": "دائرتان نصفا قطريهما ٧ سم و ٤ سم ، والبعد بين مركزيهما ٣ سم . فإن الدائرتين:",
+   "choices": [
+    "متماستان من الداخل",
+    "متماستان من الخارج",
+    "متقاطعتان في نقطتين",
+    "إحداهما داخل الأخرى دون تماس"
+   ],
+   "answer": 0,
+   "explanation": "الفرق بين نصفي القطرين = ٧ − ٤ = ٣ سم ويساوي البعد بين المركزين، فالدائرتان متماستان من الداخل.",
+   "difficulty": 2,
+   "page": 56,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l9-g13",
+   "type": "mcq",
+   "stem": "دائرتان نصفا قطريهما ٧ سم و ٤ سم ، والبعد بين مركزيهما ٨ سم . فإن الدائرتين:",
+   "choices": [
+    "متقاطعتان في نقطتين",
+    "متباعدتان",
+    "متماستان من الخارج",
+    "إحداهما داخل الأخرى"
+   ],
+   "answer": 0,
+   "explanation": "٧ − ٤ = ٣ < ٨ < ٧ + ٤ = ١١ ، فالدائرتان متقاطعتان في نقطتين.",
+   "difficulty": 2,
+   "page": 56,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l9-g14",
+   "type": "match",
+   "stem": "صِل كل وضع لدائرتين (نصفا قطريهما ٥ سم و ٢ سم) بالبعد بين مركزيهما:",
+   "pairs": [
+    {
+     "left": "متماستان من الخارج",
+     "right": "٧ سم"
+    },
+    {
+     "left": "متماستان من الداخل",
+     "right": "٣ سم"
+    },
+    {
+     "left": "متحدتا المركز",
+     "right": "صفر"
+    },
+    {
+     "left": "متباعدتان",
+     "right": "٩ سم"
+    },
+    {
+     "left": "متقاطعتان",
+     "right": "٥ سم"
+    }
+   ],
+   "explanation": "من الخارج: ٥ + ٢ = ٧ ، من الداخل: ٥ − ٢ = ٣ ، متحدتا المركز: البعد صفر ، متباعدتان: أكبر من ٧ ، متقاطعتان: بين ٣ و ٧ .",
+   "difficulty": 2,
+   "page": 56,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l9-g15",
+   "type": "truefalse",
+   "stem": "نقطة التماس لدائرتين متماستين تقع على خط المركزين.",
+   "answer": true,
+   "explanation": "هذه هي المبرهنة (٥ – ١٣)، وتصح في التماس من الداخل ومن الخارج.",
+   "difficulty": 1,
+   "page": 57,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l9-g16",
+   "type": "numeric",
+   "stem": "دائرتان متقاطعتان في أ ، ب ، البعد بين مركزيهما م ، ن يساوي ٨ سم ، و |م أ| = ٥ سم ، |ن أ| = ٥ سم . أوجد طول الوتر المشترك |أ ب| .",
+   "value": 6,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "خط المركزين عمودي على الوتر المشترك وينصفه في س . المثلثان متطابقان فـ س منتصف م ن : |م س| = ٤ ، و |أ س| = √(٥² − ٤²) = ٣ ، إذن |أ ب| = ٦ سم .",
+   "difficulty": 3,
+   "page": 58,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l9-g17",
+   "type": "fill",
+   "stem": "إذا تماست دائرتان نصفا قطريهما ٦ سم و ٣ سم من الخارج فإن البعد بين مركزيهما = ____ سم ، وإذا تماستا من الداخل فإن البعد = ____ سم .",
+   "accept": [
+    [
+     "٩",
+     "9"
+    ],
+    [
+     "٣",
+     "3"
+    ]
+   ],
+   "explanation": "من الخارج: ٦ + ٣ = ٩ ، ومن الداخل: ٦ − ٣ = ٣ .",
+   "difficulty": 1,
+   "page": 56,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l9-g18",
+   "type": "truefalse",
+   "stem": "خط المركزين لدائرتين متقاطعتين يكون عمودياً على الوتر المشترك لكنه لا ينصفه.",
+   "answer": false,
+   "correction": "خط المركزين لدائرتين متقاطعتين يكون عمودياً على الوتر المشترك **وينصفه** (مبرهنة ٥ – ١٤).",
+   "explanation": "كل من المركزين يبعد مسافتين متساويتين عن طرفي الوتر المشترك، فخط المركزين هو محور تماثل الوتر.",
+   "difficulty": 1,
+   "page": 58,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

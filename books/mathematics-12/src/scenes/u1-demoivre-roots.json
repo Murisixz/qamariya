@@ -1,0 +1,1115 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "مبرهنة دي موافر: القوى والجذور على الدائرة",
+ "description": "**القوى:** $ع^{ن} = [ر (جتا هـ + ت جا هـ)]^{ن} = [ر^{ن} ، ن هـ]$ ، فكل ضرب في ع يدير النقطة بالزاوية هـ ويضرب بعدها عن و في ر ، وترسم القوى المتتالية حلزوناً (دائرة إذا كان ر = ١). **الجذور:** المعادلة $ع^{ن} = أ$ حيث $أ = [ر ، هـ]$ لها ن من الجذور $[ر^{\\frac{١}{ن}} ، \\frac{هـ + ٢ ك \\pi}{ن}]$ ، $ك = ٠ ، ١ ، ... ، ن - ١$ ، تقع على دائرة واحدة وتكوّن رؤوس مضلع منتظم. القراءات تعرض $ع^{ن}$ في وضع القوى، والجذر الأول ($ك = ٠$) في وضع الجذور. **الرسم بمقياس رسم يتغير ليتسع للشاشة**: في وضع القوى الدائرة المتقطعة دائرة الوحدة، وفي وضع الجذور يُرسم المتجه أ أطول من دائرة الجذور ليُظهر اتجاهه فقط.",
+ "camera": {
+  "position": [
+   0,
+   -1.4,
+   27
+  ],
+  "target": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "اعرض",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "قوى العدد ع",
+     "value": 0
+    },
+    {
+     "label": "الجذور النونية للعدد أ",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "nn",
+   "label": "الأس أو رتبة الجذر ن",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "value": 9
+  },
+  {
+   "id": "rr",
+   "label": "مقياس ع (للقوى)",
+   "min": 0.5,
+   "max": 2,
+   "step": 0.01,
+   "value": 1
+  },
+  {
+   "id": "th",
+   "label": "سعة ع (للقوى)",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "value": 20,
+   "unit": "°"
+  },
+  {
+   "id": "ra",
+   "label": "مقياس أ (للجذور)",
+   "min": 1,
+   "max": 64,
+   "step": 1,
+   "value": 64
+  },
+  {
+   "id": "ta",
+   "label": "سعة أ (للجذور)",
+   "min": 0,
+   "max": 360,
+   "step": 5,
+   "value": 180,
+   "unit": "°"
+  }
+ ],
+ "vars": {
+  "P": "mode == 0",
+  "s": "3.4/max(1, pow(rr, nn))",
+  "q": "1 + clamp((t - 0.4)/0.7, 0, nn - 1)",
+  "qr": "clamp((t - 0.4)/0.5, 0, nn)",
+  "b0": "ta*deg/nn",
+  "rho": "pow(ra, 1/nn)",
+  "pm": "pow(rr, nn)",
+  "pa": "nn*th*deg",
+  "xr": "P ? pm*cos(pa) : rho*cos(b0)",
+  "yr": "P ? pm*sin(pa) : rho*sin(b0)",
+  "R": "2.5"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "P ? 0.7*nn + 4 : 0.5*nn + 4",
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 11,
+   "var": "gi",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       -5,
+       "gi - 5",
+       0
+      ],
+      [
+       5,
+       "gi - 5",
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "gi - 5",
+       -5,
+       0
+      ],
+      [
+       "gi - 5",
+       5,
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -5.2,
+    0,
+    0
+   ],
+   "to": [
+    5.4,
+    0,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -5.2,
+    0
+   ],
+   "to": [
+    0,
+    5.4,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "text",
+   "text": "حقيقي",
+   "position": [
+    4.4,
+    0.42,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "تخيلي",
+   "position": [
+    0.62,
+    5.3,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "و",
+   "position": [
+    -0.28,
+    -0.3,
+    0
+   ],
+   "size": 0.9,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.06,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "group",
+   "id": "powG",
+   "visible": "mode == 0",
+   "children": [
+    {
+     "type": "curve",
+     "x": "s*cos(u*tau)",
+     "y": "s*sin(u*tau)",
+     "z": 0,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 100,
+     "dashed": true,
+     "color": "#95A5A6",
+     "width": 1.3,
+     "opacity": 0.8
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "s + 0.14",
+      -0.3,
+      0
+     ],
+     "size": 0.8,
+     "color": "#95A5A6"
+    },
+    {
+     "type": "curve",
+     "id": "arcTh",
+     "x": "0.75*cos(u*th*deg)",
+     "y": "0.75*sin(u*th*deg)",
+     "z": 0.01,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 40,
+     "color": "#F1C40F",
+     "width": 3
+    },
+    {
+     "type": "text",
+     "text": "هـ",
+     "position": [
+      "1.05*cos(th*deg/2)",
+      "1.05*sin(th*deg/2)",
+      0
+     ],
+     "size": 0.95,
+     "color": "#F1C40F",
+     "visible": "th >= 8"
+    },
+    {
+     "type": "curve",
+     "id": "spiral",
+     "x": "s*pow(rr, u)*cos(u*th*deg)",
+     "y": "s*pow(rr, u)*sin(u*th*deg)",
+     "z": 0.005,
+     "range": [
+      0,
+      "q"
+     ],
+     "samples": 200,
+     "color": "#B07CE0",
+     "width": 2.2
+    },
+    {
+     "type": "arrow",
+     "id": "zvec",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "s*rr*cos(th*deg)",
+      "s*rr*sin(th*deg)",
+      0.02
+     ],
+     "color": "#4C7BD9",
+     "thickness": 0.05,
+     "headSize": 0.14,
+     "info": "العدد $ع = [ر ، هـ]$ ، وهو القوة الأولى."
+    },
+    {
+     "type": "repeat",
+     "id": "powers",
+     "count": "nn",
+     "var": "kk",
+     "template": [
+      {
+       "type": "sphere",
+       "radius": 0.12,
+       "position": [
+        "s*pow(rr, kk + 1)*cos((kk + 1)*th*deg)",
+        "s*pow(rr, kk + 1)*sin((kk + 1)*th*deg)",
+        0.03
+       ],
+       "scale": "kk == nn - 1 ? 1.7 : 1",
+       "color": {
+        "mix": [
+         "#4C7BD9",
+         "#E0574F"
+        ],
+        "t": "(kk + 1)/nn"
+       },
+       "visible": "kk + 1 <= q + 0.001",
+       "info": "قوة من قوى ع : $ع^{ك} = [ر^{ك} ، ك هـ]$ ."
+      }
+     ]
+    },
+    {
+     "type": "arrow",
+     "id": "zn",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "s*pow(rr, nn)*cos(nn*th*deg)",
+      "s*pow(rr, nn)*sin(nn*th*deg)",
+      0.02
+     ],
+     "color": "#E0574F",
+     "thickness": 0.055,
+     "headSize": 0.15,
+     "visible": "q >= nn - 0.001",
+     "info": "$ع^{ن} = [ر^{ن} ، ن هـ]$ (مبرهنة دي موافر)."
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "s*pow(rr, q)*cos(q*th*deg)",
+      "s*pow(rr, q)*sin(q*th*deg)",
+      0.015
+     ],
+     "color": "#F08A80",
+     "opacity": 0.5,
+     "thickness": 0.04,
+     "headSize": 0.12,
+     "visible": "q < nn - 0.001"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.08,
+     "position": [
+      "s*pow(rr, q)*cos(q*th*deg)",
+      "s*pow(rr, q)*sin(q*th*deg)",
+      0.04
+     ],
+     "color": "#FFF6E6",
+     "visible": "q < nn - 0.001"
+    },
+    {
+     "type": "text",
+     "text": "$ع$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 1) + 0.42)*cos(1*th*deg)",
+      "(s*pow(rr, 1) + 0.42)*sin(1*th*deg)",
+      0
+     ],
+     "visible": "1 <= nn && 1 <= q + 0.001 && (1 == nn || 1 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٢}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 2) + 0.42)*cos(2*th*deg)",
+      "(s*pow(rr, 2) + 0.42)*sin(2*th*deg)",
+      0
+     ],
+     "visible": "2 <= nn && 2 <= q + 0.001 && (2 == nn || 2 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٣}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 3) + 0.42)*cos(3*th*deg)",
+      "(s*pow(rr, 3) + 0.42)*sin(3*th*deg)",
+      0
+     ],
+     "visible": "3 <= nn && 3 <= q + 0.001 && (3 == nn || 3 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٤}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 4) + 0.42)*cos(4*th*deg)",
+      "(s*pow(rr, 4) + 0.42)*sin(4*th*deg)",
+      0
+     ],
+     "visible": "4 <= nn && 4 <= q + 0.001 && (4 == nn || 4 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٥}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 5) + 0.42)*cos(5*th*deg)",
+      "(s*pow(rr, 5) + 0.42)*sin(5*th*deg)",
+      0
+     ],
+     "visible": "5 <= nn && 5 <= q + 0.001 && (5 == nn || 5 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٦}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 6) + 0.42)*cos(6*th*deg)",
+      "(s*pow(rr, 6) + 0.42)*sin(6*th*deg)",
+      0
+     ],
+     "visible": "6 <= nn && 6 <= q + 0.001 && (6 == nn || 6 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٧}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 7) + 0.42)*cos(7*th*deg)",
+      "(s*pow(rr, 7) + 0.42)*sin(7*th*deg)",
+      0
+     ],
+     "visible": "7 <= nn && 7 <= q + 0.001 && (7 == nn || 7 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٨}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 8) + 0.42)*cos(8*th*deg)",
+      "(s*pow(rr, 8) + 0.42)*sin(8*th*deg)",
+      0
+     ],
+     "visible": "8 <= nn && 8 <= q + 0.001 && (8 == nn || 8 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{٩}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 9) + 0.42)*cos(9*th*deg)",
+      "(s*pow(rr, 9) + 0.42)*sin(9*th*deg)",
+      0
+     ],
+     "visible": "9 <= nn && 9 <= q + 0.001 && (9 == nn || 9 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{١٠}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 10) + 0.42)*cos(10*th*deg)",
+      "(s*pow(rr, 10) + 0.42)*sin(10*th*deg)",
+      0
+     ],
+     "visible": "10 <= nn && 10 <= q + 0.001 && (10 == nn || 10 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{١١}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 11) + 0.42)*cos(11*th*deg)",
+      "(s*pow(rr, 11) + 0.42)*sin(11*th*deg)",
+      0
+     ],
+     "visible": "11 <= nn && 11 <= q + 0.001 && (11 == nn || 11 == 1 || th >= 14)"
+    },
+    {
+     "type": "text",
+     "text": "$ع^{١٢}$",
+     "size": 0.85,
+     "color": "#E6D3F5",
+     "background": "#0A101Ca6",
+     "position": [
+      "(s*pow(rr, 12) + 0.42)*cos(12*th*deg)",
+      "(s*pow(rr, 12) + 0.42)*sin(12*th*deg)",
+      0
+     ],
+     "visible": "12 <= nn && 12 <= q + 0.001 && (12 == nn || 12 == 1 || th >= 14)"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "rootG",
+   "visible": "mode == 1",
+   "children": [
+    {
+     "type": "curve",
+     "id": "rcirc",
+     "x": "R*cos(u*tau)",
+     "y": "R*sin(u*tau)",
+     "z": 0,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 120,
+     "dashed": true,
+     "color": "#95A5A6",
+     "width": 1.4
+    },
+    {
+     "type": "arrow",
+     "id": "avec",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "3.3*cos(ta*deg)",
+      "3.3*sin(ta*deg)",
+      0.01
+     ],
+     "color": "#3E9A5E",
+     "thickness": 0.045,
+     "headSize": 0.14,
+     "info": "اتجاه العدد $أ = [ر ، هـ]$ . طول هذا المتجه في الرسم لا يمثل مقياس أ ؛ المقياس في نص الخطوة والمنزلق."
+    },
+    {
+     "type": "text",
+     "text": "أ",
+     "position": [
+      "3.62*cos(ta*deg)",
+      "3.62*sin(ta*deg)",
+      0
+     ],
+     "size": 1.1,
+     "color": "#8FD6A6",
+     "background": "#0A101Ca6"
+    },
+    {
+     "type": "curve",
+     "id": "arcA",
+     "x": "0.55*cos(u*ta*deg)",
+     "y": "0.55*sin(u*ta*deg)",
+     "z": 0.01,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 50,
+     "color": "#8FD6A6",
+     "width": 2.5
+    },
+    {
+     "type": "text",
+     "text": "هـ",
+     "position": [
+      "0.8*cos(ta*deg/2)",
+      "0.8*sin(ta*deg/2)",
+      0
+     ],
+     "size": 0.85,
+     "color": "#8FD6A6",
+     "visible": "ta >= 40",
+     "background": "#0A101Ca6"
+    },
+    {
+     "type": "curve",
+     "id": "arc0",
+     "x": "1.05*cos(u*b0)",
+     "y": "1.05*sin(u*b0)",
+     "z": 0.01,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 50,
+     "color": "#F08A80",
+     "width": 3
+    },
+    {
+     "type": "text",
+     "text": "$\\frac{هـ}{ن}$",
+     "position": [
+      "1.38*cos(b0/2)",
+      "1.38*sin(b0/2)",
+      0
+     ],
+     "size": 0.85,
+     "color": "#F5B0AA",
+     "visible": "b0 >= 0.3",
+     "background": "#0A101Ca6"
+    },
+    {
+     "type": "curve",
+     "id": "gap",
+     "x": "1.7*cos(b0 + u*tau/nn)",
+     "y": "1.7*sin(b0 + u*tau/nn)",
+     "z": 0.01,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 60,
+     "color": "#F1C40F",
+     "width": 3,
+     "visible": "nn >= 2 && qr >= 1"
+    },
+    {
+     "type": "text",
+     "text": "$\\frac{٢\\pi}{ن}$",
+     "position": [
+      "2.05*cos(b0 + pi/nn)",
+      "2.05*sin(b0 + pi/nn)",
+      0
+     ],
+     "size": 0.85,
+     "color": "#F1C40F",
+     "visible": "nn >= 2 && qr >= 1",
+     "background": "#0A101Ca6"
+    },
+    {
+     "type": "repeat",
+     "id": "roots",
+     "count": "nn",
+     "var": "kk",
+     "template": [
+      {
+       "type": "arrow",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        "R*cos(b0 + kk*tau/nn)",
+        "R*sin(b0 + kk*tau/nn)",
+        0.015
+       ],
+       "color": "#E0574F",
+       "opacity": 0.55,
+       "thickness": 0.03,
+       "headSize": 0.1,
+       "visible": "kk <= qr"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         "R*cos(b0 + kk*tau/nn)",
+         "R*sin(b0 + kk*tau/nn)",
+         0.01
+        ],
+        [
+         "R*cos(b0 + (kk + 1)*tau/nn)",
+         "R*sin(b0 + (kk + 1)*tau/nn)",
+         0.01
+        ]
+       ],
+       "color": "#F08A80",
+       "width": 2.4,
+       "visible": "nn >= 3 && kk + 1 <= qr"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.15,
+       "position": [
+        "R*cos(b0 + kk*tau/nn)",
+        "R*sin(b0 + kk*tau/nn)",
+        0.03
+       ],
+       "scale": "kk == 0 ? 1.45 : 1",
+       "color": "#E0574F",
+       "emissive": true,
+       "emissiveIntensity": 0.25,
+       "visible": "kk <= qr",
+       "info": "جذر نوني للعدد أ : $[ر^{\\frac{١}{ن}} ، \\frac{هـ + ٢ ك \\pi}{ن}]$ ؛ إذا رُفع إلى القوة ن عاد إلى أ ."
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "R*cos(b0)",
+       "R*sin(b0)",
+       0.01
+      ],
+      [
+       "R*cos(b0 + pi)",
+       "R*sin(b0 + pi)",
+       0.01
+      ]
+     ],
+     "color": "#F08A80",
+     "width": 2.4,
+     "dashed": true,
+     "visible": "nn == 2 && qr >= 1"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٠",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 0*tau/nn)",
+      "(R + 0.55)*sin(b0 + 0*tau/nn)",
+      0
+     ],
+     "visible": "0 < nn && 0 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ١",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 1*tau/nn)",
+      "(R + 0.55)*sin(b0 + 1*tau/nn)",
+      0
+     ],
+     "visible": "1 < nn && 1 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٢",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 2*tau/nn)",
+      "(R + 0.55)*sin(b0 + 2*tau/nn)",
+      0
+     ],
+     "visible": "2 < nn && 2 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٣",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 3*tau/nn)",
+      "(R + 0.55)*sin(b0 + 3*tau/nn)",
+      0
+     ],
+     "visible": "3 < nn && 3 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٤",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 4*tau/nn)",
+      "(R + 0.55)*sin(b0 + 4*tau/nn)",
+      0
+     ],
+     "visible": "4 < nn && 4 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٥",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 5*tau/nn)",
+      "(R + 0.55)*sin(b0 + 5*tau/nn)",
+      0
+     ],
+     "visible": "5 < nn && 5 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٦",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 6*tau/nn)",
+      "(R + 0.55)*sin(b0 + 6*tau/nn)",
+      0
+     ],
+     "visible": "6 < nn && 6 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٧",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 7*tau/nn)",
+      "(R + 0.55)*sin(b0 + 7*tau/nn)",
+      0
+     ],
+     "visible": "7 < nn && 7 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٨",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 8*tau/nn)",
+      "(R + 0.55)*sin(b0 + 8*tau/nn)",
+      0
+     ],
+     "visible": "8 < nn && 8 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ٩",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 9*tau/nn)",
+      "(R + 0.55)*sin(b0 + 9*tau/nn)",
+      0
+     ],
+     "visible": "9 < nn && 9 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ١٠",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 10*tau/nn)",
+      "(R + 0.55)*sin(b0 + 10*tau/nn)",
+      0
+     ],
+     "visible": "10 < nn && 10 <= qr"
+    },
+    {
+     "type": "text",
+     "text": "ك = ١١",
+     "size": 0.8,
+     "color": "#F5B0AA",
+     "background": "#0A101Ca6",
+     "position": [
+      "(R + 0.55)*cos(b0 + 11*tau/nn)",
+      "(R + 0.55)*sin(b0 + 11*tau/nn)",
+      0
+     ],
+     "visible": "11 < nn && 11 <= qr"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "المقياس",
+   "expr": "P ? pm : rho",
+   "digits": 3
+  },
+  {
+   "label": "السعة",
+   "expr": "P ? mod(nn*th, 360) : ta/nn",
+   "unit": "°",
+   "digits": 1
+  },
+  {
+   "label": "الجزء الحقيقي",
+   "expr": "abs(xr) < 1e-9 ? 0 : xr",
+   "digits": 3
+  },
+  {
+   "label": "الجزء التخيلي",
+   "expr": "abs(yr) < 1e-9 ? 0 : yr",
+   "digits": 3
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "ع"
+  },
+  {
+   "color": "#B07CE0",
+   "label": "مسار القوى"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "اتجاه أ"
+  },
+  {
+   "color": "#E0574F",
+   "label": "القوة ن / الجذور"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مبرهنة دي موافر",
+   "text": "$[ر ، هـ]^{ن} = [ر^{ن} ، ن هـ]$ : كل ضرب إضافي في ع يدير النقطة بالزاوية هـ ويضرب بعدها عن و في ر. مع $ر = ١$ و $هـ = ٢٠^{\\circ}$ تبقى القوى على دائرة الوحدة، وتصل القوة التاسعة إلى $[١ ، ١٨٠^{\\circ}] = جتا ١٨٠^{\\circ} + ت جا ١٨٠^{\\circ} = -١$ .",
+   "params": {
+    "mode": 0,
+    "rr": 1,
+    "th": 20,
+    "nn": 9
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.4,
+     27
+    ],
+    "target": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "zn"
+   ]
+  },
+  {
+   "title": "الحلزون",
+   "text": "إذا كان $ر > ١$ ابتعدت القوى عن نقطة الأصل في حلزون (المقياس $ر^{ن}$ يكبر)، وإذا كان $ر < ١$ اقتربت منها. حرّك منزلق مقياس ع إلى ٠٫٩ ولاحظ الحلزون يلتف نحو و .",
+   "params": {
+    "mode": 0,
+    "rr": 1.15,
+    "th": 30,
+    "nn": 12
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.4,
+     27
+    ],
+    "target": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "spiral"
+   ]
+  },
+  {
+   "title": "مثال (١ – ٢٣) من الكتاب",
+   "text": "$-١ + \\sqrt{٣} ت = [٢ ، ١٢٠^{\\circ}]$ ، فيكون $(-١ + \\sqrt{٣} ت)^{٣} = [٢^{٣} ، ٣ \\times ١٢٠^{\\circ}] = [٨ ، ٣٦٠^{\\circ}] = ٨$ : الجزء الحقيقي ٨ والجزء التخيلي صفر. لاحظ أن كل قوة تبعد عن و ضعف سابقتها.",
+   "params": {
+    "mode": 0,
+    "rr": 2,
+    "th": 120,
+    "nn": 3
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.4,
+     27
+    ],
+    "target": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "zn"
+   ]
+  },
+  {
+   "title": "مثال (١ – ٢٦): الجذران التربيعيان",
+   "text": "$٢ - ٢ \\sqrt{٣} ت = [٤ ، ٣٠٠^{\\circ}]$ ، فالجذران $[٢ ، ١٥٠^{\\circ}]$ ($ك = ٠$) و $[٢ ، ٣٣٠^{\\circ}]$ ($ك = ١$) متقابلان على قطر الدائرة: $\\pm (\\sqrt{٣} - ت)$ . قارن الجذر الأول $-\\sqrt{٣} + ت$ بالقراءات.",
+   "params": {
+    "mode": 1,
+    "ra": 4,
+    "ta": 300,
+    "nn": 2
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.0,
+     22.5
+    ],
+    "target": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "roots",
+    "arc0"
+   ]
+  },
+  {
+   "title": "مثال (١ – ٢٧): الجذور السادسة للعدد −٦٤",
+   "text": "$ع^{٦} = -٦٤ = [٦٤ ، \\pi]$ ، فالجذور الستة مقياسها $٦٤^{\\frac{١}{٦}} = ٢$ وسعاتها $\\frac{\\pi + ٢ ك \\pi}{٦}$ : ٣٠° ، ٩٠° ، ١٥٠° ، ... ، ٣٣٠° بفرق ٦٠° بين كل جذرين متتاليين. الجذر الأول ($ك = ٠$) هو $\\sqrt{٣} + ت$ كما في القراءات، والثاني $٢ ت$ .",
+   "params": {
+    "mode": 1,
+    "ra": 64,
+    "ta": 180,
+    "nn": 6
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.0,
+     22.5
+    ],
+    "target": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "roots"
+   ]
+  },
+  {
+   "title": "مضلع منتظم",
+   "text": "الجذور النونية لأي عدد تقع على دائرة واحدة وتكوّن رؤوس مضلع منتظم له ن من الأضلاع، والفرق بين سعتي كل جذرين متتاليين $\\frac{٢\\pi}{ن}$ (القوس الأصفر). هنا جذور الواحد الخماسية ($أ = ١$). جرّب ن = ٣ ، ٤ ، ٨ .",
+   "params": {
+    "mode": 1,
+    "ra": 1,
+    "ta": 0,
+    "nn": 5
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.0,
+     22.5
+    ],
+    "target": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "gap"
+   ]
+  }
+ ]
+}

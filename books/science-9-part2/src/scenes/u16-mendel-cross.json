@@ -1,0 +1,1415 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تجربة مندل: لون أزهار البازلاء",
+ "description": "لون زهرة البازلاء يتحكم فيه عاملان (جين له نسختان) على زوج من الكروموسومات المتماثلة: **P** للون البنفسجي (سائد) و**p** للون الأبيض (متنحٍ). زاوج PP × pp فتكون كل أفراد الجيل الأول Pp بنفسجية، ثم زاوج أفراد الجيل الأول فيما بينها: يعطي كل نبات أمشاجاً نصفها P ونصفها p، فتقترب النسبة من **٣ بنفسجية : ١ بيضاء** كلما زاد عدد النباتات الناتجة. النباتات الناتجة عينة عشوائية تتغير مع «رقم المحاولة».",
+ "camera": {
+  "position": [
+   0,
+   1.1,
+   20.5
+  ],
+  "target": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "cross",
+   "label": "التزاوج",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "الأبوان PP × pp",
+     "value": 0
+    },
+    {
+     "label": "الجيل الأول Pp × Pp",
+     "value": 1
+    },
+    {
+     "label": "اختباري Pp × pp",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "N",
+   "label": "عدد النباتات الناتجة",
+   "type": "choice",
+   "value": 4,
+   "options": [
+    {
+     "label": "٤",
+     "value": 4
+    },
+    {
+     "label": "١٦",
+     "value": 16
+    },
+    {
+     "label": "٦٤",
+     "value": 64
+    },
+    {
+     "label": "٢٥٦",
+     "value": 256
+    }
+   ]
+  },
+  {
+   "id": "trial",
+   "label": "رقم المحاولة",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "value": 1
+  }
+ ],
+ "vars": {
+  "a2": "cross == 0 ? 1 : 0",
+  "b1": "cross == 1 ? 1 : 0",
+  "qa": "(1 + a2)/2",
+  "qb": "b1/2",
+  "pPur": "1 - (1 - qa)*(1 - qb)",
+  "rPP": "qa*qb/pPur",
+  "z1": "sqrt(-2*ln(max(0.000001, rand(trial*13 + N + cross*101)))) * cos(tau*rand(trial*13 + N + cross*101 + 7))",
+  "z2": "sqrt(-2*ln(max(0.000001, rand(trial*17 + N + cross*103 + 3)))) * cos(tau*rand(trial*17 + N + cross*103 + 11))",
+  "Np": "clamp(round(N*pPur + sqrt(N*pPur*(1 - pPur))*z1), 0, N)",
+  "nPP": "clamp(round(Np*rPP + sqrt(Np*rPP*(1 - rPP))*z2), 0, Np)",
+  "cols": "sqrt(N)",
+  "sp": "2.5/cols"
+ },
+ "time": {
+  "autoplay": false
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "parentA",
+   "position": [
+    1.75,
+    2.75,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.035,
+     "height": 1.1,
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "#3E9A5E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.16,
+     "position": [
+      0.17,
+      0.35,
+      0
+     ],
+     "scale": [
+      1.5,
+      0.55,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0.4
+     ],
+     "color": "#4FAE6A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.16,
+     "position": [
+      -0.17,
+      0.6,
+      0
+     ],
+     "scale": [
+      1.5,
+      0.55,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.4
+     ],
+     "color": "#4FAE6A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0.12,
+      0.8,
+      0
+     ],
+     "scale": [
+      1.4,
+      0.5,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#4FAE6A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0,
+      1.2,
+      0.05
+     ],
+     "scale": [
+      1,
+      0.85,
+      0.6
+     ],
+     "color": {
+      "mix": [
+       "#F4F1FA",
+       "#8E5BD0"
+      ],
+      "t": "1"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.17,
+      1.08,
+      0.05
+     ],
+     "scale": [
+      1,
+      0.85,
+      0.6
+     ],
+     "color": {
+      "mix": [
+       "#F4F1FA",
+       "#8E5BD0"
+      ],
+      "t": "1"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.17,
+      1.1,
+      0.05
+     ],
+     "scale": [
+      1,
+      0.85,
+      0.6
+     ],
+     "color": {
+      "mix": [
+       "#F4F1FA",
+       "#8E5BD0"
+      ],
+      "t": "1"
+     }
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.26,
+     "radiusBottom": 0.2,
+     "height": 0.28,
+     "position": [
+      0,
+      -0.08,
+      0
+     ],
+     "color": "#8A5A3C"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "parentB",
+   "position": [
+    -1.75,
+    2.75,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.035,
+     "height": 1.1,
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "color": "#3E9A5E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.16,
+     "position": [
+      0.17,
+      0.35,
+      0
+     ],
+     "scale": [
+      1.5,
+      0.55,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0.4
+     ],
+     "color": "#4FAE6A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.16,
+     "position": [
+      -0.17,
+      0.6,
+      0
+     ],
+     "scale": [
+      1.5,
+      0.55,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.4
+     ],
+     "color": "#4FAE6A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0.12,
+      0.8,
+      0
+     ],
+     "scale": [
+      1.4,
+      0.5,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#4FAE6A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0,
+      1.2,
+      0.05
+     ],
+     "scale": [
+      1,
+      0.85,
+      0.6
+     ],
+     "color": {
+      "mix": [
+       "#F4F1FA",
+       "#8E5BD0"
+      ],
+      "t": "b1"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      0.17,
+      1.08,
+      0.05
+     ],
+     "scale": [
+      1,
+      0.85,
+      0.6
+     ],
+     "color": {
+      "mix": [
+       "#F4F1FA",
+       "#8E5BD0"
+      ],
+      "t": "b1"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -0.17,
+      1.1,
+      0.05
+     ],
+     "scale": [
+      1,
+      0.85,
+      0.6
+     ],
+     "color": {
+      "mix": [
+       "#F4F1FA",
+       "#8E5BD0"
+      ],
+      "t": "b1"
+     }
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.26,
+     "radiusBottom": 0.2,
+     "height": 0.28,
+     "position": [
+      0,
+      -0.08,
+      0
+     ],
+     "color": "#8A5A3C"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "chromA",
+   "position": [
+    2.6,
+    3.5,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.75,
+     "position": [
+      -0.13,
+      0,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.13,
+      0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.13,
+      -0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.13,
+     "position": [
+      -0.13,
+      0.16,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#F0E0C8",
+       "#C0453F"
+      ],
+      "t": "1"
+     }
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.75,
+     "position": [
+      0.13,
+      0,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.13,
+      0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.13,
+      -0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.13,
+     "position": [
+      0.13,
+      0.16,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#F0E0C8",
+       "#C0453F"
+      ],
+      "t": "a2"
+     }
+    }
+   ],
+   "info": "زوج من الكروموسومات المتماثلة: أحدهما من النبات الذي جاءت منه البويضة والآخر من النبات الذي جاءت منه حبة اللقاح. الحلقة **الحمراء** = العامل السائد **P** (بنفسجي)، والحلقة **الفاتحة** = العامل المتنحي **p** (أبيض)."
+  },
+  {
+   "type": "group",
+   "id": "chromB",
+   "position": [
+    -2.6,
+    3.5,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.75,
+     "position": [
+      -0.13,
+      0,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.13,
+      0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.13,
+      -0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.13,
+     "position": [
+      -0.13,
+      0.16,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#F0E0C8",
+       "#C0453F"
+      ],
+      "t": "b1"
+     }
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.75,
+     "position": [
+      0.13,
+      0,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.13,
+      0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.13,
+      -0.375,
+      0
+     ],
+     "color": "#7F8FA6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.13,
+     "position": [
+      0.13,
+      0.16,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#F0E0C8",
+       "#C0453F"
+      ],
+      "t": "0"
+     }
+    }
+   ],
+   "info": "زوج من الكروموسومات المتماثلة: أحدهما من النبات الذي جاءت منه البويضة والآخر من النبات الذي جاءت منه حبة اللقاح. الحلقة **الحمراء** = العامل السائد **P** (بنفسجي)، والحلقة **الفاتحة** = العامل المتنحي **p** (أبيض)."
+  },
+  {
+   "type": "text",
+   "text": "×",
+   "position": [
+    0,
+    3.5,
+    0
+   ],
+   "size": 1.6,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "PP",
+   "position": [
+    1.75,
+    2.2,
+    0.3
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#2A3346",
+   "visible": "cross == 0"
+  },
+  {
+   "type": "text",
+   "text": "Pp",
+   "position": [
+    1.75,
+    2.2,
+    0.3
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#2A3346",
+   "visible": "cross >= 1"
+  },
+  {
+   "type": "text",
+   "text": "pp",
+   "position": [
+    -1.75,
+    2.2,
+    0.3
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#2A3346",
+   "visible": "cross != 1"
+  },
+  {
+   "type": "text",
+   "text": "Pp",
+   "position": [
+    -1.75,
+    2.2,
+    0.3
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#2A3346",
+   "visible": "cross == 1"
+  },
+  {
+   "type": "text",
+   "text": "يعطي البويضات",
+   "position": [
+    1.75,
+    4.25,
+    0
+   ],
+   "size": 0.68,
+   "color": "#C9D3DE"
+  },
+  {
+   "type": "text",
+   "text": "يعطي حبوب اللقاح",
+   "position": [
+    -1.75,
+    4.25,
+    0
+   ],
+   "size": 0.68,
+   "color": "#C9D3DE"
+  },
+  {
+   "type": "group",
+   "id": "punnett",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.8600000000000001,
+      0.8600000000000001,
+      0.06
+     ],
+     "position": [
+      0.46,
+      1.01,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D9D4E6",
+       "#7A4FB8"
+      ],
+      "t": "(1) + (b1) > 0 ? 1 : 0"
+     }
+    },
+    {
+     "type": "text",
+     "text": "PP",
+     "position": [
+      0.46,
+      1.01,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(1) + (b1) == 2"
+    },
+    {
+     "type": "text",
+     "text": "Pp",
+     "position": [
+      0.46,
+      1.01,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(1) + (b1) == 1"
+    },
+    {
+     "type": "text",
+     "text": "pp",
+     "position": [
+      0.46,
+      1.01,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(1) + (b1) == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.8600000000000001,
+      0.8600000000000001,
+      0.06
+     ],
+     "position": [
+      -0.46,
+      1.01,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D9D4E6",
+       "#7A4FB8"
+      ],
+      "t": "(1) + (0) > 0 ? 1 : 0"
+     }
+    },
+    {
+     "type": "text",
+     "text": "PP",
+     "position": [
+      -0.46,
+      1.01,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(1) + (0) == 2"
+    },
+    {
+     "type": "text",
+     "text": "Pp",
+     "position": [
+      -0.46,
+      1.01,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(1) + (0) == 1"
+    },
+    {
+     "type": "text",
+     "text": "pp",
+     "position": [
+      -0.46,
+      1.01,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(1) + (0) == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.8600000000000001,
+      0.8600000000000001,
+      0.06
+     ],
+     "position": [
+      0.46,
+      0.09000000000000002,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D9D4E6",
+       "#7A4FB8"
+      ],
+      "t": "(a2) + (b1) > 0 ? 1 : 0"
+     }
+    },
+    {
+     "type": "text",
+     "text": "PP",
+     "position": [
+      0.46,
+      0.09000000000000002,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(a2) + (b1) == 2"
+    },
+    {
+     "type": "text",
+     "text": "Pp",
+     "position": [
+      0.46,
+      0.09000000000000002,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(a2) + (b1) == 1"
+    },
+    {
+     "type": "text",
+     "text": "pp",
+     "position": [
+      0.46,
+      0.09000000000000002,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(a2) + (b1) == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.8600000000000001,
+      0.8600000000000001,
+      0.06
+     ],
+     "position": [
+      -0.46,
+      0.09000000000000002,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D9D4E6",
+       "#7A4FB8"
+      ],
+      "t": "(a2) + (0) > 0 ? 1 : 0"
+     }
+    },
+    {
+     "type": "text",
+     "text": "PP",
+     "position": [
+      -0.46,
+      0.09000000000000002,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(a2) + (0) == 2"
+    },
+    {
+     "type": "text",
+     "text": "Pp",
+     "position": [
+      -0.46,
+      0.09000000000000002,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(a2) + (0) == 1"
+    },
+    {
+     "type": "text",
+     "text": "pp",
+     "position": [
+      -0.46,
+      0.09000000000000002,
+      0.1
+     ],
+     "size": 0.85,
+     "color": "#0E1626",
+     "visible": "(a2) + (0) == 0"
+    }
+   ],
+   "info": "**مربع بانيت**: كل خلية تجمع مشيجاً من الأم (صف) ومشيجاً من الأب (عمود). يحمل كل مشيج عاملاً واحداً فقط من كل زوج."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    0.46,
+    1.75,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#F0E0C8",
+     "#C0453F"
+    ],
+    "t": "b1"
+   }
+  },
+  {
+   "type": "text",
+   "text": "P",
+   "position": [
+    0.46,
+    1.75,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#FFFFFF",
+   "visible": "b1 == 1"
+  },
+  {
+   "type": "text",
+   "text": "p",
+   "position": [
+    0.46,
+    1.75,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#0E1626",
+   "visible": "b1 == 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    -0.46,
+    1.75,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#F0E0C8",
+     "#C0453F"
+    ],
+    "t": "0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "P",
+   "position": [
+    -0.46,
+    1.75,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#FFFFFF",
+   "visible": "0 == 1"
+  },
+  {
+   "type": "text",
+   "text": "p",
+   "position": [
+    -0.46,
+    1.75,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#0E1626",
+   "visible": "0 == 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    1.2,
+    1.01,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#F0E0C8",
+     "#C0453F"
+    ],
+    "t": "1"
+   }
+  },
+  {
+   "type": "text",
+   "text": "P",
+   "position": [
+    1.2,
+    1.01,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#FFFFFF",
+   "visible": "1 == 1"
+  },
+  {
+   "type": "text",
+   "text": "p",
+   "position": [
+    1.2,
+    1.01,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#0E1626",
+   "visible": "1 == 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    1.2,
+    0.09000000000000002,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#F0E0C8",
+     "#C0453F"
+    ],
+    "t": "a2"
+   }
+  },
+  {
+   "type": "text",
+   "text": "P",
+   "position": [
+    1.2,
+    0.09000000000000002,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#FFFFFF",
+   "visible": "a2 == 1"
+  },
+  {
+   "type": "text",
+   "text": "p",
+   "position": [
+    1.2,
+    0.09000000000000002,
+    0.25
+   ],
+   "size": 0.8,
+   "color": "#0E1626",
+   "visible": "a2 == 0"
+  },
+  {
+   "type": "text",
+   "text": "حبوب اللقاح",
+   "position": [
+    -1.55,
+    1.75,
+    0
+   ],
+   "size": 0.68,
+   "color": "#C9D3DE"
+  },
+  {
+   "type": "text",
+   "text": "البويضات",
+   "position": [
+    1.95,
+    0.55,
+    0
+   ],
+   "size": 0.68,
+   "color": "#C9D3DE"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.75,
+     2.0,
+     0
+    ],
+    [
+     1.2,
+     1.3,
+     0
+    ]
+   ],
+   "color": "#7F8FA6",
+   "width": 1,
+   "dashed": true,
+   "dashSize": 0.08,
+   "gapSize": 0.06
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.75,
+     2.0,
+     0
+    ],
+    [
+     -0.46,
+     2.0,
+     0
+    ]
+   ],
+   "color": "#7F8FA6",
+   "width": 1,
+   "dashed": true,
+   "dashSize": 0.08,
+   "gapSize": 0.06
+  },
+  {
+   "type": "box",
+   "size": [
+    3.0,
+    0.06,
+    3.0
+   ],
+   "position": [
+    0,
+    -4.0,
+    0
+   ],
+   "color": "#5A4632"
+  },
+  {
+   "type": "plane",
+   "size": [
+    2.9,
+    2.9
+   ],
+   "position": [
+    0,
+    -2.45,
+    -0.35
+   ],
+   "color": "#1C2A22",
+   "opacity": 0.7
+  },
+  {
+   "type": "repeat",
+   "id": "offspring",
+   "count": 16,
+   "var": "k",
+   "template": {
+    "type": "group",
+    "position": [
+     "(cols - 1)/2*sp - mod(mod(37*k + 11, N), cols)*sp",
+     "-2.45 + ((cols - 1)/2 - floor(mod(37*k + 11, N)/cols))*sp",
+     0
+    ],
+    "scale": "N <= 4 ? 1.6 : 1",
+    "visible": "k < N && N <= 16",
+    "children": [
+     {
+      "type": "cylinder",
+      "radius": 0.025,
+      "height": 0.32,
+      "position": [
+       0,
+       -0.14,
+       0
+      ],
+      "color": "#3E9A5E"
+     },
+     {
+      "type": "sphere",
+      "radius": 0.1,
+      "position": [
+       0.07,
+       -0.18,
+       0
+      ],
+      "scale": [
+       1.4,
+       0.5,
+       0.7
+      ],
+      "color": "#4FAE6A"
+     },
+     {
+      "type": "sphere",
+      "radius": 0.12,
+      "position": [
+       0,
+       0.06,
+       0.05
+      ],
+      "color": {
+       "mix": [
+        "#F4F1FA",
+        "#8E5BD0"
+       ],
+       "t": "k < Np ? 1 : 0"
+      }
+     },
+     {
+      "type": "text",
+      "text": "PP",
+      "position": [
+       0,
+       -0.42,
+       0.2
+      ],
+      "size": 0.62,
+      "color": "#FFF6E6",
+      "visible": "k < nPP && N <= 4"
+     },
+     {
+      "type": "text",
+      "text": "Pp",
+      "position": [
+       0,
+       -0.42,
+       0.2
+      ],
+      "size": 0.62,
+      "color": "#FFF6E6",
+      "visible": "k >= nPP && k < Np && N <= 4"
+     },
+     {
+      "type": "text",
+      "text": "pp",
+      "position": [
+       0,
+       -0.42,
+       0.2
+      ],
+      "size": 0.62,
+      "color": "#FFF6E6",
+      "visible": "k >= Np && N <= 4"
+     }
+    ]
+   }
+  },
+  {
+   "type": "particles",
+   "id": "purpleDots",
+   "count": 256,
+   "shape": "sphere",
+   "size": "N > 64 ? 0.075 : 0.13",
+   "color": "#8E5BD0",
+   "position": [
+    "(cols - 1)/2*sp - mod(mod(37*i + 11, N), cols)*sp",
+    "i < N && N >= 64 && i < Np ? -2.45 + ((cols - 1)/2 - floor(mod(37*i + 11, N)/cols))*sp : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "whiteDots",
+   "count": 256,
+   "shape": "sphere",
+   "size": "N > 64 ? 0.075 : 0.13",
+   "color": "#F4F1FA",
+   "position": [
+    "(cols - 1)/2*sp - mod(mod(37*i + 11, N), cols)*sp",
+    "i < N && N >= 64 && i >= Np ? -2.45 + ((cols - 1)/2 - floor(mod(37*i + 11, N)/cols))*sp : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "النباتات الناتجة",
+   "position": [
+    0,
+    -0.9000000000000001,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "بنفسجية",
+   "expr": "Np",
+   "digits": 0
+  },
+  {
+   "label": "بيضاء",
+   "expr": "N - Np",
+   "digits": 0
+  },
+  {
+   "label": "بنفسجية لكل بيضاء",
+   "expr": "Np/(N - Np)",
+   "digits": 2,
+   "visible": "N - Np > 0"
+  },
+  {
+   "label": "منها PP",
+   "expr": "nPP",
+   "digits": 0,
+   "visible": "cross > 0"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#C0453F",
+   "label": "العامل P"
+  },
+  {
+   "color": "#F0E0C8",
+   "label": "العامل p"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الأبوان",
+   "text": "نبات أزهاره بنفسجية **PP** ونبات أزهاره بيضاء **pp**. انظر زوج الكروموسومات المتماثلة بجانب كل نبات: في الموقع نفسه يقع الجين المسؤول عن لون الزهرة؛ الحلقة الحمراء P والفاتحة p (الشكل ٣).",
+   "params": {
+    "cross": 0,
+    "N": 4,
+    "trial": 1
+   },
+   "highlight": []
+  },
+  {
+   "title": "الجيل الأول",
+   "text": "كل بويضة تحمل P وكل حبة لقاح تحمل p، فجميع أفراد الجيل الأول **Pp** وأزهارها **بنفسجية**: ظهرت الصفة **السائدة** واختفت المتنحية.",
+   "params": {
+    "cross": 0,
+    "N": 16,
+    "trial": 1
+   },
+   "highlight": [
+    "punnett"
+   ]
+  },
+  {
+   "title": "الجيل الأول × الجيل الأول",
+   "text": "Pp × Pp: كل نبات يعطي أمشاجاً نصفها P ونصفها p. مربع بانيت: PP و Pp و Pp و pp، أي **٣ بنفسجية : ١ بيضاء**، وبالتراكيب **١ PP : ٢ Pp : ١ pp**. لاحظ أن ٤ نباتات فقط قد لا تعطي ٣ : ١ بالضبط؛ غيّر «رقم المحاولة».",
+   "params": {
+    "cross": 1,
+    "N": 4,
+    "trial": 1
+   },
+   "highlight": [
+    "punnett"
+   ]
+  },
+  {
+   "title": "عدد كبير من النباتات",
+   "text": "زد عدد النباتات الناتجة إلى **٢٥٦**: تقترب «بنفسجية لكل بيضاء» من **٣** (المتوقع ١٩٢ بنفسجية : ٦٤ بيضاء)، وثلث البنفسجية تقريباً PP. هذه هي النسبة التي وجدها مندل.",
+   "params": {
+    "cross": 1,
+    "N": 256,
+    "trial": 1
+   },
+   "highlight": []
+  },
+  {
+   "title": "التلقيح الاختباري",
+   "text": "كيف نعرف هل النبات البنفسجي PP أم Pp؟ نزاوجه مع نبات أبيض pp: إذا كان **Pp** ظهر الأبيض في **نصف** الأبناء تقريباً (١ : ١)، وإذا كان **PP** فكل الأبناء بنفسجية (كما في تزاوج الأبوين).",
+   "params": {
+    "cross": 2,
+    "N": 64,
+    "trial": 1
+   },
+   "highlight": []
+  }
+ ]
+}

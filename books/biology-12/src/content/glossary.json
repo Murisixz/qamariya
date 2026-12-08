@@ -1,0 +1,421 @@
+[
+ {
+  "term": "العمر المطلق",
+  "en": "Absolute Dating",
+  "lesson": "u8l3",
+  "page": 219
+ },
+ {
+  "term": "عمر أو (أوان)",
+  "en": "Age",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "الدرع العربي",
+  "en": "Arabian Shield",
+  "lesson": "u8l6",
+  "page": 219
+ },
+ {
+  "term": "طائر الأركيوبتركس",
+  "en": "Archaeopteryx",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "حقبة الحياة السحيقة",
+  "en": "Archeozoic Era",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "السمكة المدرعة",
+  "en": "Armoured Fish",
+  "page": 219
+ },
+ {
+  "term": "التطبق",
+  "en": "Bedding",
+  "lesson": "u8l1",
+  "page": 219
+ },
+ {
+  "term": "طبقات",
+  "en": "Beds",
+  "lesson": "u8l1",
+  "page": 219
+ },
+ {
+  "term": "عضديات الأرجل، مسرجيات",
+  "en": "Brachiopods",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "عصر الكمبري",
+  "en": "Cambrian",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "تفحم",
+  "en": "Carbonization",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "حقبة الحياة الحديثة",
+  "en": "Cenozoic Era",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "المرجانيات",
+  "en": "Corals",
+  "page": 219
+ },
+ {
+  "term": "مضاهاة",
+  "en": "Correlation",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "براز الحيوانات",
+  "en": "Coprolites",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "عصر الكريتاسي",
+  "en": "Cretaceous",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "دهر الحياة المستترة أو الخافية",
+  "en": "Cryptozoic Eon",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "عصر الديفوني",
+  "en": "Devonian",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "حين الإيوسين",
+  "en": "Eocene Epoch",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "دهر أو أبد",
+  "en": "Eon",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "القنفديات (شوكيات الجلد)",
+  "en": "Echinoids",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "حين",
+  "en": "Epoch",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "حقبة",
+  "en": "Era",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "أحافير حيوانية",
+  "en": "Faunal Fossils",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "أحافير نباتية",
+  "en": "Floral Fossils",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "المنخريات، فرامينفرا – المثقبات",
+  "en": "Foraminifera",
+  "lesson": "u8l6",
+  "page": 219
+ },
+ {
+  "term": "السلم الزمني الجيولوجي",
+  "en": "Geologic Time Scale",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "جرابتوليت (من الحبليات البدائية)",
+  "en": "Graptolite",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "مغطاة البذور",
+  "en": "Angiosperms",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "عاريات البذور",
+  "en": "Gymnosperms",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "نصف الحياة/نصف العمر",
+  "en": "Half-Life",
+  "lesson": "u8l3",
+  "page": 219
+ },
+ {
+  "term": "حصان الباليوسين",
+  "en": "Hyracotherium",
+  "page": 219
+ },
+ {
+  "term": "الأحافير المرشدة",
+  "en": "Index Fossils",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "طبع",
+  "en": "Imprint",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "نظير",
+  "en": "Isotope",
+  "lesson": "u8l3",
+  "page": 219
+ },
+ {
+  "term": "عصر الجوارسي",
+  "en": "Jurassic",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "قانون تتابع الأحافير",
+  "en": "Law of Faunal and Floral Succession",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "قانون تتابع الطبقات",
+  "en": "Law of Superposition",
+  "lesson": "u8l2",
+  "page": 219
+ },
+ {
+  "term": "الثدييات",
+  "en": "Mammals",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "طبقات دليلة (مرشدة)",
+  "en": "Guide Beds",
+  "page": 219
+ },
+ {
+  "term": "حقبة الحياة المتوسطة",
+  "en": "Mesozoic Era",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "حين الميوسين",
+  "en": "Miocene Epoch",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "الرخويات",
+  "en": "Molluscs",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "النوموليت (أصدافها مثل العدس)",
+  "en": "Nummulites",
+  "page": 219
+ },
+ {
+  "term": "حين الأوليجوسين",
+  "en": "Oligocene Epoch",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "عصر الأردوفيشي",
+  "en": "Ordovician",
+  "lesson": "u8l4",
+  "page": 219
+ },
+ {
+  "term": "حقبة الحياة القديمة",
+  "en": "Paleozoic Era",
+  "lesson": "u8l5",
+  "page": 219
+ },
+ {
+  "term": "محاريات",
+  "en": "Pelecypods",
+  "lesson": "u8l5",
+  "page": 220
+ },
+ {
+  "term": "عصر",
+  "en": "Period",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "عصر البرمي",
+  "en": "Permian",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "حين الباليوسين",
+  "en": "Paleocene",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "شجر متحجر",
+  "en": "Petrified Wood",
+  "lesson": "u8l2",
+  "page": 220
+ },
+ {
+  "term": "دهر الحياة المعروفة",
+  "en": "Phanerozoic Eon",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "حين البليوستوسين",
+  "en": "Pleistocene",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "حين البليوسين",
+  "en": "Pliocene",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "دهر ما قبل الكمبري",
+  "en": "Precambrian",
+  "lesson": "u8l5",
+  "page": 220
+ },
+ {
+  "term": "حقبة الحياة البدائية",
+  "en": "Proterozoic Era",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "عصر الرباعي",
+  "en": "Quaternary",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "نشاط إشعاعي",
+  "en": "Radioactivity",
+  "lesson": "u8l3",
+  "page": 220
+ },
+ {
+  "term": "انحلال إشعاعي",
+  "en": "Radioactive Decay",
+  "lesson": "u8l3",
+  "page": 220
+ },
+ {
+  "term": "الحديث",
+  "en": "Recent",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "العمر النسبي",
+  "en": "Relative Dating",
+  "lesson": "u8l2",
+  "page": 220
+ },
+ {
+  "term": "وحدات صخرية",
+  "en": "Rock Units",
+  "page": 220
+ },
+ {
+  "term": "وحدات صخرية زمنية",
+  "en": "Rock-Time Units",
+  "page": 220
+ },
+ {
+  "term": "عصر السيلوري",
+  "en": "Silurian",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "علم الطبقات",
+  "en": "Stratigraphy",
+  "lesson": "u8l2",
+  "page": 220
+ },
+ {
+  "term": "عصر الثلاثي",
+  "en": "Tertiary",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "عصر الترياسي",
+  "en": "Triassic",
+  "lesson": "u8l4",
+  "page": 220
+ },
+ {
+  "term": "ترايلوبيت/ثلاثية الفصوص",
+  "en": "Trilobites",
+  "lesson": "u8l5",
+  "page": 220
+ },
+ {
+  "term": "التيرانوصور (من الديناصورات)",
+  "en": "Tyrannosaur",
+  "lesson": "u8l5",
+  "page": 220
+ },
+ {
+  "term": "عدم التوافق",
+  "en": "Unconformity",
+  "lesson": "u8l1",
+  "page": 220
+ }
+]

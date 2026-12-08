@@ -1,0 +1,1420 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "خط صناعة الجبن المحلي بالطريقة المحسنة",
+ "description": "المحطات التسع في الشكل (٥): تصفية اللبن بشاش نظيف وتدفئته إلى ٤٠°م، التمليح، التصفية، إضافة المنفحة (١ مل لكل لترين عند ٣٥–٣٧°م)، التجبن ٣–٤ ساعات، تعبئة الخثرة في قوالب معدنية مبطنة بالشاش، ترشيح الشرش ٤–٥ ساعات بلا ضغط، الكبس بثقل ٥ ثم ١٠ كجم حتى تصل الرطوبة إلى ٤٦–٤٨٪، ثم التدخين نحو ساعة فيكتسب الجبن لوناً ذهبياً. حرّك منزلق «الخطوة» لتضيء المحطة. نسب الرطوبة قبل الكبس تقريبية.",
+ "camera": {
+  "position": [
+   0,
+   4.2,
+   17.5
+  ],
+  "target": [
+   0,
+   -0.25,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "st",
+   "label": "الخطوة",
+   "min": 1,
+   "max": 9,
+   "step": 1,
+   "value": 1
+  },
+  {
+   "id": "days",
+   "label": "أيام الكبس",
+   "min": 0,
+   "max": 3,
+   "step": 0.5,
+   "value": 0,
+   "unit": "يوم"
+  },
+  {
+   "id": "trad",
+   "label": "الطريقة التقليدية (لبن غير مصفى)",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "temp": "st <= 2 ? 40 : (st == 3 ? 38 : (st == 4 ? 36 : 25))",
+  "moist": "st <= 5 ? 87 : (st == 6 ? 75 : (st == 7 ? 62 : (st == 8 ? 47 + 15*exp(-1.2*days) : 46)))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 8,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "box",
+   "id": "tile1",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    1.95,
+    1.5499999999999998,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 1 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    2.67,
+    3.35,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile2",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    0.0,
+    1.5499999999999998,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 2 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    0.72,
+    3.35,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile3",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    -1.95,
+    1.5499999999999998,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 3 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -1.23,
+    3.35,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile4",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    1.95,
+    -0.75,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 4 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    2.67,
+    1.05,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile5",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    0.0,
+    -0.75,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 5 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    0.72,
+    1.05,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile6",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    -1.95,
+    -0.75,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 6 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -1.23,
+    1.05,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile7",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    1.95,
+    -3.05,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 7 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٧",
+   "position": [
+    2.67,
+    -1.25,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile8",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    0.0,
+    -3.05,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 8 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    0.72,
+    -1.25,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "box",
+   "id": "tile9",
+   "size": [
+    1.78,
+    0.08,
+    1.3
+   ],
+   "position": [
+    -1.95,
+    -3.05,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2A3346",
+     "#3E5A7A"
+    ],
+    "t": "st == 9 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "٩",
+   "position": [
+    -1.23,
+    -1.25,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#0E1626",
+   "background": "#E3A33B"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    1.15,
+    2.0999999999999996,
+    0
+   ],
+   "to": [
+    0.8,
+    2.0999999999999996,
+    0
+   ],
+   "color": "#7F8FA6",
+   "thickness": 0.02,
+   "headSize": 0.1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.8,
+    2.0999999999999996,
+    0
+   ],
+   "to": [
+    -1.15,
+    2.0999999999999996,
+    0
+   ],
+   "color": "#7F8FA6",
+   "thickness": 0.02,
+   "headSize": 0.1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.15,
+     1.45,
+     0
+    ],
+    [
+     -2.15,
+     1.3,
+     0
+    ],
+    [
+     2.15,
+     1.3,
+     0
+    ]
+   ],
+   "color": "#7F8FA6",
+   "width": 1.5,
+   "dashed": true,
+   "dashSize": 0.08,
+   "gapSize": 0.06
+  },
+  {
+   "type": "arrow",
+   "from": [
+    1.15,
+    -0.2,
+    0
+   ],
+   "to": [
+    0.8,
+    -0.2,
+    0
+   ],
+   "color": "#7F8FA6",
+   "thickness": 0.02,
+   "headSize": 0.1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.8,
+    -0.2,
+    0
+   ],
+   "to": [
+    -1.15,
+    -0.2,
+    0
+   ],
+   "color": "#7F8FA6",
+   "thickness": 0.02,
+   "headSize": 0.1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.15,
+     -0.85,
+     0
+    ],
+    [
+     -2.15,
+     -1.0,
+     0
+    ],
+    [
+     2.15,
+     -1.0,
+     0
+    ]
+   ],
+   "color": "#7F8FA6",
+   "width": 1.5,
+   "dashed": true,
+   "dashSize": 0.08,
+   "gapSize": 0.06
+  },
+  {
+   "type": "arrow",
+   "from": [
+    1.15,
+    -2.5,
+    0
+   ],
+   "to": [
+    0.8,
+    -2.5,
+    0
+   ],
+   "color": "#7F8FA6",
+   "thickness": 0.02,
+   "headSize": 0.1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.8,
+    -2.5,
+    0
+   ],
+   "to": [
+    -1.15,
+    -2.5,
+    0
+   ],
+   "color": "#7F8FA6",
+   "thickness": 0.02,
+   "headSize": 0.1
+  },
+  {
+   "type": "group",
+   "id": "s1",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.38,
+     "height": 0.55,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      1.95,
+      1.875,
+      0
+     ],
+     "color": "#9AA6B4",
+     "metalness": 0.6
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 0.44000000000000006,
+     "position": [
+      1.95,
+      1.8199999999999998,
+      0
+     ],
+     "color": "#F7F4EC"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.9,
+      0.01,
+      0.9
+     ],
+     "position": [
+      1.95,
+      2.25,
+      0
+     ],
+     "color": "#FFFFFF",
+     "opacity": 0.55,
+     "visible": "!trad"
+    },
+    {
+     "type": "cone",
+     "radius": 0.12,
+     "height": 0.25,
+     "position": [
+      1.95,
+      1.3499999999999999,
+      0
+     ],
+     "color": "#FF8A3D",
+     "emissive": true
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "size": 0.05,
+     "color": "#5A4632",
+     "position": [
+      "1.95 + 0.6*(rand(i) - 0.5)",
+      "!trad ? 2.3 - 0.02 : -60",
+      "0.6*(rand(i + 9) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 10,
+     "size": 0.05,
+     "color": "#5FC48A",
+     "position": [
+      "1.95 + 0.5*(rand(i*3 + 85) - 0.5)",
+      "trad ? 2.3 - 0.35 + 0.1*rand(i*3 + 1) : -60",
+      "0.39"
+     ]
+    }
+   ],
+   "info": "**١) التصفية والتدفئة**: يصفى اللبن بشاش نظيف فتبقى الشوائب على الشاش، ثم يدفأ إلى ٤٠°م."
+  },
+  {
+   "type": "text",
+   "text": "شاش + ٤٠°م",
+   "position": [
+    1.95,
+    2.8,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s2",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.38,
+     "height": 0.55,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      0.0,
+      1.875,
+      0
+     ],
+     "color": "#9AA6B4",
+     "metalness": 0.6
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 0.44000000000000006,
+     "position": [
+      0.0,
+      1.8199999999999998,
+      0
+     ],
+     "color": "#F7F4EC"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.15,
+     "height": 0.35,
+     "position": [
+      0.6,
+      1.7799999999999998,
+      0.2
+     ],
+     "color": "#E8E8E8"
+    },
+    {
+     "type": "particles",
+     "count": 12,
+     "size": 0.04,
+     "color": "#FFFFFF",
+     "position": [
+      "0.0 + 0.15*(rand(i) - 0.5)",
+      "st == 2 ? 2.3 + 0.4 - 0.7*fract(0.8*t + i/n) : -60",
+      "0"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 10,
+     "size": 0.05,
+     "color": "#5FC48A",
+     "position": [
+      "0.0 + 0.5*(rand(i*3 + 66) - 0.5)",
+      "trad ? 2.3 - 0.35 + 0.1*rand(i*3 + 1) : -60",
+      "0.39"
+     ]
+    }
+   ],
+   "info": "**٢) التمليح**: يضاف ملح ناعم نظيف مع التقليب حتى الذوبان."
+  },
+  {
+   "type": "text",
+   "text": "ملح نظيف",
+   "position": [
+    0.0,
+    2.8,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s3",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.38,
+     "height": 0.55,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      -1.95,
+      1.875,
+      0
+     ],
+     "color": "#9AA6B4",
+     "metalness": 0.6
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 0.44000000000000006,
+     "position": [
+      -1.95,
+      1.8199999999999998,
+      0
+     ],
+     "color": "#F7F4EC"
+    },
+    {
+     "type": "cone",
+     "radius": 0.3,
+     "height": 0.4,
+     "position": [
+      -1.95,
+      2.3,
+      0
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": "#9AA6B4",
+     "opacity": 0.7
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "size": 0.05,
+     "color": "#F7F4EC",
+     "position": [
+      "-1.95",
+      "st == 3 ? 2.3 - 0.2 - 0.3*fract(1.2*t + i/n) : -60",
+      "0"
+     ]
+    }
+   ],
+   "info": "**٣) التصفية بعد التمليح**."
+  },
+  {
+   "type": "text",
+   "text": "تصفية",
+   "position": [
+    -1.95,
+    2.8,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s4",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.38,
+     "height": 0.55,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      1.95,
+      -0.42499999999999993,
+      0
+     ],
+     "color": "#9AA6B4",
+     "metalness": 0.6
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.36,
+     "height": 0.44000000000000006,
+     "position": [
+      1.95,
+      -0.4799999999999999,
+      0
+     ],
+     "color": "#F7F4EC"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.1,
+     "height": 0.3,
+     "position": [
+      2.55,
+      -0.55,
+      0.2
+     ],
+     "color": "#8A4A1A"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.035,
+     "height": 0.4,
+     "position": [
+      2.2,
+      0.05,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0.6
+     ],
+     "color": "#DDEFF8"
+    },
+    {
+     "type": "particles",
+     "count": 5,
+     "size": 0.05,
+     "color": "#C0453F",
+     "position": [
+      "2.07",
+      "st == 4 ? 0.0 - 0.1 - 0.4*fract(t + i/n) : -60",
+      "0"
+     ]
+    }
+   ],
+   "info": "**٤) التنفيح**: تضاف المنفحة بمعدل ١ مل لكل لترين مع التقليب في درجة ٣٥–٣٧°م لمدة ٣–٥ دقائق."
+  },
+  {
+   "type": "text",
+   "text": "منفحة ١ مل/لترين",
+   "position": [
+    1.95,
+    0.5,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s5",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.55,
+     "height": 0.35,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      -0.15,
+      -0.52,
+      0
+     ],
+     "color": "#9AA6B4",
+     "metalness": 0.5
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.53,
+     "height": 0.28,
+     "position": [
+      -0.15,
+      -0.55,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#F7F4EC",
+       "#FFFFFF"
+      ],
+      "t": "st >= 5 ? 1 : 0"
+     }
+    },
+    {
+     "type": "torus",
+     "radius": 0.22,
+     "tube": 0.025,
+     "axis": "z",
+     "position": [
+      0.6,
+      0.0,
+      0
+     ],
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.02,
+      0.18,
+      0.02
+     ],
+     "position": [
+      0.6,
+      0.0,
+      0.03
+     ],
+     "rotation": [
+      0,
+      0,
+      "-0.8*t"
+     ],
+     "color": "#E3A33B"
+    }
+   ],
+   "info": "**٥) التجبن**: يترك اللبن المنفح في درجة حرارة الغرفة ٣–٤ ساعات حتى تتم عملية التجبن."
+  },
+  {
+   "type": "text",
+   "text": "٣–٤ ساعات",
+   "position": [
+    0.0,
+    0.5,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s6",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.28,
+     "height": 0.45,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      -2.3,
+      -0.47,
+      0
+     ],
+     "color": "#B8C2CC",
+     "metalness": 0.7
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.27,
+     "height": 0.4,
+     "position": [
+      -2.3,
+      -0.5,
+      0
+     ],
+     "color": "#FFFFFF"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.3,
+     "height": 0.05,
+     "position": [
+      -2.3,
+      -0.25,
+      0
+     ],
+     "color": "#E8E2D0",
+     "opacity": 0.8
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.28,
+     "height": 0.45,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      -1.6,
+      -0.47,
+      0
+     ],
+     "color": "#B8C2CC",
+     "metalness": 0.7
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.27,
+     "height": 0.4,
+     "position": [
+      -1.6,
+      -0.5,
+      0
+     ],
+     "color": "#FFFFFF"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.3,
+     "height": 0.05,
+     "position": [
+      -1.6,
+      -0.25,
+      0
+     ],
+     "color": "#E8E2D0",
+     "opacity": 0.8
+    }
+   ],
+   "info": "**٦) التعبئة**: تعبأ الخثرة في قوالب من المعدن مبطنة بشاش نظيف ضيق الثقوب، ثم تثنى أطراف الشاش ويغطى القالب."
+  },
+  {
+   "type": "text",
+   "text": "قوالب + شاش",
+   "position": [
+    -1.95,
+    0.5,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s7",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      0.05,
+      0.8
+     ],
+     "position": [
+      1.95,
+      -2.98,
+      0
+     ],
+     "color": "#9AA6B4"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.28,
+     "height": 0.4,
+     "position": [
+      1.6,
+      -2.65,
+      0
+     ],
+     "color": "#B8C2CC",
+     "metalness": 0.7,
+     "opacity": 0.85
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "size": 0.05,
+     "color": "#D9E6A8",
+     "position": [
+      "1.6 + 0.4*(rand(i) - 0.5)",
+      "st == 7 ? -2.3 - 0.55 - 0.12*fract(1.3*t + i/n) : -60",
+      "0.2"
+     ]
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.28,
+     "height": 0.4,
+     "position": [
+      2.3,
+      -2.65,
+      0
+     ],
+     "color": "#B8C2CC",
+     "metalness": 0.7,
+     "opacity": 0.85
+    },
+    {
+     "type": "particles",
+     "count": 6,
+     "size": 0.05,
+     "color": "#D9E6A8",
+     "position": [
+      "2.3 + 0.4*(rand(i) - 0.5)",
+      "st == 7 ? -2.3 - 0.55 - 0.12*fract(1.3*t + i/n) : -60",
+      "0.2"
+     ]
+    }
+   ],
+   "info": "**٧) الترشيح**: تترك الخثرة بدون أثقال ٤–٥ ساعات فيرشح **الشرش** بدون ضغط."
+  },
+  {
+   "type": "text",
+   "text": "٤–٥ ساعات بلا ضغط",
+   "position": [
+    1.95,
+    -1.7999999999999998,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s8",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.3,
+     "height": "0.4 - 0.12*(1 - exp(-1.2*days))",
+     "position": [
+      0.0,
+      "-2.3 - 0.7 + (0.4 - 0.12*(1 - exp(-1.2*days)))/2",
+      0
+     ],
+     "color": "#FFFFFF"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.55,
+      0.3,
+      0.55
+     ],
+     "position": [
+      0.0,
+      "-2.6 - 0.12*(1 - exp(-1.2*days)) + (days > 1 ? 0.3 : 0.15)",
+      0
+     ],
+     "scale": [
+      1,
+      "days > 1 ? 2 : 1",
+      1
+     ],
+     "color": "#5D6F86",
+     "metalness": 0.6
+    }
+   ],
+   "info": "**٨) الكبس**: ثقل ٥ كجم، ويقلب القرص كل ١٢ ساعة؛ وبعد اليوم الأول لمدة يومين يضاعف الثقل إلى ١٠ كجم حتى تصل الرطوبة إلى ٤٦–٤٨٪."
+  },
+  {
+   "type": "text",
+   "text": "٥ كجم",
+   "position": [
+    0,
+    -2.45,
+    0.36
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "days <= 1"
+  },
+  {
+   "type": "text",
+   "text": "١٠ كجم",
+   "position": [
+    0,
+    -2.3,
+    0.36
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "days > 1"
+  },
+  {
+   "type": "text",
+   "text": "الكبس",
+   "position": [
+    0.0,
+    -1.7999999999999998,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "s9",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      1.2,
+      1.1,
+      0.8
+     ],
+     "position": [
+      -1.95,
+      -2.4499999999999997,
+      -0.1
+     ],
+     "color": "#4A3A34",
+     "opacity": 0.45
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.3,
+     "height": 0.25,
+     "position": [
+      -1.95,
+      -2.5,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#FFFFFF",
+       "#C8913A"
+      ],
+      "t": "st == 9 ? clamp(t/6, 0, 1) : 0"
+     }
+    },
+    {
+     "type": "cone",
+     "radius": 0.15,
+     "height": 0.2,
+     "position": [
+      -1.95,
+      -2.9,
+      0
+     ],
+     "color": "#FF8A3D",
+     "emissive": true
+    },
+    {
+     "type": "particles",
+     "count": 16,
+     "size": 0.08,
+     "color": "#9AA2AC",
+     "opacity": 0.6,
+     "position": [
+      "-1.95 + 0.5*(rand(i) - 0.5)",
+      "st == 9 ? -2.3 - 0.5 + 1.0*fract(0.4*t + i/n) : -60",
+      "0.3*(rand(i + 5) - 0.5)"
+     ]
+    }
+   ],
+   "info": "**٩) التدخين**: تعرض الأقراص لدخان حرق غير كامل لأخشاب خاصة نحو ساعة، فيكتسب الجبن لوناً ذهبياً (بنياً فاتحاً)."
+  },
+  {
+   "type": "text",
+   "text": "تدخين ساعة",
+   "position": [
+    -1.95,
+    -1.7999999999999998,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "لبن غير مصفى: شوائب وميكروبات",
+   "position": [
+    0,
+    -3.75,
+    0.7
+   ],
+   "size": 0.78,
+   "color": "#E8837F",
+   "visible": "trad"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الخطوة",
+   "expr": "st",
+   "digits": 0
+  },
+  {
+   "label": "درجة الحرارة",
+   "expr": "temp",
+   "unit": "°م",
+   "digits": 0
+  },
+  {
+   "label": "الرطوبة",
+   "expr": "moist",
+   "unit": "%",
+   "digits": 0
+  }
+ ],
+ "steps": [
+  {
+   "title": "شكل (٥): تسع خطوات",
+   "text": "خط صناعة الجبن المحلي بالطريقة المحسنة. الخطوة الأولى: يصفى اللبن **بشاش نظيف** (تبقى الشوائب عليه) ثم يدفأ إلى **٤٠°م**. يشترط في اللبن أن يكون خالياً من الميكروبات المرضية والشوائب.",
+   "params": {
+    "st": 1,
+    "days": 0,
+    "trad": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     4.2,
+     17.5
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "s1"
+   ]
+  },
+  {
+   "title": "التمليح والتصفية",
+   "text": "يضاف **ملح ناعم نظيف** مع التقليب حتى الذوبان ثم يصفى اللبن. (نسبة «٧٠٪» في الكتاب خطأ مطبعي؛ فحتى الأجبان البيضاء شديدة الملوحة لا يزيد ملح لبنها على نحو ٥–١٥٪.)",
+   "params": {
+    "st": 2,
+    "days": 0,
+    "trad": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     -0.975,
+     5.75,
+     11.5
+    ],
+    "target": [
+     -0.975,
+     1.9999999999999998,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "المنفحة",
+   "text": "تضاف المنفحة بمعدل **١ مل لكل لترين** مع التقليب في درجة **٣٥–٣٧°م** لمدة ٣–٥ دقائق؛ فلعشرة لترات من اللبن نحتاج ١٠ ÷ ٢ = **٥ مل** منفحة. ثم يترك اللبن ٣–٤ ساعات حتى يتجبن.",
+   "params": {
+    "st": 4,
+    "days": 0,
+    "trad": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0.975,
+     3.4499999999999997,
+     11.5
+    ],
+    "target": [
+     0.975,
+     -0.3,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "s4",
+    "s5"
+   ]
+  },
+  {
+   "title": "التعبئة والترشيح",
+   "text": "تعبأ الخثرة في **قوالب معدنية مبطنة بشاش نظيف** ضيق الثقوب، وتترك **٤–٥ ساعات بلا أثقال** فيرشح الشرش بدون ضغط.",
+   "params": {
+    "st": 7,
+    "days": 0,
+    "trad": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0.0,
+     2.3,
+     11.5
+    ],
+    "target": [
+     0.0,
+     -1.45,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "title": "الكبس",
+   "text": "يوضع على كل قالب ثقل **٥ كجم** ويقلب القرص كل ١٢ ساعة، وبعد اليوم الأول يضاعف الثقل إلى **١٠ كجم** لمدة يومين. حرّك «أيام الكبس» إلى ٣: تنخفض الرطوبة إلى **٤٦–٤٨٪**. الكبس يتخلص من الرطوبة الزائدة ويدمج أجزاء الخثرة.",
+   "params": {
+    "st": 8,
+    "days": 1.5,
+    "trad": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0.0,
+     0.10000000000000009,
+     8.0
+    ],
+    "target": [
+     0.0,
+     -2.5999999999999996,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "s8"
+   ]
+  },
+  {
+   "title": "التدخين والمقارنة",
+   "text": "تدخن الأقراص بدخان حرق غير كامل لأخشاب خاصة **نحو ساعة** فيكتسب الجبن **لوناً ذهبياً**. شغّل «الطريقة التقليدية»: لبن لا يصفى جيداً فتبقى فيه الشوائب والميكروبات — قارن الطريقتين في الجدول (٢).",
+   "params": {
+    "st": 9,
+    "days": 3,
+    "trad": 0
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     4.2,
+     17.5
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "s9"
+   ]
+  }
+ ]
+}

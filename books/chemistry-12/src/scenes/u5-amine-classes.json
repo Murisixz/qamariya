@@ -1,0 +1,1286 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "من الأمونيا إلى الأمينات",
+ "description": "الأمينات مشتقات للأمونيا $NH_{3}$ تُستبدل فيها ذرة هيدروجين أو ذرتان أو ثلاث بمجموعات ألكيل (هنا مجموعات ميثيل $CH_{3}$)، فنحصل على أمين أولي $RNH_{2}$ وثانوي $R_{2}NH$ وثالثي $R_{3}N$. يبقى على النيتروجين زوج إلكترونات حر (الفص الأصفر)، والجزيء هرمي ثلاثي. الأمينات الأولية والثانوية تكوّن روابط هيدروجينية لوجود روابط N–H، ولذلك تغلي أعلى من الثالثية. ويرتبط بروتون الحمض بزوج الإلكترونات الحر فيتكوّن ملح أمونيوم: $CH_{3}NH_{2} + HCl \\longrightarrow CH_{3}NH_{3}^{+}Cl^{-}$ . درجات الغليان قيم حقيقية مقيسة. **الرسم ليس بمقياس رسم.**",
+ "camera": {
+  "position": [
+   1.03,
+   1.25,
+   10.6
+  ],
+  "target": [
+   0.05,
+   -0.35,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#14161C",
+  "grid": false,
+  "light": "studio"
+ },
+ "params": [
+  {
+   "id": "nR",
+   "label": "عدد مجموعات الميثيل على النيتروجين",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "أمونيا",
+     "value": 0
+    },
+    {
+     "label": "أمين أولي",
+     "value": 1
+    },
+    {
+     "label": "أمين ثانوي",
+     "value": 2
+    },
+    {
+     "label": "أمين ثالثي",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "showHB",
+   "label": "إظهار جزيء مجاور (روابط هيدروجينية)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "addHCl",
+   "label": "إضافة حمض HCl",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "hy": "addHCl ? (t < 1.8 ? lerp(4.6, 2.3, smoothstep(0.4, 1.6, t)) : lerp(2.3, 1.0, smoothstep(1.85, 2.7, t))) : 4.6",
+  "clx": "lerp(0, -1.6, smoothstep(2.9, 3.8, t))",
+  "cly": "t < 1.8 ? hy + 1.27 : lerp(3.57, 2.6, smoothstep(2.9, 3.8, t))",
+  "lpo": "addHCl ? 1 - smoothstep(1.9, 2.7, t) : 1",
+  "oy": "nR == 3 ? 3.95 : 3.0",
+  "salt": "addHCl && t > 2.7"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 7.5,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "mN",
+   "radius": 0.3,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#4C7BD9",
+   "segments": 24,
+   "info": "ذرة النيتروجين: ثلاث روابط وزوج إلكترونات حر؛ شكل الجزيء هرمي ثلاثي (الزاوية H–N–H ≈ ١٠٧°)."
+  },
+  {
+   "type": "group",
+   "id": "mgH0",
+   "visible": "nR <= 0",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "mH0",
+     "radius": 0.18,
+     "position": [
+      0.0,
+      -0.372,
+      0.928
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "ذرة هيدروجين على النيتروجين: رابطة N–H قادرة على تكوين رابطة هيدروجينية."
+    },
+    {
+     "type": "rod",
+     "from": "mN",
+     "to": "mH0",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mgC0",
+   "visible": "nR > 0",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "mC0",
+     "radius": 0.3,
+     "position": [
+      0.0,
+      -0.539,
+      1.346
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "مجموعة ميثيل $CH_{3}$ حلّت محل ذرة هيدروجين من الأمونيا."
+    },
+    {
+     "type": "rod",
+     "from": "mN",
+     "to": "mC0",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC0H0",
+     "radius": 0.18,
+     "position": [
+      -0.471,
+      -1.421,
+      1.352
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC0",
+     "to": "mC0H0",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC0H1",
+     "radius": 0.18,
+     "position": [
+      0.943,
+      -0.663,
+      1.655
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC0",
+     "to": "mC0H1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC0H2",
+     "radius": 0.18,
+     "position": [
+      -0.471,
+      0.095,
+      1.959
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC0",
+     "to": "mC0H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mgH1",
+   "visible": "nR <= 1",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "mH1",
+     "radius": 0.18,
+     "position": [
+      -0.804,
+      -0.372,
+      -0.464
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "ذرة هيدروجين على النيتروجين: رابطة N–H قادرة على تكوين رابطة هيدروجينية."
+    },
+    {
+     "type": "rod",
+     "from": "mN",
+     "to": "mH1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mgC1",
+   "visible": "nR > 1",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "mC1",
+     "radius": 0.3,
+     "position": [
+      -1.166,
+      -0.539,
+      -0.673
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "مجموعة ميثيل $CH_{3}$ حلّت محل ذرة هيدروجين من الأمونيا."
+    },
+    {
+     "type": "rod",
+     "from": "mN",
+     "to": "mC1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC1H0",
+     "radius": 0.18,
+     "position": [
+      -0.935,
+      -1.421,
+      -1.084
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC1",
+     "to": "mC1H0",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC1H1",
+     "radius": 0.18,
+     "position": [
+      -1.905,
+      -0.663,
+      -0.011
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC1",
+     "to": "mC1H1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC1H2",
+     "radius": 0.18,
+     "position": [
+      -1.461,
+      0.095,
+      -1.388
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC1",
+     "to": "mC1H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mgH2",
+   "visible": "nR <= 2",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "mH2",
+     "radius": 0.18,
+     "position": [
+      0.804,
+      -0.372,
+      -0.464
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "ذرة هيدروجين على النيتروجين: رابطة N–H قادرة على تكوين رابطة هيدروجينية."
+    },
+    {
+     "type": "rod",
+     "from": "mN",
+     "to": "mH2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mgC2",
+   "visible": "nR > 2",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "mC2",
+     "radius": 0.3,
+     "position": [
+      1.166,
+      -0.539,
+      -0.673
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "مجموعة ميثيل $CH_{3}$ حلّت محل ذرة هيدروجين من الأمونيا."
+    },
+    {
+     "type": "rod",
+     "from": "mN",
+     "to": "mC2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC2H0",
+     "radius": 0.18,
+     "position": [
+      1.406,
+      -1.421,
+      -0.268
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC2",
+     "to": "mC2H0",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC2H1",
+     "radius": 0.18,
+     "position": [
+      0.962,
+      -0.663,
+      -1.644
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC2",
+     "to": "mC2H1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "id": "mC2H2",
+     "radius": 0.18,
+     "position": [
+      1.932,
+      0.095,
+      -0.571
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "mC2",
+     "to": "mC2H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mlp",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.0,
+      0.52,
+      0.0
+     ],
+     "scale": [
+      1,
+      1.55,
+      1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "color": "#FFD23F",
+     "emissive": true,
+     "emissiveIntensity": 0.55,
+     "opacity": "0.42*lpo",
+     "info": "زوج الإلكترونات الحر على النيتروجين: يكوّن رابطة مع أي مستقبل فقير بالإلكترونات (مثل $H^{+}$)، وهو سبب الخاصية القاعدية للأمينات."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.055,
+     "position": [
+      -0.08,
+      0.6,
+      0.05
+     ],
+     "color": "#FFD23F",
+     "visible": "lpo > 0.05"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.055,
+     "position": [
+      0.08,
+      0.6,
+      -0.05
+     ],
+     "color": "#FFD23F",
+     "visible": "lpo > 0.05"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "nbr",
+   "visible": "showHB && !addHCl",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "nN",
+     "radius": 0.3,
+     "position": [
+      0.0,
+      "oy + 0.0",
+      0.0
+     ],
+     "color": "#4C7BD9",
+     "segments": 24
+    },
+    {
+     "type": "group",
+     "id": "ngH0",
+     "visible": "nR <= 0",
+     "children": [
+      {
+       "type": "sphere",
+       "id": "nH0",
+       "radius": 0.18,
+       "position": [
+        -0.047,
+        "oy + 0.292",
+        0.955
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nN",
+       "to": "nH0",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "ngC0",
+     "visible": "nR > 0",
+     "children": [
+      {
+       "type": "sphere",
+       "id": "nC0",
+       "radius": 0.3,
+       "position": [
+        -0.068,
+        "oy + 0.424",
+        1.385
+       ],
+       "color": "#3A3A3A",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nN",
+       "to": "nC0",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC0H0",
+       "radius": 0.18,
+       "position": [
+        -1.024,
+        "oy + 0.478",
+        1.671
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC0",
+       "to": "nC0H0",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC0H1",
+       "radius": 0.18,
+       "position": [
+        0.416,
+        "oy + -0.236",
+        1.96
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC0",
+       "to": "nC0H1",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC0H2",
+       "radius": 0.18,
+       "position": [
+        0.359,
+        "oy + 1.323",
+        1.479
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC0",
+       "to": "nC0H2",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "ngH1",
+     "visible": "nR <= 1",
+     "children": [
+      {
+       "type": "sphere",
+       "id": "nH1",
+       "radius": 0.18,
+       "position": [
+        -0.85,
+        "oy + 0.292",
+        -0.437
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nN",
+       "to": "nH1",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "ngC1",
+     "visible": "nR > 1",
+     "children": [
+      {
+       "type": "sphere",
+       "id": "nC1",
+       "radius": 0.3,
+       "position": [
+        -1.233,
+        "oy + 0.424",
+        -0.634
+       ],
+       "color": "#3A3A3A",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nN",
+       "to": "nC1",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC1H0",
+       "radius": 0.18,
+       "position": [
+        -1.932,
+        "oy + -0.28",
+        -0.508
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC1",
+       "to": "nC1H0",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC1H1",
+       "radius": 0.18,
+       "position": [
+        -1.544,
+        "oy + 1.279",
+        -0.22
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC1",
+       "to": "nC1H1",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC1H2",
+       "radius": 0.18,
+       "position": [
+        -1.074,
+        "oy + 0.565",
+        -1.611
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC1",
+       "to": "nC1H2",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "ngH2",
+     "visible": "nR <= 2",
+     "children": [
+      {
+       "type": "sphere",
+       "id": "nH2",
+       "radius": 0.18,
+       "position": [
+        0.0,
+        "oy + -1.0",
+        0.0
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nN",
+       "to": "nH2",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "ngC2",
+     "visible": "nR > 2",
+     "children": [
+      {
+       "type": "sphere",
+       "id": "nC2",
+       "radius": 0.3,
+       "position": [
+        0.0,
+        "oy + -1.45",
+        0.0
+       ],
+       "color": "#3A3A3A",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nN",
+       "to": "nC2",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC2H0",
+       "radius": 0.18,
+       "position": [
+        -0.471,
+        "oy + -1.783",
+        0.817
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC2",
+       "to": "nC2H0",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC2H1",
+       "radius": 0.18,
+       "position": [
+        -0.471,
+        "oy + -1.783",
+        -0.817
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC2",
+       "to": "nC2H1",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      },
+      {
+       "type": "sphere",
+       "id": "nC2H2",
+       "radius": 0.18,
+       "position": [
+        0.943,
+        "oy + -1.783",
+        0.0
+       ],
+       "color": "#F2F2F2",
+       "segments": 24
+      },
+      {
+       "type": "rod",
+       "from": "nC2",
+       "to": "nC2H2",
+       "radius": 0.06,
+       "color": "#AEB6C0"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "nlp",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "position": [
+        0.418,
+        "oy + 0.193",
+        -0.241
+       ],
+       "scale": 1.2,
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFD23F",
+       "emissive": true,
+       "emissiveIntensity": 0.55,
+       "opacity": 0.42
+      },
+      {
+       "type": "sphere",
+       "radius": 0.055,
+       "position": [
+        0.454,
+        "oy + 0.311",
+        -0.258
+       ],
+       "color": "#FFD23F",
+       "visible": true
+      },
+      {
+       "type": "sphere",
+       "radius": 0.055,
+       "position": [
+        0.511,
+        "oy + 0.136",
+        -0.299
+       ],
+       "color": "#FFD23F",
+       "visible": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "line",
+   "id": "hb",
+   "points": [
+    [
+     0,
+     1.8,
+     0
+    ],
+    [
+     0,
+     0.85,
+     0
+    ]
+   ],
+   "dashed": true,
+   "dashSize": 0.12,
+   "gapSize": 0.09,
+   "color": "#7FD3FF",
+   "width": 3,
+   "visible": "showHB && !addHCl && nR < 3"
+  },
+  {
+   "type": "text",
+   "text": "رابطة هيدروجينية",
+   "position": [
+    1.05,
+    1.35,
+    0
+   ],
+   "size": 0.85,
+   "color": "#7FD3FF",
+   "background": "#14161Cb0",
+   "visible": "showHB && !addHCl && nR < 3"
+  },
+  {
+   "type": "text",
+   "text": "لا رابطة N–H ، فلا رابطة هيدروجينية",
+   "position": [
+    0,
+    1.5,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#F08A80",
+   "background": "#14161Cc0",
+   "visible": "showHB && !addHCl && nR == 3"
+  },
+  {
+   "type": "group",
+   "id": "hcl",
+   "visible": "addHCl",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "pH",
+     "radius": 0.18,
+     "position": [
+      0,
+      "hy",
+      0
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "بروتون $H^{+}$ من حمض الهيدروكلوريك ينجذب إلى زوج الإلكترونات الحر."
+    },
+    {
+     "type": "sphere",
+     "id": "pCl",
+     "radius": 0.32,
+     "position": [
+      "clx",
+      "cly",
+      0
+     ],
+     "color": "#3E9A5E",
+     "segments": 24,
+     "info": "أيون الكلوريد $Cl^{-}$ يبقى بعد انتقال البروتون، فيتكوّن ملح أمونيوم."
+    },
+    {
+     "type": "rod",
+     "from": "pH",
+     "to": "pCl",
+     "radius": 0.06,
+     "color": "#AEB6C0",
+     "visible": "t < 1.85"
+    },
+    {
+     "type": "rod",
+     "from": "mN",
+     "to": "pH",
+     "radius": 0.06,
+     "color": "#AEB6C0",
+     "id": "nh4",
+     "visible": "t > 2.7"
+    },
+    {
+     "type": "text",
+     "text": "+",
+     "position": [
+      -0.42,
+      0.42,
+      0.25
+     ],
+     "size": 1.15,
+     "color": "#FFFFFF",
+     "background": "#C0453F",
+     "visible": "t > 2.8"
+    },
+    {
+     "type": "text",
+     "text": "−",
+     "position": [
+      "clx + 0.48",
+      "cly + 0.3",
+      0
+     ],
+     "size": 1.15,
+     "color": "#FFFFFF",
+     "background": "#4C7BD9",
+     "visible": "t > 2.8"
+    },
+    {
+     "type": "text",
+     "text": "$H^{+}$",
+     "position": [
+      0.45,
+      "hy + 0.1",
+      0
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6",
+     "visible": "t > 1.85 && t < 2.8"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "$NH_{3}$ أمونيا (نشادر)",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "nR == 0 && !(addHCl && t > 3)"
+  },
+  {
+   "type": "text",
+   "text": "$NH_{4}^{+}Cl^{-}$ كلوريد الأمونيوم",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "nR == 0 && addHCl && t > 3"
+  },
+  {
+   "type": "text",
+   "text": "$CH_{3}NH_{2}$ ميثيل أمين: أمين أولي",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "nR == 1 && !(addHCl && t > 3)"
+  },
+  {
+   "type": "text",
+   "text": "$CH_{3}NH_{3}^{+}Cl^{-}$ كلوريد ميثيل الأمونيوم",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "nR == 1 && addHCl && t > 3"
+  },
+  {
+   "type": "text",
+   "text": "$(CH_{3})_{2}NH$ ثنائي ميثيل أمين: أمين ثانوي",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "nR == 2 && !(addHCl && t > 3)"
+  },
+  {
+   "type": "text",
+   "text": "$(CH_{3})_{2}NH_{2}^{+}Cl^{-}$ ملح أمونيوم",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "nR == 2 && addHCl && t > 3"
+  },
+  {
+   "type": "text",
+   "text": "$(CH_{3})_{3}N$ ثلاثي ميثيل أمين: أمين ثالثي",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "nR == 3 && !(addHCl && t > 3)"
+  },
+  {
+   "type": "text",
+   "text": "$(CH_{3})_{3}NH^{+}Cl^{-}$ ملح أمونيوم",
+   "position": [
+    0.1,
+    -2.15,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "nR == 3 && addHCl && t > 3"
+  },
+  {
+   "type": "text",
+   "id": "lptext",
+   "text": "زوج إلكترونات حر",
+   "position": [
+    -0.95,
+    0.72,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFD23F",
+   "visible": "lpo > 0.5"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "روابط N–H",
+   "expr": "3 - nR + salt",
+   "digits": 0
+  },
+  {
+   "label": "الكتلة المولية",
+   "expr": "17 + 14*nR + 36.5*salt",
+   "unit": "جم/مول",
+   "digits": 1
+  },
+  {
+   "label": "درجة الغليان",
+   "expr": "salt ? 0/0 : (nR == 0 ? -33.3 : (nR == 1 ? -6.3 : (nR == 2 ? 6.9 : 2.9)))",
+   "unit": "°م",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "N"
+  },
+  {
+   "color": "#3A3A3A",
+   "label": "C"
+  },
+  {
+   "color": "#F2F2F2",
+   "label": "H"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "Cl"
+  },
+  {
+   "color": "#FFD23F",
+   "label": "زوج إلكترونات حر"
+  }
+ ],
+ "steps": [
+  {
+   "title": "جزيء الأمونيا",
+   "text": "هذا جزيء الأمونيا $NH_{3}$ : ذرة نيتروجين تحمل ثلاث ذرات هيدروجين وزوجاً من الإلكترونات الحرة (الفص الأصفر)، والجزيء هرمي ثلاثي. اسحب بإصبعك لتدوير الجزيء.",
+   "params": {
+    "nR": 0,
+    "showHB": 0,
+    "addHCl": 0
+   },
+   "camera": {
+    "position": [
+     1.03,
+     1.25,
+     10.6
+    ],
+    "target": [
+     0.05,
+     -0.35,
+     0
+    ]
+   },
+   "highlight": [
+    "mlp"
+   ]
+  },
+  {
+   "title": "استبدال الهيدروجين بالميثيل",
+   "text": "استبدلنا ذرة هيدروجين بمجموعة ميثيل فحصلنا على أمين أولي $CH_{3}NH_{2}$ (ميثيل أمين). اختر «أمين ثانوي» ثم «أمين ثالثي» وراقب عدد روابط N–H والكتلة المولية: كل استبدال يضيف ١٤ جم/مول (نحذف H كتلته ١ ونضيف $CH_{3}$ كتلتها ١٥).",
+   "params": {
+    "nR": 1,
+    "showHB": 0,
+    "addHCl": 0
+   },
+   "camera": {
+    "position": [
+     1.03,
+     1.25,
+     10.6
+    ],
+    "target": [
+     0.05,
+     -0.35,
+     0
+    ]
+   },
+   "highlight": [
+    "mgC0"
+   ]
+  },
+  {
+   "title": "الروابط الهيدروجينية",
+   "text": "الأمين الثانوي $(CH_{3})_{2}NH$ ما زال يملك رابطة N–H ، فتنجذب ذرة الهيدروجين فيها إلى زوج الإلكترونات الحر على نيتروجين جزيء مجاور (الخط المتقطع): رابطة هيدروجينية ترفع درجة الغليان.",
+   "params": {
+    "nR": 2,
+    "showHB": 1,
+    "addHCl": 0
+   },
+   "camera": {
+    "position": [
+     1.8,
+     3.9,
+     18.5
+    ],
+    "target": [
+     0.05,
+     1.2,
+     0
+    ]
+   },
+   "highlight": [
+    "hb",
+    "mH2"
+   ]
+  },
+  {
+   "title": "الأمين الثالثي يغلي أدنى",
+   "text": "في الأمين الثالثي $(CH_{3})_{3}N$ لا توجد رابطة N–H ، فلا تتكوّن روابط هيدروجينية بين جزيئاته؛ لذلك يغلي (٢٫٩°م) أدنى من الأمين الثانوي (٦٫٩°م) رغم أن كتلته أكبر (٥٩ مقابل ٤٥ جم/مول).",
+   "params": {
+    "nR": 3,
+    "showHB": 1,
+    "addHCl": 0
+   },
+   "camera": {
+    "position": [
+     1.8,
+     3.9,
+     18.5
+    ],
+    "target": [
+     0.05,
+     1.2,
+     0
+    ]
+   }
+  },
+  {
+   "title": "مثال الكتاب: التفاعل مع HCl",
+   "text": "$CH_{3}NH_{2} + HCl \\longrightarrow CH_{3}NH_{3}^{+}Cl^{-}$ : يرتبط البروتون $H^{+}$ بزوج الإلكترونات الحر فيحمل النيتروجين شحنة موجبة ويبقى أيون الكلوريد: كلوريد ميثيل الأمونيوم، وهذا سبب الخاصية القاعدية للأمينات. بعد التفاعل صار على النيتروجين ٣ ذرات هيدروجين، والكتلة $٣١ + ٣٦٫٥ = ٦٧٫٥$ جم/مول.",
+   "params": {
+    "nR": 1,
+    "showHB": 0,
+    "addHCl": 1
+   },
+   "camera": {
+    "position": [
+     1.8,
+     3.9,
+     18.5
+    ],
+    "target": [
+     0.05,
+     1.2,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "mlp",
+    "nh4",
+    "pH"
+   ]
+  }
+ ]
+}

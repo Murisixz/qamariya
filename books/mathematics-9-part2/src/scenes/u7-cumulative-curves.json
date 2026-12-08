@@ -1,0 +1,1986 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "منحنيا التكرار المتجمع الصاعد والنازل",
+ "description": "درجات ٦٢ طالباً في المثال (١). **الصاعد**: يسقط تكرار كل درجة فوق مجموع ما قبلها (عدد الطلاب الحاصلين على الدرجة أو أقل). **النازل**: نبدأ بالمجموع ٦٢ ونطرح تكرار الدرجة السابقة في كل خطوة (عدد الطلاب الحاصلين على الدرجة أو أكثر). نصل النقاط ( الدرجة ، تكرارها المتجمع ) فنحصل على المنحنيين في الشكلين (٧ – ١) و (٧ – ٢).",
+ "camera": {
+  "position": [
+   -0.3,
+   2.4,
+   26
+  ],
+  "target": [
+   -0.3,
+   1.4,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "cv",
+   "label": "المنحنى",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "الصاعد",
+     "value": 0
+    },
+    {
+     "label": "النازل",
+     "value": 1
+    },
+    {
+     "label": "الاثنان معاً",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "dg",
+   "label": "الدرجة",
+   "min": 22,
+   "max": 30,
+   "step": 1,
+   "value": 27
+  }
+ ],
+ "vars": {
+  "fd": "(dg == 22 ? 1 : (dg == 23 ? 1 : (dg == 24 ? 2 : (dg == 25 ? 8 : (dg == 26 ? 9 : (dg == 27 ? 15 : (dg == 28 ? 12 : (dg == 29 ? 10 : 4))))))))",
+  "Ad": "(dg == 22 ? 1 : (dg == 23 ? 2 : (dg == 24 ? 4 : (dg == 25 ? 12 : (dg == 26 ? 21 : (dg == 27 ? 36 : (dg == 28 ? 48 : (dg == 29 ? 58 : 62))))))))",
+  "Dd": "(dg == 22 ? 62 : (dg == 23 ? 61 : (dg == 24 ? 60 : (dg == 25 ? 58 : (dg == 26 ? 50 : (dg == 27 ? 41 : (dg == 28 ? 26 : (dg == 29 ? 14 : 4))))))))"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 8
+ },
+ "objects": [
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     0,
+     0
+    ],
+    [
+     3.98,
+     0,
+     0
+    ]
+   ],
+   "color": "#8A97A8",
+   "width": 1.6
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     0,
+     0
+    ],
+    [
+     -3.42,
+     5.04,
+     0
+    ]
+   ],
+   "color": "#8A97A8",
+   "width": 1.6
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     0.7,
+     -0.3
+    ],
+    [
+     3.98,
+     0.7,
+     -0.3
+    ]
+   ],
+   "color": "#26344C",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     1.4,
+     -0.3
+    ],
+    [
+     3.98,
+     1.4,
+     -0.3
+    ]
+   ],
+   "color": "#26344C",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     2.1,
+     -0.3
+    ],
+    [
+     3.98,
+     2.1,
+     -0.3
+    ]
+   ],
+   "color": "#26344C",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     2.8,
+     -0.3
+    ],
+    [
+     3.98,
+     2.8,
+     -0.3
+    ]
+   ],
+   "color": "#26344C",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     3.5,
+     -0.3
+    ],
+    [
+     3.98,
+     3.5,
+     -0.3
+    ]
+   ],
+   "color": "#26344C",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     4.2,
+     -0.3
+    ],
+    [
+     3.98,
+     4.2,
+     -0.3
+    ]
+   ],
+   "color": "#26344C",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     4.9,
+     -0.3
+    ],
+    [
+     3.98,
+     4.9,
+     -0.3
+    ]
+   ],
+   "color": "#26344C",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "text": "٠",
+   "position": [
+    -3.74,
+    0,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "١٠",
+   "position": [
+    -3.74,
+    0.7,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "٢٠",
+   "position": [
+    -3.74,
+    1.4,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "٣٠",
+   "position": [
+    -3.74,
+    2.1,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "٤٠",
+   "position": [
+    -3.74,
+    2.8,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "٥٠",
+   "position": [
+    -3.74,
+    3.5,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "٦٠",
+   "position": [
+    -3.74,
+    4.2,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "٧٠",
+   "position": [
+    -3.74,
+    4.9,
+    0
+   ],
+   "size": 0.6,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "التكرار المتجمع",
+   "position": [
+    -2.82,
+    5.39,
+    0
+   ],
+   "size": 0.6,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "box",
+   "id": "band",
+   "size": [
+    0.8,
+    1,
+    0.05
+   ],
+   "position": [
+    "(0.3 + (dg - 26)*0.8)",
+    2.45,
+    -0.32
+   ],
+   "scale": [
+    1,
+    4.9,
+    1
+   ],
+   "color": "#A33F6B",
+   "opacity": 0.22,
+   "info": "الدرجة المختارة: حرّك المنزلق «الدرجة»."
+  },
+  {
+   "type": "text",
+   "text": "الدرجة",
+   "position": [
+    -3.92,
+    -0.45,
+    0
+   ],
+   "size": 0.6,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "ك",
+   "position": [
+    -3.92,
+    -0.95,
+    0
+   ],
+   "size": 0.65,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "صاعد",
+   "position": [
+    -3.92,
+    -1.45,
+    0
+   ],
+   "size": 0.6,
+   "color": "#4C7BD9",
+   "visible": "cv != 1"
+  },
+  {
+   "type": "text",
+   "text": "نازل",
+   "position": [
+    -3.92,
+    -1.95,
+    0
+   ],
+   "size": 0.6,
+   "color": "#C0453F",
+   "visible": "cv != 0"
+  },
+  {
+   "type": "text",
+   "text": "٢٢",
+   "position": [
+    -2.9,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -2.9,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -2.9,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 0.8"
+  },
+  {
+   "type": "text",
+   "text": "٦٢",
+   "position": [
+    -2.9,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 0.8"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.07,
+    0.3
+   ],
+   "position": [
+    -3.07,
+    "0 + 0.035 + 1.6*(1 - smoothstep(0.3, 0.8, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 0.3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    4.34,
+    0.28
+   ],
+   "position": [
+    -2.73,
+    2.17,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 0.3"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -2.9,
+    0.07,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 0.8",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -2.9,
+    4.34,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 0.8",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.9,
+     0.07,
+     0.2
+    ],
+    [
+     "lerp(-2.9, -2.1, smoothstep(1.1, 1.6, t))",
+     "lerp(0.07, 0.14, smoothstep(1.1, 1.6, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 1.1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.9,
+     4.34,
+     0.2
+    ],
+    [
+     "lerp(-2.9, -2.1, smoothstep(1.1, 1.6, t))",
+     "lerp(4.34, 4.27, smoothstep(1.1, 1.6, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 1.1"
+  },
+  {
+   "type": "text",
+   "text": "٢٣",
+   "position": [
+    -2.1,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -2.1,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -2.1,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 1.6"
+  },
+  {
+   "type": "text",
+   "text": "٦١",
+   "position": [
+    -2.1,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 1.6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.07,
+    0.28
+   ],
+   "position": [
+    -2.27,
+    0.035,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 1.1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.07,
+    0.3
+   ],
+   "position": [
+    -2.27,
+    "0.07 + 0.035 + 1.6*(1 - smoothstep(1.1, 1.6, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 1.1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    4.27,
+    0.28
+   ],
+   "position": [
+    -1.93,
+    2.135,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 1.1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.07,
+    0.28
+   ],
+   "position": [
+    -1.93,
+    4.305,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(1.1, 1.7000000000000002, t)",
+   "visible": "cv != 0 && t >= 1.1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -2.1,
+    0.14,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 1.6",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -2.1,
+    4.27,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 1.6",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.1,
+     0.14,
+     0.2
+    ],
+    [
+     "lerp(-2.1, -1.3, smoothstep(1.9, 2.4, t))",
+     "lerp(0.14, 0.28, smoothstep(1.9, 2.4, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 1.9"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.1,
+     4.27,
+     0.2
+    ],
+    [
+     "lerp(-2.1, -1.3, smoothstep(1.9, 2.4, t))",
+     "lerp(4.27, 4.2, smoothstep(1.9, 2.4, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 1.9"
+  },
+  {
+   "type": "text",
+   "text": "٢٤",
+   "position": [
+    -1.3,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -1.3,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -1.3,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 2.4"
+  },
+  {
+   "type": "text",
+   "text": "٦٠",
+   "position": [
+    -1.3,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 2.4"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.14,
+    0.28
+   ],
+   "position": [
+    -1.47,
+    0.07,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 1.9"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.14,
+    0.3
+   ],
+   "position": [
+    -1.47,
+    "0.14 + 0.07 + 1.6*(1 - smoothstep(1.9, 2.4, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 1.9"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    4.2,
+    0.28
+   ],
+   "position": [
+    -1.13,
+    2.1,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 1.9"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.07,
+    0.28
+   ],
+   "position": [
+    -1.13,
+    4.235,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(1.9, 2.5, t)",
+   "visible": "cv != 0 && t >= 1.9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -1.3,
+    0.28,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 2.4",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -1.3,
+    4.2,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 2.4",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.3,
+     0.28,
+     0.2
+    ],
+    [
+     "lerp(-1.3, -0.5, smoothstep(2.7, 3.2, t))",
+     "lerp(0.28, 0.84, smoothstep(2.7, 3.2, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 2.7"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.3,
+     4.2,
+     0.2
+    ],
+    [
+     "lerp(-1.3, -0.5, smoothstep(2.7, 3.2, t))",
+     "lerp(4.2, 4.06, smoothstep(2.7, 3.2, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 2.7"
+  },
+  {
+   "type": "text",
+   "text": "٢٥",
+   "position": [
+    -0.5,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    -0.5,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "١٢",
+   "position": [
+    -0.5,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 3.2"
+  },
+  {
+   "type": "text",
+   "text": "٥٨",
+   "position": [
+    -0.5,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 3.2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.28,
+    0.28
+   ],
+   "position": [
+    -0.67,
+    0.14,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 2.7"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.56,
+    0.3
+   ],
+   "position": [
+    -0.67,
+    "0.28 + 0.28 + 1.6*(1 - smoothstep(2.7, 3.2, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 2.7"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    4.06,
+    0.28
+   ],
+   "position": [
+    -0.33,
+    2.03,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 2.7"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.14,
+    0.28
+   ],
+   "position": [
+    -0.33,
+    4.13,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(2.7, 3.3000000000000003, t)",
+   "visible": "cv != 0 && t >= 2.7"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -0.5,
+    0.84,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 3.2",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    -0.5,
+    4.06,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 3.2",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.5,
+     0.84,
+     0.2
+    ],
+    [
+     "lerp(-0.5, 0.3, smoothstep(3.5, 4.0, t))",
+     "lerp(0.84, 1.47, smoothstep(3.5, 4.0, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 3.5"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.5,
+     4.06,
+     0.2
+    ],
+    [
+     "lerp(-0.5, 0.3, smoothstep(3.5, 4.0, t))",
+     "lerp(4.06, 3.5, smoothstep(3.5, 4.0, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 3.5"
+  },
+  {
+   "type": "text",
+   "text": "٢٦",
+   "position": [
+    0.3,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "٩",
+   "position": [
+    0.3,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "٢١",
+   "position": [
+    0.3,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 4.0"
+  },
+  {
+   "type": "text",
+   "text": "٥٠",
+   "position": [
+    0.3,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 4.0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.84,
+    0.28
+   ],
+   "position": [
+    0.13,
+    0.42,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 3.5"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.63,
+    0.3
+   ],
+   "position": [
+    0.13,
+    "0.84 + 0.315 + 1.6*(1 - smoothstep(3.5, 4.0, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 3.5"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    3.5,
+    0.28
+   ],
+   "position": [
+    0.47,
+    1.75,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 3.5"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.56,
+    0.28
+   ],
+   "position": [
+    0.47,
+    3.7800000000000002,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(3.5, 4.1, t)",
+   "visible": "cv != 0 && t >= 3.5"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    0.3,
+    1.47,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 4.0",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    0.3,
+    3.5,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 4.0",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.3,
+     1.47,
+     0.2
+    ],
+    [
+     "lerp(0.3, 1.1, smoothstep(4.3, 4.8, t))",
+     "lerp(1.47, 2.52, smoothstep(4.3, 4.8, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 4.3"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.3,
+     3.5,
+     0.2
+    ],
+    [
+     "lerp(0.3, 1.1, smoothstep(4.3, 4.8, t))",
+     "lerp(3.5, 2.87, smoothstep(4.3, 4.8, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 4.3"
+  },
+  {
+   "type": "text",
+   "text": "٢٧",
+   "position": [
+    1.1,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "١٥",
+   "position": [
+    1.1,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "٣٦",
+   "position": [
+    1.1,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 4.8"
+  },
+  {
+   "type": "text",
+   "text": "٤١",
+   "position": [
+    1.1,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 4.8"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    1.47,
+    0.28
+   ],
+   "position": [
+    0.93,
+    0.735,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 4.3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    1.05,
+    0.3
+   ],
+   "position": [
+    0.93,
+    "1.47 + 0.525 + 1.6*(1 - smoothstep(4.3, 4.8, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 4.3",
+   "id": "anew5",
+   "info": "تكرار الدرجة ٢٧ (١٥ طالباً) يسقط فوق المجموع السابق ٢١ فيصبح التكرار المتجمع الصاعد ٣٦."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    2.87,
+    0.28
+   ],
+   "position": [
+    1.27,
+    1.435,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 4.3",
+   "id": "drem5",
+   "info": "التكرار المتجمع النازل للدرجة ٢٧ = ٥٠ − ٩ = ٤١: الطلاب الحاصلون على ٢٧ فأكثر."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.63,
+    0.28
+   ],
+   "position": [
+    1.27,
+    3.185,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(4.3, 4.8999999999999995, t)",
+   "visible": "cv != 0 && t >= 4.3"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    1.1,
+    2.52,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 4.8",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    1.1,
+    2.87,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 4.8",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.1,
+     2.52,
+     0.2
+    ],
+    [
+     "lerp(1.1, 1.9, smoothstep(5.1, 5.6, t))",
+     "lerp(2.52, 3.36, smoothstep(5.1, 5.6, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 5.1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.1,
+     2.87,
+     0.2
+    ],
+    [
+     "lerp(1.1, 1.9, smoothstep(5.1, 5.6, t))",
+     "lerp(2.87, 1.82, smoothstep(5.1, 5.6, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 5.1"
+  },
+  {
+   "type": "text",
+   "text": "٢٨",
+   "position": [
+    1.9,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "١٢",
+   "position": [
+    1.9,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "٤٨",
+   "position": [
+    1.9,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 5.6"
+  },
+  {
+   "type": "text",
+   "text": "٢٦",
+   "position": [
+    1.9,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 5.6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    2.52,
+    0.28
+   ],
+   "position": [
+    1.73,
+    1.26,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 5.1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.84,
+    0.3
+   ],
+   "position": [
+    1.73,
+    "2.52 + 0.42 + 1.6*(1 - smoothstep(5.1, 5.6, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 5.1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    1.82,
+    0.28
+   ],
+   "position": [
+    2.07,
+    0.91,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 5.1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    1.05,
+    0.28
+   ],
+   "position": [
+    2.07,
+    2.345,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(5.1, 5.699999999999999, t)",
+   "visible": "cv != 0 && t >= 5.1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    1.9,
+    3.36,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 5.6",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    1.9,
+    1.82,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 5.6",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.9,
+     3.36,
+     0.2
+    ],
+    [
+     "lerp(1.9, 2.7, smoothstep(5.9, 6.4, t))",
+     "lerp(3.36, 4.06, smoothstep(5.9, 6.4, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 5.9"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.9,
+     1.82,
+     0.2
+    ],
+    [
+     "lerp(1.9, 2.7, smoothstep(5.9, 6.4, t))",
+     "lerp(1.82, 0.98, smoothstep(5.9, 6.4, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 5.9"
+  },
+  {
+   "type": "text",
+   "text": "٢٩",
+   "position": [
+    2.7,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "١٠",
+   "position": [
+    2.7,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "٥٨",
+   "position": [
+    2.7,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 6.4"
+  },
+  {
+   "type": "text",
+   "text": "١٤",
+   "position": [
+    2.7,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 6.4"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    3.36,
+    0.28
+   ],
+   "position": [
+    2.53,
+    1.68,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 5.9"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.7,
+    0.3
+   ],
+   "position": [
+    2.53,
+    "3.36 + 0.35 + 1.6*(1 - smoothstep(5.9, 6.4, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 5.9"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.98,
+    0.28
+   ],
+   "position": [
+    2.87,
+    0.49,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 5.9"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.84,
+    0.28
+   ],
+   "position": [
+    2.87,
+    1.4,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(5.9, 6.5, t)",
+   "visible": "cv != 0 && t >= 5.9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    2.7,
+    4.06,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 6.4",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    2.7,
+    0.98,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 6.4",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.7,
+     4.06,
+     0.2
+    ],
+    [
+     "lerp(2.7, 3.5, smoothstep(6.7, 7.2, t))",
+     "lerp(4.06, 4.34, smoothstep(6.7, 7.2, t))",
+     0.2
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 3.5,
+   "visible": "cv != 1 && t >= 6.7"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.7,
+     0.98,
+     0.2
+    ],
+    [
+     "lerp(2.7, 3.5, smoothstep(6.7, 7.2, t))",
+     "lerp(0.98, 0.28, smoothstep(6.7, 7.2, t))",
+     0.2
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 3.5,
+   "visible": "cv != 0 && t >= 6.7"
+  },
+  {
+   "type": "text",
+   "text": "٣٠",
+   "position": [
+    3.5,
+    -0.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    3.5,
+    -0.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "٦٢",
+   "position": [
+    3.5,
+    -1.45,
+    0
+   ],
+   "size": 0.78,
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 7.2"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    3.5,
+    -1.95,
+    0
+   ],
+   "size": 0.78,
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 7.2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    4.06,
+    0.28
+   ],
+   "position": [
+    3.33,
+    2.03,
+    0
+   ],
+   "color": "#2A4374",
+   "visible": "cv != 1 && t >= 6.7"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.28,
+    0.3
+   ],
+   "position": [
+    3.33,
+    "4.06 + 0.14 + 1.6*(1 - smoothstep(6.7, 7.2, t))",
+    0
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 6.7"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.28,
+    0.28
+   ],
+   "position": [
+    3.67,
+    0.14,
+    0
+   ],
+   "color": "#8E3431",
+   "visible": "cv != 0 && t >= 6.7"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.7,
+    0.28
+   ],
+   "position": [
+    3.67,
+    0.63,
+    0
+   ],
+   "color": "#C0453F",
+   "opacity": "0.75 - 0.6*smoothstep(6.7, 7.3, t)",
+   "visible": "cv != 0 && t >= 6.7"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    3.5,
+    4.34,
+    0.2
+   ],
+   "color": "#4C7BD9",
+   "visible": "cv != 1 && t >= 7.2",
+   "emissive": true
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    3.5,
+    0.28,
+    0.2
+   ],
+   "color": "#C0453F",
+   "visible": "cv != 0 && t >= 7.2",
+   "emissive": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     "Ad*0.07",
+     0.22
+    ],
+    [
+     "0.3 + (dg - 26)*0.8",
+     "Ad*0.07",
+     0.22
+    ]
+   ],
+   "color": "#4C7BD9",
+   "width": 1.3,
+   "dashed": true,
+   "visible": "cv != 1 && t > 7.8"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.42,
+     "Dd*0.07",
+     0.22
+    ],
+    [
+     "0.3 + (dg - 26)*0.8",
+     "Dd*0.07",
+     0.22
+    ]
+   ],
+   "color": "#C0453F",
+   "width": 1.3,
+   "dashed": true,
+   "visible": "cv != 0 && t > 7.8"
+  },
+  {
+   "type": "sphere",
+   "id": "cross",
+   "radius": 0.12,
+   "position": [
+    1.2481,
+    2.6756,
+    0.25
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "visible": "cv == 2 && t > 7.8",
+   "info": "نقطة تقاطع المنحنيين: بين الدرجتين ٢٧ و ٢٨، فوق الوسيط تقريباً."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1.2481,
+     2.6756,
+     0.25
+    ],
+    [
+     1.2481,
+     0,
+     0.25
+    ]
+   ],
+   "color": "#E3A33B",
+   "width": 1.5,
+   "dashed": true,
+   "visible": "cv == 2 && t > 7.8"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "التكرار ك",
+   "expr": "fd",
+   "digits": 0
+  },
+  {
+   "label": "المتجمع الصاعد",
+   "expr": "Ad",
+   "digits": 0
+  },
+  {
+   "label": "المتجمع النازل",
+   "expr": "Dd",
+   "digits": 0
+  },
+  {
+   "label": "الصاعد + النازل − ك",
+   "expr": "Ad + Dd - fd",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "المتجمع الصاعد"
+  },
+  {
+   "color": "#C0453F",
+   "label": "المتجمع النازل"
+  },
+  {
+   "color": "#A33F6B",
+   "label": "الدرجة المختارة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "جدول التكرار",
+   "text": "درجات اختبار شهري (من ٣٠) لطلاب الصف التاسع في المثال (١): الدرجات من ٢٢ إلى ٣٠ وتكراراتها ١ ، ١ ، ٢ ، ٨ ، ٩ ، ١٥ ، ١٢ ، ١٠ ، ٤، ومجموعها ٦٢.",
+   "params": {
+    "cv": 0,
+    "dg": 22
+   },
+   "time": 0,
+   "playing": false
+  },
+  {
+   "title": "التكرار المتجمع الصاعد",
+   "text": "أول تكرار ١، ثم $١ + ١ = ٢$ ، $٢ + ٢ = ٤$ ، $٤ + ٨ = ١٢$ … حتى ٦٢ عند الدرجة ٣٠. كل نقطة هي ( الدرجة ، عدد الطلاب الحاصلين عليها أو على أقل منها )، والمنحنى يتزايد دائماً (الشكل ٧ – ١).",
+   "params": {
+    "cv": 0,
+    "dg": 22
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "التكرار المتجمع النازل",
+   "text": "أول تكرار هو المجموع ٦٢، ثم $٦٢ - ١ = ٦١$ ، $٦١ - ١ = ٦٠$ ، $٦٠ - ٢ = ٥٨$ … حتى ٤ عند الدرجة ٣٠: عدد الطلاب الحاصلين على الدرجة أو على أكبر منها، والمنحنى يتناقص دائماً (الشكل ٧ – ٢).",
+   "params": {
+    "cv": 1,
+    "dg": 22
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "درجة واحدة",
+   "text": "عند الدرجة ٢٧: الصاعد ٣٦ طالباً (٢٧ فأقل) والنازل ٤١ طالباً (٢٧ فأكثر). الطلاب الخمسة عشر الحاصلون على ٢٧ عُدّوا مرتين، لذلك $٣٦ + ٤١ - ١٥ = ٦٢$.",
+   "params": {
+    "cv": 2,
+    "dg": 27
+   },
+   "time": 8,
+   "highlight": [
+    "anew5",
+    "drem5"
+   ]
+  },
+  {
+   "title": "على رسم واحد",
+   "text": "يتقاطع المنحنيان بين الدرجتين ٢٧ و ٢٨، قرب الوسيط ٢٧: الطالبان ٣١ و ٣٢ في الترتيب درجتهما ٢٧ (انظر درس الوسيط).",
+   "params": {
+    "cv": 2,
+    "dg": 27
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

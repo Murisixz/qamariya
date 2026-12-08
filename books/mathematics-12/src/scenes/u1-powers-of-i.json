@@ -1,0 +1,661 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "قوى العدد ت",
+ "description": "في مستوى آرجاند يقع العدد ت على المحور التخيلي، والضرب في ت يدير النقطة ربع دورة عكس عقارب الساعة حول نقطة الأصل. لذلك تمر القوى $ت^{١} ، ت^{٢} ، ت^{٣} ، ت^{٤}$ بالنقاط ت ، −١ ، −ت ، ١ ثم تتكرر: $ت^{ن} = ت^{م}$ حيث م باقي قسمة ن على ٤ ، والقوى السالبة تدور في الاتجاه المعاكس. اختر «خطوة خطوة» لترى الدوران، أو «أربع قوى متتالية» لترى أن مجموعها صفر.",
+ "camera": {
+  "position": [
+   0,
+   -0.9,
+   22.5
+  ],
+  "target": [
+   0,
+   0.25,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "nn",
+   "label": "الأس ن",
+   "min": -80,
+   "max": 120,
+   "step": 1,
+   "value": 3
+  },
+  {
+   "id": "view",
+   "label": "اعرض",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "القوة ت^ن",
+     "value": 0
+    },
+    {
+     "label": "خطوة خطوة",
+     "value": 1
+    },
+    {
+     "label": "أربع قوى متتالية",
+     "value": 2
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "m": "mod(nn, 4)",
+  "q": "floor(nn/4)",
+  "ang": "m*90*deg",
+  "re": "m == 0 ? 1 : (m == 2 ? -1 : 0)",
+  "im": "m == 1 ? 1 : (m == 3 ? -1 : 0)",
+  "an": "abs(nn)",
+  "sg": "nn >= 0 ? 1 : -1",
+  "sd": "an <= 12 ? 0.45 : 5.4/an",
+  "kq": "floor(t/sd)",
+  "fq": "kq >= an ? 0 : smoothstep(0.15, 0.85, fract(t/sd))",
+  "ga": "sg*min(kq + fq, an)*90*deg",
+  "walk": "view == 1",
+  "done": "!walk || t >= an*sd",
+  "gr": "sg*mod(abs(ga), tau)"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": "walk ? an*sd + 2.5 : 4"
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 9,
+   "var": "gi",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       -4,
+       "gi - 4",
+       0
+      ],
+      [
+       4,
+       "gi - 4",
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "gi - 4",
+       -4,
+       0
+      ],
+      [
+       "gi - 4",
+       4,
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -3.9,
+    0,
+    0
+   ],
+   "to": [
+    3.95,
+    0,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -4.2,
+    0
+   ],
+   "to": [
+    0,
+    4.4,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "text",
+   "text": "حقيقي",
+   "position": [
+    3.25,
+    0.42,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "تخيلي",
+   "position": [
+    0.62,
+    4.3,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "و",
+   "position": [
+    -0.28,
+    -0.3,
+    0
+   ],
+   "size": 0.9,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.06,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "curve",
+   "id": "circle",
+   "x": "2.0*cos(u*tau)",
+   "y": "2.0*sin(u*tau)",
+   "z": 0,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 120,
+   "dashed": true,
+   "color": "#95A5A6",
+   "width": 1.5,
+   "info": "دائرة الوحدة: كل قوى العدد ت تقع عليها، على بعد ١ من نقطة الأصل."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    2.0,
+    0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    2.42,
+    -0.38,
+    0
+   ],
+   "size": 1.3,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    0,
+    2.0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "ت",
+   "position": [
+    0.42,
+    2.42,
+    0
+   ],
+   "size": 1.3,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    -2.0,
+    0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -2.45,
+    -0.38,
+    0
+   ],
+   "size": 1.3,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    0,
+    -2.0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "-ت",
+   "position": [
+    0.48,
+    -2.42,
+    0
+   ],
+   "size": 1.3,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "curve",
+   "id": "trail",
+   "x": "2.4*cos(u*gr)",
+   "y": "2.4*sin(u*gr)",
+   "z": 0.01,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 90,
+   "color": "#F1C40F",
+   "width": 2.6,
+   "visible": "walk && !done && abs(gr) > 0.01"
+  },
+  {
+   "type": "arrow",
+   "id": "ghost",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "2.0*cos(ga)",
+    "2.0*sin(ga)",
+    0
+   ],
+   "color": "#F1C40F",
+   "thickness": 0.045,
+   "headSize": 0.14,
+   "visible": "walk && !done"
+  },
+  {
+   "type": "curve",
+   "id": "arc",
+   "x": "0.8*cos(u*ang)",
+   "y": "0.8*sin(u*ang)",
+   "z": 0.01,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 60,
+   "color": "#F1C40F",
+   "width": 3.5,
+   "visible": "m > 0 && done && view != 2"
+  },
+  {
+   "type": "text",
+   "text": "ربع دورة",
+   "position": [
+    "1.35*cos(ang/2)",
+    "1.35*sin(ang/2) + (m == 2 ? 0.25 : 0)",
+    0
+   ],
+   "size": 0.85,
+   "color": "#F1C40F",
+   "visible": "m == 1 && done && view != 2"
+  },
+  {
+   "type": "text",
+   "text": "نصف دورة",
+   "position": [
+    "1.35*cos(ang/2)",
+    "1.35*sin(ang/2) + (m == 2 ? 0.25 : 0)",
+    0
+   ],
+   "size": 0.85,
+   "color": "#F1C40F",
+   "visible": "m == 2 && done && view != 2"
+  },
+  {
+   "type": "text",
+   "text": "ثلاثة أرباع دورة",
+   "position": [
+    "1.35*cos(ang/2)",
+    "1.35*sin(ang/2) + (m == 2 ? 0.25 : 0)",
+    0
+   ],
+   "size": 0.85,
+   "color": "#F1C40F",
+   "visible": "m == 3 && done && view != 2"
+  },
+  {
+   "type": "arrow",
+   "id": "res",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "2.0*cos(ang)",
+    "2.0*sin(ang)",
+    0
+   ],
+   "color": "#E0574F",
+   "thickness": 0.06,
+   "headSize": 0.17,
+   "visible": "done && view != 2"
+  },
+  {
+   "type": "sphere",
+   "id": "tip",
+   "radius": 0.2,
+   "position": [
+    "2.0*cos(ang)",
+    "2.0*sin(ang)",
+    0.02
+   ],
+   "color": "#E0574F",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "visible": "done && view != 2",
+   "info": "قيمة $ت^{ن}$ : تساوي $ت^{م}$ حيث م باقي قسمة ن على ٤ ."
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن} = ت^{م} = ١$",
+   "position": [
+    2.3,
+    0.85,
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "background": "#0A101Ca6",
+   "visible": "m == 0 && done && view != 2"
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن} = ت^{م} = ت$",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "background": "#0A101Ca6",
+   "visible": "m == 1 && done && view != 2"
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن} = ت^{م} = -١$",
+   "position": [
+    -2.3,
+    0.85,
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "background": "#0A101Ca6",
+   "visible": "m == 2 && done && view != 2"
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن} = ت^{م} = -ت$",
+   "position": [
+    0,
+    -2.95,
+    0
+   ],
+   "size": 1.15,
+   "color": "#FFF6E6",
+   "background": "#0A101Ca6",
+   "visible": "m == 3 && done && view != 2"
+  },
+  {
+   "type": "repeat",
+   "id": "four",
+   "count": 4,
+   "var": "kk",
+   "visible": "view == 2",
+   "template": [
+    {
+     "type": "arrow",
+     "from": [
+      "2.0*(cos(ang) * (kk >= 1) + cos(ang + pi/2) * (kk >= 2) + cos(ang + pi) * (kk >= 3))",
+      "2.0*(sin(ang) * (kk >= 1) + sin(ang + pi/2) * (kk >= 2) + sin(ang + pi) * (kk >= 3))",
+      0
+     ],
+     "to": [
+      "2.0*(cos(ang) + cos(ang + pi/2) * (kk >= 1) + cos(ang + pi) * (kk >= 2) + cos(ang + 1.5*pi) * (kk >= 3))",
+      "2.0*(sin(ang) + sin(ang + pi/2) * (kk >= 1) + sin(ang + pi) * (kk >= 2) + sin(ang + 1.5*pi) * (kk >= 3))",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#E0574F",
+       "#F1C40F"
+      ],
+      "t": "kk/3"
+     },
+     "thickness": 0.055,
+     "headSize": 0.17
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن}$",
+   "position": [
+    "2.0*((0) + 0.5*cos(ang + 0*pi/2)) + 0.55*((2.0*((0) + 0.5*cos(ang + 0*pi/2))) - (2.0*(cos(ang) + cos(ang + pi/2))/2))",
+    "2.0*((0) + 0.5*sin(ang + 0*pi/2)) + 0.55*((2.0*((0) + 0.5*sin(ang + 0*pi/2))) - (2.0*(sin(ang) + sin(ang + pi/2))/2))",
+    0
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6",
+   "visible": "view == 2"
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن+١}$",
+   "position": [
+    "2.0*((cos(ang + 0*pi/2)) + 0.5*cos(ang + 1*pi/2)) + 0.55*((2.0*((cos(ang + 0*pi/2)) + 0.5*cos(ang + 1*pi/2))) - (2.0*(cos(ang) + cos(ang + pi/2))/2))",
+    "2.0*((sin(ang + 0*pi/2)) + 0.5*sin(ang + 1*pi/2)) + 0.55*((2.0*((sin(ang + 0*pi/2)) + 0.5*sin(ang + 1*pi/2))) - (2.0*(sin(ang) + sin(ang + pi/2))/2))",
+    0
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6",
+   "visible": "view == 2"
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن+٢}$",
+   "position": [
+    "2.0*((cos(ang + 0*pi/2)+cos(ang + 1*pi/2)) + 0.5*cos(ang + 2*pi/2)) + 0.55*((2.0*((cos(ang + 0*pi/2)+cos(ang + 1*pi/2)) + 0.5*cos(ang + 2*pi/2))) - (2.0*(cos(ang) + cos(ang + pi/2))/2))",
+    "2.0*((sin(ang + 0*pi/2)+sin(ang + 1*pi/2)) + 0.5*sin(ang + 2*pi/2)) + 0.55*((2.0*((sin(ang + 0*pi/2)+sin(ang + 1*pi/2)) + 0.5*sin(ang + 2*pi/2))) - (2.0*(sin(ang) + sin(ang + pi/2))/2))",
+    0
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6",
+   "visible": "view == 2"
+  },
+  {
+   "type": "text",
+   "text": "$ت^{ن+٣}$",
+   "position": [
+    "2.0*((cos(ang + 0*pi/2)+cos(ang + 1*pi/2)+cos(ang + 2*pi/2)) + 0.5*cos(ang + 3*pi/2)) + 0.55*((2.0*((cos(ang + 0*pi/2)+cos(ang + 1*pi/2)+cos(ang + 2*pi/2)) + 0.5*cos(ang + 3*pi/2))) - (2.0*(cos(ang) + cos(ang + pi/2))/2))",
+    "2.0*((sin(ang + 0*pi/2)+sin(ang + 1*pi/2)+sin(ang + 2*pi/2)) + 0.5*sin(ang + 3*pi/2)) + 0.55*((2.0*((sin(ang + 0*pi/2)+sin(ang + 1*pi/2)+sin(ang + 2*pi/2)) + 0.5*sin(ang + 3*pi/2))) - (2.0*(sin(ang) + sin(ang + pi/2))/2))",
+    0
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6",
+   "visible": "view == 2"
+  },
+  {
+   "type": "text",
+   "text": "المجموع = ٠",
+   "position": [
+    0,
+    -3.4,
+    0
+   ],
+   "size": 1.15,
+   "color": "#F1C40F",
+   "background": "#0A101Ca6",
+   "visible": "view == 2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "خارج قسمة ن على ٤",
+   "expr": "q",
+   "digits": 0
+  },
+  {
+   "label": "الباقي م",
+   "expr": "m",
+   "digits": 0
+  },
+  {
+   "label": "الجزء الحقيقي",
+   "expr": "re",
+   "digits": 0
+  },
+  {
+   "label": "الجزء التخيلي",
+   "expr": "im",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0574F",
+   "label": "قيمة القوة"
+  },
+  {
+   "color": "#F1C40F",
+   "label": "الدوران: ربع دورة لكل ضرب في ت"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الضرب في ت ربع دورة",
+   "text": "ابدأ من ١ . كل ضرب في ت يدير النقطة ربع دورة عكس عقارب الساعة على دائرة الوحدة:\n$ت^{١} = ت$ ، $ت^{٢} = -١$ ، $ت^{٣} = -ت$ ، $ت^{٤} = ١$",
+   "params": {
+    "nn": 4,
+    "view": 1
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     -0.9,
+     22.5
+    ],
+    "target": [
+     0,
+     0.25,
+     0
+    ],
+    "fov": 40
+   },
+   "highlight": [
+    "ghost"
+   ]
+  },
+  {
+   "title": "الدورة تتكرر كل أربع قوى",
+   "text": "بعد كل أربع قوى نعود إلى ١ ، لذلك $ت^{ن} = ت^{م}$ حيث م باقي قسمة ن على ٤ . تدريب (١ – ٢):\n$ت^{٥} = ت$ ، $ت^{٦} = -١$ ، $ت^{٧} = -ت$ ، $ت^{٨} = ١$\nغيّر ن وشغّل الحركة من جديد.",
+   "params": {
+    "nn": 8,
+    "view": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "مثال (١ – ١) من الكتاب",
+   "text": "$ت^{١٢} = (ت^{٤})^{٣} = ١$ . أما $ت^{١٠٢}$ : $١٠٢ \\div ٤ = ٢٥$ والباقي $٢$ ، فالنقطة تدور ٢٥ دورة كاملة (تعود فيها إلى ١) ثم نصف دورة:\n$ت^{١٠٢} = (ت^{٤})^{٢٥} \\times ت^{٢} = -١$",
+   "params": {
+    "nn": 102,
+    "view": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "res"
+   ]
+  },
+  {
+   "title": "القوى السالبة",
+   "text": "القسمة على ت ربع دورة في الاتجاه المعاكس: $\\frac{١}{ت} = ت^{-١} = -ت$ . و $ت^{-٧١} = ت$ لأن $-٧١ = ٤ \\times (-١٨) + ١$ ، فالباقي م = ١ (مثال (١ – ١) د).",
+   "params": {
+    "nn": -71,
+    "view": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "res"
+   ]
+  },
+  {
+   "title": "مجموع أربع قوى متتالية صفر",
+   "text": "القيم ١ ، ت ، −١ ، −ت إذا وضعنا كلاً منها عند رأس سابقتها عادت إلى نقطة الأصل، فمجموعها صفر. لذلك (البواقي ٠ ، ١ ، ٢ ، ٣):\n$ت^{١٠٤} + ت^{١٠٩} + ت^{١١٤} + ت^{١١٩} = ٠$",
+   "params": {
+    "nn": 104,
+    "view": 2
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "four"
+   ]
+  }
+ ]
+}

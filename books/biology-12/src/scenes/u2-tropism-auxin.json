@@ -1,0 +1,779 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الأوكسينات والانتحاء",
+ "description": "بادرة فول في التربة: الساق (أخضر) والجذر (أبيض مصفر) وفيهما **الأوكسينات** (النقاط البرتقالية). عند تعرض الساق للضوء من جانب واحد تتركز الأوكسينات في الجانب البعيد عن الضوء فتستطيل خلاياه أكثر (لاحظ المسافات بين خطوط الخلايا) فتنحني الساق نحو الضوء. وفي البادرة الأفقية تتركز الأوكسينات في الجانب السفلي بفعل الجاذبية الأرضية فتنحني الساق إلى أعلى والجذر إلى أسفل. النسب المئوية والسرعات توضيحية، والنمو مُسرّع جداً، و**الرسم ليس بمقياس رسم**.",
+ "camera": {
+  "position": [
+   0.5,
+   1.2,
+   21
+  ],
+  "target": [
+   0.5,
+   0.9,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "التجربة",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "ضوء من أعلى",
+     "value": 0
+    },
+    {
+     "label": "ضوء جانبي",
+     "value": 1
+    },
+    {
+     "label": "بادرة أفقية",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "label": "زاوية الضوء عن الرأسي (في الضوء الجانبي)",
+   "min": 0,
+   "max": 90,
+   "step": 5,
+   "value": 90,
+   "unit": "°"
+  },
+  {
+   "id": "tilt",
+   "label": "ميل البذرة (في البادرة الأفقية)",
+   "min": -60,
+   "max": 60,
+   "step": 5,
+   "value": 0,
+   "unit": "°"
+  },
+  {
+   "id": "labels",
+   "label": "الأسماء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "la": "mode == 1 ? light : 0",
+  "g": "clamp((t - 0.8)/11, 0, 1)",
+  "a": "1 - exp(-3.2*g)",
+  "Ls": "1.4 + 2.6*g",
+  "Lr": "0.7 + 1.3*g",
+  "ps0": "mode == 2 ? -tilt*deg : pi/2",
+  "ths": "mode == 1 ? -la*deg*a : (mode == 2 ? (pi/2 - ps0)*a : 0)",
+  "pr0": "mode == 2 ? pi - tilt*deg : -pi/2",
+  "thr": "mode == 2 ? (3*pi/2 - pr0)*a : 0",
+  "thse": "abs(ths) < 0.002 ? 0.002 : ths",
+  "thre": "abs(thr) < 0.002 ? 0.002 : thr",
+  "tipS": "ps0 + ths",
+  "tipR": "pr0 + thr",
+  "ss": "mode == 1 ? sin(la*deg - (pi/2 - tipS)) : (mode == 2 ? cos(tipS) : 0)",
+  "fs": "0.5 + 0.3*ss",
+  "fr": "0.5 + 0.3*(mode == 2 ? -cos(tipR) : 0)",
+  "sgS": "mode == 1 ? 1 : -1",
+  "LX": "0.2 + 3.6*sin(la*deg)",
+  "LY": "1.3 + 3.6*cos(la*deg)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 14,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "box",
+   "id": "soil",
+   "size": [
+    6.6,
+    2.9,
+    1.0
+   ],
+   "position": [
+    0.4,
+    -1.45,
+    -0.7
+   ],
+   "color": "#5A3D26",
+   "info": "التربة: توضع فيها البذور بأي وضع، ومع ذلك ينمو الجذر إلى أسفل والساق إلى أعلى."
+  },
+  {
+   "type": "box",
+   "size": [
+    6.6,
+    0.08,
+    1.4
+   ],
+   "position": [
+    0.4,
+    0,
+    -0.5
+   ],
+   "color": "#8A6A44"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    -2.6,
+    -0.4,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    -1.95,
+    -1.3900000000000001,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    -1.6,
+    -2.38,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    -1.25,
+    -0.73,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    -0.6000000000000001,
+    -1.7200000000000002,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    -0.2500000000000001,
+    -2.71,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    0.10000000000000009,
+    -1.06,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    0.7499999999999998,
+    -2.0500000000000003,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    1.1,
+    -0.4,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    1.4499999999999997,
+    -1.3900000000000001,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    2.1,
+    -2.38,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    2.45,
+    -0.73,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    2.8000000000000003,
+    -1.7200000000000002,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    3.4500000000000006,
+    -2.71,
+    -0.15
+   ],
+   "color": "#7A5636"
+  },
+  {
+   "type": "sphere",
+   "id": "seed",
+   "radius": 0.3,
+   "scale": [
+    1.35,
+    0.85,
+    0.8
+   ],
+   "position": [
+    0,
+    -0.6,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "mode == 2 ? -tilt*deg : 0"
+   ],
+   "color": "#8E3B2E",
+   "info": "البذرة: تنبت فيخرج منها الجذير (الجذر) والرويشة (الساق)."
+  },
+  {
+   "type": "tube",
+   "id": "stem",
+   "x": "Ls*(sin(ps0 + thse*(u)) - sin(ps0))/thse",
+   "y": "-0.6 - Ls*(cos(ps0 + thse*(u)) - cos(ps0))/thse",
+   "z": "0",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 40,
+   "radius": 0.16,
+   "color": "#3E9A5E",
+   "info": "الساق: تنشط الأوكسينات استطالة خلاياها، فتنحني نحو الضوء (موجبة الانتحاء الضوئي) وعكس الجاذبية (سالبة الانتحاء الأرضي)."
+  },
+  {
+   "type": "tube",
+   "id": "root",
+   "x": "Lr*(sin(pr0 + thre*(u)) - sin(pr0))/thre",
+   "y": "-0.6 - Lr*(cos(pr0 + thre*(u)) - cos(pr0))/thre",
+   "z": "0",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 30,
+   "radius": 0.1,
+   "color": "#EADBB8",
+   "info": "الجذر: التركيز نفسه من الأوكسينات يثبط استطالة خلاياه، فينحني نحو الجاذبية (موجب الانتحاء الأرضي)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    "Lr*(sin(pr0 + thre*(1)) - sin(pr0))/thre",
+    "-0.6 - Lr*(cos(pr0 + thre*(1)) - cos(pr0))/thre",
+    0
+   ],
+   "color": "#D8C49A"
+  },
+  {
+   "type": "group",
+   "id": "tip",
+   "position": [
+    "Ls*(sin(ps0 + thse*(1)) - sin(ps0))/thse",
+    "-0.6 - Ls*(cos(ps0 + thse*(1)) - cos(ps0))/thse",
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    "tipS - pi/2"
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "color": "#3E9A5E"
+    },
+    {
+     "type": "sphere",
+     "radius": 1,
+     "scale": [
+      0.42,
+      0.13,
+      0.22
+     ],
+     "position": [
+      -0.38,
+      0.12,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0.45
+     ],
+     "color": "#6CC070"
+    },
+    {
+     "type": "sphere",
+     "radius": 1,
+     "scale": [
+      0.42,
+      0.13,
+      0.22
+     ],
+     "position": [
+      0.38,
+      0.12,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.45
+     ],
+     "color": "#6CC070"
+    }
+   ],
+   "info": "القمة النامية: من أماكن إفراز الأوكسينات، وتنتقل منها الأوكسينات إلى أسفل الساق."
+  },
+  {
+   "type": "repeat",
+   "id": "cellsS",
+   "count": 12,
+   "var": "k",
+   "template": {
+    "type": "rod",
+    "from": [
+     "Ls*(sin(ps0 + thse*((k + 0.5)/12)) - sin(ps0))/thse + (-0.16)*(-sin(ps0 + thse*((k + 0.5)/12)))",
+     "-0.6 - Ls*(cos(ps0 + thse*((k + 0.5)/12)) - cos(ps0))/thse + (-0.16)*cos(ps0 + thse*((k + 0.5)/12))",
+     0.12
+    ],
+    "to": [
+     "Ls*(sin(ps0 + thse*((k + 0.5)/12)) - sin(ps0))/thse + (0.16)*(-sin(ps0 + thse*((k + 0.5)/12)))",
+     "-0.6 - Ls*(cos(ps0 + thse*((k + 0.5)/12)) - cos(ps0))/thse + (0.16)*cos(ps0 + thse*((k + 0.5)/12))",
+     0.12
+    ],
+    "radius": 0.022,
+    "color": "#1F5A33"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "cellsR",
+   "count": 8,
+   "var": "k",
+   "template": {
+    "type": "rod",
+    "from": [
+     "Lr*(sin(pr0 + thre*((k + 0.5)/8)) - sin(pr0))/thre + (-0.1)*(-sin(pr0 + thre*((k + 0.5)/8)))",
+     "-0.6 - Lr*(cos(pr0 + thre*((k + 0.5)/8)) - cos(pr0))/thre + (-0.1)*cos(pr0 + thre*((k + 0.5)/8))",
+     0.07500000000000001
+    ],
+    "to": [
+     "Lr*(sin(pr0 + thre*((k + 0.5)/8)) - sin(pr0))/thre + (0.1)*(-sin(pr0 + thre*((k + 0.5)/8)))",
+     "-0.6 - Lr*(cos(pr0 + thre*((k + 0.5)/8)) - cos(pr0))/thre + (0.1)*cos(pr0 + thre*((k + 0.5)/8))",
+     0.07500000000000001
+    ],
+    "radius": 0.022,
+    "color": "#9C8A66"
+   }
+  },
+  {
+   "type": "particles",
+   "id": "auxS",
+   "count": 34,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#F08A24",
+   "emissive": true,
+   "position": [
+    "Ls*(sin(ps0 + thse*((0.06 + 0.9*(1 - fract(rand(i) + 0.04*t))))) - sin(ps0))/thse + ((sgS)*(rand(i + 31) < fs ? 1 : -1)*0.16*(0.5 + 0.35*rand(i + 61)))*(-sin(ps0 + thse*((0.06 + 0.9*(1 - fract(rand(i) + 0.04*t))))))",
+    "-0.6 - Ls*(cos(ps0 + thse*((0.06 + 0.9*(1 - fract(rand(i) + 0.04*t))))) - cos(ps0))/thse + ((sgS)*(rand(i + 31) < fs ? 1 : -1)*0.16*(0.5 + 0.35*rand(i + 61)))*cos(ps0 + thse*((0.06 + 0.9*(1 - fract(rand(i) + 0.04*t)))))",
+    0.14400000000000002
+   ],
+   "info": "الأوكسينات: هرمونات نباتية تسيطر على الانتحاء الضوئي والأرضي."
+  },
+  {
+   "type": "particles",
+   "id": "auxR",
+   "count": 22,
+   "shape": "sphere",
+   "size": 0.045,
+   "color": "#F08A24",
+   "emissive": true,
+   "position": [
+    "Lr*(sin(pr0 + thre*((0.06 + 0.9*(0.12 + 0.85*rand(i))))) - sin(pr0))/thre + ((1)*(rand(i + 31) < fr ? 1 : -1)*0.1*(0.5 + 0.35*rand(i + 61)))*(-sin(pr0 + thre*((0.06 + 0.9*(0.12 + 0.85*rand(i))))))",
+    "-0.6 - Lr*(cos(pr0 + thre*((0.06 + 0.9*(0.12 + 0.85*rand(i))))) - cos(pr0))/thre + ((1)*(rand(i + 31) < fr ? 1 : -1)*0.1*(0.5 + 0.35*rand(i + 61)))*cos(pr0 + thre*((0.06 + 0.9*(0.12 + 0.85*rand(i)))))",
+    0.09000000000000001
+   ],
+   "info": "الأوكسينات: هرمونات نباتية تسيطر على الانتحاء الضوئي والأرضي."
+  },
+  {
+   "type": "sphere",
+   "id": "lamp",
+   "radius": 0.34,
+   "position": [
+    "LX",
+    "LY",
+    0
+   ],
+   "color": "#FFE58A",
+   "emissive": true,
+   "emissiveIntensity": 1.0,
+   "visible": "mode != 2",
+   "info": "مصدر الضوء: المثير في الانتحاء الضوئي."
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "LX - 0.45*sin(la*deg) + -0.25*cos(la*deg)",
+    "LY - 0.45*cos(la*deg) - -0.25*sin(la*deg)",
+    0
+   ],
+   "to": [
+    "Ls*(sin(ps0 + thse*(0.5)) - sin(ps0))/thse + (-0.3*sgS)*(-sin(ps0 + thse*(0.5)))",
+    "-0.6 - Ls*(cos(ps0 + thse*(0.5)) - cos(ps0))/thse + (-0.3*sgS)*cos(ps0 + thse*(0.5))",
+    0
+   ],
+   "color": "#FFE9A8",
+   "thickness": 0.025,
+   "headSize": 0.12,
+   "visible": "mode != 2"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "LX - 0.45*sin(la*deg) + 0.0*cos(la*deg)",
+    "LY - 0.45*cos(la*deg) - 0.0*sin(la*deg)",
+    0
+   ],
+   "to": [
+    "Ls*(sin(ps0 + thse*(0.72)) - sin(ps0))/thse + (-0.3*sgS)*(-sin(ps0 + thse*(0.72)))",
+    "-0.6 - Ls*(cos(ps0 + thse*(0.72)) - cos(ps0))/thse + (-0.3*sgS)*cos(ps0 + thse*(0.72))",
+    0
+   ],
+   "color": "#FFE9A8",
+   "thickness": 0.025,
+   "headSize": 0.12,
+   "visible": "mode != 2"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "LX - 0.45*sin(la*deg) + 0.25*cos(la*deg)",
+    "LY - 0.45*cos(la*deg) - 0.25*sin(la*deg)",
+    0
+   ],
+   "to": [
+    "Ls*(sin(ps0 + thse*(0.94)) - sin(ps0))/thse + (-0.3*sgS)*(-sin(ps0 + thse*(0.94)))",
+    "-0.6 - Ls*(cos(ps0 + thse*(0.94)) - cos(ps0))/thse + (-0.3*sgS)*cos(ps0 + thse*(0.94))",
+    0
+   ],
+   "color": "#FFE9A8",
+   "thickness": 0.025,
+   "headSize": 0.12,
+   "visible": "mode != 2"
+  },
+  {
+   "type": "arrow",
+   "id": "gravity",
+   "from": [
+    -2.45,
+    -0.45,
+    0.2
+   ],
+   "to": [
+    -2.45,
+    -2.0,
+    0.2
+   ],
+   "color": "#FFF6E6",
+   "thickness": 0.05,
+   "headSize": 0.2,
+   "info": "الجاذبية الأرضية: تجعل الأوكسينات تتركز في الجانب السفلي من العضو الأفقي."
+  },
+  {
+   "type": "text",
+   "text": "الجاذبية الأرضية",
+   "position": [
+    -2.45,
+    -2.35,
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "id": "tS",
+   "text": "أوكسينات أكثر: استطالة أكبر",
+   "position": [
+    "Ls*(sin(ps0 + thse*(mode == 2 ? 0.8 : 0.42)) - sin(ps0))/thse + (mode == 2 ? -0.85 : 1.05)*(-sin(ps0 + thse*(mode == 2 ? 0.8 : 0.42)))",
+    "-0.6 - Ls*(cos(ps0 + thse*(mode == 2 ? 0.8 : 0.42)) - cos(ps0))/thse + (mode == 2 ? -0.85 : 1.05)*cos(ps0 + thse*(mode == 2 ? 0.8 : 0.42))",
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#F08A24",
+   "visible": "fs > 0.54 && g > 0.25 && (mode == 1 || abs(tilt) < 1)"
+  },
+  {
+   "type": "text",
+   "id": "tR",
+   "text": "أوكسينات أكثر: استطالة أقل",
+   "position": [
+    "Lr*(sin(pr0 + thre*(0.85)) - sin(pr0))/thre + (0.95)*(-sin(pr0 + thre*(0.85)))",
+    "-0.6 - Lr*(cos(pr0 + thre*(0.85)) - cos(pr0))/thre + (0.95)*cos(pr0 + thre*(0.85))",
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#F08A24",
+   "visible": "fr > 0.54 && g > 0.25 && abs(tilt) < 1"
+  },
+  {
+   "type": "text",
+   "text": "الساق",
+   "position": [
+    "Ls*(sin(ps0 + thse*(0.3)) - sin(ps0))/thse + (-0.6*sgS)*(-sin(ps0 + thse*(0.3)))",
+    "-0.6 - Ls*(cos(ps0 + thse*(0.3)) - cos(ps0))/thse + (-0.6*sgS)*cos(ps0 + thse*(0.3))",
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels"
+  },
+  {
+   "type": "text",
+   "text": "الجذر",
+   "position": [
+    "Lr*(sin(pr0 + thre*(0.7)) - sin(pr0))/thre + (-0.5)*(-sin(pr0 + thre*(0.7)))",
+    "-0.6 - Lr*(cos(pr0 + thre*(0.7)) - cos(pr0))/thre + (-0.5)*cos(pr0 + thre*(0.7))",
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && mode != 2"
+  },
+  {
+   "type": "text",
+   "text": "الجذر",
+   "position": [
+    "Lr*(sin(pr0 + thre*(0.45)) - sin(pr0))/thre + (-0.55)*(-sin(pr0 + thre*(0.45)))",
+    "-0.6 - Lr*(cos(pr0 + thre*(0.45)) - cos(pr0))/thre + (-0.55)*cos(pr0 + thre*(0.45))",
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && mode == 2"
+  },
+  {
+   "type": "text",
+   "text": "الضوء",
+   "position": [
+    "LX",
+    "LY + 0.65",
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && mode != 2"
+  },
+  {
+   "type": "text",
+   "text": "البذرة",
+   "position": [
+    "0.75",
+    "-1.05",
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && mode != 2"
+  },
+  {
+   "type": "text",
+   "text": "البذرة",
+   "position": [
+    0,
+    -1.28,
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && mode == 2"
+  },
+  {
+   "type": "text",
+   "text": "التربة",
+   "position": [
+    "3.1",
+    "-2.55",
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "أوكسينات الساق في الجانب المظلل أو السفلي",
+   "expr": "100*fs",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "label": "انحناء الساق",
+   "expr": "abs(ths)/deg",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "انحناء الجذر",
+   "expr": "abs(thr)/deg",
+   "unit": "°",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#F08A24",
+   "label": "أوكسينات"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "ساق"
+  },
+  {
+   "color": "#EADBB8",
+   "label": "جذر"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الشكل (٢): نبات على النافذة",
+   "text": "يسقط الضوء على الساق من جانب واحد، فتتركز **الأوكسينات** (النقاط البرتقالية) في الجانب البعيد عن الضوء. اقرأ نسبتها في الجانب المظلل.",
+   "params": {
+    "mode": 1,
+    "light": 90,
+    "tilt": 0,
+    "labels": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "lamp",
+    "stem",
+    "auxS"
+   ]
+  },
+  {
+   "title": "استطالة غير متساوية",
+   "text": "تستطيل خلايا الجانب المظلل (المسافات بين الخطوط) بمعدل أعلى من خلايا الجانب المضاء، فينحني النبات نحو الضوء: الساق **موجبة الانتحاء الضوئي**. كلما اتجهت القمة نحو الضوء تساوى توزيع الأوكسينات. حرّك منزلق زاوية الضوء وأعد التشغيل.",
+   "params": {
+    "mode": 1,
+    "light": 90
+   },
+   "time": 7,
+   "playing": true,
+   "highlight": [
+    "cellsS",
+    "tS"
+   ]
+  },
+  {
+   "title": "الشكل (١): بذرة نبتت أفقياً",
+   "text": "في البادرة الأفقية تتركز الأوكسينات بفعل **الجاذبية الأرضية** في الجانب السفلي من الجذر والساق.",
+   "params": {
+    "mode": 2,
+    "tilt": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "gravity",
+    "auxS",
+    "auxR"
+   ]
+  },
+  {
+   "title": "تركيز واحد وأثران متعاكسان",
+   "text": "زيادة الأوكسينات في الجانب السفلي **تثبط** استطالة خلايا الجذر فينحني إلى أسفل (**موجب الانتحاء الأرضي**)، و**تنشط** استطالة خلايا الساق فتنحني إلى أعلى (**سالبة الانتحاء الأرضي**).",
+   "params": {
+    "mode": 2,
+    "tilt": 0
+   },
+   "time": 5,
+   "playing": true,
+   "highlight": [
+    "root",
+    "stem",
+    "tS",
+    "tR"
+   ]
+  },
+  {
+   "title": "لماذا تُلقى البذور عشوائياً؟",
+   "text": "غيّر **ميل البذرة** وأعد التشغيل: مهما كان وضع البذرة في التربة يتجه الجذر إلى أسفل والساق إلى أعلى؛ ولهذا لا يحتاج المزارع إلى ترتيب البذور عند الزراعة.",
+   "params": {
+    "mode": 2,
+    "tilt": 50
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "seed"
+   ]
+  }
+ ]
+}

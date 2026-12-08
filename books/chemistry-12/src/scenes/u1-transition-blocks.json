@@ -1,0 +1,1661 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "العناصر الانتقالية في الجدول الدوري",
+ "description": "جدول دوري ثلاثي الأبعاد كالجدول في افتتاحية الوحدة: كل عنصر مربع ملوَّن بلون فئته، والأعمدة من ١ إلى ١٨ والدورات من ١ إلى ٧. تقع **العناصر الانتقالية الرئيسة** (الفئة d) في عشرة أعمدة بين المجموعتين IIA و IIIA، ورُتِّبت في ثلاث سلاسل أفقية في الدورات ٤ و٥ و٦ يُملأ فيها المستوى الفرعي $3d$ ثم $4d$ ثم $5d$؛ أما **العناصر الانتقالية الداخلية** (الفئة f: اللانثانيدات 4f والأكتنيدات 5f) فتوضع في صفين أسفل الجدول. اختر سلسلة أو مجموعة لترتفع عناصرها وتظهر رموزها، وفعّل «إدخال الفئة f» لترى لماذا تُكتب أسفل الجدول.",
+ "camera": {
+  "position": [
+   0,
+   43,
+   31
+  ],
+  "target": [
+   0,
+   0,
+   1.4
+  ],
+  "fov": 42
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "studio"
+ },
+ "params": [
+  {
+   "id": "series",
+   "label": "السلسلة",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "كل العناصر الانتقالية",
+     "value": 0
+    },
+    {
+     "label": "الأولى (3d)",
+     "value": 1
+    },
+    {
+     "label": "الثانية (4d)",
+     "value": 2
+    },
+    {
+     "label": "الثالثة (5d)",
+     "value": 3
+    },
+    {
+     "label": "اللانثانيدات (4f)",
+     "value": 4
+    },
+    {
+     "label": "الأكتنيدات (5f)",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "grp",
+   "label": "المجموعة",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "بدون",
+     "value": 0
+    },
+    {
+     "label": "IIIB",
+     "value": 3
+    },
+    {
+     "label": "IVB",
+     "value": 4
+    },
+    {
+     "label": "VB",
+     "value": 5
+    },
+    {
+     "label": "VIB",
+     "value": 6
+    },
+    {
+     "label": "VIIB",
+     "value": 7
+    },
+    {
+     "label": "VIIIB (8، 9، 10)",
+     "value": 8
+    },
+    {
+     "label": "IB",
+     "value": 11
+    },
+    {
+     "label": "IIB",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "id": "wide",
+   "label": "إدخال الفئة f داخل الجدول",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "w": "wide*smoothstep(0, 1.5, t)"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 1.6
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "id": "sblock",
+   "count": 13,
+   "template": {
+    "type": "box",
+    "size": [
+     0.9,
+     1,
+     0.9
+    ],
+    "scale": [
+     1,
+     "(0.15 + 0.85*(0))",
+     1
+    ],
+    "position": [
+     "((((i < 7 ? 1 : 2)) <= 3) ? ((i < 7 ? 1 : 2)) : ((i < 7 ? 1 : 2)) + 14*w) - 9.5 - 7*w",
+     "(0.15 + 0.85*(0))/2",
+     "((i < 7 ? i + 1 : i - 5)) - 4"
+    ],
+    "color": "#4A90D9",
+    "opacity": "0.3 + 0.7*(0)",
+    "metalness": 0.15,
+    "roughness": 0.5,
+    "info": "عنصر من **الفئة s** (المجموعتان IA و IIA): عنصر رئيس وليس انتقالياً؛ فلزاته تفقد إلكترونات التكافؤ فتكوِّن أيونات $M^{+1}$ أو $M^{+2}$."
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    0.9,
+    1,
+    0.9
+   ],
+   "scale": [
+    1,
+    "(0.15 + 0.85*(0))",
+    1
+   ],
+   "position": [
+    "(((18) <= 3) ? (18) : (18) + 14*w) - 9.5 - 7*w",
+    "(0.15 + 0.85*(0))/2",
+    "(1) - 4"
+   ],
+   "color": "#4A90D9",
+   "opacity": "0.3 + 0.7*(0)",
+   "metalness": 0.15,
+   "roughness": 0.5,
+   "info": "الهيليوم He: غاز نبيل توزيعه $1s^{2}$، يوضع فوق المجموعة VIIIA."
+  },
+  {
+   "type": "repeat",
+   "id": "pblock",
+   "count": 36,
+   "template": {
+    "type": "box",
+    "size": [
+     0.9,
+     1,
+     0.9
+    ],
+    "scale": [
+     1,
+     "(0.15 + 0.85*(0))",
+     1
+    ],
+    "position": [
+     "((((13 + mod(i, 6))) <= 3) ? ((13 + mod(i, 6))) : ((13 + mod(i, 6))) + 14*w) - 9.5 - 7*w",
+     "(0.15 + 0.85*(0))/2",
+     "((2 + floor(i/6))) - 4"
+    ],
+    "color": "#5BB85B",
+    "opacity": "0.3 + 0.7*(0)",
+    "metalness": 0.15,
+    "roughness": 0.5,
+    "info": "عنصر من **الفئة p** (المجموعات IIIA إلى VIIIA): عنصر رئيس وليس انتقالياً."
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "dblock",
+   "count": 40,
+   "template": {
+    "type": "box",
+    "size": [
+     0.9,
+     1,
+     0.9
+    ],
+    "scale": [
+     1,
+     "(0.15 + 0.85*((grp == 0 ? (series == 0 ? 1 : (series <= 3 ? (4 + floor(i/10)) == series + 3 : 0)) : (grp == 8 ? ((3 + mod(i, 10)) >= 8 && (3 + mod(i, 10)) <= 10) : (3 + mod(i, 10)) == grp)*(series >= 1 && series <= 3 ? (4 + floor(i/10)) == series + 3 : ((4 + floor(i/10)) <= 6 || (3 + mod(i, 10)) == 3)))))",
+     1
+    ],
+    "position": [
+     "((((3 + mod(i, 10))) <= 3) ? ((3 + mod(i, 10))) : ((3 + mod(i, 10))) + 14*w) - 9.5 - 7*w",
+     "(0.15 + 0.85*((grp == 0 ? (series == 0 ? 1 : (series <= 3 ? (4 + floor(i/10)) == series + 3 : 0)) : (grp == 8 ? ((3 + mod(i, 10)) >= 8 && (3 + mod(i, 10)) <= 10) : (3 + mod(i, 10)) == grp)*(series >= 1 && series <= 3 ? (4 + floor(i/10)) == series + 3 : ((4 + floor(i/10)) <= 6 || (3 + mod(i, 10)) == 3)))))/2",
+     "((4 + floor(i/10))) - 4"
+    ],
+    "color": "#E8C547",
+    "opacity": "0.3 + 0.7*((grp == 0 ? (series == 0 ? 1 : (series <= 3 ? (4 + floor(i/10)) == series + 3 : 0)) : (grp == 8 ? ((3 + mod(i, 10)) >= 8 && (3 + mod(i, 10)) <= 10) : (3 + mod(i, 10)) == grp)*(series >= 1 && series <= 3 ? (4 + floor(i/10)) == series + 3 : ((4 + floor(i/10)) <= 6 || (3 + mod(i, 10)) == 3))))",
+    "metalness": 0.15,
+    "roughness": 0.5,
+    "info": "عنصر من **الفئة d**: عنصر انتقالي رئيس يُملأ فيه المستوى الفرعي d الواقع تحت الغلاف الخارجي مباشرة."
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "fblock",
+   "count": 28,
+   "template": {
+    "type": "box",
+    "size": [
+     0.9,
+     1,
+     0.9
+    ],
+    "scale": [
+     1,
+     "(0.15 + 0.85*(grp == 0 && (series == 0 || series == 4 + floor(i/14))))",
+     1
+    ],
+    "position": [
+     "lerp(mod(i, 14) + 4.5 - 9.5, mod(i, 14) + 4 - 9.5 - 7, w)",
+     "(0.15 + 0.85*(grp == 0 && (series == 0 || series == 4 + floor(i/14))))/2",
+     "lerp(4.6 + floor(i/14), 2 + floor(i/14), w)"
+    ],
+    "color": "#E8873A",
+    "opacity": "0.3 + 0.7*(grp == 0 && (series == 0 || series == 4 + floor(i/14)))",
+    "metalness": 0.15,
+    "roughness": 0.5,
+    "info": "عنصر من **الفئة f** (عنصر انتقالي داخلي): يُملأ فيه المستوى الفرعي f الواقع تحت الغلاف الخارجي بمقدار غلافين (4f في اللانثانيدات و 5f في الأكتنيدات)."
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sc",
+   "position": [
+    "(((3) <= 3) ? (3) : (3) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 0 : grp == 3)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ti",
+   "position": [
+    "(((4) <= 3) ? (4) : (4) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 0 : grp == 4)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "V",
+   "position": [
+    "(((5) <= 3) ? (5) : (5) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 0 : grp == 5)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Cr",
+   "position": [
+    "(((6) <= 3) ? (6) : (6) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 0 : grp == 6)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Mn",
+   "position": [
+    "(((7) <= 3) ? (7) : (7) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 0 : grp == 7)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Fe",
+   "position": [
+    "(((8) <= 3) ? (8) : (8) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 1 : grp == 8)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Co",
+   "position": [
+    "(((9) <= 3) ? (9) : (9) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 1 : grp == 9)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ni",
+   "position": [
+    "(((10) <= 3) ? (10) : (10) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 1 : grp == 10)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Cu",
+   "position": [
+    "(((11) <= 3) ? (11) : (11) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 0 : grp == 11)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Zn",
+   "position": [
+    "(((12) <= 3) ? (12) : (12) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 1) : (grp == 8 ? 0 : grp == 12)*(series >= 1 && series <= 3 ? series == 1 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Y",
+   "position": [
+    "(((3) <= 3) ? (3) : (3) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 0 : grp == 3)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Zr",
+   "position": [
+    "(((4) <= 3) ? (4) : (4) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 0 : grp == 4)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Nb",
+   "position": [
+    "(((5) <= 3) ? (5) : (5) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 0 : grp == 5)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Mo",
+   "position": [
+    "(((6) <= 3) ? (6) : (6) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 0 : grp == 6)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Tc",
+   "position": [
+    "(((7) <= 3) ? (7) : (7) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 0 : grp == 7)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ru",
+   "position": [
+    "(((8) <= 3) ? (8) : (8) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 1 : grp == 8)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Rh",
+   "position": [
+    "(((9) <= 3) ? (9) : (9) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 1 : grp == 9)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Pd",
+   "position": [
+    "(((10) <= 3) ? (10) : (10) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 1 : grp == 10)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ag",
+   "position": [
+    "(((11) <= 3) ? (11) : (11) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 0 : grp == 11)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Cd",
+   "position": [
+    "(((12) <= 3) ? (12) : (12) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(5) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 2) : (grp == 8 ? 0 : grp == 12)*(series >= 1 && series <= 3 ? series == 2 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "La",
+   "position": [
+    "(((3) <= 3) ? (3) : (3) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 0 : grp == 3)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Hf",
+   "position": [
+    "(((4) <= 3) ? (4) : (4) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 0 : grp == 4)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ta",
+   "position": [
+    "(((5) <= 3) ? (5) : (5) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 0 : grp == 5)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "W",
+   "position": [
+    "(((6) <= 3) ? (6) : (6) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 0 : grp == 6)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Re",
+   "position": [
+    "(((7) <= 3) ? (7) : (7) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 0 : grp == 7)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Os",
+   "position": [
+    "(((8) <= 3) ? (8) : (8) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 1 : grp == 8)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ir",
+   "position": [
+    "(((9) <= 3) ? (9) : (9) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 1 : grp == 9)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Pt",
+   "position": [
+    "(((10) <= 3) ? (10) : (10) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 1 : grp == 10)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Au",
+   "position": [
+    "(((11) <= 3) ? (11) : (11) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 0 : grp == 11)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Hg",
+   "position": [
+    "(((12) <= 3) ? (12) : (12) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(6) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 3) : (grp == 8 ? 0 : grp == 12)*(series >= 1 && series <= 3 ? series == 3 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ac",
+   "position": [
+    "(((3) <= 3) ? (3) : (3) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(7) - 4 + 0.25"
+   ],
+   "size": 0.78,
+   "color": "#FFF6E6",
+   "visible": "(grp == 0 ? (series >= 1 && series <= 3 && series == 4) : (grp == 8 ? 0 : grp == 3)*(series >= 1 && series <= 3 ? series == 4 : 1))"
+  },
+  {
+   "type": "text",
+   "text": "Ce",
+   "position": [
+    "lerp(0 + 4.5 - 9.5, 0 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Pr",
+   "position": [
+    "lerp(1 + 4.5 - 9.5, 1 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Nd",
+   "position": [
+    "lerp(2 + 4.5 - 9.5, 2 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Pm",
+   "position": [
+    "lerp(3 + 4.5 - 9.5, 3 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Sm",
+   "position": [
+    "lerp(4 + 4.5 - 9.5, 4 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Eu",
+   "position": [
+    "lerp(5 + 4.5 - 9.5, 5 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Gd",
+   "position": [
+    "lerp(6 + 4.5 - 9.5, 6 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Tb",
+   "position": [
+    "lerp(7 + 4.5 - 9.5, 7 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Dy",
+   "position": [
+    "lerp(8 + 4.5 - 9.5, 8 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Ho",
+   "position": [
+    "lerp(9 + 4.5 - 9.5, 9 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Er",
+   "position": [
+    "lerp(10 + 4.5 - 9.5, 10 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Tm",
+   "position": [
+    "lerp(11 + 4.5 - 9.5, 11 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Yb",
+   "position": [
+    "lerp(12 + 4.5 - 9.5, 12 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Lu",
+   "position": [
+    "lerp(13 + 4.5 - 9.5, 13 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 0, 2 + 0, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 4"
+  },
+  {
+   "type": "text",
+   "text": "Th",
+   "position": [
+    "lerp(0 + 4.5 - 9.5, 0 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Pa",
+   "position": [
+    "lerp(1 + 4.5 - 9.5, 1 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "lerp(2 + 4.5 - 9.5, 2 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Np",
+   "position": [
+    "lerp(3 + 4.5 - 9.5, 3 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Pu",
+   "position": [
+    "lerp(4 + 4.5 - 9.5, 4 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Am",
+   "position": [
+    "lerp(5 + 4.5 - 9.5, 5 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Cm",
+   "position": [
+    "lerp(6 + 4.5 - 9.5, 6 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Bk",
+   "position": [
+    "lerp(7 + 4.5 - 9.5, 7 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Cf",
+   "position": [
+    "lerp(8 + 4.5 - 9.5, 8 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Es",
+   "position": [
+    "lerp(9 + 4.5 - 9.5, 9 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Fm",
+   "position": [
+    "lerp(10 + 4.5 - 9.5, 10 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Md",
+   "position": [
+    "lerp(11 + 4.5 - 9.5, 11 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "No",
+   "position": [
+    "lerp(12 + 4.5 - 9.5, 12 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "text": "Lr",
+   "position": [
+    "lerp(13 + 4.5 - 9.5, 13 + 4 - 9.5 - 7, w)",
+    1.15,
+    "lerp(4.6 + 1, 2 + 1, w) + 0.25"
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "grp == 0 && series == 5"
+  },
+  {
+   "type": "text",
+   "id": "g1",
+   "text": "IA",
+   "position": [
+    "(((1) <= 3) ? (1) : (1) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(1) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "id": "g2",
+   "text": "IIA",
+   "position": [
+    "(((2) <= 3) ? (2) : (2) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(2) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "id": "g3",
+   "text": "IIIB",
+   "position": [
+    "(((3) <= 3) ? (3) : (3) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A"
+  },
+  {
+   "type": "text",
+   "id": "g4",
+   "text": "IVB",
+   "position": [
+    "(((4) <= 3) ? (4) : (4) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g5",
+   "text": "VB",
+   "position": [
+    "(((5) <= 3) ? (5) : (5) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g6",
+   "text": "VIB",
+   "position": [
+    "(((6) <= 3) ? (6) : (6) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g7",
+   "text": "VIIB",
+   "position": [
+    "(((7) <= 3) ? (7) : (7) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g8",
+   "text": "8",
+   "position": [
+    "(((8) <= 3) ? (8) : (8) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g9",
+   "text": "9",
+   "position": [
+    "(((9) <= 3) ? (9) : (9) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g10",
+   "text": "10",
+   "position": [
+    "(((10) <= 3) ? (10) : (10) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g11",
+   "text": "IB",
+   "position": [
+    "(((11) <= 3) ? (11) : (11) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g12",
+   "text": "IIB",
+   "position": [
+    "(((12) <= 3) ? (12) : (12) + 14*w) - 9.5 - 7*w",
+    1.15,
+    "(4) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g13",
+   "text": "IIIA",
+   "position": [
+    "(((13) <= 3) ? (13) : (13) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(2) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g14",
+   "text": "IVA",
+   "position": [
+    "(((14) <= 3) ? (14) : (14) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(2) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g15",
+   "text": "VA",
+   "position": [
+    "(((15) <= 3) ? (15) : (15) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(2) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g16",
+   "text": "VIA",
+   "position": [
+    "(((16) <= 3) ? (16) : (16) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(2) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g17",
+   "text": "VIIA",
+   "position": [
+    "(((17) <= 3) ? (17) : (17) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(2) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "id": "g18",
+   "text": "VIIIA",
+   "position": [
+    "(((18) <= 3) ? (18) : (18) + 14*w) - 9.5 - 7*w",
+    0.1,
+    "(1) - 4 - 0.95"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "id": "g8lab",
+   "text": "VIIIB",
+   "position": [
+    "(((9) <= 3) ? (9) : (9) + 14*w) - 9.5 - 7*w",
+    1.2,
+    "(4) - 4 - 1.75"
+   ],
+   "size": 0.62,
+   "color": "#F3D77A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "text": "1",
+   "position": [
+    "-9.35 - 7*w",
+    0.1,
+    "(1) - 4"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "text": "2",
+   "position": [
+    "-9.35 - 7*w",
+    0.1,
+    "(2) - 4"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "text": "3",
+   "position": [
+    "-9.35 - 7*w",
+    0.1,
+    "(3) - 4"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "text": "4",
+   "position": [
+    "-9.35 - 7*w",
+    0.1,
+    "(4) - 4"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "text": "5",
+   "position": [
+    "-9.35 - 7*w",
+    0.1,
+    "(5) - 4"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "text": "6",
+   "position": [
+    "-9.35 - 7*w",
+    0.1,
+    "(6) - 4"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "text": "7",
+   "position": [
+    "-9.35 - 7*w",
+    0.1,
+    "(7) - 4"
+   ],
+   "size": 0.62,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "text",
+   "id": "tTrans",
+   "text": "**العناصر الانتقالية**",
+   "position": [
+    "(((7.5) <= 3) ? (7.5) : (7.5) + 14*w) - 9.5 - 7*w",
+    0.2,
+    -3.4
+   ],
+   "size": 0.95,
+   "color": "#F3D77A"
+  },
+  {
+   "type": "text",
+   "text": "اللانثانيدات",
+   "position": [
+    "-6.6",
+    0.1,
+    4.6
+   ],
+   "size": 0.68,
+   "color": "#F2A86A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "text": "الأكتنيدات",
+   "position": [
+    "-6.6",
+    0.1,
+    5.6
+   ],
+   "size": 0.68,
+   "color": "#F2A86A",
+   "visible": "w < 0.5"
+  },
+  {
+   "type": "text",
+   "text": "الفئة d (الأعمدة ٣–١٢) والفئة f: كلها عناصر انتقالية",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "series == 0 && grp == 0"
+  },
+  {
+   "type": "text",
+   "text": "السلسلة الأولى (الدورة ٤): تبدأ بـ $Sc\\,(3d)^{1}$ وتنتهي بـ $Zn\\,(3d)^{10}$",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "series == 1 && grp == 0"
+  },
+  {
+   "type": "text",
+   "text": "السلسلة الثانية (الدورة ٥): تبدأ بـ $Y\\,(4d)^{1}$ وتنتهي بـ $Cd\\,(4d)^{10}$",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "series == 2 && grp == 0"
+  },
+  {
+   "type": "text",
+   "text": "السلسلة الثالثة (الدورة ٦): تبدأ بـ $La\\,(5d)^{1}$ وتنتهي بـ $Hg\\,(5d)^{10}$",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "series == 3 && grp == 0"
+  },
+  {
+   "type": "text",
+   "text": "اللانثانيدات (الدورة ٦): يُملأ المستوى الفرعي 4f",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "series == 4 && grp == 0"
+  },
+  {
+   "type": "text",
+   "text": "الأكتنيدات (الدورة ٧): يُملأ المستوى الفرعي 5f",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "series == 5 && grp == 0"
+  },
+  {
+   "type": "text",
+   "text": "IIIB (Sc، Y، La، Ac): أكثر الفلزات الانتقالية نشاطاً، تتفاعل بشدة مع الماء",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 3"
+  },
+  {
+   "type": "text",
+   "text": "IVB (Ti، Zr، Hf): فصلها من خاماتها يتطلب عوامل مختزلة قوية جداً",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 4"
+  },
+  {
+   "type": "text",
+   "text": "VB (V، Nb، Ta): جهود تأكسد عالية، ولا تتأثر بالأحماض المعدنية القوية",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 5"
+  },
+  {
+   "type": "text",
+   "text": "VIB (Cr، Mo، W): مقاومة فائقة للتآكل",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 6"
+  },
+  {
+   "type": "text",
+   "text": "VIIB (Mn، Tc، Re): المنجنيز له حالات التأكسد +٢ إلى +٧",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 7"
+  },
+  {
+   "type": "text",
+   "text": "VIIIB: تسعة عناصر في ثلاثة أعمدة: عائلات الحديد والبلاديوم والبلاتين",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 8"
+  },
+  {
+   "type": "text",
+   "text": "IB (Cu، Ag، Au): خاملة كيميائياً: فلزات العملات",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 11"
+  },
+  {
+   "type": "text",
+   "text": "IIB (Zn، Cd، Hg): كيمياؤها بسيطة، حالات تأكسد محدودة",
+   "position": [
+    0,
+    0.3,
+    7.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "rgba(43,91,168,0.55)",
+   "visible": "grp == 12"
+  },
+  {
+   "type": "text",
+   "id": "fwide",
+   "text": "الفئة f: ١٤ عموداً",
+   "position": [
+    -6,
+    0.3,
+    0.4
+   ],
+   "size": 0.85,
+   "color": "#F2A86A",
+   "visible": "w > 0.5"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "عدد العناصر المختارة",
+   "expr": "grp == 0 ? (series == 0 ? 68 : (series <= 3 ? 10 : 14)) : ((series >= 1 && series <= 3) ? (grp == 8 ? 3 : 1) : (grp == 8 ? 9 : (grp == 3 ? 4 : 3)))",
+   "digits": 0
+  },
+  {
+   "label": "عدد أعمدة الجدول",
+   "expr": "18 + 14*wide",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4A90D9",
+   "label": "الفئة s"
+  },
+  {
+   "color": "#5BB85B",
+   "label": "الفئة p"
+  },
+  {
+   "color": "#E8C547",
+   "label": "الفئة d (انتقالية رئيسة)"
+  },
+  {
+   "color": "#E8873A",
+   "label": "الفئة f (انتقالية داخلية)"
+  }
+ ],
+ "steps": [
+  {
+   "title": "بين IIA و IIIA",
+   "camera": {
+    "position": [
+     0,
+     43,
+     31
+    ],
+    "target": [
+     0,
+     0,
+     1.4
+    ]
+   },
+   "text": "تقع العناصر الانتقالية (المربعات المرتفعة) في وسط الجدول بين المجموعتين الرئيستين IIA و IIIA، في **عشرة أعمدة** (من IIIB إلى IIB)، وتحتها صفّا الفئة f. المربعات الخافتة عناصر رئيسة من الفئتين s و p.",
+   "params": {
+    "series": 0,
+    "grp": 0,
+    "wide": 0
+   },
+   "highlight": [
+    "g2",
+    "g13"
+   ]
+  },
+  {
+   "title": "السلسلة الأولى",
+   "camera": {
+    "position": [
+     0,
+     43,
+     31
+    ],
+    "target": [
+     0,
+     0,
+     1.4
+    ]
+   },
+   "text": "أول فلز انتقالي هو السكانديوم ${}^{21}Sc$ «العنصر الثالث في الدورة الرابعة»، وفيه إلكترون واحد في $(3d)^{1}$، وتنتهي السلسلة بالخارصين ${}^{30}Zn$ $(3d)^{10}$: **عشرة عناصر**.",
+   "params": {
+    "series": 1,
+    "grp": 0,
+    "wide": 0
+   }
+  },
+  {
+   "title": "السلسلتان الثانية والثالثة",
+   "camera": {
+    "position": [
+     0,
+     43,
+     31
+    ],
+    "target": [
+     0,
+     0,
+     1.4
+    ]
+   },
+   "text": "الثانية من اليتريوم ${}^{39}Y$ $(4d)^{1}$ إلى الكادميوم ${}^{48}Cd$ $(4d)^{10}$، والثالثة تبدأ باللانثانوم ${}^{57}La$ $(5d)^{1}$ وتنتهي بالزئبق ${}^{80}Hg$ $(5d)^{10}$. اختر «الثانية» ثم «الثالثة» وقارن.",
+   "params": {
+    "series": 3,
+    "grp": 0,
+    "wide": 0
+   }
+  },
+  {
+   "title": "المجموعة VIIIB",
+   "camera": {
+    "position": [
+     0,
+     43,
+     31
+    ],
+    "target": [
+     0,
+     0,
+     1.4
+    ]
+   },
+   "text": "تسعة عناصر في ثلاثة أعمدة (٨، ٩، ١٠): عائلة الحديد (Fe، Co، Ni) في الدورة الرابعة، وعائلة البلاديوم في الخامسة، وعائلة البلاتين في السادسة. اختر السلسلة «الأولى» لترى عائلة الحديد وحدها.",
+   "params": {
+    "series": 0,
+    "grp": 8,
+    "wide": 0
+   },
+   "highlight": [
+    "g8lab"
+   ]
+  },
+  {
+   "title": "لماذا توضع الفئة f أسفل الجدول؟",
+   "text": "لو أدخلنا اللانثانيدات والأكتنيدات بعد العمود الثالث لأصبح الجدول بعرض **٣٢ عموداً**؛ ولأن خواص عناصرها متشابهة جداً توضع في صفين منفصلين أسفل الجدول. أطفئ «إدخال الفئة f» لتعود إلى الجدول المعتاد.",
+   "params": {
+    "series": 0,
+    "grp": 0,
+    "wide": 1
+   },
+   "time": 0,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     72,
+     50
+    ],
+    "target": [
+     0,
+     0,
+     1.2
+    ]
+   },
+   "highlight": [
+    "fblock",
+    "fwide"
+   ]
+  }
+ ]
+}

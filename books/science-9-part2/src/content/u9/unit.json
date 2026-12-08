@@ -1,0 +1,40 @@
+{
+ "id": "u9",
+ "number": 9,
+ "title": "تفاعلات العناصر والمركبات",
+ "titleEn": "Reactions of Elements and Compounds",
+ "color": "#28407A",
+ "pages": [
+  9,
+  31
+ ],
+ "objectives": [
+  "ما المقصود بالأكسدة؟",
+  "كيف يمكنك الحصول على بعض الأكاسيد الفلزية واللافلزية؟",
+  "عبر عن تفاعلات بعض العناصر الفلزية واللافلزية مع الأكسجين باستخدام المعادلات الرمزية الموزونة.",
+  "ما أهم الآثار الضارة لعملية الأكسدة التي تحدث لبعض العناصر الفلزية؟",
+  "ما أهم الاستخدامات المفيدة لبعض الأكاسيد؟"
+ ],
+ "image": "crop:9:0.114,0.349,0.871,0.663",
+ "lessons": [
+  {
+   "include": "content/u9/l1.json"
+  },
+  {
+   "include": "content/u9/l2.json"
+  },
+  {
+   "include": "content/u9/l3.json"
+  },
+  {
+   "include": "content/u9/l4.json"
+  },
+  {
+   "include": "content/u9/l5.json"
+  },
+  {
+   "include": "content/u9/l6.json"
+  }
+ ],
+ "questions": "content/u9/review.json"
+}

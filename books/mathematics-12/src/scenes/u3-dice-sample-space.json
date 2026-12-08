@@ -1,0 +1,1568 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "فضاء عينة إلقاء حجري نرد",
+ "description": "عند إلقاء حجري نرد متمايزين يتكون فضاء العينة ع من ٣٦ زوجاً مرتباً (عدد الحجر الأول ، عدد الحجر الثاني)، وكل مكعب في الشبكة نقطة واحدة منها. الأعمدة هي أعداد الحجر الأول (من اليمين ١ إلى ٦) والصفوف أعداد الحجر الثاني. النقاط متساوية الاحتمال (دالة احتمال منتظمة)، فاحتمال أي حادثة $حا(أ) = \\frac{ن(أ)}{ن(ع)} = \\frac{ن(أ)}{٣٦}$ . نقاط الحادثة أ ترتفع وتخضرّ؛ وعند إضافة الحادثة ب (العددان متساويان) تصير نقاطها برتقالية، والنقاط المشتركة بنفسجية. الحلقة الذهبية تقفز إلى نتيجة رمية عشوائية جديدة كل ثانية ونصف تقريباً.",
+ "camera": {
+  "position": [
+   0.35,
+   11.4,
+   10.9
+  ],
+  "target": [
+   0.35,
+   -0.3,
+   0.9
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "ev",
+   "label": "الحادثة أ",
+   "type": "choice",
+   "options": [
+    {
+     "label": "المجموع = س",
+     "value": 0
+    },
+    {
+     "label": "المجموع ≥ س",
+     "value": 1
+    },
+    {
+     "label": "العددان متساويان",
+     "value": 2
+    },
+    {
+     "label": "ظهور ٦ مرة على الأقل",
+     "value": 3
+    },
+    {
+     "label": "المجموع زوجي",
+     "value": 4
+    }
+   ],
+   "value": 0
+  },
+  {
+   "id": "s",
+   "label": "س (المجموع)",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "value": 7
+  },
+  {
+   "id": "both",
+   "label": "أضف الحادثة ب: العددان متساويان",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "nA": "ev == 0 ? 6 - abs(s - 7) : ev == 1 ? (s == 2 ? 36 : (s == 3 ? 35 : (s == 4 ? 33 : (s == 5 ? 30 : (s == 6 ? 26 : (s == 7 ? 21 : (s == 8 ? 15 : (s == 9 ? 10 : (s == 10 ? 6 : (s == 11 ? 3 : (s == 12 ? 1 : (0)))))))))))) : ev == 2 ? 6 : ev == 3 ? 11 : 18",
+  "nAB": "ev == 0 ? (mod(s, 2) == 0 ? 1 : 0) : ev == 1 ? 7 - ceil(s/2) : ev == 2 ? 6 : ev == 3 ? 1 : 6",
+  "nU": "nA + 6 - nAB",
+  "sp": "0.72",
+  "tk": "floor(t/1.4)",
+  "ri": "floor(6*rand(tk*7.31 + 0.5))",
+  "rj": "floor(6*rand(tk*3.17 + 11.2))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 84,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "id": "grid",
+   "count": 6,
+   "var": "i",
+   "template": {
+    "type": "repeat",
+    "count": 6,
+    "var": "j",
+    "template": [
+     {
+      "type": "box",
+      "size": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "position": [
+       "(2.5 - i)*sp",
+       "0.25 + 0.4*(ev == 0 ? (i + j + 2 == s) : ev == 1 ? (i + j + 2 >= s) : ev == 2 ? (i == j) : ev == 3 ? (i == 5 || j == 5) : (mod(i + j, 2) == 0))",
+       "(j - 2.5)*sp"
+      ],
+      "color": {
+       "mix": [
+        "#BDC3C7",
+        "#27AE60"
+       ],
+       "t": "(ev == 0 ? (i + j + 2 == s) : ev == 1 ? (i + j + 2 >= s) : ev == 2 ? (i == j) : ev == 3 ? (i == 5 || j == 5) : (mod(i + j, 2) == 0))"
+      },
+      "emissive": false,
+      "visible": "!((both && i == j))",
+      "info": "نقطة من فضاء العينة: زوج مرتب (عدد الحجر الأول ، عدد الحجر الثاني)، احتمالها $\\frac{١}{٣٦}$ ."
+     },
+     {
+      "type": "box",
+      "size": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "position": [
+       "(2.5 - i)*sp",
+       "0.25 + 0.4*(ev == 0 ? (i + j + 2 == s) : ev == 1 ? (i + j + 2 >= s) : ev == 2 ? (i == j) : ev == 3 ? (i == 5 || j == 5) : (mod(i + j, 2) == 0)) + 0.2",
+       "(j - 2.5)*sp"
+      ],
+      "color": "#E67E22",
+      "visible": "(both && i == j) && !(ev == 0 ? (i + j + 2 == s) : ev == 1 ? (i + j + 2 >= s) : ev == 2 ? (i == j) : ev == 3 ? (i == 5 || j == 5) : (mod(i + j, 2) == 0))",
+      "info": "نقطة من الحادثة ب (العددان متساويان)."
+     },
+     {
+      "type": "box",
+      "size": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "position": [
+       "(2.5 - i)*sp",
+       "0.25 + 0.4*(ev == 0 ? (i + j + 2 == s) : ev == 1 ? (i + j + 2 >= s) : ev == 2 ? (i == j) : ev == 3 ? (i == 5 || j == 5) : (mod(i + j, 2) == 0)) + 0.2",
+       "(j - 2.5)*sp"
+      ],
+      "color": "#8E44AD",
+      "emissive": true,
+      "emissiveIntensity": 0.35,
+      "visible": "(both && i == j) && (ev == 0 ? (i + j + 2 == s) : ev == 1 ? (i + j + 2 >= s) : ev == 2 ? (i == j) : ev == 3 ? (i == 5 || j == 5) : (mod(i + j, 2) == 0))",
+      "info": "نقطة مشتركة بين الحادثتين أ و ب: تُعدّ مرة واحدة في $أ \\cup ب$ ."
+     }
+    ]
+   }
+  },
+  {
+   "type": "box",
+   "size": [
+    4.62,
+    0.06,
+    4.62
+   ],
+   "position": [
+    0,
+    -0.03,
+    0
+   ],
+   "color": "#1a2a45"
+  },
+  {
+   "type": "ring",
+   "id": "roll",
+   "innerRadius": 0.33,
+   "outerRadius": 0.43,
+   "axis": "y",
+   "position": [
+    "(2.5 - ri)*sp",
+    0.03,
+    "(rj - 2.5)*sp"
+   ],
+   "color": "#E3A33B",
+   "emissive": true,
+   "info": "نتيجة رمية عشوائية للحجرين: تقع على نقطة واحدة من النقاط الست والثلاثين."
+  },
+  {
+   "type": "group",
+   "id": "axes",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "(2.5 - 0)*sp",
+      0.18,
+      "3*sp + 0.55"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "(2.5 - 0)*sp",
+      0.42,
+      "3*sp + 0.55"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "3*sp + 0.55",
+      0.18,
+      "(0 - 2.5)*sp"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "١",
+     "position": [
+      "3*sp + 0.55",
+      0.42,
+      "(0 - 2.5)*sp"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "(2.5 - 1)*sp",
+      0.18,
+      "3*sp + 0.55"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٢",
+     "position": [
+      "(2.5 - 1)*sp",
+      0.42,
+      "3*sp + 0.55"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "3*sp + 0.55",
+      0.18,
+      "(1 - 2.5)*sp"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٢",
+     "position": [
+      "3*sp + 0.55",
+      0.42,
+      "(1 - 2.5)*sp"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "(2.5 - 2)*sp",
+      0.18,
+      "3*sp + 0.55"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٣",
+     "position": [
+      "(2.5 - 2)*sp",
+      0.42,
+      "3*sp + 0.55"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "3*sp + 0.55",
+      0.18,
+      "(2 - 2.5)*sp"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٣",
+     "position": [
+      "3*sp + 0.55",
+      0.42,
+      "(2 - 2.5)*sp"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "(2.5 - 3)*sp",
+      0.18,
+      "3*sp + 0.55"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٤",
+     "position": [
+      "(2.5 - 3)*sp",
+      0.42,
+      "3*sp + 0.55"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "3*sp + 0.55",
+      0.18,
+      "(3 - 2.5)*sp"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٤",
+     "position": [
+      "3*sp + 0.55",
+      0.42,
+      "(3 - 2.5)*sp"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "(2.5 - 4)*sp",
+      0.18,
+      "3*sp + 0.55"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٥",
+     "position": [
+      "(2.5 - 4)*sp",
+      0.42,
+      "3*sp + 0.55"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "3*sp + 0.55",
+      0.18,
+      "(4 - 2.5)*sp"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٥",
+     "position": [
+      "3*sp + 0.55",
+      0.42,
+      "(4 - 2.5)*sp"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "(2.5 - 5)*sp",
+      0.18,
+      "3*sp + 0.55"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٦",
+     "position": [
+      "(2.5 - 5)*sp",
+      0.42,
+      "3*sp + 0.55"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.36,
+      0.36,
+      0.36
+     ],
+     "position": [
+      "3*sp + 0.55",
+      0.18,
+      "(5 - 2.5)*sp"
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "٦",
+     "position": [
+      "3*sp + 0.55",
+      0.42,
+      "(5 - 2.5)*sp"
+     ],
+     "size": 0.95,
+     "color": "#0E1626"
+    },
+    {
+     "type": "text",
+     "text": "الحجر الأول",
+     "position": [
+      0,
+      -0.15,
+      "3*sp + 1.15"
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "الحجر الثاني",
+     "position": [
+      "3*sp + 0.75",
+      0.85,
+      "-3*sp - 0.45"
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "frac",
+   "children": [
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 0"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 0"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 1"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 1"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 2"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 2"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 3"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 3"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 4"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 4"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 5"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 5"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 6"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 6"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٧}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 7"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٧}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 7"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٨}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 8"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٨}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 8"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٩}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 9"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٩}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 9"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 10"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 10"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 11"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 11"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 12"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 12"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 13"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 13"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 14"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 14"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 15"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 15"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 16"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 16"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٧}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 17"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٧}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 17"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٨}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 18"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٨}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 18"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{١٩}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 19"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{١٩}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 19"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 20"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 20"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 21"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 21"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 22"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 22"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 23"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 23"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 24"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 24"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 25"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 25"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 26"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 26"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٧}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 27"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٧}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 27"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٨}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 28"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٨}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 28"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٢٩}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 29"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٢٩}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 29"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 30"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣٠}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 30"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 31"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣١}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 31"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 32"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣٢}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 32"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 33"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣٣}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 33"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 34"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣٤}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 34"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 35"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣٥}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 35"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ) = \\frac{٣٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#7DDC9F",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "!both && nA == 36"
+    },
+    {
+     "type": "text",
+     "text": "$حا(أ \\cup ب) = \\frac{٣٦}{٣٦}$",
+     "position": [
+      0.2,
+      0,
+      "3*sp + 2.05"
+     ],
+     "size": 1.15,
+     "color": "#D2A8F0",
+     "background": "rgba(14,22,38,0.8)",
+     "visible": "both && nU == 36"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "ن(أ)",
+   "expr": "nA",
+   "digits": 0
+  },
+  {
+   "label": "حا(أ) = ن(أ) ÷ ٣٦",
+   "expr": "nA/36",
+   "digits": 3
+  },
+  {
+   "label": "ن(أ ∪ ب)",
+   "expr": "both ? nU : 0/0",
+   "digits": 0
+  },
+  {
+   "label": "حا(أ ∪ ب)",
+   "expr": "both ? nU/36 : 0/0",
+   "digits": 3
+  }
+ ],
+ "legend": [
+  {
+   "color": "#27AE60",
+   "label": "نقاط أ"
+  },
+  {
+   "color": "#E67E22",
+   "label": "نقاط ب"
+  },
+  {
+   "color": "#8E44AD",
+   "label": "نقاط أب"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "رمية عشوائية"
+  }
+ ],
+ "steps": [
+  {
+   "title": "فضاء العينة",
+   "params": {
+    "ev": 0,
+    "s": 7,
+    "both": 0
+   },
+   "highlight": [
+    "axes"
+   ],
+   "text": "كل مكعب نقطة من فضاء العينة ع، أي زوج مرتب مثل (٢ ، ٦)، و $ن(ع) = ٦ \\times ٦ = ٣٦$ نقطة متساوية الاحتمال، احتمال كل منها $\\frac{١}{٣٦}$ . الحلقة الذهبية تبين نتيجة رمية عشوائية."
+  },
+  {
+   "title": "مجموع العددين = ٧",
+   "params": {
+    "ev": 0,
+    "s": 7,
+    "both": 0
+   },
+   "text": "تضيء ٦ مكعبات على قطر الشبكة: (١ ، ٦) ، (٢ ، ٥) ، … ، (٦ ، ١)، فالاحتمال $حا(أ) = \\frac{٦}{٣٦} = \\frac{١}{٦}$ ."
+  },
+  {
+   "title": "مثال (٣ – ٢) من الكتاب",
+   "params": {
+    "ev": 0,
+    "s": 8,
+    "both": 1
+   },
+   "text": "أ: مجموع العددين ٨ (٥ نقاط)، ب: العددان متساويان (٦ نقاط)، والمشترك بينهما (٤ ، ٤) فقط (بنفسجي): $حا(أ \\cup ب) = \\frac{٥}{٣٦} + \\frac{٦}{٣٦} - \\frac{١}{٣٦} = \\frac{١٠}{٣٦} = \\frac{٥}{١٨}$ ."
+  },
+  {
+   "title": "كيف يتغير العدد؟",
+   "params": {
+    "ev": 0,
+    "s": 2,
+    "both": 0
+   },
+   "text": "حرّك المنزلق س من ٢ إلى ١٢: عدد النقاط ١ ، ٢ ، ٣ ، … يزداد حتى ٦ نقاط عند المجموع ٧ ثم يتناقص، لأن النقاط تقع على أقطار الشبكة."
+  },
+  {
+   "title": "حادثة «أكبر من ٩»",
+   "params": {
+    "ev": 1,
+    "s": 10,
+    "both": 0
+   },
+   "text": "اختر «المجموع ≥ س» مع $س = ١٠$ : مجموع أكبر من ٩ يتحقق في ٦ نقاط، فالاحتمال $\\frac{٦}{٣٦} = \\frac{١}{٦}$ . جرّب أيضاً «المجموع زوجي»: ١٨ نقطة واحتمالها $\\frac{١}{٢}$ ."
+  }
+ ]
+}

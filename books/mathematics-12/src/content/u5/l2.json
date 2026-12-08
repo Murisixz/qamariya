@@ -1,0 +1,863 @@
+{
+ "id": "u5l2",
+ "title": "العمود والمائل",
+ "pages": [
+  144,
+  149
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "٥ – ٢ العمود والمائل",
+   "level": 2,
+   "page": 144
+  },
+  {
+   "type": "paragraph",
+   "text": "تعلم أنه من نقطة $ب$ الواقعة في المستوى $ے$ ، تستطيع أن ترسم مستقيماً وحيداً عمودياً على المستوى $ے$ ، وكل مستقيم آخر يمر بالنقطة $ب$ غير المستقيم العمودي يكون مائلاً على المستوى [شكل (٥ – ١٢)] .",
+   "page": 144
+  },
+  {
+   "type": "image",
+   "src": "crop:144:0.119,0.135,0.42,0.339",
+   "caption": "شكل (٥ – ١٢)",
+   "alt": "مستوى ے يقطعه في النقطة ب مستقيمان: أحدهما عمودي على المستوى (عمود) والآخر مائل عليه (مائل).",
+   "page": 144
+  },
+  {
+   "type": "definition",
+   "term": "المائل",
+   "termEn": "Oblique line",
+   "text": "تعريف (٥ – ١): المائل هو المستقيم القاطع لمستوى ، وليس عمودياً عليه",
+   "page": 144
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٦) (مبرهنة الأعمدة الثلاثة)",
+   "text": "إذا كان $\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمين متعامدين واقعين في المستوى $س$ ، وكان $\\overleftrightarrow{أ ب} \\perp س$ ؛ فإن $\\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ أ}$ .",
+   "page": 144
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $\\overleftrightarrow{ب جـ} \\perp \\overleftrightarrow{جـ ء}$ ، $\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ واقعان في $س$ ، $\\overleftrightarrow{أ ب} \\perp س$ [شكل (٥ – ١٣)]",
+   "page": 144
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $\\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ أ}$ ،",
+   "page": 144
+  },
+  {
+   "type": "image",
+   "src": "crop:144:0.098,0.502,0.433,0.698",
+   "caption": "شكل (٥ – ١٣)",
+   "alt": "المستوى س وفيه المستقيمان المتعامدان ب جـ ، جـ ء، والقطعة أ ب عمودية على المستوى عند ب، والمثلث أ ب جـ مظلل.",
+   "page": 144
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :**",
+   "page": 144
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{أ ب} \\perp س \\quad \\text{(معطى)}",
+   "page": 144
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ء جـ} \\quad \\ldots (١) \\quad [ \\text{حقيقة (٥ – ١)} ]",
+   "page": 144
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ ب} \\quad \\ldots (٢) \\quad \\text{(معطى)}",
+   "page": 144
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ء جـ} \\perp \\text{المستوى} (أ ب جـ) \\quad [ \\text{مبرهنة (٥ – ١)} ]",
+   "page": 144
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ أ} \\quad [ \\text{حقيقة (٥ – ١)} ] \\quad \\text{(وهو المطلوب)}",
+   "page": 144
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "title": "ملاحظة على الإحالة",
+   "text": "الخطوتان اللتان أُحيل فيهما إلى «حقيقة (٥ – ١)» تستعملان في الواقع **عكس** حقيقة (٥ – ١): المستقيم العمودي على مستوى عمودي على جميع مستقيمات هذا المستوى.",
+   "page": 144,
+   "origin": "added"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "عكس المبرهنة (٥ – ٦)",
+   "text": "إذا كان $\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمين متعامدين واقعين في المستوى $س$ ، $أ \\notin س$ ، $\\overleftrightarrow{أ جـ} \\perp \\overleftrightarrow{جـ ء}$ ، $\\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ب جـ}$ ؛ فإن $\\overleftrightarrow{أ ب} \\perp س$ .",
+   "page": 144
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-three-perpendiculars.json",
+   "title": "العمود والمائل ومبرهنة الأعمدة الثلاثة",
+   "caption": "غيّر طول العمود $\\overline{أ ب}$ وبُعدي القدمين $جـ$ ، $جـ_{٢}$ عن $ب$ لتقارن المائلين $\\overline{أ جـ}$ ، $\\overline{أ جـ_{٢}}$ وترى أن المائلات المتساوية أقدامها على دائرة مركزها $ب$ (مبرهنة العمود والمائل)، ثم فعّل «مبرهنة الأعمدة الثلاثة» وشغّل الحركة لترى أن $\\overleftrightarrow{جـ ء}$ العمودي على $\\overline{ب جـ}$ يبقى عمودياً على المائل $\\overline{جـ أ}$ .",
+   "page": 144,
+   "origin": "added",
+   "poster": "images/posters/u5-three-perpendiculars.webp"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٧) (مبرهنة العمود والمائل)",
+   "text": "إذا كان $\\overleftrightarrow{أ ب} \\perp س$ ، $جـ_{١}$ ، $جـ_{٢}$ نقطتين في $س$ ، فإن :\n١) $\\lvert ب جـ_{١} \\rvert < \\lvert ب جـ_{٢} \\rvert \\Rightarrow \\lvert أ جـ_{١} \\rvert < \\lvert أ جـ_{٢} \\rvert$ .\n٢) $\\lvert ب جـ_{١} \\rvert = \\lvert ب جـ_{٢} \\rvert \\Leftrightarrow \\lvert أ جـ_{١} \\rvert = \\lvert أ جـ_{٢} \\rvert$ .",
+   "page": 145
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $\\overleftrightarrow{أ ب} \\perp س$ ، $جـ_{١} \\in س$ ، $جـ_{٢} \\in س$ ، $\\lvert ب جـ_{١} \\rvert < \\lvert ب جـ_{٢} \\rvert$ [شكل (٥ – ١٤)]",
+   "page": 145
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $\\lvert أ جـ_{١} \\rvert < \\lvert أ جـ_{٢} \\rvert$ .",
+   "page": 145
+  },
+  {
+   "type": "image",
+   "src": "crop:145:0.101,0.271,0.438,0.466",
+   "caption": "شكل (٥ – ١٤)",
+   "alt": "العمود أ ب على المستوى س، ومنه مائلان أ جـ١ ، أ جـ٢ إلى نقطتين في المستوى، و ب جـ١ أقصر من ب جـ٢.",
+   "page": 145
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :**",
+   "page": 145
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\lvert ب جـ_{١} \\rvert < \\lvert ب جـ_{٢} \\rvert \\quad \\text{(بالتربيع)}",
+   "page": 145
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert ب جـ_{١} \\rvert^{٢} < \\lvert ب جـ_{٢} \\rvert^{٢} \\quad \\text{(نضيف} \\lvert أ ب \\rvert^{٢} \\text{)}",
+   "page": 145
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ_{١} \\rvert^{٢} < \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ_{٢} \\rvert^{٢}",
+   "page": 145
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert أ جـ_{١} \\rvert^{٢} < \\lvert أ جـ_{٢} \\rvert^{٢} \\quad \\text{(مبرهنة فيثاغورث)}",
+   "page": 145
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\lvert أ جـ_{١} \\rvert < \\lvert أ جـ_{٢} \\rvert \\quad \\text{(وهو المطلوب)}",
+   "page": 145
+  },
+  {
+   "type": "image",
+   "src": "crop:145:0.1,0.597,0.48,0.875",
+   "caption": "شكل (٥ – ١٥)",
+   "alt": "المربع ب جـ ء هـ طول ضلعه ٤ سم ومركزه م، والعمود أ م على مستواه، والقطع أ ب ، أ جـ ، أ ء ، أ هـ.",
+   "page": 145
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٥)",
+   "problem": "$ب جـ ء هـ$ مربع طول ضلعه ٤ سم ، أقيم من مركزه $م$ عمود على مستواه ، $أ$ نقطة على هذا العمود [ شكل (٥ – ١٥) ] .\n١) أثبت أن : $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert = \\lvert أ ء \\rvert = \\lvert أ هـ \\rvert$ .\n٢) إذا كان $\\lvert أ م \\rvert = \\lvert ب م \\rvert$ ، أثبت أن $\\lvert أ ب \\rvert = ٤$ سم .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $ب جـ ء هـ$ مربع ، $\\lvert ب جـ \\rvert = ٤$ سم ، $\\overline{أ م} \\perp \\text{المستوى} (ب جـ ء هـ)$ ، $\\lvert أ م \\rvert = \\lvert ب م \\rvert$ .",
+     "page": 145
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن :\n١) $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert = \\lvert أ ء \\rvert = \\lvert أ هـ \\rvert$ .\n٢) $\\lvert أ ب \\rvert = ٤$ سم",
+     "page": 145
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "١) \\because \\overleftrightarrow{أ م} \\perp \\text{المستوى} (ب جـ ء هـ)",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "، \\because \\lvert م ب \\rvert = \\lvert م جـ \\rvert = \\lvert م ء \\rvert = \\lvert م هـ \\rvert \\quad \\text{( خواص المربع )}",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ ب \\rvert = \\lvert أ جـ \\rvert = \\lvert أ ء \\rvert = \\lvert أ هـ \\rvert \\quad [ \\text{مبرهنة (٥ – ٧)} ]",
+     "page": 146
+    },
+    {
+     "type": "paragraph",
+     "text": "(وهو المطلوب أولاً)",
+     "page": 146
+    },
+    {
+     "type": "paragraph",
+     "text": "٢) نوجد $\\lvert ب ء \\rvert$ عن طريق تطبيق مبرهنة فيثاغورث على $\\triangle ب جـ ء$ القائم في $جـ$ .",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ب ء \\rvert^{٢} = \\lvert ب جـ \\rvert^{٢} + \\lvert جـ ء \\rvert^{٢} \\quad ، \\because \\lvert ب جـ \\rvert = \\lvert جـ ء \\rvert = ٤ \\text{سم}",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ب ء \\rvert^{٢} = (٤)^{٢} + (٤)^{٢} \\quad ، \\therefore \\lvert ب ء \\rvert^{٢} = ٣٢ \\quad ، \\therefore \\lvert ب ء \\rvert = ٤\\sqrt{٢} \\text{ سم}",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "، \\because \\lvert م ب \\rvert = \\frac{١}{٢} \\lvert ب ء \\rvert \\quad ، \\therefore \\lvert م ب \\rvert = ٢\\sqrt{٢} \\text{ سم}",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "، \\because \\overleftrightarrow{أ م} \\perp \\text{المستوى} (ب جـ ء هـ) \\quad \\text{(معطى)}",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{أ م} \\perp \\overline{م ب}",
+     "page": 146
+    },
+    {
+     "type": "paragraph",
+     "text": "وبتطبيق مبرهنة فيثاغورث على $\\triangle أ م ب$ القائم في $م$ .",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ ب \\rvert^{٢} = \\lvert أ م \\rvert^{٢} + \\lvert م ب \\rvert^{٢} \\quad ، \\because \\lvert أ م \\rvert = \\lvert ب م \\rvert \\quad \\text{(معطى)}",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert م ب \\rvert = ٢\\sqrt{٢} \\text{ سم} \\quad \\text{( إثباتاً )}",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ ب \\rvert^{٢} = (٢\\sqrt{٢})^{٢} + (٢\\sqrt{٢})^{٢} \\Rightarrow \\lvert أ ب \\rvert^{٢} = ١٦",
+     "page": 146
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ ب \\rvert = ٤ \\text{سم} \\quad \\text{(وهو المطلوب ثانياً)}",
+     "page": 146
+    }
+   ],
+   "page": 145
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٦)",
+   "problem": "$ب$ ، $جـ$ ، $ء$ ، $هـ$ أربع نقاط ليست في مستوى واحد بحيث إن : $ق(\\measuredangle جـ ء هـ) = ق(\\measuredangle ب ء هـ) = ٩٠^{\\circ}$ ، $س$ ، $ص$ منتصفي $\\overline{ء جـ}$ ، $\\overline{هـ جـ}$ على الترتيب ؛ المستوى $ك$ يحوي $\\overline{س ص}$ وموازيا $\\overline{ب جـ}$ وقاطعا $\\overline{ب ء}$ ، $\\overline{ب هـ}$ في $س_{١}$ ، $ص_{١}$ على الترتيب [ شكل (٥ – ١٦) ] .\nأثبت أولاً : أن $\\overline{س ص} \\perp \\text{المستوى} (ب جـ ء)$ .\nثانياً : أن الشكل $س ص ص_{١} س_{١}$ مستطيل .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $ب جـ ء هـ$ رباعي سطوح ، $ق(\\measuredangle جـ ء هـ) = ق(\\measuredangle ب ء هـ) = ٩٠^{\\circ}$\n$\\overline{ب جـ} \\parallel ك$ ، $\\lvert جـ س \\rvert = \\lvert ء س \\rvert$ ، $\\lvert جـ ص \\rvert = \\lvert هـ ص \\rvert$ .",
+     "page": 146
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن أولاً : $\\overline{س ص} \\perp \\text{المستوى} (ب جـ ء)$ .\nثانياً : الشكل $س ص ص_{١} س_{١}$ مستطيل .",
+     "page": 146
+    },
+    {
+     "type": "image",
+     "src": "crop:147:0.095,0.08,0.432,0.318",
+     "caption": "شكل (٥ – ١٦)",
+     "alt": "رباعي السطوح ب جـ ء هـ، ومستطيل مظلل س ص ص١ س١ يقع في المستوى ك، حيث س منتصف ء جـ و ص منتصف هـ جـ، و س١ على ب ء و ص١ على ب هـ.",
+     "page": 147
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ق(\\measuredangle جـ ء هـ) = ق(\\measuredangle ب ء هـ) = ٩٠^{\\circ}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{هـ ء} \\perp \\overline{جـ ء} \\quad ، \\overline{هـ ء} \\perp \\overline{ب ء} \\quad \\text{(معطى)}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{هـ ء} \\perp \\text{المستوى} (ب جـ ء) \\quad [ \\text{مبرهنة (٥ – ١)} ]",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because س ، ص \\text{ منتصفا } \\overline{ء جـ} ، \\overline{جـ هـ}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{س ص} \\parallel \\overline{ء هـ}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{س ص} \\perp \\text{المستوى} (ب جـ ء) \\quad \\text{(هـ.ط أولاً)}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ب جـ} \\parallel ك",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ك \\text{ يقطع المستويين } (ب جـ ء) ، (ب جـ هـ) \\text{ في } \\overline{س س_{١}} ، \\overline{ص ص_{١}}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ب جـ} \\parallel \\overline{س س_{١}} \\parallel \\overline{ص ص_{١}} \\quad \\ldots (١) \\quad \\text{(من مبرهنات التوازي)}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ء هـ} \\parallel \\overline{س ص} \\quad ، \\overline{س ص} \\subset ك \\quad ، \\therefore \\overline{ء هـ} \\parallel ك",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ك \\text{ يقطع المستوى } (ب ء هـ) \\text{ في } \\overline{س_{١} ص_{١}} \\quad ، \\therefore \\overline{س_{١} ص_{١}} \\parallel \\overline{ء هـ}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{س_{١} ص_{١}} \\parallel \\overline{س ص} \\quad \\ldots (٢)",
+     "page": 147
+    },
+    {
+     "type": "paragraph",
+     "text": "من (١) ، (٢) ينتج أن الشكل $س ص ص_{١} س_{١}$ متوازي أضلاع .",
+     "page": 147
+    },
+    {
+     "type": "paragraph",
+     "text": "الآن نبرهن أن إحدى الزوايا قائمة .",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{س ص} \\perp \\text{المستوى} (ب جـ ء) \\quad ، \\therefore \\overline{س ص} \\perp \\overline{س س_{١}}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle س_{١} س ص) = ٩٠^{\\circ}",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\text{الشكل} س ص ص_{١} س_{١} \\text{ مستطيل} \\quad \\text{( وهو المطلوب ثانيا )}",
+     "page": 147
+    }
+   ],
+   "page": 146
+  },
+  {
+   "type": "image",
+   "src": "crop:147:0.1,0.655,0.447,0.918",
+   "caption": "شكل (٥ – ١٧)",
+   "alt": "رباعي السطوح ب جـ ء هـ، والحرف ب جـ عمودي على مستوى الوجه جـ ء هـ، والزاوية عند ء قائمة.",
+   "page": 147
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٧)",
+   "problem": "$ب جـ ء هـ$ رباعي سطوح ، فيه $\\overline{ب جـ} \\perp \\text{المستوى} (جـ ء هـ)$ ، $\\lvert ب هـ \\rvert^{٢} = \\lvert ب جـ \\rvert^{٢} + \\lvert جـ ء \\rvert^{٢} + \\lvert ء هـ \\rvert^{٢}$ ،\nأثبت أن : $\\overline{ء هـ} \\perp \\text{المستوى} (ب جـ ء)$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $ب جـ ء هـ$ رباعي سطوح .\n$\\overline{ب جـ} \\perp \\text{المستوى} (جـ ء هـ)$ [ الشكل (٥ – ١٧) ]\n$\\lvert ب هـ \\rvert^{٢} = \\lvert ب جـ \\rvert^{٢} + \\lvert جـ ء \\rvert^{٢} + \\lvert ء هـ \\rvert^{٢}$",
+     "page": 147
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن $\\overline{ء هـ} \\perp \\text{المستوى} (ب جـ ء)$",
+     "page": 147
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ب جـ} \\perp \\text{المستوى} (جـ ء هـ)",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ب جـ} \\perp \\overline{جـ هـ} \\quad [ \\text{عكس حقيقة (٥ – ١)} ]",
+     "page": 147
+    },
+    {
+     "type": "paragraph",
+     "text": "نطبق مبرهنة فيثاغورث على $\\triangle ب جـ هـ$",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ب هـ \\rvert^{٢} = \\lvert ب جـ \\rvert^{٢} + \\lvert جـ هـ \\rvert^{٢} \\quad \\ldots (١)",
+     "page": 147
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert ب هـ \\rvert^{٢} = \\lvert ب جـ \\rvert^{٢} + \\lvert جـ ء \\rvert^{٢} + \\lvert ء هـ \\rvert^{٢} \\quad \\text{( معطى )} \\quad \\ldots (٢)",
+     "page": 148
+    },
+    {
+     "type": "paragraph",
+     "text": "من (١) ، (٢) ينتج أن $\\lvert جـ هـ \\rvert^{٢} = \\lvert جـ ء \\rvert^{٢} + \\lvert ء هـ \\rvert^{٢}$",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle جـ ء هـ \\text{ قائم في } ء \\quad \\text{( عكس مبرهنة فيثاغورث )}",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{هـ ء} \\perp \\overline{جـ ء} \\quad \\ldots (٣)",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ب جـ} \\perp \\text{المستوى} (جـ ء هـ)",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ب جـ} \\perp \\overline{هـ ء} \\quad \\ldots (٤)",
+     "page": 148
+    },
+    {
+     "type": "paragraph",
+     "text": "من (٣) ، (٤) ينتج أن :",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{هـ ء} \\perp \\text{المستوى} (ب جـ ء) \\quad [ \\text{مبرهنة (٥ – ١)} ] \\quad \\text{( وهو المطلوب )}",
+     "page": 148
+    }
+   ],
+   "page": 147
+  },
+  {
+   "type": "image",
+   "src": "fig:p148-4",
+   "caption": "شكل (٥ – ١٨)",
+   "alt": "المستقيمان المتوازيان ل١ ، ل٢ في المستوى ے، والنقطة م خارج المستوى، والمثلث المظلل م ن هـ حيث ن على ل١ و هـ على ل٢ والزاوية عند هـ قائمة.",
+   "page": 148
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٨)",
+   "problem": "في الشكل (٥ – ١٨) $\\overleftrightarrow{ل}_{١}$ ، $\\overleftrightarrow{ل}_{٢}$ مستقيمان متوازيان في $ے$ ، $م \\notin ے$ ، $\\overleftrightarrow{م ن} \\perp \\overleftrightarrow{ل}_{١}$ ، $\\overleftrightarrow{ن هـ} \\perp \\overleftrightarrow{ل}_{٢}$\nأثبت أن $\\overleftrightarrow{ل}_{١} \\perp \\text{المستوى} (م ن هـ)$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $\\overleftrightarrow{ل}_{١} \\parallel \\overleftrightarrow{ل}_{٢}$ ، $\\overleftrightarrow{ل}_{١}$ ، $\\overleftrightarrow{ل}_{٢}$ واقعان في $ے$ .\n$\\overline{م ن} \\perp \\overleftrightarrow{ل}_{١}$ ، $\\overline{ن هـ} \\perp \\overleftrightarrow{ل}_{٢}$ .",
+     "page": 148
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن $\\overleftrightarrow{ل}_{١} \\perp \\text{المستوى} (م ن هـ)$",
+     "page": 148
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ن هـ} \\perp \\overleftrightarrow{ل}_{٢} \\quad ، \\overleftrightarrow{ل}_{١} \\parallel \\overleftrightarrow{ل}_{٢}",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ن هـ} \\perp \\overleftrightarrow{ل}_{١} \\quad \\ldots (١)",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{م ن} \\perp \\overleftrightarrow{ل}_{١} \\quad \\ldots (٢)",
+     "page": 148
+    },
+    {
+     "type": "paragraph",
+     "text": "من (١) ، (٢) ينتج أن :",
+     "page": 148
+    },
+    {
+     "type": "equation",
+     "tex": "\\overleftrightarrow{ل}_{١} \\perp \\text{المستوى} (م ن هـ) \\quad [ \\text{مبرهنة (٥ – ١)} ]",
+     "page": 148
+    },
+    {
+     "type": "paragraph",
+     "text": "( وهو المطلوب )",
+     "page": 148
+    }
+   ],
+   "page": 148
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l2-q01",
+   "type": "open",
+   "stem": "برهن عكس مبرهنة (٥ – ٦) .\n(إذا كان $\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمين متعامدين واقعين في المستوى $س$ ، $أ \\notin س$ ، $\\overleftrightarrow{أ جـ} \\perp \\overleftrightarrow{جـ ء}$ ، $\\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ب جـ}$ ؛ فإن $\\overleftrightarrow{أ ب} \\perp س$ .)",
+   "modelAnswer": "**المعطيات:** $\\overleftrightarrow{ب جـ} \\perp \\overleftrightarrow{جـ ء}$ في $س$ ، $أ \\notin س$ ، $\\overleftrightarrow{أ جـ} \\perp \\overleftrightarrow{جـ ء}$ ، $\\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ب جـ}$ .\n**المطلوب:** $\\overleftrightarrow{أ ب} \\perp س$ .\n**البرهان:**\n$\\because \\overleftrightarrow{جـ ء} \\perp \\overleftrightarrow{جـ ب}$ (معطى) ، $\\overleftrightarrow{جـ ء} \\perp \\overleftrightarrow{جـ أ}$ (معطى) ، و $\\overleftrightarrow{جـ ب}$ ، $\\overleftrightarrow{جـ أ}$ متقاطعان في $جـ$ (لأن $أ \\notin س$)\n$\\therefore \\overleftrightarrow{جـ ء} \\perp \\text{المستوى} (أ ب جـ)$ [مبرهنة (٥ – ١)]\n$\\because \\overleftrightarrow{أ ب} \\subset \\text{المستوى} (أ ب جـ)$ $\\therefore \\overleftrightarrow{جـ ء} \\perp \\overleftrightarrow{أ ب}$ [عكس حقيقة (٥ – ١)] … (١)\n$\\because \\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ب جـ}$ (معطى) … (٢)\n$\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ متعامدان فهما غير متوازيين ويقعان في $س$ ؛ من (١) ، (٢): $\\overleftrightarrow{أ ب} \\perp س$ [مبرهنة (٥ – ١)] .",
+   "explanation": "نثبت أولاً أن $\\overleftrightarrow{جـ ء}$ عمودي على المستوى $(أ ب جـ)$ فيكون عمودياً على $\\overleftrightarrow{أ ب}$ ، ثم نجد أن $\\overleftrightarrow{أ ب}$ عمودي على مستقيمين غير متوازيين في $س$ .",
+   "difficulty": 3,
+   "page": 144,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب (٥ – ١)"
+   }
+  },
+  {
+   "id": "u5l2-q02",
+   "type": "open",
+   "stem": "أثبت الفقرة (٢) في مبرهنة (٥ – ٧) باستخدام تطابق المثلثات .\n($\\overleftrightarrow{أ ب} \\perp س$ ، $جـ_{١} ، جـ_{٢} \\in س$ : $\\lvert ب جـ_{١} \\rvert = \\lvert ب جـ_{٢} \\rvert \\Leftrightarrow \\lvert أ جـ_{١} \\rvert = \\lvert أ جـ_{٢} \\rvert$)",
+   "modelAnswer": "$\\because \\overleftrightarrow{أ ب} \\perp س$ $\\therefore \\overline{أ ب} \\perp \\overline{ب جـ_{١}}$ ، $\\overline{أ ب} \\perp \\overline{ب جـ_{٢}}$ ، فالمثلثان $أ ب جـ_{١}$ ، $أ ب جـ_{٢}$ قائمان في $ب$ ولهما الضلع المشترك $\\overline{أ ب}$ .\n**أولاً ($\\Rightarrow$):** إذا كان $\\lvert ب جـ_{١} \\rvert = \\lvert ب جـ_{٢} \\rvert$ فإن $\\triangle أ ب جـ_{١} \\cong \\triangle أ ب جـ_{٢}$ (بضلعين وزاوية محصورة بينهما: $\\overline{أ ب}$ مشترك ، $ق(\\measuredangle أ ب جـ_{١}) = ق(\\measuredangle أ ب جـ_{٢}) = ٩٠^{\\circ}$ ، $\\lvert ب جـ_{١} \\rvert = \\lvert ب جـ_{٢} \\rvert$) $\\therefore \\lvert أ جـ_{١} \\rvert = \\lvert أ جـ_{٢} \\rvert$ .\n**ثانياً (العكس):** إذا كان $\\lvert أ جـ_{١} \\rvert = \\lvert أ جـ_{٢} \\rvert$ فإن المثلثين القائمين متطابقان (بالوتر وضلع القائمة: $\\lvert أ جـ_{١} \\rvert = \\lvert أ جـ_{٢} \\rvert$ ، $\\overline{أ ب}$ مشترك) $\\therefore \\lvert ب جـ_{١} \\rvert = \\lvert ب جـ_{٢} \\rvert$ .",
+   "explanation": "العمود $\\overline{أ ب}$ ضلع قائمة مشترك في المثلثين، فتساوي ضلعي القائمة الآخرين يكافئ تساوي الوترين بالتطابق.",
+   "difficulty": 2,
+   "page": 145,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب (٥ – ٢)"
+   }
+  },
+  {
+   "id": "u5l2-q03",
+   "type": "open",
+   "stem": "$\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمان متعامدان في $ے$ ، $\\overline{ب أ} \\perp ے$ ، حيث $أ \\notin ے$ ؛ أثبت أن: $\\overline{جـ ء} \\perp \\overline{جـ أ}$ .",
+   "modelAnswer": "$\\because \\overline{ب أ} \\perp ے$ $\\therefore \\overline{ب أ} \\perp \\overleftrightarrow{جـ ء}$ [عكس حقيقة (٥ – ١)]\n$\\because \\overleftrightarrow{جـ ء} \\perp \\overleftrightarrow{ب جـ}$ (معطى)\n$\\therefore \\overleftrightarrow{جـ ء} \\perp \\text{المستوى} (أ ب جـ)$ [مبرهنة (٥ – ١)]\n$\\because \\overline{جـ أ} \\subset \\text{المستوى} (أ ب جـ)$ $\\therefore \\overline{جـ ء} \\perp \\overline{جـ أ}$ .\n(وهي مبرهنة الأعمدة الثلاثة (٥ – ٦).)",
+   "explanation": "تطبيق مباشر لمبرهنة الأعمدة الثلاثة: عمود على المستوى، ومستقيم في المستوى عمودي على مسقط المائل، فيكون عمودياً على المائل نفسه.",
+   "difficulty": 2,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ١"
+   }
+  },
+  {
+   "id": "u5l2-q04",
+   "type": "open",
+   "stem": "$\\overline{أ ب} \\perp ے$ ، $ء_{١}$ ، $ء_{٢}$ نقطتان في $ے$ ، $\\lvert أ ء_{١} \\rvert = \\lvert أ ء_{٢} \\rvert$ ؛ أثبت أن : $\\lvert ب ء_{١} \\rvert = \\lvert ب ء_{٢} \\rvert$ .",
+   "modelAnswer": "$\\because \\overline{أ ب} \\perp ے$ (و $ب \\in ے$ قدم العمود) $\\therefore \\overline{أ ب} \\perp \\overline{ب ء_{١}}$ ، $\\overline{أ ب} \\perp \\overline{ب ء_{٢}}$\nبتطبيق مبرهنة فيثاغورث على المثلثين القائمين $أ ب ء_{١}$ ، $أ ب ء_{٢}$:\n$\\lvert ب ء_{١} \\rvert^{٢} = \\lvert أ ء_{١} \\rvert^{٢} - \\lvert أ ب \\rvert^{٢}$ ، $\\lvert ب ء_{٢} \\rvert^{٢} = \\lvert أ ء_{٢} \\rvert^{٢} - \\lvert أ ب \\rvert^{٢}$\n$\\because \\lvert أ ء_{١} \\rvert = \\lvert أ ء_{٢} \\rvert$ $\\therefore \\lvert ب ء_{١} \\rvert^{٢} = \\lvert ب ء_{٢} \\rvert^{٢}$ $\\therefore \\lvert ب ء_{١} \\rvert = \\lvert ب ء_{٢} \\rvert$ .\n(وهو الاتجاه العكسي في الفقرة (٢) من مبرهنة (٥ – ٧).)",
+   "explanation": "المائلان المتساويان من نقطة واحدة على مستوى يبعد موقعاهما بُعداً واحداً عن قدم العمود.",
+   "difficulty": 1,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l2-q05",
+   "type": "open",
+   "stem": "$أ ب جـ$ مثلث قائم في $ب$ ، $\\overline{ء أ} \\perp \\text{المستوى} (أ ب جـ)$ . أثبت أن : أولاً : $\\lvert ء جـ \\rvert^{٢} = \\lvert ء أ \\rvert^{٢} + \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ \\rvert^{٢}$ .",
+   "modelAnswer": "$\\because \\overline{ء أ} \\perp \\text{المستوى} (أ ب جـ)$ $\\therefore \\overline{ء أ} \\perp \\overline{أ جـ}$ [عكس حقيقة (٥ – ١)]\nفي $\\triangle ء أ جـ$ القائم في $أ$: $\\lvert ء جـ \\rvert^{٢} = \\lvert ء أ \\rvert^{٢} + \\lvert أ جـ \\rvert^{٢}$ … (١)\nفي $\\triangle أ ب جـ$ القائم في $ب$: $\\lvert أ جـ \\rvert^{٢} = \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ \\rvert^{٢}$ … (٢)\nمن (١) ، (٢): $\\lvert ء جـ \\rvert^{٢} = \\lvert ء أ \\rvert^{٢} + \\lvert أ ب \\rvert^{٢} + \\lvert ب جـ \\rvert^{٢}$ .",
+   "explanation": "نطبق مبرهنة فيثاغورث مرتين كما في مثال (٥ – ٣).",
+   "difficulty": 1,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٣ (أولاً)"
+   }
+  },
+  {
+   "id": "u5l2-q06",
+   "type": "open",
+   "stem": "$أ ب جـ$ مثلث قائم في $ب$ ، $\\overline{ء أ} \\perp \\text{المستوى} (أ ب جـ)$ . أثبت أن : ثانياً : $\\overline{جـ ب} \\perp \\overline{ء ب}$ .",
+   "modelAnswer": "$\\because \\overline{ء أ} \\perp \\text{المستوى} (أ ب جـ)$ $\\therefore \\overline{ء أ} \\perp \\overline{جـ ب}$ [عكس حقيقة (٥ – ١)]\n$\\because \\overline{جـ ب} \\perp \\overline{أ ب}$ (المثلث قائم في $ب$)\n$\\therefore \\overline{جـ ب} \\perp \\text{المستوى} (ء أ ب)$ [مبرهنة (٥ – ١)]\n$\\because \\overline{ء ب} \\subset \\text{المستوى} (ء أ ب)$ $\\therefore \\overline{جـ ب} \\perp \\overline{ء ب}$ .\n(أو مباشرة من مبرهنة الأعمدة الثلاثة.)",
+   "explanation": "$\\overline{جـ ب}$ عمودي على مسقط المائل $\\overline{ء ب}$ وهو $\\overline{أ ب}$ ، فهو عمودي على المائل نفسه.",
+   "difficulty": 2,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٣ (ثانياً)"
+   }
+  },
+  {
+   "id": "u5l2-q07",
+   "type": "open",
+   "stem": "$أ ب جـ ء$ مربع طول ضلعه ٦ سم ، أقمنا $\\overline{ن م}$ عموداً على مستواه من مركزه $(م)$ ، $هـ$ منتصف $\\overline{أ ب}$ ، $\\lvert م ن \\rvert = ٤$ سم ؛\nأولاً : أثبت أن $\\overline{أ ب} \\perp \\overline{ن هـ}$ .",
+   "modelAnswer": "$\\because م$ مركز المربع ، $هـ$ منتصف $\\overline{أ ب}$ $\\therefore \\overline{م هـ} \\perp \\overline{أ ب}$ (القطعة الواصلة من مركز المربع إلى منتصف ضلع عمودية عليه، وتوازي الضلعين المجاورين)\n$\\because \\overline{ن م} \\perp$ مستوى المربع ، $\\overleftrightarrow{أ ب}$ في هذا المستوى ، $\\overline{م هـ} \\perp \\overleftrightarrow{أ ب}$\n$\\therefore \\overline{ن هـ} \\perp \\overline{أ ب}$ [مبرهنة الأعمدة الثلاثة (٥ – ٦)] .",
+   "explanation": "العمود $\\overline{ن م}$ ، ومسقط المائل $\\overline{م هـ}$ عمودي على $\\overline{أ ب}$ ، فالمائل $\\overline{ن هـ}$ عمودي على $\\overline{أ ب}$ .",
+   "difficulty": 2,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٤ (أولاً)"
+   }
+  },
+  {
+   "id": "u5l2-q08",
+   "type": "open",
+   "stem": "في السؤال السابق ($أ ب جـ ء$ مربع طول ضلعه ٦ سم ، $\\overline{ن م}$ عمود على مستواه من مركزه ، $\\lvert م ن \\rvert = ٤$ سم):\nثانياً : أثبت أن $\\lvert ن أ \\rvert = \\lvert ن ب \\rvert$ .",
+   "modelAnswer": "$\\because م$ مركز المربع $\\therefore \\lvert م أ \\rvert = \\lvert م ب \\rvert$ (نصفا قطرين متساويين)\n$\\because \\overline{ن م} \\perp$ مستوى المربع $\\therefore \\lvert ن أ \\rvert = \\lvert ن ب \\rvert$ [مبرهنة (٥ – ٧) الفقرة (٢)] .\n(للتحقق: $\\lvert م أ \\rvert = ٣\\sqrt{٢}$ سم ، $\\lvert ن أ \\rvert = \\sqrt{١٦ + ١٨} = \\sqrt{٣٤}$ سم $= \\lvert ن ب \\rvert$ .)",
+   "explanation": "قدما المائلين $أ$ ، $ب$ على بعدين متساويين من قدم العمود $م$ ، فالمائلان متساويان.",
+   "difficulty": 1,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٤ (ثانياً)"
+   }
+  },
+  {
+   "id": "u5l2-q09",
+   "type": "numeric",
+   "stem": "في السؤال نفسه ($أ ب جـ ء$ مربع طول ضلعه ٦ سم ، $\\overline{ن م}$ عمود على مستواه من مركزه ، $هـ$ منتصف $\\overline{أ ب}$ ، $\\lvert م ن \\rvert = ٤$ سم):\nثالثاً : أوجد طول $\\overline{ن هـ}$ .",
+   "value": 5,
+   "unit": "سم",
+   "absTolerance": 0.01,
+   "explanation": "$\\lvert م هـ \\rvert = \\frac{١}{٢} \\times ٦ = ٣$ سم ، و $\\overline{ن م} \\perp \\overline{م هـ}$ ، فمن مبرهنة فيثاغورث: $\\lvert ن هـ \\rvert = \\sqrt{٤^{٢} + ٣^{٢}} = \\sqrt{٢٥} = ٥$ سم.",
+   "difficulty": 2,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٤ (ثالثاً)"
+   }
+  },
+  {
+   "id": "u5l2-q10",
+   "type": "numeric",
+   "stem": "في السؤال نفسه: أوجد مساحة المثلث $ن م هـ$ .",
+   "value": 6,
+   "unit": "سم²",
+   "absTolerance": 0.01,
+   "explanation": "المثلث $ن م هـ$ قائم في $م$ : المساحة $= \\frac{١}{٢} \\times \\lvert م هـ \\rvert \\times \\lvert م ن \\rvert = \\frac{١}{٢} \\times ٣ \\times ٤ = ٦$ سم².",
+   "difficulty": 1,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٤ (ثالثاً)"
+   }
+  },
+  {
+   "id": "u5l2-q11",
+   "type": "numeric",
+   "stem": "في السؤال نفسه: أوجد مساحة المثلث $أ ب ن$ .",
+   "value": 15,
+   "unit": "سم²",
+   "absTolerance": 0.01,
+   "explanation": "$\\overline{ن هـ} \\perp \\overline{أ ب}$ (أولاً) فهو ارتفاع المثلث $أ ب ن$ : المساحة $= \\frac{١}{٢} \\times \\lvert أ ب \\rvert \\times \\lvert ن هـ \\rvert = \\frac{١}{٢} \\times ٦ \\times ٥ = ١٥$ سم².",
+   "difficulty": 2,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٤ (ثالثاً)"
+   }
+  },
+  {
+   "id": "u5l2-q12",
+   "type": "numeric",
+   "stem": "في السؤال نفسه: أوجد مساحة المثلث $أ ب م$ .",
+   "value": 9,
+   "unit": "سم²",
+   "absTolerance": 0.01,
+   "explanation": "$\\overline{م هـ} \\perp \\overline{أ ب}$ و $\\lvert م هـ \\rvert = ٣$ سم: المساحة $= \\frac{١}{٢} \\times ٦ \\times ٣ = ٩$ سم² (وهي ربع مساحة المربع $٣٦$ سم²).",
+   "difficulty": 1,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٤ (ثالثاً)"
+   }
+  },
+  {
+   "id": "u5l2-q13",
+   "type": "open",
+   "stem": "$ب جـ ء$ مثلث قائم في $جـ$ ؛ أقمنا من $ب$ العمود $\\overline{أ ب}$ على مستواه ؛ بحيث $\\lvert أ ب \\rvert = \\lvert ء جـ \\rvert = ٢ \\lvert ب جـ \\rvert$ . أثبت أن : $\\lvert أ ء \\rvert = ٣ \\lvert ب جـ \\rvert$ .",
+   "modelAnswer": "نفرض $\\lvert ب جـ \\rvert = س$ ، إذن $\\lvert أ ب \\rvert = \\lvert ء جـ \\rvert = ٢ س$ .\nفي $\\triangle ب جـ ء$ القائم في $جـ$: $\\lvert ب ء \\rvert^{٢} = \\lvert ب جـ \\rvert^{٢} + \\lvert جـ ء \\rvert^{٢} = س^{٢} + ٤ س^{٢} = ٥ س^{٢}$ .\n$\\because \\overline{أ ب} \\perp$ مستوى المثلث $\\therefore \\overline{أ ب} \\perp \\overline{ب ء}$ ، وفي $\\triangle أ ب ء$ القائم في $ب$:\n$\\lvert أ ء \\rvert^{٢} = \\lvert أ ب \\rvert^{٢} + \\lvert ب ء \\rvert^{٢} = ٤ س^{٢} + ٥ س^{٢} = ٩ س^{٢}$ $\\therefore \\lvert أ ء \\rvert = ٣ س = ٣ \\lvert ب جـ \\rvert$ .",
+   "explanation": "مبرهنة فيثاغورث مرتين: في مستوى المثلث ثم في المثلث القائم الذي ضلعه العمود.",
+   "difficulty": 2,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5l2-q14",
+   "type": "open",
+   "stem": "$\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمان متعامدان في المستوى $ے$ ، $أ \\notin ے$ ، $\\overleftrightarrow{أ جـ} \\perp \\overleftrightarrow{جـ ء}$ ، $\\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ب جـ}$ . أثبت أن $\\overleftrightarrow{أ ب} \\perp ے$ .",
+   "modelAnswer": "$\\because \\overleftrightarrow{جـ ء} \\perp \\overleftrightarrow{جـ ب}$ ، $\\overleftrightarrow{جـ ء} \\perp \\overleftrightarrow{جـ أ}$ ، و $\\overleftrightarrow{جـ ب}$ ، $\\overleftrightarrow{جـ أ}$ متقاطعان في $جـ$\n$\\therefore \\overleftrightarrow{جـ ء} \\perp \\text{المستوى} (أ ب جـ)$ [مبرهنة (٥ – ١)] $\\therefore \\overleftrightarrow{جـ ء} \\perp \\overleftrightarrow{أ ب}$ [عكس حقيقة (٥ – ١)]\n$\\because \\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ب جـ}$ ، و $\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمان غير متوازيين في $ے$\n$\\therefore \\overleftrightarrow{أ ب} \\perp ے$ [مبرهنة (٥ – ١)] .\n(وهو عكس مبرهنة الأعمدة الثلاثة.)",
+   "explanation": "هذا هو عكس مبرهنة (٥ – ٦) نفسه (تدريب (٥ – ١)).",
+   "difficulty": 3,
+   "page": 149,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٢) — السؤال ٦"
+   }
+  },
+  {
+   "id": "u5l2-g01",
+   "type": "numeric",
+   "stem": "$\\overleftrightarrow{أ ب} \\perp س$ ، $جـ \\in س$ ، $\\lvert أ ب \\rvert = ١٢$ سم ، $\\lvert ب جـ \\rvert = ٥$ سم. أوجد طول المائل $\\overline{أ جـ}$ .",
+   "value": 13,
+   "unit": "سم",
+   "absTolerance": 0.01,
+   "explanation": "$\\overline{أ ب} \\perp \\overline{ب جـ}$ لأن $\\overline{ب جـ}$ في المستوى، فمن مبرهنة فيثاغورث: $\\lvert أ جـ \\rvert = \\sqrt{١٢^{٢} + ٥^{٢}} = \\sqrt{١٦٩} = ١٣$ سم.",
+   "difficulty": 1,
+   "page": 145,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g02",
+   "type": "mcq",
+   "stem": "$\\overleftrightarrow{أ ب} \\perp س$ ، $جـ_{١} ، جـ_{٢} \\in س$ ، $\\lvert ب جـ_{١} \\rvert = ٣$ سم ، $\\lvert ب جـ_{٢} \\rvert = ٥$ سم. أي العبارات الآتية صحيحة؟",
+   "choices": [
+    "$\\lvert أ جـ_{١} \\rvert < \\lvert أ جـ_{٢} \\rvert$",
+    "$\\lvert أ جـ_{١} \\rvert > \\lvert أ جـ_{٢} \\rvert$",
+    "$\\lvert أ جـ_{١} \\rvert = \\lvert أ جـ_{٢} \\rvert$",
+    "لا يمكن المقارنة دون معرفة $\\lvert أ ب \\rvert$"
+   ],
+   "answer": 0,
+   "explanation": "مبرهنة العمود والمائل (٥ – ٧): المائل الذي يبعد موقعه أكثر عن قدم العمود يكون أطول، أياً كان طول العمود.",
+   "difficulty": 1,
+   "page": 145,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g03",
+   "type": "truefalse",
+   "stem": "المائل هو المستقيم القاطع لمستوى، وليس عمودياً عليه.",
+   "answer": true,
+   "explanation": "هذا نص تعريف (٥ – ١).",
+   "difficulty": 1,
+   "page": 144,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g04",
+   "type": "truefalse",
+   "stem": "إذا كان $\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمين متعامدين في المستوى $س$ و $\\overleftrightarrow{أ ب} \\perp س$ فإن $\\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{أ جـ}$ .",
+   "answer": false,
+   "correction": "فإن $\\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ أ}$ .",
+   "explanation": "مبرهنة الأعمدة الثلاثة تعطي تعامد $\\overleftrightarrow{ء جـ}$ مع المائل $\\overleftrightarrow{جـ أ}$ ، أما $\\overleftrightarrow{أ ب}$ و $\\overleftrightarrow{أ جـ}$ فيصنعان زاوية حادة (فالمثلث $أ ب جـ$ قائم في $ب$).",
+   "difficulty": 2,
+   "page": 144,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g05",
+   "type": "numeric",
+   "stem": "مربع $ب جـ ء هـ$ طول ضلعه ٦ سم ومركزه $م$ ، أقيم $\\overline{أ م}$ عموداً على مستواه بحيث $\\lvert أ م \\rvert = ٤$ سم. أوجد $\\lvert أ ب \\rvert$ لأقرب جزء من مئة.",
+   "value": 5.83,
+   "unit": "سم",
+   "tolerance": 0.01,
+   "explanation": "نصف القطر $\\lvert م ب \\rvert = \\frac{١}{٢} \\times ٦\\sqrt{٢} = ٣\\sqrt{٢}$ سم ، و $\\overline{أ م} \\perp \\overline{م ب}$ ، إذن $\\lvert أ ب \\rvert = \\sqrt{٤^{٢} + (٣\\sqrt{٢})^{٢}} = \\sqrt{١٦ + ١٨} = \\sqrt{٣٤} \\approx ٥٫٨٣$ سم.",
+   "difficulty": 2,
+   "page": 146,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g06",
+   "type": "numeric",
+   "stem": "نقطة $أ$ تبعد ٨ سم عن المستوى $س$ ، رسمت منها مائلات إلى $س$ طول كل منها ١٠ سم. أوجد نصف قطر الدائرة التي تقع عليها أقدام هذه المائلات.",
+   "value": 6,
+   "unit": "سم",
+   "absTolerance": 0.01,
+   "explanation": "من مبرهنة (٥ – ٧) الفقرة (٢): المائلات المتساوية تقع أقدامها على أبعاد متساوية من قدم العمود $ب$ ، أي على دائرة مركزها $ب$ ونصف قطرها $\\sqrt{١٠^{٢} - ٨^{٢}} = \\sqrt{٣٦} = ٦$ سم.",
+   "difficulty": 2,
+   "page": 145,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g07",
+   "type": "order",
+   "stem": "رتّب خطوات برهان مبرهنة الأعمدة الثلاثة (٥ – ٦) ترتيباً صحيحاً:",
+   "items": [
+    "$\\because \\overleftrightarrow{أ ب} \\perp س$ $\\therefore \\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ء جـ}$",
+    "$\\because \\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ ب}$ (معطى)",
+    "$\\therefore \\overleftrightarrow{ء جـ} \\perp \\text{المستوى} (أ ب جـ)$ [مبرهنة (٥ – ١)]",
+    "$\\therefore \\overleftrightarrow{ء جـ} \\perp \\overleftrightarrow{جـ أ}$"
+   ],
+   "explanation": "نحصل أولاً على تعامد $\\overleftrightarrow{ء جـ}$ مع مستقيمين متقاطعين في المستوى $(أ ب جـ)$ هما $\\overleftrightarrow{أ ب}$ ، $\\overleftrightarrow{جـ ب}$ ، ثم نستنتج تعامده مع المستوى ثم مع $\\overleftrightarrow{جـ أ}$ الواقع فيه.",
+   "difficulty": 2,
+   "page": 144,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g08",
+   "type": "numeric",
+   "stem": "$ب جـ ء$ مثلث قائم في $جـ$ ، $\\lvert ب جـ \\rvert = ٣$ سم ، $\\lvert جـ ء \\rvert = ٤$ سم ، أقيم من $ب$ العمود $\\overline{أ ب}$ على مستواه بحيث $\\lvert أ ب \\rvert = ١٢$ سم. أوجد $\\lvert أ ء \\rvert$ .",
+   "value": 13,
+   "unit": "سم",
+   "absTolerance": 0.01,
+   "explanation": "$\\lvert ب ء \\rvert = \\sqrt{٣^{٢} + ٤^{٢}} = ٥$ سم ، و $\\overline{أ ب} \\perp \\overline{ب ء}$ ، إذن $\\lvert أ ء \\rvert = \\sqrt{١٢^{٢} + ٥^{٢}} = \\sqrt{١٦٩} = ١٣$ سم.",
+   "difficulty": 2,
+   "page": 149,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g09",
+   "type": "mcq",
+   "stem": "إذا كان $\\overleftrightarrow{ب جـ}$ ، $\\overleftrightarrow{جـ ء}$ مستقيمين متعامدين في المستوى $س$ ، $أ \\notin س$ ، $\\overleftrightarrow{أ جـ} \\perp \\overleftrightarrow{جـ ء}$ ، $\\overleftrightarrow{أ ب} \\perp \\overleftrightarrow{ب جـ}$ فإن:",
+   "choices": [
+    "$\\overleftrightarrow{أ ب} \\perp س$",
+    "$\\overleftrightarrow{أ جـ} \\perp س$",
+    "$\\overleftrightarrow{أ ب} \\parallel \\overleftrightarrow{جـ ء}$",
+    "$\\overleftrightarrow{أ ب} \\subset س$"
+   ],
+   "answer": 0,
+   "explanation": "هذا هو عكس مبرهنة الأعمدة الثلاثة (٥ – ٦).",
+   "difficulty": 2,
+   "page": 144,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

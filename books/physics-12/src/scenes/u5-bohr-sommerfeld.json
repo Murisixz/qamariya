@@ -1,0 +1,58 @@
+{
+  "format": "qscene",
+  "version": 1,
+  "title": "مدارات بوهر – سمرفيلد",
+  "description": "اعتبر سمرفيلد أن مدارات الإلكترون قطوع ناقصة بشكل عام، النواة في إحدى بؤرتيها، فأضاف **العدد الكمي السمتي** $ن_{\\theta} = ١ ، ٢ ، \\ldots ، ن$. لكل عدد كمي رئيسي ن يوجد ن من المدارات الفرعية: مدار دائري ($ن_{\\theta} = ن$) و (ن − ١) مدارات إهليلجية، والنسبة بين نصفي المحورين $\\frac{b}{a} = \\frac{ن_{\\theta}}{ن}$ (من نظرية سمرفيلد، وليست في الكتاب). **الرسم ليس بمقياس رسم**: رُسم المحور الأكبر بالطول نفسه لكل ن لتظهر الأشكال بوضوح، أما في الحقيقة فيكبر بنسبة ن² ($a = ن^{٢} نق_{١}$)، وحركة الإلكترون مبطَّأة جداً.",
+  "camera": {"position": [0, 0.4, 20.5], "target": [0, 1.45, 0], "fov": 45},
+  "environment": {"background": "#0E1626", "grid": false},
+  "params": [
+    {"id": "ni", "label": "العدد الكمي الرئيسي ن", "min": 1, "max": 4, "step": 1, "value": 3},
+    {"id": "nth", "label": "العدد الكمي السمتي للمدار المختار", "min": 1, "max": 4, "step": 1, "value": 1},
+    {"id": "all", "label": "إظهار كل المدارات الفرعية", "type": "toggle", "value": 1}
+  ],
+  "vars": {
+    "ke": "min(nth, ni)",
+    "bb": "3*ke/ni",
+    "cc": "sqrt(max(0, 9 - bb^2))",
+    "ecc": "cc/3",
+    "M": "1.2*t",
+    "E0": "M + 0.85*ecc*(sin(M) >= 0 ? 1 : -1)",
+    "E1": "E0 - (E0 - ecc*sin(E0) - M)/(1 - ecc*cos(E0))",
+    "E2": "E1 - (E1 - ecc*sin(E1) - M)/(1 - ecc*cos(E1))",
+    "E3": "E2 - (E2 - ecc*sin(E2) - M)/(1 - ecc*cos(E2))"
+  },
+  "time": {"autoplay": true, "loop": "4*pi/1.2", "speed": 1},
+  "objects": [
+    {"type": "sphere", "id": "nucleus", "radius": 0.13, "position": [0, 0, 0], "color": "#E0574F", "emissive": true, "emissiveIntensity": 0.7, "label": {"text": "النواة", "offset": [0.55, -0.25, 0]}, "info": "النواة في إحدى بؤرتي كل مدار إهليلجي (وفي مركز المدار الدائري)."},
+    {"type": "curve", "x": "3.0*1/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*1/ni)^2)) - 3.0*cos(u)", "z": "0", "range": [0, "2*pi"], "samples": 140, "color": "#E0A030", "width": 2, "opacity": 0.85, "visible": "1 <= ni && (all == 1 || 1 == ke)"},
+    {"type": "curve", "x": "3.0*1/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*1/ni)^2)) - 3.0*cos(u)", "z": "0.01", "range": [0, "2*pi"], "samples": 160, "color": "#E0A030", "width": 5, "visible": "1 == ke"},
+    {"type": "text", "text": "$ن_{\\theta} = ١$", "position": ["-3.0*1/ni - 0.6", "sqrt(max(0, 3.0^2 - (3.0*1/ni)^2)) + 0.3", 0], "size": 0.85, "color": "#E0A030", "visible": "1 <= ni && (all == 1 || 1 == ke)"},
+    {"type": "curve", "x": "3.0*2/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*2/ni)^2)) - 3.0*cos(u)", "z": "0", "range": [0, "2*pi"], "samples": 140, "color": "#2FA39A", "width": 2, "opacity": 0.85, "visible": "2 <= ni && (all == 1 || 2 == ke)"},
+    {"type": "curve", "x": "3.0*2/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*2/ni)^2)) - 3.0*cos(u)", "z": "0.01", "range": [0, "2*pi"], "samples": 160, "color": "#2FA39A", "width": 5, "visible": "2 == ke"},
+    {"type": "text", "text": "$ن_{\\theta} = ٢$", "position": ["-3.0*2/ni - 0.6", "sqrt(max(0, 3.0^2 - (3.0*2/ni)^2)) + 0.3", 0], "size": 0.85, "color": "#2FA39A", "visible": "2 <= ni && (all == 1 || 2 == ke)"},
+    {"type": "curve", "x": "3.0*3/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*3/ni)^2)) - 3.0*cos(u)", "z": "0", "range": [0, "2*pi"], "samples": 140, "color": "#3E9A5E", "width": 2, "opacity": 0.85, "visible": "3 <= ni && (all == 1 || 3 == ke)"},
+    {"type": "curve", "x": "3.0*3/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*3/ni)^2)) - 3.0*cos(u)", "z": "0.01", "range": [0, "2*pi"], "samples": 160, "color": "#3E9A5E", "width": 5, "visible": "3 == ke"},
+    {"type": "text", "text": "$ن_{\\theta} = ٣$", "position": ["-3.0*3/ni - 0.6", "sqrt(max(0, 3.0^2 - (3.0*3/ni)^2)) + 0.3", 0], "size": 0.85, "color": "#3E9A5E", "visible": "3 <= ni && (all == 1 || 3 == ke)"},
+    {"type": "curve", "x": "3.0*4/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*4/ni)^2)) - 3.0*cos(u)", "z": "0", "range": [0, "2*pi"], "samples": 140, "color": "#4C7BD9", "width": 2, "opacity": 0.85, "visible": "4 <= ni && (all == 1 || 4 == ke)"},
+    {"type": "curve", "x": "3.0*4/ni*sin(u)", "y": "sqrt(max(0, 3.0^2 - (3.0*4/ni)^2)) - 3.0*cos(u)", "z": "0.01", "range": [0, "2*pi"], "samples": 160, "color": "#4C7BD9", "width": 5, "visible": "4 == ke"},
+    {"type": "text", "text": "$ن_{\\theta} = ٤$", "position": ["-3.0*4/ni - 0.6", "sqrt(max(0, 3.0^2 - (3.0*4/ni)^2)) + 0.3", 0], "size": 0.85, "color": "#4C7BD9", "visible": "4 <= ni && (all == 1 || 4 == ke)"},
+    {"type": "line", "points": [[0, "cc - 3", 0], [0, "cc + 3", 0]], "dashed": true, "color": "#C9D4E2", "width": 1.2, "opacity": 0.7},
+    {"type": "line", "points": [["-bb", "cc", 0], ["bb", "cc", 0]], "dashed": true, "color": "#C9D4E2", "width": 1.2, "opacity": 0.7},
+    {"type": "arrow", "id": "axA", "from": [0, "cc", 0.02], "to": [0, "cc + 3", 0.02], "color": "#FFF6E6", "thickness": 0.025, "headSize": 0.09, "label": "a", "info": "نصف المحور الأكبر a: له القيمة نفسها لجميع المدارات الفرعية للعدد ن نفسه."},
+    {"type": "arrow", "id": "axB", "from": [0, "cc", 0.02], "to": ["bb", "cc", 0.02], "color": "#FFF6E6", "thickness": 0.025, "headSize": 0.09, "label": "b", "info": "نصف المحور الأصغر b: النسبة $\\frac{b}{a} = \\frac{ن_{\\theta}}{ن}$."},
+    {"type": "sphere", "radius": 0.05, "position": [0, "2*cc", 0], "color": "#8899AA", "visible": "cc > 0.05"},
+    {"type": "sphere", "id": "electron", "radius": 0.12, "position": ["bb*sin(E3)", "cc - 3*cos(E3)", 0.03], "color": "#4CC38A", "emissive": true, "emissiveIntensity": 0.6, "label": {"text": "e⁻", "offset": [0, 0.3, 0]}, "info": "الإلكترون يتحرك أسرع كلما اقترب من النواة (كما تتحرك الكواكب حول الشمس)."},
+    {"type": "trail", "target": "electron", "length": 90, "color": "#4CC38A", "width": 2.5, "opacity": 0.6}
+  ],
+  "readouts": [
+    {"label": "العدد السمتي للمدار المختار", "expr": "ke", "unit": "", "digits": 0},
+    {"label": "الاختلاف المركزي", "expr": "ecc", "unit": "", "digits": 2},
+    {"label": "b ÷ a", "expr": "ke/ni", "unit": "", "digits": 2}
+  ],
+  "steps": [
+    {"title": "ن = ١", "text": "المدار الأول لا ينقسم: له مدار فرعي واحد دائري ($ن_{\\theta} = ١$) والنواة في مركزه، كما في الشكل (٢٠ أ).", "params": {"ni": 1, "nth": 1, "all": 1}, "highlight": ["electron"]},
+    {"title": "ن = ٢", "text": "المدار الثاني ينقسم إلى مدارين: دائري ($ن_{\\theta} = ٢$) وإهليلجي ($ن_{\\theta} = ١$)، والنواة في إحدى بؤرتي القطع الناقص. لاحظ أن الإلكترون يسرع قرب النواة ويبطؤ بعيداً عنها.", "params": {"ni": 2, "nth": 1, "all": 1}},
+    {"title": "ن = ٣", "text": "ثلاثة مدارات فرعية ($ن_{\\theta} = ١ ، ٢ ، ٣$) تناظر ثلاثة مستويات طاقة متقاربة جداً، فيظهر الخط الطيفي ثلاثة خطوط دقيقة بدلاً من خط واحد. حرّك منزلق العدد السمتي لتختار مداراً فرعياً.", "params": {"ni": 3, "nth": 1, "all": 1}, "highlight": ["axA", "axB"]},
+    {"title": "تمرين: ن = ٤", "text": "من أجل ن = ٤ توجد أربعة مدارات فرعية: دائرة ($ن_{\\theta} = ٤$) وثلاثة قطوع ناقصة ($ن_{\\theta} = ١ ، ٢ ، ٣$) نسبة محوريها $\\frac{b}{a}$ = ¼ و ½ و ¾. هذا هو السؤال ١٥ في تقويم الوحدة.", "params": {"ni": 4, "nth": 1, "all": 1}}
+  ]
+}

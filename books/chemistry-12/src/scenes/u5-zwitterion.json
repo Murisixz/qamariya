@@ -1,0 +1,858 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الأيون ثنائي القطبية في المجال الكهربائي",
+ "description": "في المحلول ينتقل بروتون من مجموعة الكربوكسيل إلى مجموعة الأمينو في جزيء الجلايسين نفسه فيتكوّن أيون ثنائي القطبية $H_{3}N^{+}-CH_{2}-COO^{-}$ : شحنة موجبة في طرف وسالبة في الطرف الآخر، والمحصلة صفر، فلا ينجذب الجلايسين نحو الكاثود ولا نحو الأنود. في الوسط الحمضي يكتسب الجزيء بروتوناً (شحنته +١) فيتجه نحو الكاثود، وفي الوسط القاعدي يفقد بروتوناً (شحنته −١) فيتجه نحو الأنود. اختر وسط المحلول وشدة المجال، وراقب الجزيء في الأعلى والجزيئات في الحوض. البروتون المنتقل محاط بهالة وردية. **أحجام الذرات والحوض ليست بمقياس رسم واحد.**",
+ "camera": {
+  "position": [
+   0.5,
+   1.2,
+   19.5
+  ],
+  "target": [
+   0.0,
+   0.1,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#14161C",
+  "grid": false,
+  "light": "studio"
+ },
+ "params": [
+  {
+   "id": "m",
+   "label": "وسط المحلول",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "حمضي (+ HCl)",
+     "value": 0
+    },
+    {
+     "label": "متعادل",
+     "value": 1
+    },
+    {
+     "label": "قاعدي (+ NaOH)",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "label": "شدة المجال الكهربائي (نسبية)",
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "value": 1
+  }
+ ],
+ "vars": {
+  "pp": "smoothstep(0.5, 2.0, t)",
+  "ap": "smoothstep(0.5, 1.6, t)",
+  "lv": "smoothstep(1.9, 3.3, t)",
+  "qf": "m == 0 ? 1 : (m == 1 ? 0 : -1)",
+  "qn": "m == 0 ? (pp > 0.97 ? 1 : 0) : (m == 2 ? (t >= 1.8 ? -1 : 0) : 0)",
+  "cp": "m == 0 || (m == 1 && pp > 0.75) || (m == 2 && t < 1.8)",
+  "cm": "(m == 0 && pp < 0.97) || (m == 1 && pp > 0.75) || m == 2",
+  "sp": "m == 1 ? (pp > 0.75 ? 1 : 0) : (m == 0 ? (pp > 0.97 ? 2 : 1) : (t >= 1.8 ? 3 : 1))",
+  "nHN": "(m == 1 && pp < 0.5) || (m == 2 && t >= 1.8) ? 2 : 3",
+  "nHO": "(m == 1 && pp < 0.5) || (m == 0 && pp > 0.97) ? 1 : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 11,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "N",
+   "radius": 0.3,
+   "position": [
+    -1.512,
+    1.051,
+    0.0
+   ],
+   "color": "#4C7BD9",
+   "segments": 24,
+   "info": "ذرة نيتروجين مجموعة الأمينو: تكتسب بروتوناً فتصبح $-NH_{3}^{+}$ (شحنة موجبة)."
+  },
+  {
+   "type": "sphere",
+   "id": "CA",
+   "radius": 0.3,
+   "position": [
+    -0.3,
+    1.9,
+    0.0
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "info": "ذرة الكربون $\\alpha$ في الجلايسين $-CH_{2}-$ ."
+  },
+  {
+   "type": "sphere",
+   "id": "C2",
+   "radius": 0.3,
+   "position": [
+    0.945,
+    1.028,
+    0.0
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "info": "ذرة كربون مجموعة الكربوكسيل."
+  },
+  {
+   "type": "sphere",
+   "id": "O1",
+   "radius": 0.28,
+   "position": [
+    2.105,
+    1.569,
+    0.0
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "info": "أكسجين مجموعة الكربوكسيل: يفقد البروتون فتصبح المجموعة $-COO^{-}$ (شحنة سالبة)، أو يكتسبه في الوسط الحمضي فتعود $-COOH$ ."
+  },
+  {
+   "type": "sphere",
+   "id": "O2",
+   "radius": 0.28,
+   "position": [
+    0.836,
+    -0.217,
+    0.0
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "info": "أكسجين مجموعة الكربوكسيل."
+  },
+  {
+   "type": "sphere",
+   "id": "HC0",
+   "radius": 0.18,
+   "position": [
+    -0.3,
+    2.529,
+    0.89
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "CA",
+   "to": "HC0",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "HC1",
+   "radius": 0.18,
+   "position": [
+    -0.3,
+    2.529,
+    -0.89
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "CA",
+   "to": "HC1",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "CA",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "CA",
+   "to": "C2",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "C2",
+   "to": "O2",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "order": 2
+  },
+  {
+   "type": "rod",
+   "from": "C2",
+   "to": "O1",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "Hup",
+   "radius": 0.18,
+   "position": [
+    "m == 1 ? lerp(1.970, -2.269, pp) : -2.269",
+    "m == 1 ? lerp(2.530, 1.538, pp) + 1.0*sin(pi*pp) : 1.538",
+    "m == 1 ? lerp(0.000, 0.481, pp) : 0.481"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "في المحلول المتعادل ينتقل البروتون من مجموعة الكربوكسيل إلى مجموعة الأمينو في الجزيء نفسه فيتكوّن الأيون ثنائي القطبية."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.36,
+   "position": [
+    "m == 1 ? lerp(1.970, -2.269, pp) : -2.269",
+    "m == 1 ? lerp(2.530, 1.538, pp) + 1.0*sin(pi*pp) : 1.538",
+    "m == 1 ? lerp(0.000, 0.481, pp) : 0.481"
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.3,
+   "segments": 20,
+   "visible": "m == 1 && pp > 0.02 && pp < 0.98"
+  },
+  {
+   "type": "rod",
+   "from": "O1",
+   "to": "Hup",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "m == 1 && pp < 0.25"
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "Hup",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "m != 1 || pp > 0.75"
+  },
+  {
+   "type": "sphere",
+   "id": "HB",
+   "radius": 0.18,
+   "position": [
+    -1.313,
+    0.174,
+    0.481
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "HB",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "HA",
+   "radius": 0.18,
+   "position": [
+    "-1.791 + (m == 2 ? -0.6*lv : 0)",
+    "0.856 + (m == 2 ? 1.75*lv : 0)",
+    "-0.962"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "في الوسط القاعدي يفقد الجزيء هذا البروتون: ينتقل إلى أيون الهيدروكسيل فيتكوّن ماء."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.36,
+   "position": [
+    "-1.791 + (m == 2 ? -0.6*lv : 0)",
+    "0.856 + (m == 2 ? 1.75*lv : 0)",
+    "-0.962"
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.3,
+   "segments": 20,
+   "visible": "m == 2 && t > 1.2 && t < 3.6"
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "HA",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "m != 2 || t < 1.8"
+  },
+  {
+   "type": "sphere",
+   "id": "Ow",
+   "radius": 0.28,
+   "position": [
+    "lerp(-3.414, -2.064, ap) + -0.6*lv",
+    "lerp(0.915, 0.665, ap) + 1.75*lv",
+    "-1.904"
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "info": "أيون الهيدروكسيل $HO^{-}$ من القاعدة (هيدروكسيد الصوديوم): يأخذ بروتوناً فيتكوّن جزيء ماء.",
+   "visible": "m == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "Hw",
+   "radius": 0.18,
+   "position": [
+    "lerp(-3.414, -2.064, ap) + -0.6*lv + 0.113",
+    "lerp(0.915, 0.665, ap) + 1.75*lv + -0.303",
+    "-1.904"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "m == 2"
+  },
+  {
+   "type": "rod",
+   "from": "Ow",
+   "to": "Hw",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "m == 2"
+  },
+  {
+   "type": "rod",
+   "from": "Ow",
+   "to": "HA",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "m == 2 && t >= 1.8"
+  },
+  {
+   "type": "text",
+   "text": "$HO^{-}$",
+   "position": [
+    "lerp(-3.414, -2.064, ap) + -0.6*lv + 0.15",
+    "lerp(0.915, 0.665, ap) + 1.75*lv + 0.75",
+    0.3
+   ],
+   "size": 0.9,
+   "color": "#9FC2FF",
+   "background": "#14161Cc0",
+   "visible": "m == 2 && t < 1.8"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2}O$",
+   "position": [
+    "lerp(-3.414, -2.064, ap) + -0.6*lv - 0.3",
+    "lerp(0.915, 0.665, ap) + 1.75*lv + 0.75",
+    0.3
+   ],
+   "size": 0.9,
+   "color": "#FFB8F0",
+   "background": "#14161Cc0",
+   "visible": "m == 2 && t >= 1.8"
+  },
+  {
+   "type": "sphere",
+   "id": "Hp",
+   "radius": 0.18,
+   "position": [
+    "lerp(2.720, 1.970, pp)",
+    "lerp(3.830, 2.530, pp)",
+    0
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "بروتون $H^{+}$ من الحمض (حمض الهيدروكلوريك): ترتبط به مجموعة $-COO^{-}$ فتصبح $-COOH$ .",
+   "visible": "m == 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.36,
+   "position": [
+    "lerp(2.720, 1.970, pp)",
+    "lerp(3.830, 2.530, pp)",
+    0
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.3,
+   "segments": 20,
+   "visible": "m == 0 && pp < 0.98"
+  },
+  {
+   "type": "text",
+   "text": "$H^{+}$",
+   "position": [
+    "lerp(2.720, 1.970, pp) + 0.1",
+    "lerp(3.830, 2.530, pp) - 0.62",
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFB8F0",
+   "background": "#14161Cc0",
+   "visible": "m == 0 && pp < 0.97"
+  },
+  {
+   "type": "rod",
+   "from": "O1",
+   "to": "Hp",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "m == 0 && pp > 0.97"
+  },
+  {
+   "type": "text",
+   "text": "+",
+   "position": [
+    -1.662,
+    0.101,
+    0.45
+   ],
+   "size": 1.15,
+   "color": "#FFFFFF",
+   "background": "#C0453F",
+   "id": "qplus",
+   "visible": "cp"
+  },
+  {
+   "type": "text",
+   "text": "−",
+   "position": [
+    1.895,
+    0.178,
+    0.45
+   ],
+   "size": 1.15,
+   "color": "#FFFFFF",
+   "background": "#4C7BD9",
+   "id": "qminus",
+   "visible": "cm"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2}N-CH_{2}-COOH$ (غير متأين)",
+   "position": [
+    0,
+    3.9000000000000004,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "sp == 0"
+  },
+  {
+   "type": "text",
+   "text": "$H_{3}N^{+}-CH_{2}-COO^{-}$ أيون ثنائي القطبية",
+   "position": [
+    0,
+    3.9000000000000004,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "sp == 1"
+  },
+  {
+   "type": "text",
+   "text": "$H_{3}N^{+}-CH_{2}-COOH$ (شحنته +١)",
+   "position": [
+    0,
+    3.9000000000000004,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FF9C94",
+   "background": "#14161Cc0",
+   "visible": "sp == 2"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2}N-CH_{2}-COO^{-}$ (شحنته −١)",
+   "position": [
+    0,
+    3.9000000000000004,
+    0
+   ],
+   "size": 0.95,
+   "color": "#9FC2FF",
+   "background": "#14161Cc0",
+   "visible": "sp == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    6.0,
+    1.0,
+    2.0
+   ],
+   "position": [
+    0,
+    -1.9,
+    0
+   ],
+   "color": "#7FB2D9",
+   "opacity": 0.2,
+   "info": "حوض فيه محلول الجلايسين، وعند طرفيه قطبان يمرّ بينهما تيار كهربائي."
+  },
+  {
+   "type": "box",
+   "id": "cathode",
+   "size": [
+    0.12,
+    1.5,
+    2.2
+   ],
+   "position": [
+    -3.08,
+    -1.7999999999999998,
+    0
+   ],
+   "color": "#4C7BD9",
+   "metalness": 0.5,
+   "info": "الكاثود: القطب السالب، تنجذب إليه الأيونات الموجبة."
+  },
+  {
+   "type": "box",
+   "id": "anode",
+   "size": [
+    0.12,
+    1.5,
+    2.2
+   ],
+   "position": [
+    3.08,
+    -1.7999999999999998,
+    0
+   ],
+   "color": "#E0524A",
+   "metalness": 0.5,
+   "info": "الأنود: القطب الموجب، تنجذب إليه الأيونات السالبة."
+  },
+  {
+   "type": "text",
+   "text": "الكاثود (−)",
+   "position": [
+    -2.75,
+    -0.6499999999999999,
+    0
+   ],
+   "size": 0.85,
+   "color": "#9FC2FF"
+  },
+  {
+   "type": "text",
+   "text": "الأنود (+)",
+   "position": [
+    2.8,
+    -0.6499999999999999,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FF9C94"
+  },
+  {
+   "type": "particles",
+   "shape": "sphere",
+   "count": 36,
+   "size": 0.1,
+   "color": "#FF6B5E",
+   "visible": "m == 0",
+   "position": [
+    "clamp(-2.55 + 5.1*rand(i) - qf*E*0.6*max(t - 2.4, 0), -2.85 + 0.45*rand(i + 7), 2.85 - 0.45*rand(i + 7)) + 0.04*sin(9*t + 2*i)",
+    "-1.9 - 0.3 + 0.6*rand(i + 31) + 0.04*sin(7*t + 3*i)",
+    "-0.8 + 1.6*rand(i + 63)"
+   ]
+  },
+  {
+   "type": "particles",
+   "shape": "sphere",
+   "count": 36,
+   "size": 0.1,
+   "color": "#B9C2CC",
+   "visible": "m == 1",
+   "position": [
+    "clamp(-2.55 + 5.1*rand(i) - qf*E*0.6*max(t - 2.4, 0), -2.85 + 0.45*rand(i + 7), 2.85 - 0.45*rand(i + 7)) + 0.04*sin(9*t + 2*i)",
+    "-1.9 - 0.3 + 0.6*rand(i + 31) + 0.04*sin(7*t + 3*i)",
+    "-0.8 + 1.6*rand(i + 63)"
+   ]
+  },
+  {
+   "type": "particles",
+   "shape": "sphere",
+   "count": 36,
+   "size": 0.1,
+   "color": "#5E8BFF",
+   "visible": "m == 2",
+   "position": [
+    "clamp(-2.55 + 5.1*rand(i) - qf*E*0.6*max(t - 2.4, 0), -2.85 + 0.45*rand(i + 7), 2.85 - 0.45*rand(i + 7)) + 0.04*sin(9*t + 2*i)",
+    "-1.9 - 0.3 + 0.6*rand(i + 31) + 0.04*sin(7*t + 3*i)",
+    "-0.8 + 1.6*rand(i + 63)"
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -1.1500000000000001,
+    -2.75,
+    0
+   ],
+   "dir": [
+    -1,
+    0,
+    0
+   ],
+   "length": "0.45*E + 0.001",
+   "color": "#FFD166",
+   "visible": "E > 0.05",
+   "thickness": 0.04,
+   "headSize": 0.14
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0.45,
+    -2.75,
+    0
+   ],
+   "dir": [
+    -1,
+    0,
+    0
+   ],
+   "length": "0.45*E + 0.001",
+   "color": "#FFD166",
+   "visible": "E > 0.05",
+   "thickness": 0.04,
+   "headSize": 0.14
+  },
+  {
+   "type": "arrow",
+   "from": [
+    2.0500000000000003,
+    -2.75,
+    0
+   ],
+   "dir": [
+    -1,
+    0,
+    0
+   ],
+   "length": "0.45*E + 0.001",
+   "color": "#FFD166",
+   "visible": "E > 0.05",
+   "thickness": 0.04,
+   "headSize": 0.14
+  },
+  {
+   "type": "text",
+   "text": "المجال الكهربائي",
+   "position": [
+    0,
+    -3.2,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFD166",
+   "visible": "E > 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجزيئات تتجه نحو الكاثود",
+   "position": [
+    0,
+    -3.8499999999999996,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FF9C94",
+   "background": "#14161Cc0",
+   "visible": "qf > 0 && t > 2.4 && E > 0.05"
+  },
+  {
+   "type": "text",
+   "text": "لا تنجذب لأي قطب",
+   "position": [
+    0,
+    -3.8499999999999996,
+    0
+   ],
+   "size": 0.9,
+   "color": "#CFD6E0",
+   "background": "#14161Cc0",
+   "visible": "qf == 0 && t > 2.4 && E > 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجزيئات تتجه نحو الأنود",
+   "position": [
+    0,
+    -3.8499999999999996,
+    0
+   ],
+   "size": 0.9,
+   "color": "#9FC2FF",
+   "background": "#14161Cc0",
+   "visible": "qf < 0 && t > 2.4 && E > 0.05"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الشحنة الكلية",
+   "expr": "qn",
+   "digits": 0
+  },
+  {
+   "label": "H على N",
+   "expr": "nHN",
+   "digits": 0
+  },
+  {
+   "label": "H على الكربوكسيل",
+   "expr": "nHO",
+   "digits": 0
+  },
+  {
+   "label": "سرعة الانتقال (نسبية)",
+   "expr": "abs(qf)*E",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#3A3A3A",
+   "label": "C"
+  },
+  {
+   "color": "#F2F2F2",
+   "label": "H"
+  },
+  {
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "color": "#4C7BD9",
+   "label": "N"
+  },
+  {
+   "color": "#FF4FD8",
+   "label": "البروتون المنتقل"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الأيون ثنائي القطبية",
+   "text": "في المحلول المتعادل ينتقل بروتون من $-COOH$ إلى $-NH_{2}$ في الجزيء نفسه، فيوجد الجلايسين أيوناً ثنائي القطبية $H_{3}N^{+}-CH_{2}-COO^{-}$ : شحنة موجبة في طرف وسالبة في الآخر، والمحصلة صفر، فلا ينجذب لأي قطب.",
+   "params": {
+    "m": 1,
+    "E": 1
+   },
+   "camera": {
+    "position": [
+     0.5,
+     1.2,
+     19.5
+    ],
+    "target": [
+     0.0,
+     0.1,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "Hup"
+   ]
+  },
+  {
+   "title": "مثال الكتاب: الوسط الحمضي",
+   "text": "$H_{3}N^{+}-CH_{2}-COO^{-} + H^{+} \\longrightarrow H_{3}N^{+}-CH_{2}-COOH$ : يكتسب الجزيء بروتوناً من حمض الهيدروكلوريك فتصبح شحنته الكلية +١، فينجذب كوحدة واحدة نحو الكاثود.",
+   "params": {
+    "m": 0,
+    "E": 1
+   },
+   "camera": {
+    "position": [
+     0.5,
+     1.2,
+     19.5
+    ],
+    "target": [
+     0.0,
+     0.1,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "Hp",
+    "cathode"
+   ]
+  },
+  {
+   "title": "مثال الكتاب: الوسط القاعدي",
+   "text": "$H_{3}N^{+}-CH_{2}-COO^{-} + HO^{-} \\longrightarrow H_{2}N-CH_{2}-COO^{-} + H_{2}O$ : يفقد الجزيء بروتوناً لأيون الهيدروكسيل فتصبح شحنته −١، فيتجه نحو الأنود.",
+   "params": {
+    "m": 2,
+    "E": 1
+   },
+   "camera": {
+    "position": [
+     0.5,
+     1.2,
+     19.5
+    ],
+    "target": [
+     0.0,
+     0.1,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "HA",
+    "anode"
+   ]
+  },
+  {
+   "title": "زِد شدة المجال",
+   "text": "ضاعفنا شدة المجال: الأيون ثنائي القطبية يبقى في مكانه مهما زادت الشدة لأن شحنته الكلية صفر. اختر الوسط الحمضي أو القاعدي من الإعدادات: تتحرك الجزيئات المشحونة الآن أسرع (اقرأ «سرعة الانتقال»).",
+   "params": {
+    "m": 1,
+    "E": 2
+   },
+   "camera": {
+    "position": [
+     0.5,
+     1.2,
+     19.5
+    ],
+    "target": [
+     0.0,
+     0.1,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "qamariya-scene-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QScene 3D runtime for the Qamariya study app (three.js based, offline)",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/expr.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

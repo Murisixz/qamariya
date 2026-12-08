@@ -1,0 +1,995 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "ألوان الكواشف في الحموض والقواعد",
+ "description": "نشاط (٥): في كل أنبوبة كمية متساوية من المحلول المختار، ويُضاف إلى الأنبوبة (١) دوار الشمس الأزرق، و(٢) دوار الشمس الأحمر، و(٣) الميثيل البرتقالي، و(٤) الفينولفثالين. في **المحاليل الحمضية** يصير دوار الشمس الأزرق **أحمر** والميثيل البرتقالي **أحمر** ويبقى الفينولفثالين **عديم اللون**؛ وفي **المحاليل القاعدية** يصير دوار الشمس الأحمر **أزرق** والميثيل البرتقالي **أصفر** والفينولفثالين **وردياً**. قيم pH تقريبية لمحاليل مخففة.",
+ "camera": {
+  "position": [
+   0,
+   2.8,
+   13.2
+  ],
+  "target": [
+   0,
+   2.0,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "sol",
+   "label": "المحلول في الأنابيب",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "ماء مقطر",
+     "value": 0
+    },
+    {
+     "label": "حمض HCl",
+     "value": 1
+    },
+    {
+     "label": "حمض HNO₃",
+     "value": 2
+    },
+    {
+     "label": "حمض H₂SO₄",
+     "value": 3
+    },
+    {
+     "label": "قاعدة NaOH",
+     "value": 4
+    },
+    {
+     "label": "قاعدة KOH",
+     "value": 5
+    },
+    {
+     "label": "قاعدة Mg(OH)₂",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "label": "أضف قطرات الكواشف",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "pH": "sol == 0 ? 7 : (sol <= 3 ? 1 : (sol <= 5 ? 13 : 10.4))",
+  "ci": "add ? clamp((t - 1.0)/2.2, 0, 1) : 0",
+  "tb": "smoothstep(4.5, 6.5, pH)",
+  "tr": "smoothstep(7.5, 9.5, pH)",
+  "tm": "smoothstep(3.1, 4.4, pH)",
+  "tp": "smoothstep(8.2, 10, pH)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "add ? 12 : 0.001"
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    5.0,
+    0.14,
+    1.2
+   ],
+   "position": [
+    0,
+    0.07,
+    0
+   ],
+   "color": "#A0784F"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    2.4,
+    1.2
+   ],
+   "position": [
+    -2.4,
+    1.2,
+    0
+   ],
+   "color": "#A0784F"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    2.4,
+    1.2
+   ],
+   "position": [
+    2.4,
+    1.2,
+    0
+   ],
+   "color": "#A0784F"
+  },
+  {
+   "type": "box",
+   "size": [
+    5.0,
+    0.1,
+    0.16
+   ],
+   "position": [
+    0,
+    2.35,
+    -0.42
+   ],
+   "color": "#A0784F"
+  },
+  {
+   "type": "box",
+   "size": [
+    5.0,
+    0.1,
+    0.16
+   ],
+   "position": [
+    0,
+    2.35,
+    0.42
+   ],
+   "color": "#A0784F"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube1",
+   "radius": 0.3,
+   "height": 2.45,
+   "position": [
+    1.65,
+    1.675,
+    0
+   ],
+   "open": true,
+   "color": "#CFE8F5",
+   "opacity": 0.14,
+   "info": "الأنبوبة (١): فيها المحلول، ويُضاف إليها كاشف دوار الشمس الأزرق."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    1.65,
+    0.45,
+    0
+   ],
+   "color": "#CFE8F5",
+   "opacity": 0.14
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.275,
+   "height": 1.1,
+   "position": [
+    1.65,
+    1.0,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "sphere",
+   "radius": 0.275,
+   "position": [
+    1.65,
+    0.45,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.268,
+   "height": 1.09,
+   "position": [
+    1.65,
+    1.0,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C62828",
+     "#1E5BB8"
+    ],
+    "t": "tb"
+   },
+   "opacity": "0.85*ci",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "sphere",
+   "radius": 0.268,
+   "position": [
+    1.65,
+    0.45,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C62828",
+     "#1E5BB8"
+    ],
+    "t": "tb"
+   },
+   "opacity": "0.85*ci",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.05,
+   "radiusBottom": 0.025,
+   "radiusTop": 0.05,
+   "height": 0.8,
+   "position": [
+    1.65,
+    3.55,
+    0
+   ],
+   "color": "#1E5BB8",
+   "opacity": 0.75
+  },
+  {
+   "type": "sphere",
+   "radius": 0.17,
+   "position": [
+    1.65,
+    4.12,
+    0
+   ],
+   "scale": [
+    1,
+    1.4,
+    1
+   ],
+   "color": "#5B4636"
+  },
+  {
+   "type": "particles",
+   "count": 3,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#1E5BB8",
+   "emissive": false,
+   "position": [
+    "1.65",
+    "add && t > 0.4 + 0.6*i && 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) > 1.56 ? 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**(١)**",
+   "position": [
+    1.65,
+    -0.35,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أحمر",
+   "position": [
+    1.65,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH < 5.5"
+  },
+  {
+   "type": "text",
+   "text": "أزرق",
+   "position": [
+    1.65,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH >= 5.5"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube2",
+   "radius": 0.3,
+   "height": 2.45,
+   "position": [
+    0.55,
+    1.675,
+    0
+   ],
+   "open": true,
+   "color": "#CFE8F5",
+   "opacity": 0.14,
+   "info": "الأنبوبة (٢): فيها المحلول، ويُضاف إليها كاشف دوار الشمس الأحمر."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    0.55,
+    0.45,
+    0
+   ],
+   "color": "#CFE8F5",
+   "opacity": 0.14
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.275,
+   "height": 1.1,
+   "position": [
+    0.55,
+    1.0,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "sphere",
+   "radius": 0.275,
+   "position": [
+    0.55,
+    0.45,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.268,
+   "height": 1.09,
+   "position": [
+    0.55,
+    1.0,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C62828",
+     "#1E5BB8"
+    ],
+    "t": "tr"
+   },
+   "opacity": "0.85*ci",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "sphere",
+   "radius": 0.268,
+   "position": [
+    0.55,
+    0.45,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#C62828",
+     "#1E5BB8"
+    ],
+    "t": "tr"
+   },
+   "opacity": "0.85*ci",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.05,
+   "radiusBottom": 0.025,
+   "radiusTop": 0.05,
+   "height": 0.8,
+   "position": [
+    0.55,
+    3.55,
+    0
+   ],
+   "color": "#C62828",
+   "opacity": 0.75
+  },
+  {
+   "type": "sphere",
+   "radius": 0.17,
+   "position": [
+    0.55,
+    4.12,
+    0
+   ],
+   "scale": [
+    1,
+    1.4,
+    1
+   ],
+   "color": "#5B4636"
+  },
+  {
+   "type": "particles",
+   "count": 3,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#C62828",
+   "emissive": false,
+   "position": [
+    "0.55",
+    "add && t > 0.4 + 0.6*i && 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) > 1.56 ? 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**(٢)**",
+   "position": [
+    0.55,
+    -0.35,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أحمر",
+   "position": [
+    0.55,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH < 8.5"
+  },
+  {
+   "type": "text",
+   "text": "أزرق",
+   "position": [
+    0.55,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH >= 8.5"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube3",
+   "radius": 0.3,
+   "height": 2.45,
+   "position": [
+    -0.55,
+    1.675,
+    0
+   ],
+   "open": true,
+   "color": "#CFE8F5",
+   "opacity": 0.14,
+   "info": "الأنبوبة (٣): فيها المحلول، ويُضاف إليها كاشف الميثيل البرتقالي."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    -0.55,
+    0.45,
+    0
+   ],
+   "color": "#CFE8F5",
+   "opacity": 0.14
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.275,
+   "height": 1.1,
+   "position": [
+    -0.55,
+    1.0,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "sphere",
+   "radius": 0.275,
+   "position": [
+    -0.55,
+    0.45,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.268,
+   "height": 1.09,
+   "position": [
+    -0.55,
+    1.0,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#D32F2F",
+     "#FBC02D"
+    ],
+    "t": "tm"
+   },
+   "opacity": "0.85*ci",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "sphere",
+   "radius": 0.268,
+   "position": [
+    -0.55,
+    0.45,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#D32F2F",
+     "#FBC02D"
+    ],
+    "t": "tm"
+   },
+   "opacity": "0.85*ci",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.05,
+   "radiusBottom": 0.025,
+   "radiusTop": 0.05,
+   "height": 0.8,
+   "position": [
+    -0.55,
+    3.55,
+    0
+   ],
+   "color": "#F57C00",
+   "opacity": 0.75
+  },
+  {
+   "type": "sphere",
+   "radius": 0.17,
+   "position": [
+    -0.55,
+    4.12,
+    0
+   ],
+   "scale": [
+    1,
+    1.4,
+    1
+   ],
+   "color": "#5B4636"
+  },
+  {
+   "type": "particles",
+   "count": 3,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#F57C00",
+   "emissive": false,
+   "position": [
+    "-0.55",
+    "add && t > 0.4 + 0.6*i && 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) > 1.56 ? 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**(٣)**",
+   "position": [
+    -0.55,
+    -0.35,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أحمر",
+   "position": [
+    -0.55,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH < 3.1"
+  },
+  {
+   "type": "text",
+   "text": "برتقالي",
+   "position": [
+    -0.55,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH >= 3.1 && pH < 4.4"
+  },
+  {
+   "type": "text",
+   "text": "أصفر",
+   "position": [
+    -0.55,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH >= 4.4"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube4",
+   "radius": 0.3,
+   "height": 2.45,
+   "position": [
+    -1.65,
+    1.675,
+    0
+   ],
+   "open": true,
+   "color": "#CFE8F5",
+   "opacity": 0.14,
+   "info": "الأنبوبة (٤): فيها المحلول، ويُضاف إليها كاشف الفينولفثالين."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    -1.65,
+    0.45,
+    0
+   ],
+   "color": "#CFE8F5",
+   "opacity": 0.14
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.275,
+   "height": 1.1,
+   "position": [
+    -1.65,
+    1.0,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "sphere",
+   "radius": 0.275,
+   "position": [
+    -1.65,
+    0.45,
+    0
+   ],
+   "color": "#E3F1F8",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.268,
+   "height": 1.09,
+   "position": [
+    -1.65,
+    1.0,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#FFFFFF",
+     "#E91E63"
+    ],
+    "t": "tp"
+   },
+   "opacity": "ci*0.8*tp",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "sphere",
+   "radius": 0.268,
+   "position": [
+    -1.65,
+    0.45,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#FFFFFF",
+     "#E91E63"
+    ],
+    "t": "tp"
+   },
+   "opacity": "ci*0.8*tp",
+   "visible": "ci > 0.01",
+   "emissive": true,
+   "emissiveIntensity": 0.25
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.05,
+   "radiusBottom": 0.025,
+   "radiusTop": 0.05,
+   "height": 0.8,
+   "position": [
+    -1.65,
+    3.55,
+    0
+   ],
+   "color": "#F2F2F2",
+   "opacity": 0.75
+  },
+  {
+   "type": "sphere",
+   "radius": 0.17,
+   "position": [
+    -1.65,
+    4.12,
+    0
+   ],
+   "scale": [
+    1,
+    1.4,
+    1
+   ],
+   "color": "#5B4636"
+  },
+  {
+   "type": "particles",
+   "count": 3,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#F2F2F2",
+   "emissive": true,
+   "position": [
+    "-1.65",
+    "add && t > 0.4 + 0.6*i && 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) > 1.56 ? 3.12 - 3.2*(t - 0.4 - 0.6*i)*(t - 0.4 - 0.6*i) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**(٤)**",
+   "position": [
+    -1.65,
+    -0.35,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "عديم اللون",
+   "position": [
+    -1.65,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH < 8.2"
+  },
+  {
+   "type": "text",
+   "text": "وردي",
+   "position": [
+    -1.65,
+    -0.72,
+    0.3
+   ],
+   "size": 0.78,
+   "color": "#FFE08A",
+   "visible": "ci > 0.8 && pH >= 8.2"
+  },
+  {
+   "type": "text",
+   "text": "**الماء المقطر: متعادل**",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFF6E6",
+   "visible": "sol == 0"
+  },
+  {
+   "type": "text",
+   "text": "**حمض الهيدروكلوريك $HCl$: محلول حمضي**",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFF6E6",
+   "visible": "sol == 1"
+  },
+  {
+   "type": "text",
+   "text": "**حمض النتريك $HNO_{3}$: محلول حمضي**",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFF6E6",
+   "visible": "sol == 2"
+  },
+  {
+   "type": "text",
+   "text": "**حمض الكبريتيك $H_{2}SO_{4}$: محلول حمضي**",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFF6E6",
+   "visible": "sol == 3"
+  },
+  {
+   "type": "text",
+   "text": "**هيدروكسيد الصوديوم $NaOH$: محلول قاعدي**",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFF6E6",
+   "visible": "sol == 4"
+  },
+  {
+   "type": "text",
+   "text": "**هيدروكسيد البوتاسيوم $KOH$: محلول قاعدي**",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFF6E6",
+   "visible": "sol == 5"
+  },
+  {
+   "type": "text",
+   "text": "**هيدروكسيد الماغنسيوم $Mg(OH)_{2}$: محلول قاعدي**",
+   "position": [
+    0,
+    4.85,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFF6E6",
+   "visible": "sol == 6"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الرقم الهيدروجيني التقريبي pH",
+   "expr": "pH",
+   "digits": 1
+  },
+  {
+   "label": "قطرات الكاشف في كل أنبوبة",
+   "expr": "add ? clamp(floor((t - 0.4 - 0.71)/0.6) + 1, 0, 3) : 0",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#1E5BB8",
+   "label": "(١) دوار الشمس الأزرق"
+  },
+  {
+   "color": "#C62828",
+   "label": "(٢) دوار الشمس الأحمر"
+  },
+  {
+   "color": "#F57C00",
+   "label": "(٣) الميثيل البرتقالي"
+  },
+  {
+   "color": "#E0E0E0",
+   "label": "(٤) الفينولفثالين"
+  }
+ ],
+ "steps": [
+  {
+   "title": "أربعة كواشف في الماء المقطر",
+   "text": "في الماء المقطر (متعادل): يبقى دوار الشمس **الأزرق** أزرق و**الأحمر** أحمر، ويكون الميثيل البرتقالي أصفر، والفينولفثالين **عديم اللون**.",
+   "params": {
+    "sol": 0,
+    "add": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "نشاط (٥): في الحمض",
+   "text": "في الأنابيب الأربع حمض الهيدروكلوريك: يتحول دوار الشمس الأزرق إلى **الأحمر**، ويبقى الأحمر أحمر، ويتحول الميثيل البرتقالي إلى **الأحمر**، ويبقى الفينولفثالين **عديم اللون**.",
+   "params": {
+    "sol": 1,
+    "add": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "tube1",
+    "tube3"
+   ]
+  },
+  {
+   "title": "نشاط (٥): في القاعدة",
+   "text": "في الأنابيب الأربع هيدروكسيد الصوديوم: يبقى دوار الشمس الأزرق أزرق، ويتحول **الأحمر إلى الأزرق**، ويتحول الميثيل البرتقالي إلى **الأصفر**، والفينولفثالين إلى **الوردي**.",
+   "params": {
+    "sol": 4,
+    "add": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "tube2",
+    "tube4"
+   ]
+  },
+  {
+   "title": "كرّر مع الحموض والقواعد الأخرى",
+   "text": "جرّب حمض النتريك وحمض الكبريتيك ثم هيدروكسيد البوتاسيوم والماغنسيوم: الحموض كلها تعطي الألوان نفسها، والقواعد كلها كذلك. لذلك نستخدم الكواشف **للتمييز بين الحموض والقواعد** (جدول ١).",
+   "params": {
+    "sol": 3,
+    "add": 1
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

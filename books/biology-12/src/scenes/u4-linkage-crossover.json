@@ -1,0 +1,2279 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الارتباط والعبور في ذبابة الفاكهة",
+ "description": "في الوسط زوج من الكروموسومات المتماثلة في الانقسام الاختزالي للفرد الهجين $(AB)(ab)$، وكل منهما كروماتيدان: الورديان يحملان A (لون رمادي) و B (أجنحة طويلة) والأخضران يحملان a (أسود) و b (أجنحة قصيرة). في بعض الخلايا يلتف كروماتيدان غير شقيقين أحدهما حول الآخر (**تصالب**) ويتبادلان القطعتين الواقعتين بعد نقطة التصالب (**العبور**)، فتظهر أمشاج جديدة Ab و aB. كل دورة خلية جديدة، وقد يحدث فيها العبور أو لا يحدث. في الأسفل نتائج التلقيح الاختباري مع فرد $(ab)(ab)$، والإطار المتقطع ٢٥٪ هو ما يتوقعه قانون التوزيع الحر. تغيّر المسافة بين الجينين مع نسبة العبور **إضافة توضيحية**. **الرسم ليس بمقياس رسم.**",
+ "camera": {
+  "position": [
+   0.8,
+   2.5,
+   21.8
+  ],
+  "target": [
+   0,
+   1.85,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "sex",
+   "label": "الفرد الهجين المختبَر",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "ذكر (الشكل ١٩)",
+     "value": 0
+    },
+    {
+     "label": "أنثى (الشكل ٢٠)",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "r",
+   "label": "نسبة التراكيب الجديدة (العبور)",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "value": 17,
+   "unit": "%"
+  },
+  {
+   "id": "indep",
+   "label": "الجينان على كروموسومين مختلفين",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "re": "indep ? 50 : (sex == 0 ? 0 : r)",
+  "tt": "mod(t, 9)",
+  "cyc": "floor(t/9)",
+  "X": "indep == 0 && rand(3.7*cyc + 1.3) < re/50",
+  "fl": "indep == 1 && rand(5.1*cyc + 2.7) < 0.5",
+  "cxv": "X*(smoothstep(0.6, 1.6, tt) - smoothstep(2.4, 3.2, tt))",
+  "exv": "smoothstep(1.7, 2.2, tt)",
+  "flv": "fl*smoothstep(0.6, 1.8, tt)",
+  "yB": "indep ? 3.35 : 4.95 - (0.4 + 0.039*re)",
+  "gap": "indep ? 0.15 : 0",
+  "yc": "indep ? 4.2 : (4.95 + yB)/2"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 108,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "group",
+   "position": [
+    -2.65,
+    5.35,
+    0
+   ],
+   "scale": 1.25,
+   "rotation": [
+    "20*deg",
+    "-20*deg",
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "scale": [
+      1.7,
+      0.85,
+      0.9
+     ],
+     "position": [
+      -0.08,
+      0,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#3a3a3a",
+       "#B8B8B8"
+      ],
+      "t": 1
+     },
+     "segments": 18,
+     "info": "الفرد الهجين: رمادي اللون طويل الأجنحة، تركيبه $(AB)(ab)$: أحد كروموسوميه يحمل A و B والآخر a و b."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0.32,
+      0.02,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#3a3a3a",
+       "#B8B8B8"
+      ],
+      "t": 1
+     },
+     "segments": 14
+    },
+    {
+     "type": "sphere",
+     "radius": 0.065,
+     "position": [
+      0.36,
+      0.06,
+      0.08
+     ],
+     "color": "#D32F2F",
+     "segments": 10
+    },
+    {
+     "type": "sphere",
+     "radius": 0.065,
+     "position": [
+      0.36,
+      0.06,
+      -0.08
+     ],
+     "color": "#D32F2F",
+     "segments": 10
+    },
+    {
+     "type": "plane",
+     "axis": "y",
+     "size": [
+      0.62,
+      0.2
+     ],
+     "color": "#E3F2FD",
+     "opacity": 0.55,
+     "position": [
+      "0.05 - 0.31*(0.4 + 0.6*(1))",
+      0.17,
+      0.11
+     ],
+     "scale": [
+      "0.4 + 0.6*(1)",
+      1,
+      1
+     ],
+     "rotation": [
+      0,
+      "12*deg",
+      0
+     ]
+    },
+    {
+     "type": "plane",
+     "axis": "y",
+     "size": [
+      0.62,
+      0.2
+     ],
+     "color": "#E3F2FD",
+     "opacity": 0.55,
+     "position": [
+      "0.05 - 0.31*(0.4 + 0.6*(1))",
+      0.17,
+      -0.11
+     ],
+     "scale": [
+      "0.4 + 0.6*(1)",
+      1,
+      1
+     ],
+     "rotation": [
+      0,
+      "-12*deg",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    2.65,
+    5.35,
+    0
+   ],
+   "scale": 1.25,
+   "rotation": [
+    "20*deg",
+    "-20*deg",
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "scale": [
+      1.7,
+      0.85,
+      0.9
+     ],
+     "position": [
+      -0.08,
+      0,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#3a3a3a",
+       "#B8B8B8"
+      ],
+      "t": 0
+     },
+     "segments": 18,
+     "info": "فرد التلقيح الاختباري: أسود اللون قصير الأجنحة $(ab)(ab)$، كل أمشاجه ab."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0.32,
+      0.02,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#3a3a3a",
+       "#B8B8B8"
+      ],
+      "t": 0
+     },
+     "segments": 14
+    },
+    {
+     "type": "sphere",
+     "radius": 0.065,
+     "position": [
+      0.36,
+      0.06,
+      0.08
+     ],
+     "color": "#D32F2F",
+     "segments": 10
+    },
+    {
+     "type": "sphere",
+     "radius": 0.065,
+     "position": [
+      0.36,
+      0.06,
+      -0.08
+     ],
+     "color": "#D32F2F",
+     "segments": 10
+    },
+    {
+     "type": "plane",
+     "axis": "y",
+     "size": [
+      0.62,
+      0.2
+     ],
+     "color": "#E3F2FD",
+     "opacity": 0.55,
+     "position": [
+      "0.05 - 0.31*(0.4 + 0.6*(0))",
+      0.17,
+      0.11
+     ],
+     "scale": [
+      "0.4 + 0.6*(0)",
+      1,
+      1
+     ],
+     "rotation": [
+      0,
+      "12*deg",
+      0
+     ]
+    },
+    {
+     "type": "plane",
+     "axis": "y",
+     "size": [
+      0.62,
+      0.2
+     ],
+     "color": "#E3F2FD",
+     "opacity": 0.55,
+     "position": [
+      "0.05 - 0.31*(0.4 + 0.6*(0))",
+      0.17,
+      -0.11
+     ],
+     "scale": [
+      "0.4 + 0.6*(0)",
+      1,
+      1
+     ],
+     "rotation": [
+      0,
+      "-12*deg",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "ذكر هجين",
+   "position": [
+    -2.65,
+    6.3,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "sex == 0"
+  },
+  {
+   "type": "text",
+   "text": "أنثى هجينة",
+   "position": [
+    -2.65,
+    6.3,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "sex == 1"
+  },
+  {
+   "type": "text",
+   "text": "أنثى",
+   "position": [
+    2.65,
+    6.3,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "sex == 0"
+  },
+  {
+   "type": "text",
+   "text": "ذكر",
+   "position": [
+    2.65,
+    6.3,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "sex == 1"
+  },
+  {
+   "type": "text",
+   "text": "$(AB)(ab)$",
+   "position": [
+    -2.65,
+    4.7,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "$(ab)(ab)$",
+   "position": [
+    2.65,
+    4.7,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "رمادي طويل الأجنحة",
+   "position": [
+    -2.65,
+    4.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2",
+   "visible": "sex == 0"
+  },
+  {
+   "type": "text",
+   "text": "رمادية طويلة الأجنحة",
+   "position": [
+    -2.65,
+    4.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2",
+   "visible": "sex == 1"
+  },
+  {
+   "type": "text",
+   "text": "سوداء قصيرة الأجنحة",
+   "position": [
+    2.65,
+    4.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2",
+   "visible": "sex == 0"
+  },
+  {
+   "type": "text",
+   "text": "أسود قصير الأجنحة",
+   "position": [
+    2.65,
+    4.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2",
+   "visible": "sex == 1"
+  },
+  {
+   "type": "text",
+   "text": "أمشاجها كلها ab",
+   "position": [
+    2.65,
+    3.75,
+    0
+   ],
+   "size": 0.7,
+   "color": "#9FB3C8",
+   "visible": "sex == 0"
+  },
+  {
+   "type": "text",
+   "text": "أمشاجه كلها ab",
+   "position": [
+    2.65,
+    3.75,
+    0
+   ],
+   "size": 0.7,
+   "color": "#9FB3C8",
+   "visible": "sex == 1"
+  },
+  {
+   "type": "text",
+   "text": "لا يحدث عبور في ذكر ذبابة الفاكهة",
+   "position": [
+    0,
+    6.55,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "sex == 0 && indep == 0"
+  },
+  {
+   "type": "text",
+   "text": "الجينان على كروموسومين مختلفين",
+   "position": [
+    0,
+    6.55,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "indep == 1"
+  },
+  {
+   "type": "text",
+   "text": "تصالب وعبور",
+   "position": [
+    0,
+    2.0,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E3A33B",
+   "visible": "X && tt > 0.6 && tt < 3.3"
+  },
+  {
+   "type": "group",
+   "position": [
+    "-0.75 + (-2.2)*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    0
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "to": [
+      "0",
+      "yc - 4.2 + gap",
+      0
+     ],
+     "radius": 0.12,
+     "color": "#D6336C",
+     "info": "كروماتيد يحمل الجين A (لون رمادي) والجين B (أجنحة طويلة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      0.13,
+      1.38,
+      0
+     ],
+     "color": "#D6336C",
+     "segments": 16,
+     "info": "القطعة المركزية: تربط الكروماتيدين الشقيقين."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "color": "#D6336C",
+     "segments": 12
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "0*(1.05)/(6 - yc - gap)",
+      0.75,
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0*(1.05)/(6 - yc - gap)",
+      0.75,
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "(-0.75 + (1.5)*flv) + ((fl ? 2.95 : -2.95) - (-0.75 + (1.5)*flv))*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    "(0.5*sin(pi*flv))"
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      "0",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "to": [
+      0,
+      -1.75,
+      0
+     ],
+     "radius": 0.12,
+     "color": "#D6336C",
+     "info": "الجزء السفلي من الكروماتيد، ويحمل جين طول الأجنحة: B (طويلة) أو b (قصيرة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      -1.75,
+      0
+     ],
+     "color": "#D6336C",
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      "0",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "color": "#D6336C",
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      "0.13*(1 - 2*flv)",
+      "yc - 4.2 - 0.45",
+      0
+     ],
+     "color": "#D6336C",
+     "segments": 16,
+     "visible": "indep"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "0*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "B",
+     "position": [
+      "0*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "-0.25 + (-0.73)*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    0
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "to": [
+      "(0.25*cxv)",
+      "yc - 4.2 + gap",
+      0
+     ],
+     "radius": 0.12,
+     "color": "#D6336C",
+     "info": "كروماتيد يحمل الجين A (لون رمادي) والجين B (أجنحة طويلة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      -0.13,
+      1.38,
+      0
+     ],
+     "color": "#D6336C",
+     "segments": 16,
+     "info": "القطعة المركزية: تربط الكروماتيدين الشقيقين."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "color": "#D6336C",
+     "segments": 12
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "(0.25*cxv)*(1.05)/(6 - yc - gap)",
+      0.75,
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "(0.25*cxv)*(1.05)/(6 - yc - gap)",
+      0.75,
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626"
+    }
+   ],
+   "id": "in1u"
+  },
+  {
+   "type": "group",
+   "position": [
+    "(-0.25 + (0.5)*flv) + ((fl ? 0.98 : -0.98) - (-0.25 + (0.5)*flv))*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    "(0.5*sin(pi*flv))"
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      "(0.25*cxv)",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "to": [
+      0,
+      -1.75,
+      0
+     ],
+     "radius": 0.12,
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 0 : X*exv)"
+     },
+     "info": "الجزء السفلي من الكروماتيد، ويحمل جين طول الأجنحة: B (طويلة) أو b (قصيرة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      -1.75,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 0 : X*exv)"
+     },
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      "(0.25*cxv)",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 0 : X*exv)"
+     },
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      "-0.13*(1 - 2*flv)",
+      "yc - 4.2 - 0.45",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 0 : X*exv)"
+     },
+     "segments": 16,
+     "visible": "indep"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "(0.25*cxv)*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "B",
+     "position": [
+      "(0.25*cxv)*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626",
+     "visible": "(1 - (indep ? 0 : X*exv)) > 0.5"
+    },
+    {
+     "type": "text",
+     "text": "b",
+     "position": [
+      "(0.25*cxv)*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626",
+     "visible": "(1 - (indep ? 0 : X*exv)) < 0.5"
+    }
+   ],
+   "id": "in1l"
+  },
+  {
+   "type": "group",
+   "position": [
+    "0.25 + (0.73)*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    0
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "to": [
+      "(-0.25*cxv)",
+      "yc - 4.2 + gap",
+      0
+     ],
+     "radius": 0.12,
+     "color": "#2FA84F",
+     "info": "كروماتيد يحمل الجين a (لون أسود) والجين b (أجنحة قصيرة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      0.13,
+      1.38,
+      0
+     ],
+     "color": "#2FA84F",
+     "segments": 16,
+     "info": "القطعة المركزية: تربط الكروماتيدين الشقيقين."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "color": "#2FA84F",
+     "segments": 12
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "(-0.25*cxv)*(1.05)/(6 - yc - gap)",
+      0.75,
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "a",
+     "position": [
+      "(-0.25*cxv)*(1.05)/(6 - yc - gap)",
+      0.75,
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626"
+    }
+   ],
+   "id": "in2u"
+  },
+  {
+   "type": "group",
+   "position": [
+    "(0.25 + (-0.5)*flv) + ((fl ? -0.98 : 0.98) - (0.25 + (-0.5)*flv))*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    "(-0.5*sin(pi*flv))"
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      "(-0.25*cxv)",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "to": [
+      0,
+      -1.75,
+      0
+     ],
+     "radius": 0.12,
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 1 : 1 - X*exv)"
+     },
+     "info": "الجزء السفلي من الكروماتيد، ويحمل جين طول الأجنحة: B (طويلة) أو b (قصيرة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      -1.75,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 1 : 1 - X*exv)"
+     },
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      "(-0.25*cxv)",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 1 : 1 - X*exv)"
+     },
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      "0.13*(1 - 2*flv)",
+      "yc - 4.2 - 0.45",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D6336C",
+       "#2FA84F"
+      ],
+      "t": "(indep ? 1 : 1 - X*exv)"
+     },
+     "segments": 16,
+     "visible": "indep"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "(-0.25*cxv)*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "B",
+     "position": [
+      "(-0.25*cxv)*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626",
+     "visible": "(1 - (indep ? 1 : 1 - X*exv)) > 0.5"
+    },
+    {
+     "type": "text",
+     "text": "b",
+     "position": [
+      "(-0.25*cxv)*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626",
+     "visible": "(1 - (indep ? 1 : 1 - X*exv)) < 0.5"
+    }
+   ],
+   "id": "in2l"
+  },
+  {
+   "type": "group",
+   "position": [
+    "0.75 + (2.2)*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    0
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "to": [
+      "0",
+      "yc - 4.2 + gap",
+      0
+     ],
+     "radius": 0.12,
+     "color": "#2FA84F",
+     "info": "كروماتيد يحمل الجين a (لون أسود) والجين b (أجنحة قصيرة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      -0.13,
+      1.38,
+      0
+     ],
+     "color": "#2FA84F",
+     "segments": 16,
+     "info": "القطعة المركزية: تربط الكروماتيدين الشقيقين."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "color": "#2FA84F",
+     "segments": 12
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "0*(1.05)/(6 - yc - gap)",
+      0.75,
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "a",
+     "position": [
+      "0*(1.05)/(6 - yc - gap)",
+      0.75,
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "(0.75 + (-1.5)*flv) + ((fl ? -2.95 : 2.95) - (0.75 + (-1.5)*flv))*smoothstep(3.4, 5, tt)",
+    "4.2 + (-3)*smoothstep(3.4, 5, tt)",
+    "(-0.5*sin(pi*flv))"
+   ],
+   "scale": "1 - 0.62*smoothstep(3.4, 5, tt)",
+   "children": [
+    {
+     "type": "rod",
+     "from": [
+      "0",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "to": [
+      0,
+      -1.75,
+      0
+     ],
+     "radius": 0.12,
+     "color": "#2FA84F",
+     "info": "الجزء السفلي من الكروماتيد، ويحمل جين طول الأجنحة: B (طويلة) أو b (قصيرة)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      0,
+      -1.75,
+      0
+     ],
+     "color": "#2FA84F",
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "position": [
+      "0",
+      "yc - 4.2 - gap",
+      0
+     ],
+     "color": "#2FA84F",
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "position": [
+      "-0.13*(1 - 2*flv)",
+      "yc - 4.2 - 0.45",
+      0
+     ],
+     "color": "#2FA84F",
+     "segments": 16,
+     "visible": "indep"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.17,
+     "height": 0.2,
+     "position": [
+      "0*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0
+     ],
+     "color": "#FFF3B0"
+    },
+    {
+     "type": "text",
+     "text": "b",
+     "position": [
+      "0*(1 - (yc - gap - yB)/(yc - gap - 2.45))",
+      "yB - 4.2",
+      0.25
+     ],
+     "size": 0.78,
+     "color": "#0E1626"
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.78,
+   "position": [
+    -2.95,
+    1.2,
+    -0.1
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.12,
+   "scale": "max(0.01, smoothstep(4.2, 5, tt))",
+   "segments": 28,
+   "info": "مشيج يحمل كروماتيداً واحداً. المشيج الأبوي يحمل التركيب AB أو ab كما في الأبوين، والجديد Ab أو aB نتيجة العبور."
+  },
+  {
+   "type": "text",
+   "text": "AB (أبوي)",
+   "position": [
+    -2.95,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E0A030",
+   "visible": "tt > 4.8 && (indep ? 1 - fl : 1) > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "Ab (جديد)",
+   "position": [
+    -2.95,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#2FA39A",
+   "visible": "tt > 4.8 && (indep ? 1 - fl : 1) < 0.5"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.78,
+   "position": [
+    -0.98,
+    1.2,
+    -0.1
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.12,
+   "scale": "max(0.01, smoothstep(4.2, 5, tt))",
+   "segments": 28,
+   "info": "مشيج يحمل كروماتيداً واحداً. المشيج الأبوي يحمل التركيب AB أو ab كما في الأبوين، والجديد Ab أو aB نتيجة العبور."
+  },
+  {
+   "type": "text",
+   "text": "AB (أبوي)",
+   "position": [
+    -0.98,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E0A030",
+   "visible": "tt > 4.8 && (indep ? 1 - fl : 1 - X) > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "Ab (جديد)",
+   "position": [
+    -0.98,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#2FA39A",
+   "visible": "tt > 4.8 && (indep ? 1 - fl : 1 - X) < 0.5"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.78,
+   "position": [
+    0.98,
+    1.2,
+    -0.1
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.12,
+   "scale": "max(0.01, smoothstep(4.2, 5, tt))",
+   "segments": 28,
+   "info": "مشيج يحمل كروماتيداً واحداً. المشيج الأبوي يحمل التركيب AB أو ab كما في الأبوين، والجديد Ab أو aB نتيجة العبور."
+  },
+  {
+   "type": "text",
+   "text": "aB (جديد)",
+   "position": [
+    0.98,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#2FA39A",
+   "visible": "tt > 4.8 && (indep ? fl : X) > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "ab (أبوي)",
+   "position": [
+    0.98,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E0A030",
+   "visible": "tt > 4.8 && (indep ? fl : X) < 0.5"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.78,
+   "position": [
+    2.95,
+    1.2,
+    -0.1
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.12,
+   "scale": "max(0.01, smoothstep(4.2, 5, tt))",
+   "segments": 28,
+   "info": "مشيج يحمل كروماتيداً واحداً. المشيج الأبوي يحمل التركيب AB أو ab كما في الأبوين، والجديد Ab أو aB نتيجة العبور."
+  },
+  {
+   "type": "text",
+   "text": "aB (جديد)",
+   "position": [
+    2.95,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#2FA39A",
+   "visible": "tt > 4.8 && (indep ? fl : 0) > 0.5"
+  },
+  {
+   "type": "text",
+   "text": "ab (أبوي)",
+   "position": [
+    2.95,
+    2.15,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E0A030",
+   "visible": "tt > 4.8 && (indep ? fl : 0) < 0.5"
+  },
+  {
+   "type": "group",
+   "id": "bars",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      1.1,
+      1,
+      0.3
+     ],
+     "position": [
+      -2.95,
+      "-1.95 + 0.036*(100 - re)/2/2",
+      0
+     ],
+     "scale": [
+      1,
+      "max(0.001, 0.036*(100 - re)/2)",
+      1
+     ],
+     "color": "#E0A030",
+     "opacity": 0.9,
+     "info": "نسبة الأبناء $(AB)(ab)$ في التلقيح الاختباري = نسبة أمشاج AB عند الفرد الهجين."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.5,
+       -1.95,
+       0.2
+      ],
+      [
+       -2.4000000000000004,
+       -1.95,
+       0.2
+      ],
+      [
+       -2.4000000000000004,
+       -1.05,
+       0.2
+      ],
+      [
+       -3.5,
+       -1.05,
+       0.2
+      ]
+     ],
+     "closed": true,
+     "dashed": true,
+     "width": 1.6,
+     "color": "#9FB3C8"
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.95,
+      "-1.95 + 0.036*(100 - re)/2 + 0.28",
+      0
+     ],
+     "scale": 0.95,
+     "rotation": [
+      "20*deg",
+      "-20*deg",
+      0
+     ],
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "scale": [
+        1.7,
+        0.85,
+        0.9
+       ],
+       "position": [
+        -0.08,
+        0,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 1
+       },
+       "segments": 18
+      },
+      {
+       "type": "sphere",
+       "radius": 0.12,
+       "position": [
+        0.32,
+        0.02,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 1
+       },
+       "segments": 14
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        -0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(1))",
+        0.17,
+        0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(1)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "12*deg",
+        0
+       ]
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(1))",
+        0.17,
+        -0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(1)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "-12*deg",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "$(AB)(ab)$",
+     "position": [
+      -2.95,
+      -2.25,
+      0
+     ],
+     "size": 0.75,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "رمادي\nأجنحة طويلة",
+     "position": [
+      -2.95,
+      -2.7,
+      0
+     ],
+     "size": 0.66,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "box",
+     "size": [
+      1.1,
+      1,
+      0.3
+     ],
+     "position": [
+      -0.98,
+      "-1.95 + 0.036*re/2/2",
+      0
+     ],
+     "scale": [
+      1,
+      "max(0.001, 0.036*re/2)",
+      1
+     ],
+     "color": "#2FA39A",
+     "opacity": 0.9,
+     "info": "نسبة الأبناء $(Ab)(ab)$ في التلقيح الاختباري = نسبة أمشاج Ab عند الفرد الهجين."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -1.53,
+       -1.95,
+       0.2
+      ],
+      [
+       -0.42999999999999994,
+       -1.95,
+       0.2
+      ],
+      [
+       -0.42999999999999994,
+       -1.05,
+       0.2
+      ],
+      [
+       -1.53,
+       -1.05,
+       0.2
+      ]
+     ],
+     "closed": true,
+     "dashed": true,
+     "width": 1.6,
+     "color": "#9FB3C8"
+    },
+    {
+     "type": "group",
+     "position": [
+      -0.98,
+      "-1.95 + 0.036*re/2 + 0.28",
+      0
+     ],
+     "scale": 0.95,
+     "rotation": [
+      "20*deg",
+      "-20*deg",
+      0
+     ],
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "scale": [
+        1.7,
+        0.85,
+        0.9
+       ],
+       "position": [
+        -0.08,
+        0,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 1
+       },
+       "segments": 18
+      },
+      {
+       "type": "sphere",
+       "radius": 0.12,
+       "position": [
+        0.32,
+        0.02,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 1
+       },
+       "segments": 14
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        -0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(0))",
+        0.17,
+        0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(0)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "12*deg",
+        0
+       ]
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(0))",
+        0.17,
+        -0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(0)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "-12*deg",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "$(Ab)(ab)$",
+     "position": [
+      -0.98,
+      -2.25,
+      0
+     ],
+     "size": 0.75,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "رمادي\nأجنحة قصيرة",
+     "position": [
+      -0.98,
+      -2.7,
+      0
+     ],
+     "size": 0.66,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "box",
+     "size": [
+      1.1,
+      1,
+      0.3
+     ],
+     "position": [
+      0.98,
+      "-1.95 + 0.036*re/2/2",
+      0
+     ],
+     "scale": [
+      1,
+      "max(0.001, 0.036*re/2)",
+      1
+     ],
+     "color": "#2FA39A",
+     "opacity": 0.9,
+     "info": "نسبة الأبناء $(aB)(ab)$ في التلقيح الاختباري = نسبة أمشاج aB عند الفرد الهجين."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0.42999999999999994,
+       -1.95,
+       0.2
+      ],
+      [
+       1.53,
+       -1.95,
+       0.2
+      ],
+      [
+       1.53,
+       -1.05,
+       0.2
+      ],
+      [
+       0.42999999999999994,
+       -1.05,
+       0.2
+      ]
+     ],
+     "closed": true,
+     "dashed": true,
+     "width": 1.6,
+     "color": "#9FB3C8"
+    },
+    {
+     "type": "group",
+     "position": [
+      0.98,
+      "-1.95 + 0.036*re/2 + 0.28",
+      0
+     ],
+     "scale": 0.95,
+     "rotation": [
+      "20*deg",
+      "-20*deg",
+      0
+     ],
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "scale": [
+        1.7,
+        0.85,
+        0.9
+       ],
+       "position": [
+        -0.08,
+        0,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 0
+       },
+       "segments": 18
+      },
+      {
+       "type": "sphere",
+       "radius": 0.12,
+       "position": [
+        0.32,
+        0.02,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 0
+       },
+       "segments": 14
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        -0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(1))",
+        0.17,
+        0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(1)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "12*deg",
+        0
+       ]
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(1))",
+        0.17,
+        -0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(1)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "-12*deg",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "$(aB)(ab)$",
+     "position": [
+      0.98,
+      -2.25,
+      0
+     ],
+     "size": 0.75,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "أسود\nأجنحة طويلة",
+     "position": [
+      0.98,
+      -2.7,
+      0
+     ],
+     "size": 0.66,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "box",
+     "size": [
+      1.1,
+      1,
+      0.3
+     ],
+     "position": [
+      2.95,
+      "-1.95 + 0.036*(100 - re)/2/2",
+      0
+     ],
+     "scale": [
+      1,
+      "max(0.001, 0.036*(100 - re)/2)",
+      1
+     ],
+     "color": "#E0A030",
+     "opacity": 0.9,
+     "info": "نسبة الأبناء $(ab)(ab)$ في التلقيح الاختباري = نسبة أمشاج ab عند الفرد الهجين."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       2.4000000000000004,
+       -1.95,
+       0.2
+      ],
+      [
+       3.5,
+       -1.95,
+       0.2
+      ],
+      [
+       3.5,
+       -1.05,
+       0.2
+      ],
+      [
+       2.4000000000000004,
+       -1.05,
+       0.2
+      ]
+     ],
+     "closed": true,
+     "dashed": true,
+     "width": 1.6,
+     "color": "#9FB3C8"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.95,
+      "-1.95 + 0.036*(100 - re)/2 + 0.28",
+      0
+     ],
+     "scale": 0.95,
+     "rotation": [
+      "20*deg",
+      "-20*deg",
+      0
+     ],
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "scale": [
+        1.7,
+        0.85,
+        0.9
+       ],
+       "position": [
+        -0.08,
+        0,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 0
+       },
+       "segments": 18
+      },
+      {
+       "type": "sphere",
+       "radius": 0.12,
+       "position": [
+        0.32,
+        0.02,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#3a3a3a",
+         "#B8B8B8"
+        ],
+        "t": 0
+       },
+       "segments": 14
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "sphere",
+       "radius": 0.065,
+       "position": [
+        0.36,
+        0.06,
+        -0.08
+       ],
+       "color": "#D32F2F",
+       "segments": 10
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(0))",
+        0.17,
+        0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(0)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "12*deg",
+        0
+       ]
+      },
+      {
+       "type": "plane",
+       "axis": "y",
+       "size": [
+        0.62,
+        0.2
+       ],
+       "color": "#E3F2FD",
+       "opacity": 0.55,
+       "position": [
+        "0.05 - 0.31*(0.4 + 0.6*(0))",
+        0.17,
+        -0.11
+       ],
+       "scale": [
+        "0.4 + 0.6*(0)",
+        1,
+        1
+       ],
+       "rotation": [
+        0,
+        "-12*deg",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "$(ab)(ab)$",
+     "position": [
+      2.95,
+      -2.25,
+      0
+     ],
+     "size": 0.75,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "أسود\nأجنحة قصيرة",
+     "position": [
+      2.95,
+      -2.7,
+      0
+     ],
+     "size": 0.66,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.75,
+       -1.95,
+       0.16
+      ],
+      [
+       3.75,
+       -1.95,
+       0.16
+      ]
+     ],
+     "width": 1.5,
+     "color": "#5d6f86"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "التراكيب الأبوية",
+   "expr": "100 - re",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "label": "التراكيب الجديدة",
+   "expr": "re",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "label": "كل نوع أبوي",
+   "expr": "(100 - re)/2",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "label": "كل نوع جديد",
+   "expr": "re/2",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0A030",
+   "label": "تراكيب أبوية"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "تراكيب جديدة"
+  },
+  {
+   "color": "#9FB3C8",
+   "label": "التوزيع الحر ٢٥٪"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الارتباط التام (الشكل ١٩)",
+   "text": "ذكر هجين $(AB)(ab)$ في تلقيح اختباري مع أنثى $(ab)(ab)$. الجينان A (رمادي) و B (أجنحة طويلة) على الكروموسوم نفسه، ولا يحدث عبور في ذكر ذبابة الفاكهة، فينتج مشيجان فقط AB و ab، والأبناء ٥٠٪ رمادية طويلة الأجنحة و٥٠٪ سوداء قصيرة الأجنحة (١ : ١).",
+   "params": {
+    "sex": 0,
+    "indep": 0,
+    "r": 17
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "bars"
+   ]
+  },
+  {
+   "title": "مقارنة بقانون التوزيع الحر",
+   "text": "لو كان الجينان على كروموسومين مختلفين لاتجه كل زوج في الانقسام مستقلاً عن الآخر: ففي نصف الخلايا يبدّل الزوج السفلي موقعه، وتظهر أربعة أنواع من الأمشاج بنسبة ٢٥٪ لكل منها (١ : ١ : ١ : ١)، وهي الإطارات المتقطعة. قارنها بنتيجة الارتباط.",
+   "params": {
+    "indep": 1
+   },
+   "time": 9,
+   "playing": true
+  },
+  {
+   "title": "مثال الكتاب: الارتباط غير التام (الشكل ٢٠)",
+   "text": "أنثى هجينة $(AB)(ab)$ × ذكر $(ab)(ab)$: يحدث العبور في بعض الخلايا، فتظهر التراكيب الأبوية بنسبة **٨٣٪** والتراكيب الجديدة بنسبة **١٧٪**: رمادية قصيرة الأجنحة $(Ab)(ab)$ وسوداء طويلة الأجنحة $(aB)(ab)$، أي ٨٫٥٪ لكل منهما.",
+   "params": {
+    "sex": 1,
+    "indep": 0,
+    "r": 17
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "bars"
+   ]
+  },
+  {
+   "title": "كيف يحدث العبور (الشكل ٢١)",
+   "text": "في هذه الخلية يلتف كروماتيدان **غير شقيقين** أحدهما حول الآخر، ثم تتبادل القطعتان الواقعتان بعد نقطة التصالب فينتقل B إلى كروماتيد يحمل a، وينتقل b إلى كروماتيد يحمل A. تعطي هذه الخلية مشيجين أبويين ومشيجين جديدين. ولأن العبور بين الجينين يحدث في ٣٤٪ من الخلايا فقط، تكون التراكيب الجديدة ١٧٪.",
+   "params": {
+    "sex": 1,
+    "indep": 0,
+    "r": 17
+   },
+   "time": 0.3,
+   "playing": true
+  },
+  {
+   "title": "المسافة بين الجينين (إضافة)",
+   "text": "**إضافة توضيحية لا يذكرها الكتاب:** كلما تباعد الجينان على الكروموسوم زادت فرصة حدوث العبور بينهما وزادت نسبة التراكيب الجديدة. هنا النسبة ٤٠٪: لاحظ ابتعاد الجين B عن A وكثرة الخلايا التي يحدث فيها العبور. حرّك المنزلق بين ٠ و٥٠٪: النسبة لا تتجاوز ٥٠٪، وعندها تصبح النتيجة كالتوزيع الحر.",
+   "params": {
+    "sex": 1,
+    "indep": 0,
+    "r": 40
+   },
+   "playing": true
+  }
+ ]
+}

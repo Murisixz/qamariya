@@ -1,0 +1,649 @@
+{
+ "id": "u5l2",
+ "title": "العمود النازل من مركز الدائرة على الوتر",
+ "titleEn": "The Perpendicular from the Centre to a Chord",
+ "pages": [
+  12,
+  18
+ ],
+ "keyTerms": [
+  "الوتر",
+  "منتصف الوتر",
+  "العمود النازل من المركز",
+  "تطابق المثلثات"
+ ],
+ "blocks": [
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ١)",
+   "text": "المستقيم الواصل من مركز الدائرة إلى منتصف أي وترٍ فيها يكون عمودياً على الوتر.",
+   "page": 12
+  },
+  {
+   "type": "example",
+   "title": "برهان المبرهنة (٥ – ١)",
+   "problem": "**المعطيات:** دائرة مركزها م ، $\\overline{أ ب}$ وتر في الدائرة ، $\\lvert أ جـ \\rvert = \\lvert جـ ب \\rvert$ ، [انظر شكل (٥ – ٧)].\n**المطلوب:** إثبات أن: $\\overline{م جـ} \\perp \\overline{أ ب}$ .\n**العمل:** نرسم $\\overline{م أ}$ ، $\\overline{م ب}$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:12:0.118,0.73,0.337,0.874",
+     "caption": "شكل (٥ – ٧)",
+     "alt": "دائرة مركزها م فيها الوتر أ ب ومنتصفه جـ، والقطعة م جـ، ونصفا القطرين م أ، م ب منقطان.",
+     "width": 0.4,
+     "page": 12
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**\n$\\triangle\\triangle$ م أ جـ ، م ب جـ ، فيهما:",
+     "page": 13
+    },
+    {
+     "type": "equation",
+     "tex": "\\begin{aligned} & \\overline{م جـ} \\quad \\text{(ضلع مشترك)} \\\\ & \\lvert م أ \\rvert = \\lvert م ب \\rvert = نق \\\\ & \\lvert أ جـ \\rvert = \\lvert جـ ب \\rvert \\quad \\text{(معطى)} \\end{aligned}",
+     "page": 13
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle م أ جـ \\cong \\triangle م ب جـ",
+     "page": 13
+    },
+    {
+     "type": "paragraph",
+     "text": "ومن التطابق ينتج أن:",
+     "page": 13
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle م جـ أ) = ق(\\measuredangle م جـ ب)",
+     "page": 13
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{لكن } ق(\\measuredangle م جـ أ) + ق(\\measuredangle م جـ ب) = ١٨٠^\\circ \\quad \\text{(زاوية مستقيمة)}",
+     "page": 13
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle م جـ أ) = ق(\\measuredangle م جـ ب) = ٩٠^\\circ",
+     "page": 13
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م جـ} \\perp \\overline{أ ب} \\qquad \\text{وهو المطلوب}",
+     "page": 13
+    }
+   ],
+   "page": 12
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "عكس المبرهنة (٥ – ١)",
+   "text": "العمود النازل من مركز الدائرة على أي وتر فيها ينصِّفه.",
+   "page": 13
+  },
+  {
+   "type": "example",
+   "title": "برهان عكس المبرهنة (٥ – ١)",
+   "problem": "**المعطيات:** $\\overline{أ ب}$ وتر في الدائرة م ، $\\overline{م س} \\perp \\overline{أ ب}$ [انظر شكل (٥ – ٨)].\n**المطلوب:** إثبات أن: $\\lvert أ س \\rvert = \\lvert س ب \\rvert$ .\n**العمل:** نرسم $\\overline{م أ}$ ، $\\overline{م ب}$",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:13:0.147,0.683,0.418,0.854",
+     "caption": "شكل (٥ – ٨)",
+     "alt": "دائرة مركزها م فيها الوتر أ ب، والعمود م س على الوتر، ونصفا القطرين م أ، م ب منقطان.",
+     "width": 0.45,
+     "page": 13
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**\n$\\triangle\\triangle$ م س أ ، م س ب ، فيهما:",
+     "page": 14
+    },
+    {
+     "type": "equation",
+     "tex": "\\begin{aligned} & \\lvert م أ \\rvert = \\lvert م ب \\rvert = نق \\\\ & \\overline{م س} \\quad \\text{(ضلع مشترك)} \\\\ & ق(\\measuredangle م س أ) = ق(\\measuredangle م س ب) = ٩٠^\\circ \\quad \\text{(معطى)} \\end{aligned}",
+     "page": 14
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle م س أ \\cong \\triangle م س ب",
+     "page": 14
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ س \\rvert = \\lvert س ب \\rvert \\qquad \\text{وهو المطلوب.}",
+     "page": 14
+    }
+   ],
+   "page": 13
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-chord-perpendicular.json",
+   "title": "العمود من المركز على الوتر",
+   "caption": "حرّك الوتر وغيّر بعده عن المركز، وشاهد أن العمود من المركز ينصّفه دائماً، وتحقق من تمرين الكتاب: نق = ١٠ سم والبعد ٦ سم فطول الوتر ١٦ سم.",
+   "page": 14,
+   "origin": "added",
+   "poster": "images/posters/u5-chord-perpendicular.webp"
+  },
+  {
+   "type": "example",
+   "title": "مثال (١)",
+   "problem": "في الشكل (٥ – ١١): $\\overline{أ ب}$ ، $\\overline{جـ ء}$ وتران متوازيان في الدائرة م ، هـ منتصف $\\overline{أ ب}$ ، $\\overline{هـ م}$ يقطع $\\overline{جـ ء}$ في و ، اثبت أن و منتصف $\\overline{جـ ء}$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:15:0.113,0.277,0.42,0.496",
+     "caption": "شكل (٥ – ١١)",
+     "alt": "دائرة مركزها م فيها وتران متوازيان أ ب (أعلى) وجـ ء (أسفل)، ومستقيم منقط من هـ منتصف أ ب يمر بالمركز م ويقطع جـ ء في و.",
+     "width": 0.5,
+     "page": 15
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** $\\overline{أ ب}$ ، $\\overline{جـ ء}$ وتران متوازيان في الدائرة م .\n$\\lvert أ هـ \\rvert = \\lvert هـ ب \\rvert$\n**المطلوب:** إثبات أن : $\\lvert جـ و \\rvert = \\lvert و ء \\rvert$ .\n**البرهان:**",
+     "page": 15
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert أ هـ \\rvert = \\lvert هـ ب \\rvert \\quad \\text{(معطى)}",
+     "page": 15
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م هـ} \\perp \\overline{أ ب} \\quad \\text{(مبرهنة)}",
+     "page": 15
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{أ ب} \\parallel \\overline{جـ ء} \\quad \\text{(معطى)}",
+     "page": 15
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle و هـ أ) + ق(\\measuredangle هـ و جـ) = ١٨٠^\\circ \\quad \\text{(حقيقة)}",
+     "page": 15
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle هـ و جـ) = ٩٠^\\circ",
+     "page": 15
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{م و} \\perp \\overline{جـ ء}",
+     "page": 15
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert جـ و \\rvert = \\lvert و ء \\rvert",
+     "page": 15
+    },
+    {
+     "type": "paragraph",
+     "text": "وهو المطلوب.",
+     "page": 15
+    },
+    {
+     "type": "callout",
+     "variant": "think",
+     "origin": "added",
+     "text": "لماذا مجموع الزاويتين ١٨٠°؟ الزاويتان (و هـ أ) و(هـ و جـ) داخليتان وفي جهة واحدة من القاطع $\\overleftrightarrow{هـ و}$ للمستقيمين المتوازيين، فهما متكاملتان. وبما أن الأولى قائمة (٩٠°) فالثانية قائمة أيضاً، ثم نطبق عكس المبرهنة (٥ – ١).",
+     "page": 15
+    }
+   ],
+   "page": 15
+  },
+  {
+   "type": "example",
+   "title": "مثال (٢)",
+   "problem": "$\\overline{س ص}$ ، $\\overline{س ع}$ وتران في الدائرة م ، $ق(\\measuredangle ع س ص) = ١٠٠^\\circ$ ، ء ، هـ منتصف $\\overline{س ص}$ ، $\\overline{س ع}$ على الترتيب. أوجد $ق(\\measuredangle ء م هـ)$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**الحل:** [انظر الشكل (٥ – ١٢)]:",
+     "page": 16
+    },
+    {
+     "type": "image",
+     "src": "crop:16:0.152,0.087,0.45,0.277",
+     "caption": "شكل (٥ – ١٢)",
+     "alt": "دائرة مركزها م فيها الوتران س ص وس ع، والزاوية بينهما ١٠٠°، والعمودان من م على الوترين عند منتصفيهما ء وهـ.",
+     "width": 0.5,
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{ء منتصف } \\overline{س ص} \\quad \\text{(معطى)،}",
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle م ء س) = ٩٠^\\circ \\quad \\text{(مبرهنة)}",
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{وبالمثل } ق(\\measuredangle م هـ س) = ٩٠^\\circ \\quad \\text{(مبرهنة)}",
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ء م هـ) + ق(\\measuredangle م ء س) + ق(\\measuredangle ء س هـ) + ق(\\measuredangle س هـ م) = ٣٦٠^\\circ",
+     "page": 16
+    },
+    {
+     "type": "paragraph",
+     "text": "(مجموع زوايا الشكل الرباعي هـ م ء س)",
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ء م هـ) = ٣٦٠^\\circ - (٩٠^\\circ + ١٠٠^\\circ + ٩٠^\\circ)",
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "= ٣٦٠^\\circ - ٢٨٠^\\circ = ٨٠^\\circ",
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ء م هـ) = ٨٠^\\circ",
+     "page": 16
+    }
+   ],
+   "answer": "$ق(\\measuredangle ء م هـ) = ٨٠^\\circ$",
+   "page": 15
+  },
+  {
+   "type": "example",
+   "title": "مثال (٣)",
+   "problem": "في الشكل (٥ – ١٣): $\\overline{أ ب}$ وتر في الدائرة الكبرى (م) ، يقطع الدائرة الصغرى (م) ، في النقطتين جـ ، ء ، أثبت أن $\\lvert أ جـ \\rvert = \\lvert ب ء \\rvert$ .",
+   "solution": [
+    {
+     "type": "image",
+     "src": "crop:16:0.118,0.493,0.375,0.661",
+     "caption": "شكل (٥ – ١٣)",
+     "alt": "دائرتان متحدتا المركز م، والوتر أ ب في الكبرى يقطع الصغرى في جـ وء، والعمود م و على أ ب.",
+     "width": 0.45,
+     "page": 16
+    },
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** $\\overline{أ ب}$ يقطع الدائرة الصغرى في النقطتين جـ ، ء ،\n**المطلوب:** إثبات أن : $\\lvert أ جـ \\rvert = \\lvert ب ء \\rvert$ .\n**العمل:** نرسم $\\overline{م و} \\perp \\overline{أ ب}$\n**البرهان:**\nفي الدائرة الكبرى (م):",
+     "page": 16
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{م و} \\perp \\overline{أ ب} \\quad \\text{(عملاً)}",
+     "page": 17
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert و أ \\rvert = \\lvert و ب \\rvert \\quad ..... \\quad (١) \\quad \\text{(عكس المبرهنة)}",
+     "page": 17
+    },
+    {
+     "type": "paragraph",
+     "text": "في الدائرة الصغرى (م):",
+     "page": 17
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{م و} \\perp \\overline{جـ ء}",
+     "page": 17
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert و جـ \\rvert = \\lvert و ء \\rvert \\quad ..... \\quad (٢) \\quad \\text{(عكس المبرهنة)}",
+     "page": 17
+    },
+    {
+     "type": "paragraph",
+     "text": "بطرح (٢) من (١) ينتج أن:",
+     "page": 17
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert أ جـ \\rvert = \\lvert ب ء \\rvert \\qquad \\text{وهو المطلوب.}",
+     "page": 17
+    }
+   ],
+   "page": 16
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l2-q01",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ٩): $\\overline{أ ب}$ وتر في الدائرة م ، جـ منتصف $\\overline{أ ب}$ ، $ق(\\measuredangle جـ م ب) = ٥٠^\\circ$ . أوجد $ق(\\measuredangle م ب جـ)$ .",
+   "image": "crop:14:0.137,0.432,0.45,0.651",
+   "value": 40,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "بما أن جـ منتصف الوتر فإن $\\overline{م جـ} \\perp \\overline{أ ب}$ (مبرهنة ٥ – ١)، أي $ق(\\measuredangle م جـ ب) = ٩٠^\\circ$. وفي المثلث م جـ ب: $ق(\\measuredangle م ب جـ) = ١٨٠^\\circ - (٩٠^\\circ + ٥٠^\\circ) = ٤٠^\\circ$.",
+   "difficulty": 1,
+   "page": 14,
+   "source": {
+    "kind": "book",
+    "ref": "تدريبات — السؤال ١"
+   }
+  },
+  {
+   "id": "u5l2-q02",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ١٠): $\\overline{ب جـ}$ وتر في الدائرة م ، $\\overline{م أ} \\perp \\overline{ب جـ}$ ، $\\lvert أ ب \\rvert = ٣$ سم . أوجد $\\lvert ب جـ \\rvert$ .",
+   "image": "crop:14:0.177,0.701,0.415,0.863",
+   "value": 6,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "العمود النازل من المركز على الوتر ينصّفه (عكس المبرهنة)، فـ $\\lvert أ جـ \\rvert = \\lvert أ ب \\rvert = ٣$ سم، و $\\lvert ب جـ \\rvert = ٢ \\times ٣ = ٦$ سم.",
+   "difficulty": 1,
+   "page": 14,
+   "source": {
+    "kind": "book",
+    "ref": "تدريبات — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l2-q03",
+   "type": "numeric",
+   "stem": "$\\overline{أ ب}$ وتر في دائرة مركزها م ، $\\overline{م جـ} \\perp \\overline{أ ب}$ ، $\\lvert م جـ \\rvert = ٦$ سم ، نق = ١٠ سم ، احسب $\\lvert أ ب \\rvert$ .",
+   "value": 16,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "في المثلث القائم م جـ أ: $\\lvert أ جـ \\rvert = \\sqrt{١٠^{٢} - ٦^{٢}} = \\sqrt{٦٤} = ٨$ سم (فيثاغورث). والعمود ينصّف الوتر، إذن $\\lvert أ ب \\rvert = ٢ \\times ٨ = ١٦$ سم.",
+   "difficulty": 2,
+   "page": 17,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ١"
+   }
+  },
+  {
+   "id": "u5l2-q04",
+   "type": "numeric",
+   "stem": "$\\overline{أ ب}$ وتر في دائرة مركزها م ، س منتصف $\\overline{أ ب}$ ، فإذا عُلم أن $\\lvert أ س \\rvert = ٣$ سم ، $\\lvert س م \\rvert = ٤$ سم ، احسب طول نصف القطر.",
+   "value": 5,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "س منتصف الوتر، إذن $\\overline{م س} \\perp \\overline{أ ب}$ (مبرهنة ٥ – ١)، والمثلث م س أ قائم في س: نق = $\\lvert م أ \\rvert = \\sqrt{٣^{٢} + ٤^{٢}} = \\sqrt{٢٥} = ٥$ سم.",
+   "difficulty": 2,
+   "page": 17,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l2-q05",
+   "type": "numeric",
+   "stem": "$\\overline{أ ب}$ ، $\\overline{أ جـ}$ وتران في الدائرة م ، $ق(\\measuredangle ب أ جـ) = ٧٥^\\circ$ ، ء ، هـ منتصف $\\overline{أ ب}$ ، $\\overline{أ جـ}$ على الترتيب، أوجد $ق(\\measuredangle ء م هـ)$ .",
+   "value": 105,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "$\\overline{م ء} \\perp \\overline{أ ب}$ و $\\overline{م هـ} \\perp \\overline{أ جـ}$ (مبرهنة ٥ – ١). في الشكل الرباعي أ ء م هـ: $ق(\\measuredangle ء م هـ) = ٣٦٠^\\circ - (٩٠^\\circ + ٩٠^\\circ + ٧٥^\\circ) = ١٠٥^\\circ$ (كما في مثال ٢).",
+   "difficulty": 2,
+   "page": 17,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5l2-q06",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ١٤): $\\overline{أ ب}$ ، $\\overline{أ جـ}$ وتران متطابقان في الدائرة م ، س منتصف $\\overline{أ ب}$ ، ص منتصف $\\overline{أ جـ}$ ، فإذا كان $ق(\\measuredangle ب أ جـ) = ٦٠^\\circ$ احسب $ق(\\measuredangle س م أ)$ .",
+   "image": "crop:17:0.137,0.659,0.404,0.858",
+   "value": 60,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "المثلثان م س أ، م ص أ متطابقان (وتران متطابقان، نق مشترك، والزاويتان عند س وص قائمتان)، فـ $\\overline{أ م}$ ينصّف الزاوية ب أ جـ: $ق(\\measuredangle س أ م) = ٣٠^\\circ$. وفي المثلث م س أ القائم في س: $ق(\\measuredangle س م أ) = ١٨٠^\\circ - (٩٠^\\circ + ٣٠^\\circ) = ٦٠^\\circ$.",
+   "difficulty": 3,
+   "page": 17,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤ (∡ س م أ)"
+   }
+  },
+  {
+   "id": "u5l2-q07",
+   "type": "numeric",
+   "stem": "في الشكل (٥ – ١٤) نفسه احسب قياس الزاوية س م ص المنعكسة.",
+   "image": "crop:17:0.137,0.659,0.404,0.858",
+   "value": 240,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "في الشكل الرباعي أ س م ص: $ق(\\measuredangle س م ص) = ٣٦٠^\\circ - (٦٠^\\circ + ٩٠^\\circ + ٩٠^\\circ) = ١٢٠^\\circ$، والزاوية المنعكسة = $٣٦٠^\\circ - ١٢٠^\\circ = ٢٤٠^\\circ$.",
+   "difficulty": 2,
+   "page": 17,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٤ (∡ س م ص المنعكسة)"
+   }
+  },
+  {
+   "id": "u5l2-q08",
+   "type": "open",
+   "stem": "$\\overline{أ ب}$ ، $\\overline{جـ ء}$ وتران متوازيان في الدائرة م ، هـ منتصف $\\overline{أ ب}$ ، رسم $\\overline{هـ م}$ فقطع $\\overline{جـ ء}$ في و ، أثبت أن : $\\lvert و جـ \\rvert = \\lvert و ء \\rvert$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** $\\overline{أ ب} \\parallel \\overline{جـ ء}$ ، $\\lvert أ هـ \\rvert = \\lvert هـ ب \\rvert$ ، $\\overleftrightarrow{هـ م}$ يقطع $\\overline{جـ ء}$ في و.\n**المطلوب:** $\\lvert و جـ \\rvert = \\lvert و ء \\rvert$.\n**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{هـ منتصف } \\overline{أ ب} \\quad \\therefore \\overline{م هـ} \\perp \\overline{أ ب} \\quad \\text{(مبرهنة ٥ – ١)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{أ ب} \\parallel \\overline{جـ ء} \\quad \\therefore \\overline{م و} \\perp \\overline{جـ ء} \\quad \\text{(العمودي على أحد مستقيمين متوازيين عمودي على الآخر)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert و جـ \\rvert = \\lvert و ء \\rvert \\quad \\text{(عكس المبرهنة ٥ – ١)}"
+    }
+   ],
+   "explanation": "هذا هو مثال (١) نفسه بصياغة أخرى.",
+   "difficulty": 2,
+   "page": 18,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5l2-q09",
+   "type": "open",
+   "stem": "م ، ن دائرتان متقاطعتان في أ ، ب ، نُصِّف خط المركزين $\\overline{م ن}$ في جـ ثم وصِّل $\\overline{جـ أ}$ ، رسم المستقيم أ ء عمودياً على $\\overline{أ جـ}$ ، يقطع محيط الدائرة م في ء ، ومحيط الدائرة ن في هـ . أثبت أن $\\lvert أ ء \\rvert = \\lvert أ هـ \\rvert$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**العمل:** نرسم $\\overline{م س} \\perp \\overline{ء هـ}$ و $\\overline{ن ص} \\perp \\overline{ء هـ}$ (س ، ص على المستقيم ء هـ).\n**البرهان:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{أ ء} \\text{ وتر في الدائرة م و } \\overline{م س} \\perp \\overline{أ ء} \\quad \\therefore \\lvert أ ء \\rvert = ٢ \\lvert أ س \\rvert \\quad \\text{(عكس المبرهنة)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{أ هـ} \\text{ وتر في الدائرة ن و } \\overline{ن ص} \\perp \\overline{أ هـ} \\quad \\therefore \\lvert أ هـ \\rvert = ٢ \\lvert أ ص \\rvert \\quad \\text{(عكس المبرهنة)}"
+    },
+    {
+     "type": "paragraph",
+     "text": "المستقيمات $\\overline{م س}$ ، $\\overline{جـ أ}$ ، $\\overline{ن ص}$ كلها عمودية على المستقيم ء هـ ، فهي متوازية. وبما أن جـ منتصف $\\overline{م ن}$ فإن المستقيم الموازي $\\overline{جـ أ}$ ينصّف $\\overline{س ص}$ (المستقيمات المتوازية التي تقطع أجزاء متساوية من قاطع تقطع أجزاء متساوية من أي قاطع آخر)، أي $\\lvert أ س \\rvert = \\lvert أ ص \\rvert$."
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert أ ء \\rvert = ٢ \\lvert أ س \\rvert = ٢ \\lvert أ ص \\rvert = \\lvert أ هـ \\rvert \\qquad \\text{وهو المطلوب.}"
+    }
+   ],
+   "explanation": "الفكرة: إسقاط عمودين من المركزين على المستقيم ء هـ، ثم استخدام عكس المبرهنة (٥ – ١) وخاصية المستقيمات المتوازية (أو تطابق المثلثات).",
+   "difficulty": 3,
+   "page": 18,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٦"
+   }
+  },
+  {
+   "id": "u5l2-q10",
+   "type": "numeric",
+   "stem": "$\\overline{أ ب}$ وتر في دائرة مركزها م فيه $ق(\\measuredangle م أ ب) = ٤٨^\\circ$ ، نُصِّفت زاوية م أ ب بالمستقيم أ ء فلاقى محيط الدائرة في نقطة ء ثم نُصِّف الوتر $\\overline{أ ب}$ في جـ ، وصل $\\overline{م جـ}$ . أولاً: أوجد قياس الزاوية م ء أ بالدرجات.",
+   "value": 24,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "$ق(\\measuredangle م أ ء) = ٤٨^\\circ \\div ٢ = ٢٤^\\circ$ ، والمثلث م أ ء متساوي الساقين ($\\lvert م أ \\rvert = \\lvert م ء \\rvert = نق$)، إذن $ق(\\measuredangle م ء أ) = ق(\\measuredangle م أ ء) = ٢٤^\\circ$.",
+   "difficulty": 2,
+   "page": 18,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٧ (أولاً)"
+   }
+  },
+  {
+   "id": "u5l2-q11",
+   "type": "open",
+   "stem": "في السؤال السابق ($ق(\\measuredangle م أ ب) = ٤٨^\\circ$ ، أ ء ينصّف الزاوية م أ ب ، جـ منتصف $\\overline{أ ب}$): ثانياً: أثبت أن $\\overline{م ء} \\parallel \\overline{أ ب}$ . ثالثاً: أثبت أن $ق(\\measuredangle ء م جـ) = ٩٠^\\circ$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**ثانياً:**"
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle م ء أ) = ٢٤^\\circ \\quad \\text{(أولاً)} \\quad ، \\quad ق(\\measuredangle ء أ ب) = ٢٤^\\circ \\quad \\text{(أ ء ينصف } \\measuredangle م أ ب \\text{)}"
+    },
+    {
+     "type": "paragraph",
+     "text": "الزاويتان م ء أ ، ء أ ب متبادلتان ومتساويتان بالنسبة للقاطع $\\overline{أ ء}$ ، إذن $\\overline{م ء} \\parallel \\overline{أ ب}$ ."
+    },
+    {
+     "type": "paragraph",
+     "text": "**ثالثاً:**"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{جـ منتصف } \\overline{أ ب} \\quad \\therefore \\overline{م جـ} \\perp \\overline{أ ب} \\quad \\text{(مبرهنة ٥ – ١)}"
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{م ء} \\parallel \\overline{أ ب} \\quad \\therefore \\overline{م جـ} \\perp \\overline{م ء} \\quad \\therefore ق(\\measuredangle ء م جـ) = ٩٠^\\circ"
+    }
+   ],
+   "explanation": "المستقيم العمودي على أحد مستقيمين متوازيين يكون عمودياً على الآخر.",
+   "difficulty": 3,
+   "page": 18,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل — السؤال ٧ (ثانياً، ثالثاً)"
+   }
+  },
+  {
+   "id": "u5l2-g12",
+   "type": "numeric",
+   "stem": "دائرة نصف قطرها ١٣ سم، فيها وتر يبعد عن المركز ٥ سم. احسب طول الوتر.",
+   "value": 24,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "نصف الوتر = $\\sqrt{١٣^{٢} - ٥^{٢}} = \\sqrt{١٤٤} = ١٢$ سم، فطول الوتر = $٢٤$ سم.",
+   "difficulty": 2,
+   "page": 17,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g13",
+   "type": "numeric",
+   "stem": "وتر طوله ١٦ سم في دائرة نصف قطرها ١٠ سم. احسب بعد الوتر عن مركز الدائرة.",
+   "value": 6,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "العمود من المركز ينصّف الوتر: نصف الوتر = ٨ سم، والبعد = $\\sqrt{١٠^{٢} - ٨^{٢}} = \\sqrt{٣٦} = ٦$ سم.",
+   "difficulty": 2,
+   "page": 17,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g14",
+   "type": "mcq",
+   "stem": "في دائرة مركزها م ، $\\overline{أ ب}$ وتر و جـ منتصفه، فإن $ق(\\measuredangle م جـ أ)$ يساوي:",
+   "choices": [
+    "٩٠°",
+    "٤٥°",
+    "١٨٠°",
+    "٦٠°"
+   ],
+   "answer": 0,
+   "explanation": "المستقيم الواصل من المركز إلى منتصف الوتر عمودي عليه (مبرهنة ٥ – ١).",
+   "difficulty": 1,
+   "page": 12,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g15",
+   "type": "truefalse",
+   "stem": "العمود النازل من مركز الدائرة على أي وتر فيها ينصّف ذلك الوتر.",
+   "answer": true,
+   "explanation": "هذا نص عكس المبرهنة (٥ – ١).",
+   "difficulty": 1,
+   "page": 13,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g16",
+   "type": "truefalse",
+   "stem": "المستقيم الواصل من مركز الدائرة إلى أي نقطة على الوتر يكون عمودياً على الوتر.",
+   "answer": false,
+   "correction": "المستقيم الواصل من مركز الدائرة إلى **منتصف** الوتر هو الذي يكون عمودياً على الوتر.",
+   "explanation": "المبرهنة (٥ – ١) تشترط أن تكون النقطة منتصف الوتر.",
+   "difficulty": 1,
+   "page": 12,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g17",
+   "type": "numeric",
+   "stem": "$\\overline{س ص}$ ، $\\overline{س ع}$ وتران في الدائرة م ، $ق(\\measuredangle ع س ص) = ٧٠^\\circ$ ، ء ، هـ منتصفا الوترين. أوجد $ق(\\measuredangle ء م هـ)$ .",
+   "value": 110,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاويتان عند ء وهـ قائمتان، ومجموع زوايا الشكل الرباعي ٣٦٠°: $٣٦٠ - (٩٠ + ٩٠ + ٧٠) = ١١٠^\\circ$.",
+   "difficulty": 2,
+   "page": 16,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l2-g18",
+   "type": "mcq",
+   "stem": "دائرتان متحدتا المركز م ، الوتر $\\overline{أ ب}$ في الكبرى يقطع الصغرى في جـ ، ء (بالترتيب أ ، جـ ، ء ، ب). إذا كان $\\lvert أ ب \\rvert = ١٠$ سم و $\\lvert جـ ء \\rvert = ٤$ سم، فإن $\\lvert أ جـ \\rvert$ يساوي:",
+   "choices": [
+    "٣ سم",
+    "٦ سم",
+    "٤ سم",
+    "٧ سم"
+   ],
+   "answer": 0,
+   "explanation": "من مثال (٣): $\\lvert أ جـ \\rvert = \\lvert ب ء \\rvert$ ، إذن $\\lvert أ جـ \\rvert = (١٠ - ٤) \\div ٢ = ٣$ سم.",
+   "difficulty": 2,
+   "page": 17,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

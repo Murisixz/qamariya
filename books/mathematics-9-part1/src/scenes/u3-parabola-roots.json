@@ -1,0 +1,950 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "المميز وعدد حلول المعادلة",
+ "description": "منحنى $ص = أس^{٢} + ب س + جـ$؛ نقاط تقاطعه مع محور السينات (حيث ص = ٠) هي حلول المعادلة $أس^{٢} + ب س + جـ = ٠$، ويعطيها القانون العام $س = \\frac{-ب \\pm \\sqrt{ب^{٢} - ٤أ جـ}}{٢أ}$. **المميز** $\\Delta = ب^{٢} - ٤أ جـ$ يحدد عدد الحلول: إذا كان $\\Delta > ٠$ فللمعادلة حلان حقيقيان مختلفان، وإذا كان $\\Delta = ٠$ فحلان متساويان، وإذا كان $\\Delta < ٠$ فلا يوجد حل في ح. فعّل «تكبير الرسم» لترى الحلول القريبة من الصفر.",
+ "camera": {
+  "type": "orthographic",
+  "position": [
+   0,
+   -0.5,
+   30
+  ],
+  "target": [
+   0,
+   -0.5,
+   0
+  ],
+  "fov": 33.5
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "أ",
+   "min": -12,
+   "max": 12,
+   "step": 0.5,
+   "value": 1
+  },
+  {
+   "id": "b",
+   "label": "ب",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "value": -4
+  },
+  {
+   "id": "c",
+   "label": "جـ",
+   "min": -8,
+   "max": 8,
+   "step": 1,
+   "value": -5
+  },
+  {
+   "id": "zoom",
+   "label": "تكبير الرسم (×٤)",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "zs": "zoom == 1 ? 4 : 1",
+  "Xm": "8/zs",
+  "aa": "a == 0 ? 0.000001 : a",
+  "xv": "-b/(2*aa)",
+  "yv": "c - b*b/(4*aa)",
+  "sg": "a > 0 ? 1 : -1",
+  "A": "abs(aa)",
+  "yvp": "sg*yv",
+  "d1": "Xm - yvp",
+  "outer": "sqrt(max(d1, 0)/A)",
+  "inner": "yvp < -Xm ? sqrt((-Xm - yvp)/A) : 0",
+  "lL0": "max(xv - outer, -Xm)",
+  "lL1": "min(xv - inner, Xm)",
+  "rR0": "max(xv + inner, -Xm)",
+  "rR1": "min(xv + outer, Xm)",
+  "okL": "a != 0 && d1 > 0 && lL1 > lL0 + 0.0001 ? 1 : 0",
+  "okR": "a != 0 && d1 > 0 && rR1 > rR0 + 0.0001 ? 1 : 0",
+  "D": "b*b - 4*a*c",
+  "q1": "(-b - sqrt(max(D, 0)))/(2*aa)",
+  "q2": "(-b + sqrt(max(D, 0)))/(2*aa)",
+  "s1": "min(q1, q2)",
+  "s2": "max(q1, q2)",
+  "nsol": "a == 0 ? 0 : (D > 0 ? 2 : (D == 0 ? 1 : 0))",
+  "fD": "clamp(D/40, -1, 1)"
+ },
+ "time": {
+  "autoplay": false,
+  "max": 1
+ },
+ "objects": [
+  {
+   "type": "plane",
+   "size": [
+    7.02,
+    7.02
+   ],
+   "position": [
+    0,
+    0,
+    -0.08
+   ],
+   "color": "#132038",
+   "opacity": 0.75
+  },
+  {
+   "type": "repeat",
+   "count": 17,
+   "var": "k",
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      "(-8 + k)*0.42",
+      -3.36,
+      -0.05
+     ],
+     [
+      "(-8 + k)*0.42",
+      3.36,
+      -0.05
+     ]
+    ],
+    "color": "#26344C",
+    "width": 1
+   }
+  },
+  {
+   "type": "repeat",
+   "count": 17,
+   "var": "k",
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      -3.36,
+      "(-8 + k)*0.42",
+      -0.05
+     ],
+     [
+      3.36,
+      "(-8 + k)*0.42",
+      -0.05
+     ]
+    ],
+    "color": "#26344C",
+    "width": 1
+   }
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -3.51,
+    0,
+    -0.04
+   ],
+   "to": [
+    3.71,
+    0,
+    -0.04
+   ],
+   "color": "#8A97A8",
+   "thickness": 0.018,
+   "headSize": 0.14
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -3.51,
+    -0.04
+   ],
+   "to": [
+    0,
+    3.71,
+    -0.04
+   ],
+   "color": "#8A97A8",
+   "thickness": 0.018,
+   "headSize": 0.14
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    3.91,
+    0,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    0,
+    3.91,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "−٨",
+   "position": [
+    -3.36,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−٨",
+   "position": [
+    -0.25,
+    -3.36,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−٢٫٠",
+   "position": [
+    -3.36,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "−٢٫٠",
+   "position": [
+    -0.3,
+    -3.36,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "−٦",
+   "position": [
+    -2.52,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−٦",
+   "position": [
+    -0.25,
+    -2.52,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−١٫٥",
+   "position": [
+    -2.52,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "−١٫٥",
+   "position": [
+    -0.3,
+    -2.52,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "−٤",
+   "position": [
+    -1.68,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−٤",
+   "position": [
+    -0.25,
+    -1.68,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−١٫٠",
+   "position": [
+    -1.68,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "−١٫٠",
+   "position": [
+    -0.3,
+    -1.68,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "−٢",
+   "position": [
+    -0.84,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−٢",
+   "position": [
+    -0.25,
+    -0.84,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "−٠٫٥",
+   "position": [
+    -0.84,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "−٠٫٥",
+   "position": [
+    -0.3,
+    -0.84,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    0.84,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.25,
+    0.84,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "٠٫٥",
+   "position": [
+    0.84,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "٠٫٥",
+   "position": [
+    -0.3,
+    0.84,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    1.68,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.25,
+    1.68,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "١٫٠",
+   "position": [
+    1.68,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "١٫٠",
+   "position": [
+    -0.3,
+    1.68,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    2.52,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -0.25,
+    2.52,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "١٫٥",
+   "position": [
+    2.52,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "١٫٥",
+   "position": [
+    -0.3,
+    2.52,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    3.36,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    -0.25,
+    3.36,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8",
+   "visible": "zoom == 0"
+  },
+  {
+   "type": "text",
+   "text": "٢٫٠",
+   "position": [
+    3.36,
+    -0.22,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "٢٫٠",
+   "position": [
+    -0.3,
+    3.36,
+    0
+   ],
+   "size": 0.52,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  },
+  {
+   "type": "text",
+   "text": "٠",
+   "position": [
+    -0.2,
+    -0.2,
+    0
+   ],
+   "size": 0.52,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "curve",
+   "x": "0.42*zs*(lerp(lL0, lL1, u))",
+   "y": "0.42*zs*(a*(lerp(lL0, lL1, u))*(lerp(lL0, lL1, u)) + b*(lerp(lL0, lL1, u)) + c)",
+   "z": 0,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 90,
+   "color": "#2FA39A",
+   "width": 4,
+   "visible": "okL == 1",
+   "id": "curve",
+   "info": "منحنى ص = أس² + ب س + جـ: نقاط تقاطعه مع محور السينات هي حلول المعادلة أس² + ب س + جـ = ٠."
+  },
+  {
+   "type": "curve",
+   "x": "0.42*zs*(lerp(rR0, rR1, u))",
+   "y": "0.42*zs*(a*(lerp(rR0, rR1, u))*(lerp(rR0, rR1, u)) + b*(lerp(rR0, rR1, u)) + c)",
+   "z": 0,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 90,
+   "color": "#2FA39A",
+   "width": 4,
+   "visible": "okR == 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.13,
+   "position": [
+    "0.42*zs*s1",
+    0,
+    0.1
+   ],
+   "color": "#E3A33B",
+   "id": "roots",
+   "visible": "nsol >= 1 && abs(s1) <= Xm + 0.001",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "info": "حل للمعادلة: عنده يقطع المنحنى محور السينات (ص = ٠)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.13,
+   "position": [
+    "0.42*zs*s2",
+    0,
+    0.1
+   ],
+   "color": "#E3A33B",
+   "visible": "nsol == 2 && abs(s2) <= Xm + 0.001",
+   "emissive": true,
+   "emissiveIntensity": 0.4
+  },
+  {
+   "type": "text",
+   "text": "$س_{١}$",
+   "position": [
+    "0.42*zs*s1",
+    0.38,
+    0.15
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "nsol == 2 && abs(s1) <= Xm + 0.001",
+   "background": "#0E1626"
+  },
+  {
+   "type": "text",
+   "text": "$س_{٢}$",
+   "position": [
+    "0.42*zs*s2",
+    0.38,
+    0.15
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "nsol == 2 && abs(s2) <= Xm + 0.001",
+   "background": "#0E1626"
+  },
+  {
+   "type": "text",
+   "text": "$س_{١} = س_{٢}$",
+   "position": [
+    "0.42*zs*s1",
+    0.38,
+    0.15
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "nsol == 1 && abs(s1) <= Xm + 0.001",
+   "background": "#0E1626"
+  },
+  {
+   "type": "box",
+   "size": [
+    5,
+    0.16,
+    0.04
+   ],
+   "position": [
+    0,
+    -4.3,
+    0
+   ],
+   "color": "#26344C"
+  },
+  {
+   "type": "box",
+   "size": [
+    1,
+    0.2,
+    0.06
+   ],
+   "position": [
+    "1.25*fD",
+    -4.3,
+    0.02
+   ],
+   "color": {
+    "mix": [
+     "#C0453F",
+     "#3E9A5E"
+    ],
+    "t": "D > 0 ? 1 : 0"
+   },
+   "scale": [
+    "max(2.5*abs(fD), 0.001)",
+    1,
+    1
+   ],
+   "id": "gauge",
+   "visible": "a != 0",
+   "info": "مقياس المميز Δ = ب² − ٤أ جـ: موجب (أخضر) أو صفر أو سالب (أحمر)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    0,
+    -4.3,
+    0.08
+   ],
+   "color": "#E3C93B",
+   "visible": "a != 0 && D == 0",
+   "emissive": true,
+   "emissiveIntensity": 0.5
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     -4.48,
+     0.05
+    ],
+    [
+     0,
+     -4.12,
+     0.05
+    ]
+   ],
+   "color": "#FFF6E6",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "text": "$\\Delta < ٠$",
+   "position": [
+    -2.15,
+    -4.68,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FF8A70"
+  },
+  {
+   "type": "text",
+   "text": "$\\Delta > ٠$",
+   "position": [
+    2.15,
+    -4.68,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7BD389"
+  },
+  {
+   "type": "text",
+   "text": "$\\Delta = ٠$",
+   "position": [
+    0,
+    -4.68,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3C93B"
+  },
+  {
+   "type": "text",
+   "text": "حلان حقيقيان مختلفان",
+   "position": [
+    0,
+    -3.85,
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#7BD389",
+   "visible": "a != 0 && D > 0"
+  },
+  {
+   "type": "text",
+   "text": "حلان متساويان (حل واحد)",
+   "position": [
+    0,
+    -3.85,
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#E3C93B",
+   "visible": "a != 0 && D == 0"
+  },
+  {
+   "type": "text",
+   "text": "لا يوجد حل في ح: مجموعة الحل $\\emptyset$",
+   "position": [
+    0,
+    -3.85,
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FF8A70",
+   "visible": "a != 0 && D < 0"
+  },
+  {
+   "type": "text",
+   "text": "في معادلة الدرجة الثانية أ لا تساوي صفراً",
+   "position": [
+    0,
+    -3.85,
+    0.1
+   ],
+   "size": 0.78,
+   "color": "#FF8A70",
+   "visible": "a == 0"
+  },
+  {
+   "type": "text",
+   "text": "مقياس الرسم مكبَّر ٤ مرات",
+   "position": [
+    -1.9,
+    3.75,
+    0.1
+   ],
+   "size": 0.6,
+   "color": "#E3A33B",
+   "visible": "zoom == 1"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "Δ",
+   "expr": "D",
+   "digits": 2,
+   "visible": "a != 0"
+  },
+  {
+   "label": "عدد الحلول في ح",
+   "expr": "nsol",
+   "digits": 0
+  },
+  {
+   "label": "س١",
+   "expr": "s1",
+   "digits": 2,
+   "visible": "nsol >= 1"
+  },
+  {
+   "label": "س٢",
+   "expr": "s2",
+   "digits": 2,
+   "visible": "nsol >= 1"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2FA39A",
+   "label": "ص = أس² + ب س + جـ"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الحلول"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مثال (١ – أ)",
+   "text": "المعادلة $س^{٢} - ٤س - ٥ = ٠$ (أ = ١ ، ب = −٤ ، جـ = −٥): $\\Delta = ١٦ + ٢٠ = ٣٦ > ٠$، فيقطع المنحنى محور السينات في نقطتين: $س = \\frac{٤ \\pm ٦}{٢}$ أي ٥ أو −١، ومجموعة الحل $\\{-١ ، ٥\\}$.",
+   "params": {
+    "a": 1,
+    "b": -4,
+    "c": -5,
+    "zoom": 0
+   },
+   "highlight": [
+    "roots"
+   ]
+  },
+  {
+   "title": "مثال (١ – ب)",
+   "text": "غيّرنا جـ إلى ٤: $س^{٢} - ٤س + ٤ = ٠$، و$\\Delta = ١٦ - ١٦ = ٠$؛ يمس المنحنى محور السينات في نقطة واحدة $س = \\frac{٤}{٢} = ٢$: حلان متساويان، ومجموعة الحل $\\{٢\\}$.",
+   "params": {
+    "a": 1,
+    "b": -4,
+    "c": 4,
+    "zoom": 0
+   }
+  },
+  {
+   "title": "مثال (١ – جـ)",
+   "text": "جـ = ٦: $س^{٢} - ٤س + ٦ = ٠$، و$\\Delta = ١٦ - ٢٤ = -٨ < ٠$؛ لا يوجد عدد حقيقي مربعه −٨، فالمنحنى لا يقطع محور السينات: مجموعة الحل $\\emptyset$.",
+   "params": {
+    "a": 1,
+    "b": -4,
+    "c": 6,
+    "zoom": 0
+   }
+  },
+  {
+   "title": "مثال (٢)",
+   "text": "المعادلة $١٢س^{٢} + ٥س - ٢ = ٠$: $\\Delta = ٢٥ + ٩٦ = ١٢١ > ٠$، و$س = \\frac{-٥ \\pm ١١}{٢٤}$ أي $\\frac{١}{٤}$ أو $-\\frac{٢}{٣}$. الحلان قريبان من الصفر، لذلك كبّرنا الرسم ٤ مرات.",
+   "params": {
+    "a": 12,
+    "b": 5,
+    "c": -2,
+    "zoom": 1
+   },
+   "highlight": [
+    "roots"
+   ]
+  },
+  {
+   "title": "جرّب بنفسك",
+   "text": "حرّك منزلق جـ ببطء وراقب المميز: كلما ابتعد المنحنى عن محور السينات قلّ عدد الحلول. ماذا يحدث عندما تكون أ سالبة؟ وعندما تكون أ و جـ مختلفتين في الإشارة هل يمكن أن يكون $\\Delta$ سالباً؟",
+   "params": {
+    "a": -1,
+    "b": 2,
+    "c": 3,
+    "zoom": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "u14",
+ "number": 14,
+ "title": "الإنسان يستثمر موارد البيئة الحية",
+ "titleEn": "Humans Invest the Resources of the Living Environment",
+ "color": "#C77D1A",
+ "pages": [
+  109,
+  127
+ ],
+ "objectives": [
+  "وضح طرقاً تساعد في تنمية الثروة النباتية والحيوانية.",
+  "حدد صناعات تعتمد على الثروة النباتية والحيوانية.",
+  "اشرح خطوات إحدى الصناعات التي تعتمد على منتجات الأبقار."
+ ],
+ "image": "fig:p109-3",
+ "lessons": [
+  {
+   "include": "content/u14/l1.json"
+  },
+  {
+   "include": "content/u14/l2.json"
+  }
+ ],
+ "questions": "content/u14/review.json"
+}

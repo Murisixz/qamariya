@@ -1,0 +1,3852 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الرايبوسوم يترجم الشفرة",
+ "description": "خطوات بناء البروتين كما في الشكل (٨): ينتقل **RNA الراسل** من النواة إلى السيتوبلازم، ويرتبط كل حمض أميني **بحمض RNA ناقل** خاص به بمساعدة أنزيم وطاقة من **ATP**، ثم يلتقي RNA الراسل مع أول RNA ناقل ووحدتي **الرايبوسوم** عند **بداية الشفرة AUG**. في **الاستطالة** يدخل RNA ناقل جديد يقرأ **قارئ الشفرة** فيه الشفرة، ويُضاف حمضه الأميني إلى السلسلة، ويتحرك RNA الراسل **شفرة واحدة** في كل خطوة، حتى **شفرة القف** فيتحرر البروتين. معاني الشفرات من قاموس الشكل (٧). الرسم تخطيطي وليس بمقياس رسم حقيقي.",
+ "camera": {
+  "position": [
+   0,
+   1.6,
+   16
+  ],
+  "target": [
+   0,
+   1.2,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "seq",
+   "label": "تسلسل RNA الراسل",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "AUGUUUGGCGACUAG (مبنية على الشكل ٨)",
+     "value": 0
+    },
+    {
+     "label": "AUGUUUGGCUAA",
+     "value": 1
+    },
+    {
+     "label": "CUAUGAAACAUUGA",
+     "value": 2
+    },
+    {
+     "label": "UUUGGCGACUAG",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "label": "سرعة القراءة",
+   "min": 0.25,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.5,
+   "unit": "شفرة/ث"
+  },
+  {
+   "id": "dict",
+   "label": "معاني الشفرات (الشكل ٧)",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "Tc": "1/speed",
+  "nA": "seq == 0 ? 4 : seq == 1 ? 3 : seq == 2 ? 3 : 0",
+  "tS": "5 + (nA - 1)*Tc",
+  "ar1": "(nA > 1) * smoothstep((5 + 0*Tc), (5 + 0*Tc) + 0.35*Tc, t)",
+  "bd1": "(nA > 1) * smoothstep((5 + 0*Tc) + 0.4*Tc, (5 + 0*Tc) + 0.6*Tc, t)",
+  "tr1": "(nA > 1) * smoothstep((5 + 0*Tc) + 0.65*Tc, (5 + 0*Tc) + Tc, t)",
+  "ar2": "(nA > 2) * smoothstep((5 + 1*Tc), (5 + 1*Tc) + 0.35*Tc, t)",
+  "bd2": "(nA > 2) * smoothstep((5 + 1*Tc) + 0.4*Tc, (5 + 1*Tc) + 0.6*Tc, t)",
+  "tr2": "(nA > 2) * smoothstep((5 + 1*Tc) + 0.65*Tc, (5 + 1*Tc) + Tc, t)",
+  "ar3": "(nA > 3) * smoothstep((5 + 2*Tc), (5 + 2*Tc) + 0.35*Tc, t)",
+  "bd3": "(nA > 3) * smoothstep((5 + 2*Tc) + 0.4*Tc, (5 + 2*Tc) + 0.6*Tc, t)",
+  "tr3": "(nA > 3) * smoothstep((5 + 2*Tc) + 0.65*Tc, (5 + 2*Tc) + Tc, t)",
+  "ar0": "smoothstep(3.3, 4.2, t)",
+  "m": "-6*(1 - smoothstep(0, 1.6, t)) + tr1 + tr2 + tr3",
+  "rs": "(nA > 0) * smoothstep(tS + 0.9, tS + 1.9, t)",
+  "rl": "(nA > 0) * smoothstep(tS + 0.9, tS + 2.4, t)",
+  "ex0": "(nA - 1 > 0 ? smoothstep((5 + 0*Tc) + 0.65*Tc, (5 + 0*Tc) + 1.05*Tc, t) : smoothstep(tS + 0.9, tS + 1.9, t))",
+  "tx0": "1.5 + ((-0.54 + (0 - m)*1.08) - 1.5)*ar0 - 0.9*ex0",
+  "ty0": "1.1 + (-0.48)*ar0 + 2.8*ex0",
+  "ex1": "(nA - 1 > 1 ? smoothstep((5 + 1*Tc) + 0.65*Tc, (5 + 1*Tc) + 1.05*Tc, t) : smoothstep(tS + 0.9, tS + 1.9, t))",
+  "tx1": "(-0.54 + (1 - m)*1.08) + 0.9*(1 - ar1) - 0.9*ex1",
+  "ty1": "0.62 + 3.0*(1 - ar1) + 2.8*ex1",
+  "ex2": "(nA - 1 > 2 ? smoothstep((5 + 2*Tc) + 0.65*Tc, (5 + 2*Tc) + 1.05*Tc, t) : smoothstep(tS + 0.9, tS + 1.9, t))",
+  "tx2": "(-0.54 + (2 - m)*1.08) + 0.9*(1 - ar2) - 0.9*ex2",
+  "ty2": "0.62 + 3.0*(1 - ar2) + 2.8*ex2",
+  "ex3": "(nA - 1 > 3 ? smoothstep((5 + 3*Tc) + 0.65*Tc, (5 + 3*Tc) + 1.05*Tc, t) : smoothstep(tS + 0.9, tS + 1.9, t))",
+  "tx3": "(-0.54 + (3 - m)*1.08) + 0.9*(1 - ar3) - 0.9*ex3",
+  "ty3": "0.62 + 3.0*(1 - ar3) + 2.8*ex3",
+  "ax0": "((t < 2.7 ? -0.9 + 2.4*smoothstep(1.7, 2.7, t) : (tx0 - 0) + bd1*((tx1 - 0.52) - (tx0 - 0)) + bd2*((tx2 - 1.04) - (tx1 - 0.52)) + bd3*((tx3 - 1.56) - (tx2 - 1.04)))) + (0.9 - ((t < 2.7 ? -0.9 + 2.4*smoothstep(1.7, 2.7, t) : (tx0 - 0) + bd1*((tx1 - 0.52) - (tx0 - 0)) + bd2*((tx2 - 1.04) - (tx1 - 0.52)) + bd3*((tx3 - 1.56) - (tx2 - 1.04)))))*rl",
+  "ay0": "((t < 2.7 ? 3.45 - 0.3*smoothstep(1.7, 2.7, t) : (ty0 + 2.05) + bd1*((ty1 + 2.35) - (ty0 + 2.05)) + bd2*((ty2 + 2.65) - (ty1 + 2.35)) + bd3*((ty3 + 2.95) - (ty2 + 2.65)))) + ((3.35 + 0.25*smoothstep(tS + 2.4, tS + 4, t)) - ((t < 2.7 ? 3.45 - 0.3*smoothstep(1.7, 2.7, t) : (ty0 + 2.05) + bd1*((ty1 + 2.35) - (ty0 + 2.05)) + bd2*((ty2 + 2.65) - (ty1 + 2.35)) + bd3*((ty3 + 2.95) - (ty2 + 2.65)))))*rl",
+  "az0": "0*rl",
+  "ax1": "((tx1 - 0) + bd2*((tx2 - 0.52) - (tx1 - 0)) + bd3*((tx3 - 1.04) - (tx2 - 0.52))) + (1.45 - ((tx1 - 0) + bd2*((tx2 - 0.52) - (tx1 - 0)) + bd3*((tx3 - 1.04) - (tx2 - 0.52))))*rl",
+  "ay1": "((ty1 + 2.05) + bd2*((ty2 + 2.35) - (ty1 + 2.05)) + bd3*((ty3 + 2.65) - (ty2 + 2.35))) + ((3.75 + 0.25*smoothstep(tS + 2.4, tS + 4, t)) - ((ty1 + 2.05) + bd2*((ty2 + 2.35) - (ty1 + 2.05)) + bd3*((ty3 + 2.65) - (ty2 + 2.35))))*rl",
+  "az1": "0.2975*rl",
+  "ax2": "((tx2 - 0) + bd3*((tx3 - 0.52) - (tx2 - 0))) + (2.0 - ((tx2 - 0) + bd3*((tx3 - 0.52) - (tx2 - 0))))*rl",
+  "ay2": "((ty2 + 2.05) + bd3*((ty3 + 2.35) - (ty2 + 2.05))) + ((3.35 + 0.25*smoothstep(tS + 2.4, tS + 4, t)) - ((ty2 + 2.05) + bd3*((ty3 + 2.35) - (ty2 + 2.05))))*rl",
+  "az2": "-0.0767*rl",
+  "ax3": "((tx3 - 0)) + (1.45 - ((tx3 - 0)))*rl",
+  "ay3": "((ty3 + 2.05)) + ((2.9 + 0.25*smoothstep(tS + 2.4, tS + 4, t)) - ((ty3 + 2.05)))*rl",
+  "az3": "-0.2777*rl",
+  "st": "nA == 0 ? 1 : (t < 1.6 ? 1 : (t < 3 ? 2 : (t < 5 ? 3 : (t < tS + 0.3 ? 4 : (t < tS + 1.7 ? 5 : 6)))))",
+  "nCod": "(nA > 0)*(step(4.2, t) + step(tS + 0.3, t)) + (nA > 1)*step(5 + 0*Tc + 0.2*Tc, t) + (nA > 2)*step(5 + 1*Tc + 0.2*Tc, t) + (nA > 3)*step(5 + 2*Tc + 0.2*Tc, t)",
+  "nAA": "(nA > 0)*step(2.7, t) + (nA > 1)*step(5 + 0*Tc + 0.5*Tc, t) + (nA > 2)*step(5 + 1*Tc + 0.5*Tc, t) + (nA > 3)*step(5 + 2*Tc + 0.5*Tc, t)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "nA > 0 ? tS + 5 : 6",
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "large",
+   "radius": 1,
+   "scale": [
+    1.55,
+    1.0,
+    0.9
+   ],
+   "color": "#C98A3C",
+   "opacity": 0.45,
+   "position": [
+    0,
+    "1.42 + 3.2*(1 - smoothstep(4.2, 4.8, t)) + 3.2*rs",
+    -0.15
+   ],
+   "visible": "nA > 0 && t > 4.15 && rs < 0.98",
+   "info": "الجزء الأكبر من الرايبوسوم: فيه موقعان متجاوران لحمضي RNA الناقل، وتتكون فيه الروابط بين الحموض الأمينية."
+  },
+  {
+   "type": "sphere",
+   "id": "small",
+   "radius": 1,
+   "scale": [
+    1.45,
+    0.42,
+    0.8
+   ],
+   "color": "#E8C36A",
+   "opacity": 0.55,
+   "position": [
+    0,
+    "-0.38 - 2.6*(1 - smoothstep(3.0, 3.6, t)) - 2.6*rs",
+    -0.1
+   ],
+   "visible": "nA > 0 && t > 2.95 && rs < 0.98",
+   "info": "الجزء الأصغر من الرايبوسوم: يرتبط به RNA الراسل عند بداية الشفرة."
+  },
+  {
+   "type": "group",
+   "id": "trna0",
+   "position": [
+    "tx0",
+    "ty0",
+    0.0
+   ],
+   "visible": "nA > 0 && ex0 < 0.97",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.4,
+     "height": 1.25,
+     "position": [
+      0,
+      0.82,
+      0
+     ],
+     "color": "#2E8B57",
+     "opacity": 0.92,
+     "info": "حمض RNA الناقل (tRNA): يحمل حمضاً أمينياً خاصاً به إلى الرايبوسوم، وفي طرفه قارئ الشفرة."
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.42,
+      0
+     ],
+     "to": [
+      0.06,
+      "1.93",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#1F5F3B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة UAC: مكمل للشفرة AUG على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "trna1",
+   "position": [
+    "tx1",
+    "ty1",
+    0.0
+   ],
+   "visible": "nA > 1 && t >= 5 + 0*Tc && ex1 < 0.97",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.4,
+     "height": 1.25,
+     "position": [
+      0,
+      0.82,
+      0
+     ],
+     "color": "#2E8B57",
+     "opacity": 0.92,
+     "info": "حمض RNA الناقل (tRNA): يحمل حمضاً أمينياً خاصاً به إلى الرايبوسوم، وفي طرفه قارئ الشفرة."
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.42,
+      0
+     ],
+     "to": [
+      0.06,
+      "1.93",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#1F5F3B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة AAA: مكمل للشفرة UUU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة AAA: مكمل للشفرة UUU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة AAA: مكمل للشفرة UUU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة AAA: مكمل للشفرة UUU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة AAA: مكمل للشفرة UUU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة AAA: مكمل للشفرة UUU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة UUU: مكمل للشفرة AAA على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة UUU: مكمل للشفرة AAA على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة UUU: مكمل للشفرة AAA على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "trna2",
+   "position": [
+    "tx2",
+    "ty2",
+    0.0
+   ],
+   "visible": "nA > 2 && t >= 5 + 1*Tc && ex2 < 0.97",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.4,
+     "height": 1.25,
+     "position": [
+      0,
+      0.82,
+      0
+     ],
+     "color": "#2E8B57",
+     "opacity": 0.92,
+     "info": "حمض RNA الناقل (tRNA): يحمل حمضاً أمينياً خاصاً به إلى الرايبوسوم، وفي طرفه قارئ الشفرة."
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.42,
+      0
+     ],
+     "to": [
+      0.06,
+      "1.93",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#1F5F3B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة CCG: مكمل للشفرة GGC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة CCG: مكمل للشفرة GGC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#F2B705",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة CCG: مكمل للشفرة GGC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "G",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#2A2200",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة CCG: مكمل للشفرة GGC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة CCG: مكمل للشفرة GGC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#F2B705",
+     "visible": "seq == 1",
+     "info": "قارئ الشفرة CCG: مكمل للشفرة GGC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "G",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#2A2200",
+     "visible": "seq == 1"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#F2B705",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة GUA: مكمل للشفرة CAU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "G",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#2A2200",
+     "visible": "seq == 2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة GUA: مكمل للشفرة CAU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#2E9E4F",
+     "visible": "seq == 2",
+     "info": "قارئ الشفرة GUA: مكمل للشفرة CAU على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "A",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "trna3",
+   "position": [
+    "tx3",
+    "ty3",
+    0.0
+   ],
+   "visible": "nA > 3 && t >= 5 + 2*Tc && ex3 < 0.97",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.4,
+     "height": 1.25,
+     "position": [
+      0,
+      0.82,
+      0
+     ],
+     "color": "#2E8B57",
+     "opacity": 0.92,
+     "info": "حمض RNA الناقل (tRNA): يحمل حمضاً أمينياً خاصاً به إلى الرايبوسوم، وفي طرفه قارئ الشفرة."
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.42,
+      0
+     ],
+     "to": [
+      0.06,
+      "1.93",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#1F5F3B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "-0.36",
+      0,
+      0.12
+     ],
+     "color": "#2F6FD6",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة CUG: مكمل للشفرة GAC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "position": [
+      "-0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0",
+      0,
+      0.12
+     ],
+     "color": "#9B59B6",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة CUG: مكمل للشفرة GAC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "U",
+     "position": [
+      "0",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#FFFFFF",
+     "visible": "seq == 0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.22
+     ],
+     "position": [
+      "0.36",
+      0,
+      0.12
+     ],
+     "color": "#F2B705",
+     "visible": "seq == 0",
+     "info": "قارئ الشفرة CUG: مكمل للشفرة GAC على RNA الراسل (يقابل A القاعدة U، ويقابل G القاعدة C)."
+    },
+    {
+     "type": "text",
+     "text": "G",
+     "position": [
+      "0.36",
+      0,
+      0.25
+     ],
+     "size": 0.72,
+     "color": "#2A2200",
+     "visible": "seq == 0"
+    }
+   ]
+  },
+  {
+   "position": [
+    "ax0",
+    "ay0",
+    "az0 + 0.15"
+   ],
+   "color": "#2C4BA0",
+   "visible": "seq == 0 && nA > 0",
+   "info": "الحمض الأميني ميثيونين (Met)، وشفرته AUG هي أيضاً شفرة البدء.",
+   "type": "cylinder",
+   "radius": 0.24,
+   "height": 0.18,
+   "segments": 6,
+   "axis": "z"
+  },
+  {
+   "type": "text",
+   "text": "Met",
+   "position": [
+    "ax0 + 0.02",
+    "ay0 + 0.34",
+    "az0 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 0 && nA > 0"
+  },
+  {
+   "position": [
+    "ax1",
+    "ay1",
+    "az1 + 0.15"
+   ],
+   "color": "#C0453F",
+   "visible": "seq == 0 && nA > 1 && t >= 5 + 0*Tc",
+   "info": "الحمض الأميني فينيل ألانين (Phe).",
+   "type": "box",
+   "size": [
+    0.34,
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Phe",
+   "position": [
+    "ax1 + 0.02",
+    "ay1 + 0.34",
+    "az1 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 0 && nA > 1 && t >= 5 + 0*Tc"
+  },
+  {
+   "position": [
+    "ax2",
+    "ay2",
+    "az2 + 0.15"
+   ],
+   "color": "#2FA39A",
+   "visible": "seq == 0 && nA > 2 && t >= 5 + 1*Tc",
+   "info": "الحمض الأميني جلايسين (Gly).",
+   "type": "sphere",
+   "radius": 0.2
+  },
+  {
+   "type": "text",
+   "text": "Gly",
+   "position": [
+    "ax2 + 0.02",
+    "ay2 + 0.34",
+    "az2 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 0 && nA > 2 && t >= 5 + 1*Tc"
+  },
+  {
+   "position": [
+    "ax3",
+    "ay3",
+    "az3 + 0.15"
+   ],
+   "color": "#E0A030",
+   "visible": "seq == 0 && nA > 3 && t >= 5 + 2*Tc",
+   "info": "الحمض الأميني حمض الأسبارتيك (Asp).",
+   "type": "cylinder",
+   "radius": 0.25,
+   "height": 0.18,
+   "segments": 5,
+   "axis": "z"
+  },
+  {
+   "type": "text",
+   "text": "Asp",
+   "position": [
+    "ax3 + 0.02",
+    "ay3 + 0.34",
+    "az3 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 0 && nA > 3 && t >= 5 + 2*Tc"
+  },
+  {
+   "position": [
+    "ax0",
+    "ay0",
+    "az0 + 0.15"
+   ],
+   "color": "#2C4BA0",
+   "visible": "seq == 1 && nA > 0",
+   "info": "الحمض الأميني ميثيونين (Met)، وشفرته AUG هي أيضاً شفرة البدء.",
+   "type": "cylinder",
+   "radius": 0.24,
+   "height": 0.18,
+   "segments": 6,
+   "axis": "z"
+  },
+  {
+   "type": "text",
+   "text": "Met",
+   "position": [
+    "ax0 + 0.02",
+    "ay0 + 0.34",
+    "az0 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 1 && nA > 0"
+  },
+  {
+   "position": [
+    "ax1",
+    "ay1",
+    "az1 + 0.15"
+   ],
+   "color": "#C0453F",
+   "visible": "seq == 1 && nA > 1 && t >= 5 + 0*Tc",
+   "info": "الحمض الأميني فينيل ألانين (Phe).",
+   "type": "box",
+   "size": [
+    0.34,
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Phe",
+   "position": [
+    "ax1 + 0.02",
+    "ay1 + 0.34",
+    "az1 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 1 && nA > 1 && t >= 5 + 0*Tc"
+  },
+  {
+   "position": [
+    "ax2",
+    "ay2",
+    "az2 + 0.15"
+   ],
+   "color": "#2FA39A",
+   "visible": "seq == 1 && nA > 2 && t >= 5 + 1*Tc",
+   "info": "الحمض الأميني جلايسين (Gly).",
+   "type": "sphere",
+   "radius": 0.2
+  },
+  {
+   "type": "text",
+   "text": "Gly",
+   "position": [
+    "ax2 + 0.02",
+    "ay2 + 0.34",
+    "az2 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 1 && nA > 2 && t >= 5 + 1*Tc"
+  },
+  {
+   "position": [
+    "ax0",
+    "ay0",
+    "az0 + 0.15"
+   ],
+   "color": "#2C4BA0",
+   "visible": "seq == 2 && nA > 0",
+   "info": "الحمض الأميني ميثيونين (Met)، وشفرته AUG هي أيضاً شفرة البدء.",
+   "type": "cylinder",
+   "radius": 0.24,
+   "height": 0.18,
+   "segments": 6,
+   "axis": "z"
+  },
+  {
+   "type": "text",
+   "text": "Met",
+   "position": [
+    "ax0 + 0.02",
+    "ay0 + 0.34",
+    "az0 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 2 && nA > 0"
+  },
+  {
+   "position": [
+    "ax1",
+    "ay1",
+    "az1 + 0.15"
+   ],
+   "color": "#8E5BC0",
+   "visible": "seq == 2 && nA > 1 && t >= 5 + 0*Tc",
+   "info": "الحمض الأميني لايسين (Lys).",
+   "type": "cone",
+   "radius": 0.22,
+   "height": 0.38
+  },
+  {
+   "type": "text",
+   "text": "Lys",
+   "position": [
+    "ax1 + 0.02",
+    "ay1 + 0.34",
+    "az1 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 2 && nA > 1 && t >= 5 + 0*Tc"
+  },
+  {
+   "position": [
+    "ax2",
+    "ay2",
+    "az2 + 0.15"
+   ],
+   "color": "#4C7BD9",
+   "visible": "seq == 2 && nA > 2 && t >= 5 + 1*Tc",
+   "info": "الحمض الأميني هستيدين (His).",
+   "type": "box",
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "rotation": [
+    0,
+    0,
+    "0.7854"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "His",
+   "position": [
+    "ax2 + 0.02",
+    "ay2 + 0.34",
+    "az2 + 0.2"
+   ],
+   "size": 0.68,
+   "color": "#FFF6E6",
+   "visible": "seq == 2 && nA > 2 && t >= 5 + 1*Tc"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "ax0",
+    "ay0",
+    "az0 + 0.15"
+   ],
+   "to": [
+    "ax1",
+    "ay1",
+    "az1 + 0.15"
+   ],
+   "radius": 0.045,
+   "color": "#FFF6E6",
+   "visible": "nA > 1 && bd1 > 0.5",
+   "info": "رابطة بين حمضين أمينيين في سلسلة الببتيد العديد."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "ax1",
+    "ay1",
+    "az1 + 0.15"
+   ],
+   "to": [
+    "ax2",
+    "ay2",
+    "az2 + 0.15"
+   ],
+   "radius": 0.045,
+   "color": "#FFF6E6",
+   "visible": "nA > 2 && bd2 > 0.5",
+   "info": "رابطة بين حمضين أمينيين في سلسلة الببتيد العديد."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "ax2",
+    "ay2",
+    "az2 + 0.15"
+   ],
+   "to": [
+    "ax3",
+    "ay3",
+    "az3 + 0.15"
+   ],
+   "radius": 0.045,
+   "color": "#FFF6E6",
+   "visible": "nA > 3 && bd3 > 0.5",
+   "info": "رابطة بين حمضين أمينيين في سلسلة الببتيد العديد."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "(-0.9 - m*1.08) - 0.17",
+    -0.02,
+    0
+   ],
+   "to": [
+    "(4.14 - m*1.08) + 0.17",
+    -0.02,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#E0458A",
+   "visible": "seq == 0",
+   "info": "حمض RNA الراسل (mRNA): نُسخ في النواة وانتقل إلى السيتوبلازم، ويُقرأ شفرة بعد شفرة."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2F6FD6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "C",
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2F6FD6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "C",
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(3.42 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(3.42 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(3.78 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(3.78 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(4.14 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(4.14 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(-0.9 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(-0.9 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(-0.18 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(-0.18 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "Met (بدء)",
+   "position": [
+    "(-0.54 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 0 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.18 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(0.18 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(0.9 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(0.9 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "Phe",
+   "position": [
+    "(0.54 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 0 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(1.26 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(1.26 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(1.98 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(1.98 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "Gly",
+   "position": [
+    "(1.62 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 0 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(2.34 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(2.34 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(3.06 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(3.06 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "Asp",
+   "position": [
+    "(2.7 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 0 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(3.42 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(3.42 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(4.14 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(4.14 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 0"
+  },
+  {
+   "type": "text",
+   "text": "قف",
+   "position": [
+    "(3.78 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFB3B3",
+   "background": "#1C2A3F",
+   "visible": "seq == 0 && dict"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "(-0.9 - m*1.08) - 0.17",
+    -0.02,
+    0
+   ],
+   "to": [
+    "(3.06 - m*1.08) + 0.17",
+    -0.02,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#E0458A",
+   "visible": "seq == 1",
+   "info": "حمض RNA الراسل (mRNA): نُسخ في النواة وانتقل إلى السيتوبلازم، ويُقرأ شفرة بعد شفرة."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2F6FD6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "C",
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(-0.9 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(-0.9 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(-0.18 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(-0.18 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "Met (بدء)",
+   "position": [
+    "(-0.54 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 1 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.18 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(0.18 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(0.9 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(0.9 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "Phe",
+   "position": [
+    "(0.54 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 1 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(1.26 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(1.26 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(1.98 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(1.98 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "Gly",
+   "position": [
+    "(1.62 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 1 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(2.34 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(2.34 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(3.06 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(3.06 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 1"
+  },
+  {
+   "type": "text",
+   "text": "قف",
+   "position": [
+    "(2.7 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFB3B3",
+   "background": "#1C2A3F",
+   "visible": "seq == 1 && dict"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "(-1.62 - m*1.08) - 0.17",
+    -0.02,
+    0
+   ],
+   "to": [
+    "(3.06 - m*1.08) + 0.17",
+    -0.02,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#E0458A",
+   "visible": "seq == 2",
+   "info": "حمض RNA الراسل (mRNA): نُسخ في النواة وانتقل إلى السيتوبلازم، ويُقرأ شفرة بعد شفرة."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-1.62 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2F6FD6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "C",
+   "position": [
+    "(-1.62 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-1.26 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(-1.26 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2F6FD6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "C",
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(-0.9 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(-0.9 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(-0.18 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(-0.18 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "Met (بدء)",
+   "position": [
+    "(-0.54 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 2 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.18 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(0.18 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(0.9 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(0.9 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "Lys",
+   "position": [
+    "(0.54 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 2 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(1.26 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(1.26 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(1.98 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(1.98 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "His",
+   "position": [
+    "(1.62 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFF6E6",
+   "background": "#1C2A3F",
+   "visible": "seq == 2 && dict"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(2.34 - m*1.08) - 0.15",
+     -0.12,
+     0.15
+    ],
+    [
+     "(2.34 - m*1.08) - 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(3.06 - m*1.08) + 0.15",
+     -0.2,
+     0.15
+    ],
+    [
+     "(3.06 - m*1.08) + 0.15",
+     -0.12,
+     0.15
+    ]
+   ],
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "visible": "seq == 2"
+  },
+  {
+   "type": "text",
+   "text": "قف",
+   "position": [
+    "(2.7 - m*1.08)",
+    -0.42,
+    0.3
+   ],
+   "size": 0.66,
+   "color": "#FFB3B3",
+   "background": "#1C2A3F",
+   "visible": "seq == 2 && dict"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "(-0.9 - m*1.08) - 0.17",
+    -0.02,
+    0
+   ],
+   "to": [
+    "(3.06 - m*1.08) + 0.17",
+    -0.02,
+    0
+   ],
+   "radius": 0.07,
+   "color": "#E0458A",
+   "visible": "seq == 3",
+   "info": "حمض RNA الراسل (mRNA): نُسخ في النواة وانتقل إلى السيتوبلازم، ويُقرأ شفرة بعد شفرة."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(-0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(-0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(-0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(0.18 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(0.54 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2F6FD6",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "C",
+   "position": [
+    "(0.9 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(1.26 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(1.62 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2F6FD6",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "C",
+   "position": [
+    "(1.98 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#9B59B6",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "U",
+   "position": [
+    "(2.34 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#2E9E4F",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "A",
+   "position": [
+    "(2.7 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.28,
+    0.3,
+    0.2
+   ],
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0
+   ],
+   "color": "#F2B705",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "text",
+   "text": "G",
+   "position": [
+    "(3.06 - m*1.08)",
+    0.2,
+    0.15
+   ],
+   "size": 0.72,
+   "color": "#2A2200",
+   "visible": "seq == 3"
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "scale": [
+    0.42,
+    0.26,
+    0.25
+   ],
+   "position": [
+    0.45,
+    3.0,
+    0
+   ],
+   "color": "#00A0E0",
+   "visible": "nA > 0 && t > 1.5 && t < 3.1",
+   "info": "أنزيم محدد يربط كل حمض أميني بحمض RNA الناقل الخاص به، مستخدماً طاقة من ATP."
+  },
+  {
+   "type": "text",
+   "text": "أنزيم",
+   "position": [
+    0.45,
+    3.0,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#FFFFFF",
+   "visible": "nA > 0 && t > 1.5 && t < 3.1"
+  },
+  {
+   "type": "text",
+   "text": "ATP",
+   "position": [
+    0.45,
+    2.55,
+    0.3
+   ],
+   "size": 0.75,
+   "color": "#7FD3F5",
+   "background": "#1C2A3F",
+   "visible": "nA > 0 && t > 1.5 && t < 2.75"
+  },
+  {
+   "type": "text",
+   "text": "حمض أميني",
+   "position": [
+    -1.95,
+    3.45,
+    0.3
+   ],
+   "size": 0.7,
+   "color": "#FFF6E6",
+   "visible": "nA > 0 && t < 2.0"
+  },
+  {
+   "type": "text",
+   "text": "RNA الناقل",
+   "position": [
+    2.25,
+    1.3,
+    0.3
+   ],
+   "size": 0.7,
+   "color": "#8FE0B0",
+   "visible": "nA > 0 && t < 3.2"
+  },
+  {
+   "type": "text",
+   "text": "RNA الراسل",
+   "position": [
+    1.65,
+    -0.9,
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#F38BBB",
+   "visible": "t > 1.2 && t < 3"
+  },
+  {
+   "type": "text",
+   "text": "الجزء الأكبر\nمن الرايبوسوم",
+   "position": [
+    1.75,
+    2.55,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#E8B67A",
+   "visible": "st == 3 && t > 4.5"
+  },
+  {
+   "type": "text",
+   "text": "الجزء الأصغر\nمن الرايبوسوم",
+   "position": [
+    1.75,
+    -0.95,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#F2D98F",
+   "visible": "st == 3 && t > 3.5"
+  },
+  {
+   "type": "text",
+   "text": "قارئ الشفرة",
+   "position": [
+    -1.75,
+    0.95,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#8FE0B0",
+   "visible": "st == 3 && t > 4.2"
+  },
+  {
+   "type": "text",
+   "text": "بداية الشفرة",
+   "position": [
+    -0.54,
+    -0.95,
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#FFF6E6",
+   "background": "#24405F",
+   "visible": "st == 3 && t > 4.2"
+  },
+  {
+   "type": "text",
+   "text": "قراءة الشفرة",
+   "position": [
+    0.54,
+    -0.95,
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#FFF6E6",
+   "background": "#24405F",
+   "visible": "st == 4"
+  },
+  {
+   "type": "text",
+   "text": "توقف قراءة الشفرة",
+   "position": [
+    0.54,
+    -0.95,
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#FFD0D0",
+   "background": "#5A2430",
+   "visible": "st == 5"
+  },
+  {
+   "type": "text",
+   "text": "سلسلة عديد الببتيد\n(جزيء البروتين)",
+   "position": [
+    1.3,
+    2.45,
+    0.3
+   ],
+   "size": 0.72,
+   "color": "#FFF6E6",
+   "background": "#24405F",
+   "visible": "st == 6 && rl > 0.7"
+  },
+  {
+   "type": "text",
+   "text": "لا توجد شفرة بدء AUG\nفلا تبدأ الترجمة",
+   "position": [
+    0,
+    2.0,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFD0D0",
+   "background": "#5A2430",
+   "visible": "nA == 0 && t > 1.8"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الخطوة في الشكل (٨)",
+   "expr": "st",
+   "digits": 0
+  },
+  {
+   "label": "الشفرات المقروءة",
+   "expr": "nCod",
+   "digits": 0
+  },
+  {
+   "label": "الحموض الأمينية",
+   "expr": "nAA",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0458A",
+   "label": "RNA الراسل"
+  },
+  {
+   "color": "#2E8B57",
+   "label": "RNA الناقل"
+  },
+  {
+   "color": "#C98A3C",
+   "label": "الجزء الأكبر"
+  },
+  {
+   "color": "#E8C36A",
+   "label": "الجزء الأصغر"
+  },
+  {
+   "color": "#2E9E4F",
+   "label": "A"
+  },
+  {
+   "color": "#9B59B6",
+   "label": "U"
+  },
+  {
+   "color": "#F2B705",
+   "label": "G"
+  },
+  {
+   "color": "#2F6FD6",
+   "label": "C"
+  }
+ ],
+ "steps": [
+  {
+   "title": "١ و٢: RNA الراسل والناقل",
+   "camera": {
+    "position": [
+     0,
+     1.6,
+     16
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 0,
+    "speed": 0.5,
+    "dict": 1
+   },
+   "time": 0,
+   "playing": true,
+   "text": "يُنسخ RNA الراسل في النواة ثم ينتقل إلى السيتوبلازم. وهناك يرتبط كل حمض أميني **بحمض RNA ناقل خاص به** بمساعدة **أنزيم** وطاقة من **ATP**. في أسفل RNA الناقل ثلاث قواعد هي **قارئ الشفرة**."
+  },
+  {
+   "title": "٣: بداية الشفرة AUG",
+   "camera": {
+    "position": [
+     0,
+     1.6,
+     16
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 0
+   },
+   "time": 4.9,
+   "playing": false,
+   "text": "يلتقي RNA الراسل مع **أول RNA ناقل** ووحدتي الرايبوسوم عند **بداية الشفرة AUG**. قارئ الشفرة على RNA الناقل الأول هو **UAC** كما في الشكل (٨)، ويحمل الحمض الأميني **Met**."
+  },
+  {
+   "title": "٤: الاستطالة",
+   "camera": {
+    "position": [
+     0,
+     1.6,
+     16
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 0
+   },
+   "time": 4.9,
+   "playing": true,
+   "text": "في كل خطوة يدخل RNA ناقل جديد يطابق قارئ شفرته الشفرة التالية، فيُضاف حمضه الأميني إلى **سلسلة الببتيد العديد**، ثم يتحرك RNA الراسل **شفرة واحدة** خلال الرايبوسوم ويخرج RNA الناقل الفارغ. راقب القراءات."
+  },
+  {
+   "title": "٥ و٦: شفرة القف (مثال الشكل ٨)",
+   "camera": {
+    "position": [
+     0,
+     1.6,
+     16
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 0
+   },
+   "time": 11.4,
+   "playing": true,
+   "text": "بعد الشفرة **GAC** (Asp) تأتي **UAG** وهي **إشارة قف**: لا يوجد RNA ناقل لها، فينتهي البناء وتنفصل وحدتا الرايبوسوم ويتحرر البروتين **Met –⁠ Phe –⁠ Gly –⁠ Asp**. قرأ الرايبوسوم ٥ شفرات (١٥ قاعدة) وبنى ١٥ ÷ ٣ − ١ = **٤ حموض أمينية**. (الشفرتان الوسطيان UUU وGGC للتوضيح؛ يذكر الشكل (٨) شفرات البدء وGAC والقف فقط.)"
+  },
+  {
+   "title": "جرّب بنفسك",
+   "camera": {
+    "position": [
+     0,
+     1.6,
+     16
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "seq": 1,
+    "dict": 0
+   },
+   "time": 0,
+   "playing": true,
+   "text": "اخترنا **AUGUUUGGCUAA** وأخفينا معاني الشفرات. توقّع الناتج من قاموس الشكل (٧) قبل أن يكتمل البناء، ثم شغّل «معاني الشفرات» لتتحقق: **Met –⁠ Phe –⁠ Gly** ثم يتوقف البناء عند UAA. جرّب أيضاً تسلسلاً يبدأ بقاعدتين قبل AUG، وآخر بلا AUG."
+  }
+ ]
+}

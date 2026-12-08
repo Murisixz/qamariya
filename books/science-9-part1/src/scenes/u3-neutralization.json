@@ -1,0 +1,1751 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تفاعل التعادل خطوة بخطوة",
+ "description": "نشاط (٢): في الدورق ١٠ مل من محلول **هيدروكسيد الصوديوم** مع قطرات من **الفينولفثالين** (لونه وردي في الوسط القاعدي)، ونضيف **حمض الهيدروكلوريك** من السحاحة. في المنظر الجزيئي يتحد كل أيون $H^{+}$ من الحمض مع أيون $OH^{-}$ من القاعدة فيتكون **الماء**، وتبقى أيونات $Na^{+}$ و$Cl^{-}$ (ملح كلوريد الصوديوم) في المحلول. عند نقطة التعادل يختفي اللون الوردي: $HCl + NaOH \\longrightarrow NaCl + H_{2}O$.\n**ملاحظة:** افترضنا أن تركيز كل من المحلولين ٠٫١ مول/لتر (لم يحدده الكتاب)، فيلزم ١٠ مل من الحمض للتعادل؛ والمنظر الجزيئي تخطيطي: كل كرة تمثل عدداً هائلاً من الأيونات.",
+ "camera": {
+  "position": [
+   0.05,
+   3.6,
+   18.6
+  ],
+  "target": [
+   0.05,
+   2.45,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "V",
+   "label": "حجم الحمض المضاف",
+   "min": 0,
+   "max": 15,
+   "step": 0.5,
+   "value": 0,
+   "unit": "مل"
+  },
+  {
+   "id": "auto",
+   "label": "تشغيل السحاحة تلقائياً",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "Va": "auto == 1 ? min(15, 0.6*t) : V",
+  "pH": "Va < 9.999 ? 14 + log10(0.1*(10 - Va)/(10 + Va)) : (Va <= 10.001 ? 7 : -log10(0.1*(Va - 10)/(10 + Va)))",
+  "pink": "smoothstep(8.2, 10, pH)",
+  "nW": "floor(min(Va, 10) + 1e-6)",
+  "nCl": "floor(Va + 1e-6)",
+  "nHx": "floor(max(0, Va - 10) + 1e-6)",
+  "fr": "Va - floor(Va + 1e-6)",
+  "hL": "0.42 + 0.022*(10 + Va)",
+  "yb": "5.3 - 0.1*Va"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 30
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    2.4,
+    0.12,
+    1.2
+   ],
+   "position": [
+    -1.8,
+    -0.06,
+    0
+   ],
+   "color": "#5D6F86"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -2.65,
+    0,
+    -0.3
+   ],
+   "to": [
+    -2.65,
+    5.6,
+    -0.3
+   ],
+   "radius": 0.05,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -2.65,
+    4.2,
+    -0.3
+   ],
+   "to": [
+    -1.53,
+    4.2,
+    0
+   ],
+   "radius": 0.035,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.2,
+    0.22,
+    0.22
+   ],
+   "position": [
+    -1.45,
+    4.2,
+    0
+   ],
+   "color": "#6E7F96",
+   "info": "الماسك: يثبت السحاحة على الحامل."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.11,
+   "height": 3.0,
+   "position": [
+    -1.45,
+    4.05,
+    0
+   ],
+   "color": "#DDEFF8",
+   "opacity": 0.25,
+   "open": true,
+   "id": "burette",
+   "info": "السحاحة: فيها حمض الهيدروكلوريك، ومنها نضيف الحمض قطرة قطرة."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.085,
+   "height": 1,
+   "position": [
+    -1.45,
+    "(yb + 2.55)/2",
+    0
+   ],
+   "scale": [
+    1,
+    "yb - 2.55",
+    1
+   ],
+   "color": "#BFE3F5",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.34,
+     5.3,
+     0.05
+    ],
+    [
+     -1.23,
+     5.3,
+     0.05
+    ]
+   ],
+   "color": "#C9D4E2",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "٠",
+   "position": [
+    -1.03,
+    5.3,
+    0.05
+   ],
+   "size": 0.55,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.34,
+     4.8,
+     0.05
+    ],
+    [
+     -1.23,
+     4.8,
+     0.05
+    ]
+   ],
+   "color": "#C9D4E2",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    -1.03,
+    4.8,
+    0.05
+   ],
+   "size": 0.55,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.34,
+     4.3,
+     0.05
+    ],
+    [
+     -1.23,
+     4.3,
+     0.05
+    ]
+   ],
+   "color": "#C9D4E2",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "١٠",
+   "position": [
+    -1.03,
+    4.3,
+    0.05
+   ],
+   "size": 0.55,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.34,
+     3.8,
+     0.05
+    ],
+    [
+     -1.23,
+     3.8,
+     0.05
+    ]
+   ],
+   "color": "#C9D4E2",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "١٥",
+   "position": [
+    -1.03,
+    3.8,
+    0.05
+   ],
+   "size": 0.55,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.34,
+     3.3,
+     0.05
+    ],
+    [
+     -1.23,
+     3.3,
+     0.05
+    ]
+   ],
+   "color": "#C9D4E2",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "٢٠",
+   "position": [
+    -1.03,
+    3.3,
+    0.05
+   ],
+   "size": 0.55,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.34,
+     2.8,
+     0.05
+    ],
+    [
+     -1.23,
+     2.8,
+     0.05
+    ]
+   ],
+   "color": "#C9D4E2",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "٢٥",
+   "position": [
+    -1.03,
+    2.8,
+    0.05
+   ],
+   "size": 0.55,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.035,
+   "height": 0.4,
+   "position": [
+    -1.45,
+    2.35,
+    0
+   ],
+   "color": "#DDEFF8",
+   "opacity": 0.5
+  },
+  {
+   "type": "box",
+   "size": [
+    0.3,
+    0.08,
+    0.08
+   ],
+   "position": [
+    -1.45,
+    2.5,
+    0
+   ],
+   "color": "#3E9A5E"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    -1.45,
+    "2.12 - fract(2*t)*(2.12 - (0.1 + hL))",
+    0
+   ],
+   "color": "#BFE3F5",
+   "visible": "auto == 1 && Va < 15"
+  },
+  {
+   "type": "cylinder",
+   "radiusTop": 0.32,
+   "radiusBottom": 1.0,
+   "height": 1.35,
+   "position": [
+    -1.45,
+    0.6950000000000001,
+    0
+   ],
+   "color": "#DDEFF8",
+   "opacity": 0.2,
+   "open": true,
+   "id": "flask",
+   "info": "الدورق: فيه ١٠ مل من محلول هيدروكسيد الصوديوم مع قطرات من الفينولفثالين."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.32,
+   "height": 0.45,
+   "position": [
+    -1.45,
+    1.6,
+    0
+   ],
+   "color": "#DDEFF8",
+   "opacity": 0.2,
+   "open": true
+  },
+  {
+   "type": "cylinder",
+   "radiusBottom": 0.96,
+   "radiusTop": "0.96 - 0.68*hL/1.35",
+   "height": "hL",
+   "position": [
+    -1.45,
+    "0.04 + hL/2",
+    0
+   ],
+   "color": {
+    "mix": [
+     "#DCEBF5",
+     "#E91E63"
+    ],
+    "t": "pink"
+   },
+   "opacity": "0.45 + 0.4*pink",
+   "id": "liquid",
+   "info": "المحلول: وردي في الوسط القاعدي (بسبب الفينولفثالين) وعديم اللون في الوسط المتعادل والحمضي."
+  },
+  {
+   "type": "text",
+   "text": "وسط قاعدي",
+   "position": [
+    -1.45,
+    -0.45,
+    0.8
+   ],
+   "size": 0.85,
+   "color": "#F48FB1",
+   "visible": "pH > 7.5"
+  },
+  {
+   "type": "text",
+   "text": "وسط متعادل",
+   "position": [
+    -1.45,
+    -0.45,
+    0.8
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2",
+   "visible": "pH <= 7.5 && pH >= 6.5"
+  },
+  {
+   "type": "text",
+   "text": "وسط حمضي",
+   "position": [
+    -1.45,
+    -0.45,
+    0.8
+   ],
+   "size": 0.85,
+   "color": "#FF8A70",
+   "visible": "pH < 6.5"
+  },
+  {
+   "type": "text",
+   "text": "سحاحة",
+   "position": [
+    -2.2,
+    5,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "دورق",
+   "position": [
+    -0.3,
+    0.9,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "حامل",
+   "position": [
+    -3,
+    2.9,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "box",
+   "size": [
+    3,
+    4.25,
+    0.05
+   ],
+   "position": [
+    1.55,
+    2.425,
+    -0.25
+   ],
+   "color": "#14223A",
+   "id": "panel",
+   "info": "منظر جزيئي مكبَّر وتخطيطي لما في الدورق؛ كل كرة تمثل عدداً كبيراً من الأيونات."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.05,
+     0.3,
+     -0.2
+    ],
+    [
+     3.05,
+     0.3,
+     -0.2
+    ],
+    [
+     3.05,
+     4.55,
+     -0.2
+    ],
+    [
+     0.05,
+     4.55,
+     -0.2
+    ]
+   ],
+   "color": "#5D6F86",
+   "width": 1.5,
+   "closed": true
+  },
+  {
+   "type": "text",
+   "text": "منظر جزيئي مكبَّر",
+   "position": [
+    1.55,
+    4.8,
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.95,
+     0.9,
+     0
+    ],
+    [
+     0.05,
+     0.9,
+     -0.2
+    ]
+   ],
+   "color": "#5D6F86",
+   "width": 1,
+   "dashed": true,
+   "dashSize": 0.08,
+   "gapSize": 0.06
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.95,
+     0.4,
+     0
+    ],
+    [
+     0.05,
+     0.35,
+     -0.2
+    ]
+   ],
+   "color": "#5D6F86",
+   "width": 1,
+   "dashed": true,
+   "dashSize": 0.08,
+   "gapSize": 0.06
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.82 + 0.04*sin(1.3*t + 0)",
+    "3.77 + 0.04*cos(1.1*t + 0)",
+    0
+   ],
+   "visible": "nW <= 0",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.82 + 0.04*sin(1.3*t + 0)",
+    "3.77 + 0.04*cos(1.1*t + 0)",
+    0
+   ],
+   "visible": "nW > 0",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.94 + 0.04*sin(1.3*t + 1)",
+    "3.35 + 0.04*cos(1.1*t + 2)",
+    0
+   ],
+   "visible": "nW <= 1",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.94 + 0.04*sin(1.3*t + 1)",
+    "3.35 + 0.04*cos(1.1*t + 2)",
+    0
+   ],
+   "visible": "nW > 1",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.33 + 0.04*sin(1.3*t + 2)",
+    "2.09 + 0.04*cos(1.1*t + 4)",
+    0
+   ],
+   "visible": "nW <= 2",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.33 + 0.04*sin(1.3*t + 2)",
+    "2.09 + 0.04*cos(1.1*t + 4)",
+    0
+   ],
+   "visible": "nW > 2",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.82 + 0.04*sin(1.3*t + 3)",
+    "2.09 + 0.04*cos(1.1*t + 6)",
+    0
+   ],
+   "visible": "nW <= 3",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "1.82 + 0.04*sin(1.3*t + 3)",
+    "2.09 + 0.04*cos(1.1*t + 6)",
+    0
+   ],
+   "visible": "nW > 3",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.43 + 0.04*sin(1.3*t + 4)",
+    "1.67 + 0.04*cos(1.1*t + 8)",
+    0
+   ],
+   "visible": "nW <= 4",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.43 + 0.04*sin(1.3*t + 4)",
+    "1.67 + 0.04*cos(1.1*t + 8)",
+    0
+   ],
+   "visible": "nW > 4",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.43 + 0.04*sin(1.3*t + 5)",
+    "4.19 + 0.04*cos(1.1*t + 10)",
+    0
+   ],
+   "visible": "nW <= 5",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.43 + 0.04*sin(1.3*t + 5)",
+    "4.19 + 0.04*cos(1.1*t + 10)",
+    0
+   ],
+   "visible": "nW > 5",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.92 + 0.04*sin(1.3*t + 6)",
+    "1.67 + 0.04*cos(1.1*t + 12)",
+    0
+   ],
+   "visible": "nW <= 6",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.92 + 0.04*sin(1.3*t + 6)",
+    "1.67 + 0.04*cos(1.1*t + 12)",
+    0
+   ],
+   "visible": "nW > 6",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.31 + 0.04*sin(1.3*t + 7)",
+    "2.09 + 0.04*cos(1.1*t + 14)",
+    0
+   ],
+   "visible": "nW <= 7",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "2.31 + 0.04*sin(1.3*t + 7)",
+    "2.09 + 0.04*cos(1.1*t + 14)",
+    0
+   ],
+   "visible": "nW > 7",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "0.96 + 0.04*sin(1.3*t + 8)",
+    "3.35 + 0.04*cos(1.1*t + 16)",
+    0
+   ],
+   "visible": "nW <= 8",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "0.96 + 0.04*sin(1.3*t + 8)",
+    "3.35 + 0.04*cos(1.1*t + 16)",
+    0
+   ],
+   "visible": "nW > 8",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "0.35 + 0.04*sin(1.3*t + 9)",
+    "3.77 + 0.04*cos(1.1*t + 18)",
+    0
+   ],
+   "visible": "nW <= 9",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.15,
+      0.06,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "position": [
+    "0.35 + 0.04*sin(1.3*t + 9)",
+    "3.77 + 0.04*cos(1.1*t + 18)",
+    0
+   ],
+   "visible": "nW > 9",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#C0453F"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.12,
+      0.1,
+      0.05
+     ],
+     "color": "#F2F2F2"
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "2.31 + 0.04*sin(0.9*t + 20)",
+    "3.77 + 0.04*cos(1.2*t + 0)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "0.47 + 0.04*sin(0.9*t + 21)",
+    "4.19 + 0.04*cos(1.2*t + 1)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "2.31 + 0.04*sin(0.9*t + 22)",
+    "2.93 + 0.04*cos(1.2*t + 2)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "1.45 + 0.04*sin(0.9*t + 23)",
+    "1.67 + 0.04*cos(1.2*t + 3)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "0.35 + 0.04*sin(0.9*t + 24)",
+    "1.25 + 0.04*cos(1.2*t + 4)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "2.43 + 0.04*sin(0.9*t + 25)",
+    "2.51 + 0.04*cos(1.2*t + 5)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "0.96 + 0.04*sin(0.9*t + 26)",
+    "2.51 + 0.04*cos(1.2*t + 6)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "0.35 + 0.04*sin(0.9*t + 27)",
+    "2.09 + 0.04*cos(1.2*t + 7)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "1.94 + 0.04*sin(0.9*t + 28)",
+    "4.19 + 0.04*cos(1.2*t + 8)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    "0.35 + 0.04*sin(0.9*t + 29)",
+    "2.93 + 0.04*cos(1.2*t + 9)",
+    0
+   ],
+   "color": "#8E5BD9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "1.94 + 0.04*sin(1.0*t + 40)",
+    "2.51 + 0.04*cos(0.8*t + 0)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "2.92 + 0.04*sin(1.0*t + 41)",
+    "4.19 + 0.04*cos(0.8*t + 1)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "2.8 + 0.04*sin(1.0*t + 42)",
+    "2.93 + 0.04*cos(0.8*t + 2)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "1.33 + 0.04*sin(1.0*t + 43)",
+    "3.77 + 0.04*cos(0.8*t + 3)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 3"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "0.47 + 0.04*sin(1.0*t + 44)",
+    "2.51 + 0.04*cos(0.8*t + 4)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 4"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "0.84 + 0.04*sin(1.0*t + 45)",
+    "1.25 + 0.04*cos(0.8*t + 5)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 5"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "2.92 + 0.04*sin(1.0*t + 46)",
+    "3.35 + 0.04*cos(0.8*t + 6)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "2.8 + 0.04*sin(1.0*t + 47)",
+    "2.09 + 0.04*cos(0.8*t + 7)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 7"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "0.47 + 0.04*sin(1.0*t + 48)",
+    "3.35 + 0.04*cos(0.8*t + 8)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 8"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "0.96 + 0.04*sin(1.0*t + 49)",
+    "1.67 + 0.04*cos(0.8*t + 9)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "1.45 + 0.04*sin(1.0*t + 50)",
+    "4.19 + 0.04*cos(0.8*t + 10)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 10"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "1.33 + 0.04*sin(1.0*t + 51)",
+    "2.93 + 0.04*cos(0.8*t + 11)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 11"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "1.82 + 0.04*sin(1.0*t + 52)",
+    "2.93 + 0.04*cos(0.8*t + 12)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 12"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "2.8 + 0.04*sin(1.0*t + 53)",
+    "1.25 + 0.04*cos(0.8*t + 13)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 13"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "1.33 + 0.04*sin(1.0*t + 54)",
+    "1.25 + 0.04*cos(0.8*t + 14)",
+    0
+   ],
+   "color": "#3E9A5E",
+   "visible": "nCl > 14"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.085,
+   "position": [
+    "0.84 + 0.05*sin(1.4*t + 0)",
+    "2.09 + 0.05*cos(1.3*t + 0)",
+    0.05
+   ],
+   "color": "#FF8FA3",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "nHx > 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.085,
+   "position": [
+    "1.45 + 0.05*sin(1.4*t + 1)",
+    "3.35 + 0.05*cos(1.3*t + 1)",
+    0.05
+   ],
+   "color": "#FF8FA3",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "nHx > 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.085,
+   "position": [
+    "0.96 + 0.05*sin(1.4*t + 2)",
+    "4.19 + 0.05*cos(1.3*t + 2)",
+    0.05
+   ],
+   "color": "#FF8FA3",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "nHx > 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.085,
+   "position": [
+    "0.84 + 0.05*sin(1.4*t + 3)",
+    "3.77 + 0.05*cos(1.3*t + 3)",
+    0.05
+   ],
+   "color": "#FF8FA3",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "nHx > 3"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.085,
+   "position": [
+    "2.92 + 0.05*sin(1.4*t + 4)",
+    "2.51 + 0.05*cos(1.3*t + 4)",
+    0.05
+   ],
+   "color": "#FF8FA3",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "nHx > 4"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.085,
+   "position": [
+    "lerp(1.5499999999999998, Va < 10 ? (nW == 0 ? 1.82 : (nW == 1 ? 1.94 : (nW == 2 ? 1.33 : (nW == 3 ? 1.82 : (nW == 4 ? 2.43 : (nW == 5 ? 2.43 : (nW == 6 ? 2.92 : (nW == 7 ? 2.31 : (nW == 8 ? 0.96 : 0.35))))))))) : (nHx == 0 ? 0.84 : (nHx == 1 ? 1.45 : (nHx == 2 ? 0.96 : (nHx == 3 ? 0.84 : 2.92)))), fr)",
+    "lerp(4.45, Va < 10 ? (nW == 0 ? 3.77 : (nW == 1 ? 3.35 : (nW == 2 ? 2.09 : (nW == 3 ? 2.09 : (nW == 4 ? 1.67 : (nW == 5 ? 4.19 : (nW == 6 ? 1.67 : (nW == 7 ? 2.09 : (nW == 8 ? 3.35 : 3.77))))))))) : (nHx == 0 ? 2.09 : (nHx == 1 ? 3.35 : (nHx == 2 ? 4.19 : (nHx == 3 ? 3.77 : 2.51)))), fr)",
+    0.1
+   ],
+   "color": "#FF8FA3",
+   "emissive": true,
+   "emissiveIntensity": 0.7,
+   "visible": "fr > 0.02 && Va < 15",
+   "id": "hplus"
+  },
+  {
+   "type": "text",
+   "text": "$H^{+} + OH^{-} \\longrightarrow H_{2}O$",
+   "position": [
+    1.55,
+    0.7,
+    0.05
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "$HCl + NaOH \\longrightarrow NaCl + H_{2}O$",
+   "position": [
+    1.55,
+    -0.45,
+    0.5
+   ],
+   "size": 0.8,
+   "color": "#E3A33B"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الحمض المضاف",
+   "expr": "Va",
+   "unit": "مل",
+   "digits": 1
+  },
+  {
+   "label": "pH",
+   "expr": "pH",
+   "digits": 2
+  },
+  {
+   "label": "OH⁻ المتبقية",
+   "expr": "10 - nW",
+   "digits": 0
+  },
+  {
+   "label": "H₂O المتكونة",
+   "expr": "nW",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#8E5BD9",
+   "label": "Na⁺"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "Cl⁻"
+  },
+  {
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "color": "#F2F2F2",
+   "label": "H"
+  },
+  {
+   "color": "#FF8FA3",
+   "label": "H⁺"
+  }
+ ],
+ "steps": [
+  {
+   "title": "محلول قاعدي",
+   "text": "في الدورق ١٠ مل من محلول هيدروكسيد الصوديوم مع قطرات الفينولفثالين: اللون **وردي** لأن الوسط قاعدي (pH = ١٣). في المنظر الجزيئي أيونات $Na^{+}$ (البنفسجية) وأيونات $OH^{-}$ (أحمر وأبيض).",
+   "params": {
+    "V": 0,
+    "auto": 0
+   },
+   "highlight": [
+    "liquid"
+   ]
+  },
+  {
+   "title": "إضافة الحمض",
+   "text": "أضفنا ٥ مل من حمض الهيدروكلوريك: كل أيون $H^{+}$ يتحد مع أيون $OH^{-}$ فيتكون جزيء ماء $H_{2}O$، وتبقى أيونات $Cl^{-}$ (الخضراء) في المحلول. ما زالت أيونات $OH^{-}$ أكثر، فالوسط قاعدي (pH ≈ ١٢٫٥) واللون وردي. حرّك المنزلق نصف مل كل مرة.",
+   "params": {
+    "V": 5,
+    "auto": 0
+   }
+  },
+  {
+   "title": "نقطة التعادل (نشاط ٢)",
+   "text": "عند ١٠ مل تعادلت كل أيونات $OH^{-}$ مع أيونات $H^{+}$: **اختفى اللون الوردي** وصار pH = ٧ (وسط متعادل). الناتج **ملح وماء**، وهذا هو تفاعل التعادل:\n$HCl + NaOH \\longrightarrow NaCl + H_{2}O$",
+   "params": {
+    "V": 10,
+    "auto": 0
+   },
+   "highlight": [
+    "liquid"
+   ]
+  },
+  {
+   "title": "حمض زائد",
+   "text": "عند ١٣ مل لم تبق أيونات $OH^{-}$، فتبقى أيونات $H^{+}$ الزائدة (الوردية المتوهجة) حرة، ويصبح الوسط **حمضياً** (pH ≈ ١٫٩) ويبقى المحلول عديم اللون.",
+   "params": {
+    "V": 13,
+    "auto": 0
+   }
+  },
+  {
+   "title": "شغّل السحاحة",
+   "text": "شغّلنا السحاحة: تسقط قطرات الحمض وتتحد الأيونات واحداً بعد الآخر. راقب pH: يتغير ببطء أولاً ثم يقفز فجأة من نحو ١١ إلى نحو ٣ قرب ١٠ مل، وعندها يختفي اللون.",
+   "params": {
+    "V": 0,
+    "auto": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "burette"
+   ]
+  }
+ ]
+}

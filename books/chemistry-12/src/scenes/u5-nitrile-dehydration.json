@@ -1,0 +1,618 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "من الأميد إلى النيتريل",
+ "description": "النيتريلات مشتقات من الأميدات بعد نزع جزيء ماء منها. عند تسخين الأميد غير المستبدل مع خماسي أكسيد الفوسفور $P_{2}O_{5}$ تنتقل أولاً ذرة هيدروجين من النيتروجين إلى الأكسجين فتتكوّن الصورة التوتومرية الأقل ثباتاً $R-C(OH)=N-H$ ، ومنها يتم الحذف: تخرج مجموعة $OH$ وذرة $H$ المتصلة بالنيتروجين (داخل الهالة الوردية كما في الكتاب) على هيئة جزيء ماء، فتصبح الرابطة بين الكربون والنيتروجين ثلاثية:\n$CH_{3}-CO-NH_{2} \\xrightarrow{-H_{2}O} CH_{3}-C \\equiv N$\nحرّك منزلق «مرحلة التفاعل» أو شغّل الحركة التلقائية، ولاحظ رتبة الرابطة C–N والزاوية C–C–N. **الرسم يبيّن البنية في كل مرحلة ولا يمثّل آلية التفاعل التفصيلية.**",
+ "camera": {
+  "position": [
+   0.9,
+   1.5,
+   17.5
+  ],
+  "target": [
+   0.05,
+   0.15,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#14161C",
+  "grid": false,
+  "light": "studio"
+ },
+ "params": [
+  {
+   "id": "s",
+   "label": "مرحلة التفاعل",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "value": 0
+  },
+  {
+   "id": "auto",
+   "label": "تشغيل تلقائي",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "S": "auto ? 2*clamp((t - 0.6)/7.4, 0, 1) : s",
+  "f": "smoothstep(0.1, 0.8, S)",
+  "a": "smoothstep(0.55, 0.85, S)",
+  "w": "smoothstep(1.15, 1.9, S)",
+  "g": "smoothstep(1.3, 1.95, S)",
+  "Ln": "1.34 - 0.06*smoothstep(0.55, 0.85, S) - 0.12*smoothstep(1.45, 1.85, S)",
+  "hal": "smoothstep(0.55, 0.8, S)",
+  "heat": "clamp(min(S - 0.95, 1.98 - S)*8, 0, 1)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 10.5,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "C1",
+   "radius": 0.3,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "info": "ذرة الكربون المرتبطة بالنيتروجين: رابطتها مع N أحادية في الأميد، ثنائية في الصورة التوتومرية، ثلاثية في النيتريل."
+  },
+  {
+   "type": "sphere",
+   "id": "N",
+   "radius": 0.3,
+   "position": [
+    "Ln",
+    0,
+    0
+   ],
+   "color": "#4C7BD9",
+   "segments": 24,
+   "info": "ذرة النيتروجين: تفقد ذرتي الهيدروجين، وتصبح رابطتها مع الكربون ثلاثية $-C \\equiv N$ ."
+  },
+  {
+   "type": "sphere",
+   "id": "O",
+   "radius": 0.28,
+   "position": [
+    "lerp(lerp(-0.615, -0.680, a), 0.300, w)",
+    "lerp(lerp(1.065, 1.178, a), 3.200, w)",
+    0
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "info": "أكسجين الكربونيل: يصبح مجموعة $OH$ في الصورة التوتومرية، ثم يخرج في جزيء الماء."
+  },
+  {
+   "type": "sphere",
+   "id": "Ha",
+   "radius": 0.18,
+   "position": [
+    "lerp(lerp(Ln + 0.505, -0.044, f), -0.459, w)",
+    "lerp(lerp(0.875, 1.910, f) + 0.7*sin(pi*f), 2.612, w)",
+    0
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "ذرة هيدروجين تنتقل من النيتروجين إلى الأكسجين (التوتومرية)، ثم تخرج في جزيء الماء."
+  },
+  {
+   "type": "sphere",
+   "id": "Hb",
+   "radius": 0.18,
+   "position": [
+    "lerp(Ln + 0.505, 1.059, w) + 0.6*sin(pi*w)",
+    "lerp(-0.875, 2.612, w)",
+    "1.4*sin(pi*w)"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "ذرة الهيدروجين الباقية على النيتروجين: تخرج مع $OH$ على هيئة جزيء ماء."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.45000000000000007,
+   "position": [
+    "lerp(lerp(-0.615, -0.680, a), 0.300, w)",
+    "lerp(lerp(1.065, 1.178, a), 3.200, w)",
+    0
+   ],
+   "color": "#FF4FD8",
+   "opacity": "0.3*hal",
+   "segments": 20,
+   "visible": "hal > 0.01"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.35,
+   "position": [
+    "lerp(lerp(Ln + 0.505, -0.044, f), -0.459, w)",
+    "lerp(lerp(0.875, 1.910, f) + 0.7*sin(pi*f), 2.612, w)",
+    0
+   ],
+   "color": "#FF4FD8",
+   "opacity": "0.3*hal",
+   "segments": 20,
+   "visible": "hal > 0.01"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.35,
+   "position": [
+    "lerp(Ln + 0.505, 1.059, w) + 0.6*sin(pi*w)",
+    "lerp(-0.875, 2.612, w)",
+    "1.4*sin(pi*w)"
+   ],
+   "color": "#FF4FD8",
+   "opacity": "0.3*hal",
+   "segments": 20,
+   "visible": "hal > 0.01"
+  },
+  {
+   "type": "group",
+   "id": "methyl",
+   "rotation": [
+    0,
+    0,
+    "-pi/3*g"
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "id": "Ca",
+     "radius": 0.3,
+     "position": [
+      -0.75,
+      -1.299,
+      0.0
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "ذرة كربون مجموعة الميثيل $CH_{3}$ : الزاوية C–C–N تصبح ١٨٠° في النيتريل (جزيء خطي)."
+    },
+    {
+     "type": "sphere",
+     "id": "Ca0",
+     "radius": 0.18,
+     "position": [
+      -0.932,
+      -1.614,
+      -1.028
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "Ca1",
+     "radius": 0.18,
+     "position": [
+      -0.161,
+      -2.059,
+      0.514
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "Ca2",
+     "radius": 0.18,
+     "position": [
+      -1.702,
+      -1.169,
+      0.514
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    }
+   ]
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "Ca",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "Ca",
+   "to": "Ca0",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "Ca",
+   "to": "Ca1",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "Ca",
+   "to": "Ca2",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "O",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "order": 2,
+   "id": "co2",
+   "visible": "S < 0.7"
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "O",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "id": "co1",
+   "visible": "S >= 0.7 && w < 0.06"
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "N",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "id": "cn1",
+   "visible": "S < 0.7"
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "N",
+   "radius": 0.06,
+   "color": "#9FD0FF",
+   "order": 2,
+   "id": "cn2",
+   "visible": "S >= 0.7 && S < 1.5"
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "N",
+   "radius": 0.07,
+   "color": "#7FB8FF",
+   "order": 3,
+   "id": "cn3",
+   "visible": "S >= 1.5"
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "Ha",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "f < 0.4"
+  },
+  {
+   "type": "rod",
+   "from": "O",
+   "to": "Ha",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "f > 0.75"
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "Hb",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "w < 0.06"
+  },
+  {
+   "type": "rod",
+   "from": "O",
+   "to": "Hb",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "w > 0.85"
+  },
+  {
+   "type": "box",
+   "id": "p2o5",
+   "size": [
+    3.4,
+    0.4,
+    0.9
+   ],
+   "position": [
+    0.25,
+    -3.15,
+    0
+   ],
+   "emissive": true,
+   "emissiveIntensity": 0.55,
+   "color": {
+    "mix": [
+     "#3B4049",
+     "#FF8A3D"
+    ],
+    "t": "heat"
+   },
+   "roughness": 0.7,
+   "info": "خماسي أكسيد الفوسفور $P_{2}O_{5}$ : عامل قوي لنزع الماء، يسحب جزيء ماء من الأميد غير المستبدل عند التسخين."
+  },
+  {
+   "type": "text",
+   "text": "$P_{2}O_{5}$ + حرارة",
+   "position": [
+    0.25,
+    -3.15,
+    0.58
+   ],
+   "size": 0.85,
+   "color": "#FFE2C8"
+  },
+  {
+   "type": "curve",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 30,
+   "color": "#FFB36B",
+   "width": 2.5,
+   "opacity": "0.9*heat",
+   "visible": "heat > 0.02",
+   "position": [
+    -1.3,
+    -2.9,
+    0
+   ],
+   "x": "0.1*sin(2*pi*(2*u - 1.2*t))",
+   "y": "0.5*u",
+   "z": 0
+  },
+  {
+   "type": "curve",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 30,
+   "color": "#FFB36B",
+   "width": 2.5,
+   "opacity": "0.9*heat",
+   "visible": "heat > 0.02",
+   "position": [
+    1.95,
+    -2.9,
+    0
+   ],
+   "x": "0.1*sin(2*pi*(2*u - 1.2*t))",
+   "y": "0.5*u",
+   "z": 0
+  },
+  {
+   "type": "text",
+   "id": "nm0",
+   "text": "أسيتاميد $CH_{3}-CO-NH_{2}$",
+   "position": [
+    0.85,
+    -2.35,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "S < 0.55"
+  },
+  {
+   "type": "text",
+   "id": "nm1",
+   "text": "الصورة التوتومرية $CH_{3}-C(OH)=NH$",
+   "position": [
+    0.85,
+    -2.35,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFB8F0",
+   "background": "#14161Cc0",
+   "visible": "S >= 0.55 && S < 1.15"
+  },
+  {
+   "type": "text",
+   "id": "nmw",
+   "text": "يخرج جزيء ماء $H_{2}O$",
+   "position": [
+    0.85,
+    -2.35,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFB8F0",
+   "background": "#14161Cc0",
+   "visible": "S >= 1.15 && S < 1.5"
+  },
+  {
+   "type": "text",
+   "id": "nm2",
+   "text": "أسيتونيتريل $CH_{3}-C \\equiv N$",
+   "position": [
+    0.85,
+    -2.35,
+    0
+   ],
+   "size": 0.9,
+   "color": "#BFE0FF",
+   "background": "#14161Cc0",
+   "visible": "S >= 1.5"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2}O$",
+   "position": [
+    1.55,
+    3.55,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFB8F0",
+   "background": "#14161Cc0",
+   "visible": "w > 0.9"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "رتبة الرابطة C–N",
+   "expr": "S < 0.7 ? 1 : (S < 1.5 ? 2 : 3)",
+   "digits": 0
+  },
+  {
+   "label": "الزاوية C–C–N",
+   "expr": "120 + 60*g",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "كتلة الجزيء العضوي",
+   "expr": "S < 1.5 ? 59 : 41",
+   "unit": "جم/مول",
+   "digits": 0
+  },
+  {
+   "label": "كتلة الماء الناتج",
+   "expr": "S < 1.5 ? 0 : 18",
+   "unit": "جم/مول",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#3A3A3A",
+   "label": "C"
+  },
+  {
+   "color": "#F2F2F2",
+   "label": "H"
+  },
+  {
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "color": "#4C7BD9",
+   "label": "N"
+  },
+  {
+   "color": "#FF4FD8",
+   "label": "تخرج ماءً"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الأسيتاميد: أميد غير مستبدل",
+   "text": "هذا الأسيتاميد $CH_{3}-CO-NH_{2}$ ، أميد غير مستبدل: على النيتروجين ذرتا هيدروجين، والرابطة بين الكربون والأكسجين ثنائية وبين الكربون والنيتروجين أحادية، والزاوية C–C–N نحو ١٢٠°.",
+   "params": {
+    "auto": 0,
+    "s": 0
+   },
+   "camera": {
+    "position": [
+     0.9,
+     1.5,
+     17.5
+    ],
+    "target": [
+     0.05,
+     0.15,
+     0
+    ]
+   },
+   "highlight": [
+    "N"
+   ]
+  },
+  {
+   "title": "الصورة التوتومرية الأقل ثباتاً",
+   "text": "في المزيج التوتومري تنتقل ذرة هيدروجين من النيتروجين إلى الأكسجين فتتكوّن الصورة $CH_{3}-C(OH)=NH$ الأقل ثباتاً: تصبح الرابطة C–O أحادية والرابطة C=N ثنائية. ومنها يتم الحذف: مجموعة $OH$ وذرة $H$ على النيتروجين (الهالة الوردية).",
+   "params": {
+    "auto": 0,
+    "s": 1
+   },
+   "camera": {
+    "position": [
+     0.9,
+     1.5,
+     17.5
+    ],
+    "target": [
+     0.05,
+     0.15,
+     0
+    ]
+   },
+   "highlight": [
+    "O",
+    "Ha",
+    "Hb"
+   ]
+  },
+  {
+   "title": "نزع الماء بخماسي أكسيد الفوسفور",
+   "text": "بالتسخين مع خماسي أكسيد الفوسفور $P_{2}O_{5}$ يخرج جزيء ماء، وتصبح الرابطة بين الكربون والنيتروجين ثلاثية، ويستقيم الجزيء فتصبح الزاوية C–C–N ١٨٠°. حرّك منزلق «مرحلة التفاعل» ذهاباً وإياباً لتتابع المراحل.",
+   "params": {
+    "auto": 1
+   },
+   "camera": {
+    "position": [
+     0.9,
+     1.5,
+     17.5
+    ],
+    "target": [
+     0.05,
+     0.15,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "p2o5"
+   ]
+  },
+  {
+   "title": "مثال الكتاب: الأسيتونيتريل",
+   "text": "أسيتا أميد يعطي أسيتو نيتريل وماء: $CH_{3}CONH_{2} \\longrightarrow CH_{3}C \\equiv N + H_{2}O$ . الكتلة محفوظة: $٥٩ = ٤١ + ١٨$ جم/مول (اقرأ العدادات في الأعلى).",
+   "params": {
+    "auto": 0,
+    "s": 2
+   },
+   "camera": {
+    "position": [
+     0.9,
+     1.5,
+     17.5
+    ],
+    "target": [
+     0.05,
+     0.15,
+     0
+    ]
+   },
+   "highlight": [
+    "cn3"
+   ]
+  }
+ ]
+}

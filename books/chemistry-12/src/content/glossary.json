@@ -1,0 +1,542 @@
+[
+ {
+  "term": "العناصر الانتقالية",
+  "en": "Transition Elements",
+  "page": 186
+ },
+ {
+  "term": "اللانثانيدات",
+  "en": "Lanthanides",
+  "page": 186
+ },
+ {
+  "term": "اللاكتينيدات",
+  "en": "Actinides",
+  "page": 186
+ },
+ {
+  "term": "الحديد",
+  "en": "Iron",
+  "page": 186
+ },
+ {
+  "term": "الكيمياء الحرارية",
+  "en": "Thermochemistry",
+  "page": 186
+ },
+ {
+  "term": "عملية أديباتية",
+  "en": "Adiabatic process",
+  "page": 186
+ },
+ {
+  "term": "أيزوثيرمي",
+  "en": "Isothermal",
+  "page": 186
+ },
+ {
+  "term": "حرارة",
+  "en": "Heat",
+  "page": 186
+ },
+ {
+  "term": "درجة الحرارة",
+  "en": "Temperature",
+  "page": 186
+ },
+ {
+  "term": "السعة الحرارية",
+  "en": "Heat Capacity",
+  "page": 186
+ },
+ {
+  "term": "الحرارة النوعية",
+  "en": "Specific Heat",
+  "page": 186
+ },
+ {
+  "term": "المحتوى الحراري",
+  "en": "Heat Content",
+  "page": 186
+ },
+ {
+  "term": "حرارة التفاعل",
+  "en": "Heat of Reaction",
+  "page": 186
+ },
+ {
+  "term": "تفاعلات طاردة للحرارة",
+  "en": "Exothermal Reactions",
+  "page": 186
+ },
+ {
+  "term": "تفاعلات ماصَّة للحرارة",
+  "en": "Endothermal Reactions",
+  "page": 186
+ },
+ {
+  "term": "المول",
+  "en": "Mole",
+  "page": 186
+ },
+ {
+  "term": "الحالة الصلبة",
+  "en": "Solid State",
+  "page": 186
+ },
+ {
+  "term": "الحالة السائلة",
+  "en": "Liquid State",
+  "page": 186
+ },
+ {
+  "term": "الحالة الغازية",
+  "en": "Gas State",
+  "page": 186
+ },
+ {
+  "term": "الحالة المائية",
+  "en": "Aqueous State",
+  "page": 186
+ },
+ {
+  "term": "حرارة الذوبان",
+  "en": "Heat of Solution",
+  "page": 186
+ },
+ {
+  "term": "حرارة التبخير",
+  "en": "Heat of Vaporization",
+  "page": 186
+ },
+ {
+  "term": "حرارة التكثيف",
+  "en": "Heat of Condensation",
+  "page": 186
+ },
+ {
+  "term": "حرارة التعادل",
+  "en": "Heat of Neutralization",
+  "page": 186
+ },
+ {
+  "term": "حرارة الاحتراق القياسية",
+  "en": "Standard Heat of Combustion",
+  "page": 186
+ },
+ {
+  "term": "حرارة التكوين القياسية",
+  "en": "Standard Heat of Formation",
+  "page": 186
+ },
+ {
+  "term": "قانون هس",
+  "en": "Hess’s Law",
+  "page": 187
+ },
+ {
+  "term": "مطياف الكتلة",
+  "en": "Mass Spectrometer",
+  "page": 187
+ },
+ {
+  "term": "النظائر",
+  "en": "Isotopes",
+  "page": 187
+ },
+ {
+  "term": "جسيمات نووية",
+  "en": "Nucleons",
+  "page": 187
+ },
+ {
+  "term": "النوية",
+  "en": "Nuclide",
+  "page": 187
+ },
+ {
+  "term": "الراديوم",
+  "en": "Radium",
+  "page": 187
+ },
+ {
+  "term": "التفاعلات الانشطارية",
+  "en": "Fission Reactions",
+  "page": 187
+ },
+ {
+  "term": "الأسر الإلكتروني",
+  "en": "Electron Capture",
+  "page": 187
+ },
+ {
+  "term": "مشع",
+  "en": "Radioactive",
+  "page": 187
+ },
+ {
+  "term": "الانشطار النووي",
+  "en": "Nuclear Fission",
+  "page": 187
+ },
+ {
+  "term": "التفاعل المتسلسل",
+  "en": "Chain Reaction",
+  "page": 187
+ },
+ {
+  "term": "الاندماج النووي",
+  "en": "Nuclear Fusion",
+  "page": 187
+ },
+ {
+  "term": "ثلاثي نيترات تولوين",
+  "en": "T.N.T.",
+  "page": 187
+ },
+ {
+  "term": "الخلايا الكهروكيميائية",
+  "en": "Electrochemical Cells",
+  "page": 187
+ },
+ {
+  "term": "خلية جلفانية",
+  "en": "Galvanic Cell",
+  "page": 187
+ },
+ {
+  "term": "المهبط",
+  "en": "Cathode",
+  "page": 187
+ },
+ {
+  "term": "المصعد",
+  "en": "Anode",
+  "page": 187
+ },
+ {
+  "term": "القطب",
+  "en": "Electrode",
+  "page": 187
+ },
+ {
+  "term": "تفاعل نصف الخلية",
+  "en": "Half Reaction Cell",
+  "page": 187
+ },
+ {
+  "term": "الجهد",
+  "en": "Voltage",
+  "page": 187
+ },
+ {
+  "term": "تفاعلات الخلية",
+  "en": "Cell Reactions",
+  "page": 187
+ },
+ {
+  "term": "قانون فاراداي",
+  "en": "Faraday’s law",
+  "page": 187
+ },
+ {
+  "term": "عدم التأثر",
+  "en": "Passivity",
+  "page": 187
+ },
+ {
+  "term": "الذهب الأسود",
+  "en": "The Black Gold",
+  "page": 187
+ },
+ {
+  "term": "النفط",
+  "en": "Petroleum Oil",
+  "page": 187
+ },
+ {
+  "term": "نظرية الكربيد",
+  "en": "The Carbide Theory",
+  "page": 187
+ },
+ {
+  "term": "تكرير النفط",
+  "en": "Petroleum Refining",
+  "page": 187
+ },
+ {
+  "term": "التكسر الحراري",
+  "en": "Thermal Cracking",
+  "page": 187
+ },
+ {
+  "term": "التكسر الحفزي",
+  "en": "Catalytic Cracking",
+  "page": 188
+ },
+ {
+  "term": "إعادة التشكيل",
+  "en": "Reforming",
+  "page": 188
+ },
+ {
+  "term": "الكيمياء والبيئة",
+  "en": "Chemistry and Environment",
+  "page": 188
+ },
+ {
+  "term": "الاحتباس الحراري",
+  "en": "Global Warming",
+  "page": 188
+ },
+ {
+  "term": "البيت الأخضر",
+  "en": "Green House",
+  "page": 188
+ },
+ {
+  "term": "الطاقة",
+  "en": "Energy",
+  "page": 188
+ },
+ {
+  "term": "الألدهيدات",
+  "en": "Aldehydes",
+  "page": 188
+ },
+ {
+  "term": "الكيتونات",
+  "en": "Ketones",
+  "page": 188
+ },
+ {
+  "term": "البنزوبيرين",
+  "en": "Benzopyrene",
+  "page": 188
+ },
+ {
+  "term": "المطر الحمضي",
+  "en": "Acid Rain",
+  "page": 188
+ },
+ {
+  "term": "الضباب الدخاني",
+  "en": "Smog",
+  "page": 188
+ },
+ {
+  "term": "التلوُّث",
+  "en": "Pollution",
+  "page": 188
+ },
+ {
+  "term": "مركبات النيتروجين العضوية",
+  "en": "Organic Nitrogen Compounds",
+  "page": 188
+ },
+ {
+  "term": "الأمينات",
+  "en": "Amines",
+  "page": 188
+ },
+ {
+  "term": "التسمية",
+  "en": "Nomenclature",
+  "page": 188
+ },
+ {
+  "term": "أمين ثالثي",
+  "en": "Tertiary Amine",
+  "page": 188
+ },
+ {
+  "term": "أمين ثانوي",
+  "en": "Secondary Amine",
+  "page": 188
+ },
+ {
+  "term": "أمين أولي",
+  "en": "Primary Amine",
+  "page": 188
+ },
+ {
+  "term": "الأنيلين",
+  "en": "Aniline",
+  "page": 188
+ },
+ {
+  "term": "البيريدين",
+  "en": "Pyridine",
+  "page": 188
+ },
+ {
+  "term": "البيبيريدين",
+  "en": "Piperidine",
+  "page": 188
+ },
+ {
+  "term": "الحمض الأميني",
+  "en": "Amino acid",
+  "page": 188
+ },
+ {
+  "term": "الأميدات",
+  "en": "Amides",
+  "page": 188
+ },
+ {
+  "term": "النظام المنهجي",
+  "en": "IUPAC",
+  "page": 188
+ },
+ {
+  "term": "خسف هوفمان",
+  "en": "Hofmann Degradation",
+  "page": 188
+ },
+ {
+  "term": "النيتريلات",
+  "en": "Nitriles",
+  "page": 188
+ },
+ {
+  "term": "السكريات الأحادية",
+  "en": "Monosaccharides",
+  "page": 188
+ },
+ {
+  "term": "الكربوهيدرات",
+  "en": "Carbohydrates",
+  "page": 188
+ },
+ {
+  "term": "الصيغة الجزيئية",
+  "en": "Molecular Formula",
+  "page": 189
+ },
+ {
+  "term": "الصيغة التركيبية",
+  "en": "Structural Formula",
+  "page": 189
+ },
+ {
+  "term": "حمض الطرطريك",
+  "en": "Tartaric acid",
+  "page": 189
+ },
+ {
+  "term": "السكريات المحدودة",
+  "en": "Oligosaccharides",
+  "page": 189
+ },
+ {
+  "term": "السكروز",
+  "en": "Sucrose",
+  "page": 189
+ },
+ {
+  "term": "سكر الشعير",
+  "en": "Maltose",
+  "page": 189
+ },
+ {
+  "term": "السكريات الثنائية",
+  "en": "Disaccharides",
+  "page": 189
+ },
+ {
+  "term": "سكر اللبن",
+  "en": "Lactose",
+  "page": 189
+ },
+ {
+  "term": "السكريات العديدة",
+  "en": "Polysaccharides",
+  "page": 189
+ },
+ {
+  "term": "النشا",
+  "en": "Starch",
+  "page": 189
+ },
+ {
+  "term": "البروتينات",
+  "en": "Proteins",
+  "page": 189
+ },
+ {
+  "term": "الليبيدات",
+  "en": "Lipids",
+  "page": 189
+ },
+ {
+  "term": "حمض دهني",
+  "en": "Fatty acid",
+  "page": 189
+ },
+ {
+  "term": "الأنزيمات",
+  "en": "Enzymes",
+  "page": 189
+ },
+ {
+  "term": "الأنزيم المعاون",
+  "en": "Co-enzyme",
+  "page": 189
+ },
+ {
+  "term": "الفيتامينات",
+  "en": "Vitamins",
+  "page": 189
+ },
+ {
+  "term": "الأسمدة البوتاسية",
+  "en": "Potash Fertilizations",
+  "page": 189
+ },
+ {
+  "term": "مركب دي.دي.تي.",
+  "en": "Dichloro-Diphenyl-Trichloroethane",
+  "page": 189
+ },
+ {
+  "term": "مركب (BHC)",
+  "en": "Benzene Hexa Chloride",
+  "page": 189
+ },
+ {
+  "term": "تراي كلوروفون",
+  "en": "Trichlorophon",
+  "page": 189
+ },
+ {
+  "term": "ألياف فسكوز",
+  "en": "Viscose Fibres",
+  "page": 189
+ },
+ {
+  "term": "البولي أميد (النيلون ٦٦)",
+  "en": "Nylons Poly Amides",
+  "page": 189
+ },
+ {
+  "term": "البولي استر",
+  "en": "Dacron",
+  "page": 189
+ },
+ {
+  "term": "المنظفات الصناعية الأيونية",
+  "en": "Anionic Detergents",
+  "page": 189
+ },
+ {
+  "term": "المنظفات الصناعية الكاتيونية",
+  "en": "Cationic Detergents",
+  "page": 189
+ },
+ {
+  "term": "المنظفات الصناعية غير الأيونية",
+  "en": "Non ionic Detergents",
+  "page": 189
+ }
+]

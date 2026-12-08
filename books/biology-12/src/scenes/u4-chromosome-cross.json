@@ -1,0 +1,5687 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الكروموسومات تفسر قوانين مندل",
+ "description": "في الأعلى خليتان جسديتان للأبوين، وفي كل منهما **زوج متماثل من الكروموسومات** يحمل جين الصفة: الكروموسوم الوردي يحمل الجين السائد والأخضر يحمل الجين المتنحي، والشريط الفاتح موقع الجين. شاهد في **الانقسام الاختزالي** انفصال الكروموسومين المتماثلين إلى مشيجين (قانون انعزال الصفات)، ثم **الإخصاب** في مربع الأبناء حيث يعود الزوج (2n)، ثم عينة عشوائية من الأبناء: كل نقطة فرد، والخط المتقطع هو العدد المتوقع. في نمط «صفتان» (النشاط ٦) يحمل الكروموسوم الطويل جين لون زهرة البازلاء والقصير جين موضعها، ويتجه الزوجان في الانقسام مستقلين فتتكون أربعة أنواع من الأمشاج (قانون التوزيع الحر). **الرسم ليس بمقياس رسم.**",
+ "camera": {
+  "position": [
+   1.5,
+   2.6,
+   21
+  ],
+  "target": [
+   0.3,
+   1.5,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "mode",
+   "label": "النمط",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "صفة واحدة (لون الفأر)",
+     "value": 1
+    },
+    {
+     "label": "صفتان (النشاط ٦)",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cross",
+   "label": "التزاوج",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "آباء نقية",
+     "value": 0
+    },
+    {
+     "label": "الجيل الأول × الجيل الأول",
+     "value": 1
+    },
+    {
+     "label": "تلقيح اختباري",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "N",
+   "label": "عدد الأبناء في العينة",
+   "min": 4,
+   "max": 256,
+   "step": 4,
+   "value": 64
+  },
+  {
+   "id": "s",
+   "label": "رقم العينة (عينة جديدة)",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "value": 0
+  }
+ ],
+ "vars": {
+  "f1": "cross == 0 ? 1 : 0",
+  "m0": "cross == 1 ? 1 : 0",
+  "pf": "(1 + f1)/2",
+  "pm": "m0/2",
+  "pD": "1 - (1 - pf)*(1 - pm)",
+  "z1": "(rand(17*s + 1) + rand(17*s + 2) + rand(17*s + 3) + rand(17*s + 4) - 2)*1.7320508",
+  "z2": "(rand(17*s + 5) + rand(17*s + 6) + rand(17*s + 7) + rand(17*s + 8) - 2)*1.7320508",
+  "z3": "(rand(17*s + 9) + rand(17*s + 10) + rand(17*s + 11) + rand(17*s + 12) - 2)*1.7320508",
+  "q1": "mode == 1 ? pD : pD*pD",
+  "K1": "clamp(round(N*q1 + z1*sqrt(N*q1*(1 - q1))), 0, N)",
+  "r1": "N - K1",
+  "q2": "clamp(pD*(1 - pD)/max(0.000001, 1 - pD*pD), 0, 1)",
+  "K2": "mode == 1 ? 0 : clamp(round(r1*q2 + z2*sqrt(r1*q2*(1 - q2))), 0, r1)",
+  "r2": "r1 - K2",
+  "q3": "clamp((1 - pD)*pD/max(0.000001, 1 - pD*pD - pD*(1 - pD)), 0, 1)",
+  "K3": "mode == 1 ? r1 : clamp(round(r2*q3 + z3*sqrt(r2*q3*(1 - q3))), 0, r2)",
+  "K4": "mode == 1 ? 0 : r2 - K3",
+  "dA": "K1",
+  "dB": "K2",
+  "wA": "K3",
+  "wB": "K4",
+  "Kd": "K1 + K2",
+  "xdA": "mode == 1 ? 2.0 : 1.5",
+  "xdB": "2.3",
+  "xwA": "mode == 1 ? 3.4 : 3.1",
+  "xwB": "3.9",
+  "per": "mode == 1 ? 10 : 8",
+  "sp": "mode == 1 ? 0.12 : 0.09",
+  "sz": "mode == 1 ? 0.052 : 0.04"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 12.5,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "text",
+   "text": "جيل الآباء",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2",
+   "visible": "cross == 0"
+  },
+  {
+   "type": "text",
+   "text": "الآباء من الجيل الأول",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2",
+   "visible": "cross == 1"
+  },
+  {
+   "type": "text",
+   "text": "تلقيح اختباري",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2",
+   "visible": "cross == 2"
+  },
+  {
+   "type": "text",
+   "text": "الانقسام الاختزالي",
+   "position": [
+    0,
+    3.35,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E3A33B",
+   "visible": "t >= 0.8 && t < 3.9"
+  },
+  {
+   "type": "text",
+   "text": "الترتيب الأول",
+   "position": [
+    0,
+    4.3,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7FD1FF",
+   "visible": "mode == 2 && t >= 0.8 && t < 2.0"
+  },
+  {
+   "type": "text",
+   "text": "الترتيب الثاني",
+   "position": [
+    0,
+    4.3,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7FD1FF",
+   "visible": "mode == 2 && t >= 2.0 && t < 3.9"
+  },
+  {
+   "type": "text",
+   "text": "الإخصاب",
+   "position": [
+    1.25,
+    2.0,
+    0
+   ],
+   "size": 0.8,
+   "color": "#E3A33B",
+   "visible": "t >= 5.300000000000001 && t < 7.4"
+  },
+  {
+   "type": "sphere",
+   "id": "parentF",
+   "radius": 0.85,
+   "position": [
+    -2.3,
+    4.3,
+    0
+   ],
+   "color": "#FFF6E6",
+   "opacity": "0.16 - 0.08*smoothstep(1.2, 2.4, t)*(mode == 1)",
+   "segments": 32,
+   "info": "خلية جسدية (2n): فيها الكروموسومات على شكل أزواج متماثلة، أحد كل زوج من الأب والآخر من الأم."
+  },
+  {
+   "type": "sphere",
+   "id": "parentM",
+   "radius": 0.85,
+   "position": [
+    2.3,
+    4.3,
+    0
+   ],
+   "color": "#FFF6E6",
+   "opacity": "0.16 - 0.08*smoothstep(1.2, 2.4, t)*(mode == 1)",
+   "segments": 32,
+   "info": "خلية جسدية (2n): فيها الكروموسومات على شكل أزواج متماثلة، أحد كل زوج من الأب والآخر من الأم."
+  },
+  {
+   "type": "group",
+   "position": [
+    -2.3,
+    5.45,
+    0
+   ],
+   "scale": 0.72,
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.32,
+     "scale": [
+      1.35,
+      0.82,
+      0.9
+     ],
+     "color": {
+      "mix": [
+       "#F2F2F2",
+       "#8B5A2B"
+      ],
+      "t": 1
+     },
+     "segments": 20,
+     "info": "الشكل الظاهري للأب: بني إذا حمل جيناً سائداً B واحداً على الأقل، وأبيض إذا كان $bb$."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.45,
+      0.08,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#F2F2F2",
+       "#8B5A2B"
+      ],
+      "t": 1
+     },
+     "segments": 16,
+     "info": "الشكل الظاهري للأب: بني إذا حمل جيناً سائداً B واحداً على الأقل، وأبيض إذا كان $bb$."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.09,
+     "position": [
+      0.38,
+      0.28,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#F2F2F2",
+       "#8B5A2B"
+      ],
+      "t": 1
+     },
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.035,
+     "position": [
+      0.58,
+      0.13,
+      0.13
+     ],
+     "color": "#1a1a1a",
+     "segments": 8
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.022,
+     "height": 0.5,
+     "position": [
+      -0.62,
+      0.05,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "70*deg"
+     ],
+     "color": "#E8A0A8"
+    }
+   ],
+   "visible": "mode == 1"
+  },
+  {
+   "type": "group",
+   "position": [
+    -2.25,
+    5.5,
+    0
+   ],
+   "scale": 0.9,
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.025,
+     "height": 0.6,
+     "color": "#3E9A5E",
+     "info": "نبات البازلاء: الزهرة وردية (A سائد) أو بيضاء (a)، وفي وضع إبطي على جانب الساق (R سائد) أو طرفي في قمتها (r)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.07,
+     "scale": [
+      1.9,
+      0.55,
+      0.9
+     ],
+     "position": [
+      0.13,
+      -0.04,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "25*deg"
+     ],
+     "color": "#3E9A5E",
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      "((0) + ((0.12) - (0))*(1))",
+      "((0.33) + ((0.07) - (0.33))*(1))",
+      0.02
+     ],
+     "color": {
+      "mix": [
+       "#F5F5F5",
+       "#F48FB1"
+      ],
+      "t": 1
+     },
+     "segments": 14,
+     "info": "نبات البازلاء: الزهرة وردية (A سائد) أو بيضاء (a)، وفي وضع إبطي على جانب الساق (R سائد) أو طرفي في قمتها (r)."
+    }
+   ],
+   "visible": "mode == 2"
+  },
+  {
+   "type": "text",
+   "text": "بني نقي $BB$",
+   "position": [
+    -2.3,
+    6.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 1) && ((cross == 0))"
+  },
+  {
+   "type": "text",
+   "text": "وردي إبطي $AARR$",
+   "position": [
+    -2.3,
+    6.2,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 2) && ((cross == 0))"
+  },
+  {
+   "type": "text",
+   "text": "بني هجين $Bb$",
+   "position": [
+    -2.3,
+    6.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 1) && ((cross == 1 || cross == 2))"
+  },
+  {
+   "type": "text",
+   "text": "وردي إبطي $AaRr$",
+   "position": [
+    -2.3,
+    6.2,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 2) && ((cross == 1 || cross == 2))"
+  },
+  {
+   "type": "group",
+   "position": [
+    2.3,
+    5.45,
+    0
+   ],
+   "scale": 0.72,
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.32,
+     "scale": [
+      1.35,
+      0.82,
+      0.9
+     ],
+     "color": {
+      "mix": [
+       "#F2F2F2",
+       "#8B5A2B"
+      ],
+      "t": "(cross == 0 ? 0 : (cross == 1 ? 1 : 0))"
+     },
+     "segments": 20,
+     "info": "الشكل الظاهري للأب: بني إذا حمل جيناً سائداً B واحداً على الأقل، وأبيض إذا كان $bb$."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.45,
+      0.08,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#F2F2F2",
+       "#8B5A2B"
+      ],
+      "t": "(cross == 0 ? 0 : (cross == 1 ? 1 : 0))"
+     },
+     "segments": 16,
+     "info": "الشكل الظاهري للأب: بني إذا حمل جيناً سائداً B واحداً على الأقل، وأبيض إذا كان $bb$."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.09,
+     "position": [
+      0.38,
+      0.28,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#F2F2F2",
+       "#8B5A2B"
+      ],
+      "t": "(cross == 0 ? 0 : (cross == 1 ? 1 : 0))"
+     },
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.035,
+     "position": [
+      0.58,
+      0.13,
+      0.13
+     ],
+     "color": "#1a1a1a",
+     "segments": 8
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.022,
+     "height": 0.5,
+     "position": [
+      -0.62,
+      0.05,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "70*deg"
+     ],
+     "color": "#E8A0A8"
+    }
+   ],
+   "visible": "mode == 1"
+  },
+  {
+   "type": "group",
+   "position": [
+    2.3499999999999996,
+    5.5,
+    0
+   ],
+   "scale": 0.9,
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.025,
+     "height": 0.6,
+     "color": "#3E9A5E",
+     "info": "نبات البازلاء: الزهرة وردية (A سائد) أو بيضاء (a)، وفي وضع إبطي على جانب الساق (R سائد) أو طرفي في قمتها (r)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.07,
+     "scale": [
+      1.9,
+      0.55,
+      0.9
+     ],
+     "position": [
+      0.13,
+      -0.04,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      "25*deg"
+     ],
+     "color": "#3E9A5E",
+     "segments": 12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      "((0) + ((0.12) - (0))*((cross == 0 ? 0 : (cross == 1 ? 1 : 0))))",
+      "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 0 : (cross == 1 ? 1 : 0))))",
+      0.02
+     ],
+     "color": {
+      "mix": [
+       "#F5F5F5",
+       "#F48FB1"
+      ],
+      "t": "(cross == 0 ? 0 : (cross == 1 ? 1 : 0))"
+     },
+     "segments": 14,
+     "info": "نبات البازلاء: الزهرة وردية (A سائد) أو بيضاء (a)، وفي وضع إبطي على جانب الساق (R سائد) أو طرفي في قمتها (r)."
+    }
+   ],
+   "visible": "mode == 2"
+  },
+  {
+   "type": "text",
+   "text": "أبيض نقي $bb$",
+   "position": [
+    2.3,
+    6.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 1) && ((cross == 0 || cross == 2))"
+  },
+  {
+   "type": "text",
+   "text": "أبيض طرفي $aarr$",
+   "position": [
+    2.3,
+    6.2,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 2) && ((cross == 0 || cross == 2))"
+  },
+  {
+   "type": "text",
+   "text": "بني هجين $Bb$",
+   "position": [
+    2.3,
+    6.05,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 1) && ((cross == 1))"
+  },
+  {
+   "type": "text",
+   "text": "وردي إبطي $AaRr$",
+   "position": [
+    2.3,
+    6.2,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "(mode == 2) && ((cross == 1))"
+  },
+  {
+   "type": "group",
+   "id": "gametes1",
+   "visible": "mode == 1",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      "-2.58 + (-0.52)*smoothstep(0.8, 2.4, t) + (0.35)*smoothstep(4, 5.2, t)",
+      "4.3 + (-1.65)*smoothstep(0.8, 2.4, t) + (-2.7)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.1,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       },
+       "info": "كروموسوم يحمل جين لون الفرو: الوردي يحمل الجين السائد B والأخضر يحمل الجين المتنحي b."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.13,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        -0.27,
+        0.1,
+        0
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6"
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.48,
+     "position": [
+      "-3.1 + (0.35)*smoothstep(4, 5.2, t)",
+      "2.65 + (-2.7)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.6, 2.4, t))",
+     "segments": 24,
+     "info": "مشيج (n): يحمل كروموسوماً واحداً فقط من كل زوج، أي جيناً واحداً لكل صفة."
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.02 + (0.52)*smoothstep(0.8, 2.4, t) + (-1.25)*smoothstep(4, 5.2, t)",
+      "4.3 + (-1.65)*smoothstep(0.8, 2.4, t) + (-4.1)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.1,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       },
+       "info": "كروموسوم يحمل جين لون الفرو: الوردي يحمل الجين السائد B والأخضر يحمل الجين المتنحي b."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.13,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        0.27,
+        0.1,
+        0
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.27,
+        0.1,
+        0
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.48,
+     "position": [
+      "-1.5 + (-1.25)*smoothstep(4, 5.2, t)",
+      "2.65 + (-4.1)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.6, 2.4, t))",
+     "segments": 24,
+     "info": "مشيج (n): يحمل كروموسوماً واحداً فقط من كل زوج، أي جيناً واحداً لكل صفة."
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.02 + (-0.52)*smoothstep(0.8, 2.4, t) + (-2.85)*smoothstep(4, 5.2, t)",
+      "4.3 + (-1.65)*smoothstep(0.8, 2.4, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.1,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       },
+       "info": "كروموسوم يحمل جين لون الفرو: الوردي يحمل الجين السائد B والأخضر يحمل الجين المتنحي b."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.13,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        -0.27,
+        0.1,
+        0
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        -0.27,
+        0.1,
+        0
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.48,
+     "position": [
+      "1.5 + (-2.85)*smoothstep(4, 5.2, t)",
+      "2.65 + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.6, 2.4, t))",
+     "segments": 24,
+     "info": "مشيج (n): يحمل كروموسوماً واحداً فقط من كل زوج، أي جيناً واحداً لكل صفة."
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.58 + (0.52)*smoothstep(0.8, 2.4, t) + (-3.05)*smoothstep(4, 5.2, t)",
+      "4.3 + (-1.65)*smoothstep(0.8, 2.4, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.1,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       },
+       "info": "كروموسوم يحمل جين لون الفرو: الوردي يحمل الجين السائد B والأخضر يحمل الجين المتنحي b."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.13,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.27,
+        0.1,
+        0
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6"
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.48,
+     "position": [
+      "3.1 + (-3.05)*smoothstep(4, 5.2, t)",
+      "2.65 + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.6, 2.4, t))",
+     "segments": 24,
+     "info": "مشيج (n): يحمل كروموسوماً واحداً فقط من كل زوج، أي جيناً واحداً لكل صفة."
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "punnett1",
+   "visible": "mode == 1",
+   "children": [
+    {
+     "type": "text",
+     "text": "أمشاج مذكرة",
+     "position": [
+      -0.65,
+      1.92,
+      0
+     ],
+     "size": 0.72,
+     "color": "#9FB3C8",
+     "visible": "t >= 5.2"
+    },
+    {
+     "type": "text",
+     "text": "أمشاج مؤنثة",
+     "position": [
+      -2.75,
+      0.82,
+      0
+     ],
+     "size": 0.72,
+     "color": "#9FB3C8",
+     "visible": "t >= 5.2"
+    },
+    {
+     "type": "box",
+     "size": [
+      1.26,
+      1.26,
+      0.04
+     ],
+     "position": [
+      -1.35,
+      -0.05,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      "((-2.75) + ((-1.71) - (-2.75))*(smoothstep(5.4, 6.2, t)))",
+      -0.05,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        -0.22,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 5.4"
+    },
+    {
+     "type": "group",
+     "position": [
+      "((-1.35) + ((-1.47) - (-1.35))*(smoothstep(5.4, 6.2, t)))",
+      "((1.2) + ((-0.05) - (1.2))*(smoothstep(5.4, 6.2, t)))",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        0.2,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ],
+     "visible": "t >= 5.4"
+    },
+    {
+     "type": "group",
+     "position": [
+      -1.05,
+      -0.16999999999999998,
+      0
+     ],
+     "scale": "max(0.001, 0.48*smoothstep(6.2, 6.5, t))",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.32,
+       "scale": [
+        1.35,
+        0.82,
+        0.9
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 20,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "position": [
+        0.45,
+        0.08,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 16,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0.38,
+        0.28,
+        0.06
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.035,
+       "position": [
+        0.58,
+        0.13,
+        0.13
+       ],
+       "color": "#1a1a1a",
+       "segments": 8
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.022,
+       "height": 0.5,
+       "position": [
+        -0.62,
+        0.05,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "70*deg"
+       ],
+       "color": "#E8A0A8"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.26,
+      1.26,
+      0.04
+     ],
+     "position": [
+      0.05,
+      -0.05,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      "((-2.75) + ((-0.31) - (-2.75))*(smoothstep(5.7, 6.5, t)))",
+      -0.05,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        -0.22,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 5.7"
+    },
+    {
+     "type": "group",
+     "position": [
+      "((0.05) + ((-0.07) - (0.05))*(smoothstep(5.7, 6.5, t)))",
+      "((1.2) + ((-0.05) - (1.2))*(smoothstep(5.7, 6.5, t)))",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 5.7"
+    },
+    {
+     "type": "group",
+     "position": [
+      0.35,
+      -0.16999999999999998,
+      0
+     ],
+     "scale": "max(0.001, 0.48*smoothstep(6.5, 6.8, t))",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.32,
+       "scale": [
+        1.35,
+        0.82,
+        0.9
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 20,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "position": [
+        0.45,
+        0.08,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 16,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0.38,
+        0.28,
+        0.06
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.035,
+       "position": [
+        0.58,
+        0.13,
+        0.13
+       ],
+       "color": "#1a1a1a",
+       "segments": 8
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.022,
+       "height": 0.5,
+       "position": [
+        -0.62,
+        0.05,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "70*deg"
+       ],
+       "color": "#E8A0A8"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.26,
+      1.26,
+      0.04
+     ],
+     "position": [
+      -1.35,
+      -1.45,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      "((-2.75) + ((-1.71) - (-2.75))*(smoothstep(6, 6.8, t)))",
+      -1.45,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        -0.22,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        -0.22,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ],
+     "visible": "t >= 6"
+    },
+    {
+     "type": "group",
+     "position": [
+      "((-1.35) + ((-1.47) - (-1.35))*(smoothstep(6, 6.8, t)))",
+      "((1.2) + ((-1.45) - (1.2))*(smoothstep(6, 6.8, t)))",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        0.2,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ],
+     "visible": "t >= 6"
+    },
+    {
+     "type": "group",
+     "position": [
+      -1.05,
+      -1.5699999999999998,
+      0
+     ],
+     "scale": "max(0.001, 0.48*smoothstep(6.8, 7.1, t))",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.32,
+       "scale": [
+        1.35,
+        0.82,
+        0.9
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": "max(f1, m0)"
+       },
+       "segments": 20,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "position": [
+        0.45,
+        0.08,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": "max(f1, m0)"
+       },
+       "segments": 16,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0.38,
+        0.28,
+        0.06
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": "max(f1, m0)"
+       },
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.035,
+       "position": [
+        0.58,
+        0.13,
+        0.13
+       ],
+       "color": "#1a1a1a",
+       "segments": 8
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.022,
+       "height": 0.5,
+       "position": [
+        -0.62,
+        0.05,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "70*deg"
+       ],
+       "color": "#E8A0A8"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.26,
+      1.26,
+      0.04
+     ],
+     "position": [
+      0.05,
+      -1.45,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      "((-2.75) + ((-0.31) - (-2.75))*(smoothstep(6.3, 7.1, t)))",
+      -1.45,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        -0.22,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        -0.22,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ],
+     "visible": "t >= 6.3"
+    },
+    {
+     "type": "group",
+     "position": [
+      "((0.05) + ((-0.07) - (0.05))*(smoothstep(6.3, 7.1, t)))",
+      "((1.2) + ((-1.45) - (1.2))*(smoothstep(6.3, 7.1, t)))",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.09,
+       "height": 0.7,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.11699999999999999,
+       "height": 0.08399999999999999,
+       "position": [
+        0,
+        0.126,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        0.1,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 6.3"
+    },
+    {
+     "type": "group",
+     "position": [
+      0.35,
+      -1.5699999999999998,
+      0
+     ],
+     "scale": "max(0.001, 0.48*smoothstep(7.1, 7.4, t))",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.32,
+       "scale": [
+        1.35,
+        0.82,
+        0.9
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": "max(f1, 0)"
+       },
+       "segments": 20,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "position": [
+        0.45,
+        0.08,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": "max(f1, 0)"
+       },
+       "segments": 16,
+       "info": "فرد من الأبناء: يجتمع فيه كروموسوم من المشيج المؤنث وكروموسوم من المشيج المذكر فيعود الزوج (2n)."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0.38,
+        0.28,
+        0.06
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": "max(f1, 0)"
+       },
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.035,
+       "position": [
+        0.58,
+        0.13,
+        0.13
+       ],
+       "color": "#1a1a1a",
+       "segments": 8
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.022,
+       "height": 0.5,
+       "position": [
+        -0.62,
+        0.05,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "70*deg"
+       ],
+       "color": "#E8A0A8"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "كل الأبناء $Bb$ بنية اللون (هجينة)",
+     "position": [
+      -0.65,
+      -2.45,
+      0
+     ],
+     "size": 0.85,
+     "color": "#E3A33B",
+     "visible": "cross == 0 && t >= 7.0"
+    },
+    {
+     "type": "text",
+     "text": "بني : أبيض = ٣ : ١",
+     "position": [
+      -0.65,
+      -2.45,
+      0
+     ],
+     "size": 0.85,
+     "color": "#E3A33B",
+     "visible": "cross == 1 && t >= 7.0"
+    },
+    {
+     "type": "text",
+     "text": "بني : أبيض = ١ : ١",
+     "position": [
+      -0.65,
+      -2.45,
+      0
+     ],
+     "size": 0.85,
+     "color": "#E3A33B",
+     "visible": "cross == 2 && t >= 7.0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "parents2",
+   "visible": "mode == 2",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      -2.55,
+      4.58,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.5,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       },
+       "info": "الكروموسوم الطويل يحمل جين لون الزهرة: A للوردي (سائد) و a للأبيض."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.09,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.2,
+        0.08,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.55 + (0.5)*smoothstep(2, 2.6, t)",
+      4.0,
+      "0.35*sin(pi*smoothstep(2, 2.6, t))"
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.32,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       },
+       "info": "الكروموسوم القصير يحمل جين موضع الزهرة: R للوضع الإبطي (سائد) و r للوضع الطرفي."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0576,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        "-0.2*(1 - 2*smoothstep(2, 2.6, t))",
+        0.0,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.05,
+      4.58,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.5,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       },
+       "info": "الكروموسوم الطويل يحمل جين لون الزهرة: A للوردي (سائد) و a للأبيض."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.09,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        0.2,
+        0.08,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        0.2,
+        0.08,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.05 + (-0.5)*smoothstep(2, 2.6, t)",
+      4.0,
+      "-0.35*sin(pi*smoothstep(2, 2.6, t))"
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.32,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       },
+       "info": "الكروموسوم القصير يحمل جين موضع الزهرة: R للوضع الإبطي (سائد) و r للوضع الطرفي."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0576,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        "0.2*(1 - 2*smoothstep(2, 2.6, t))",
+        0.0,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        "0.2*(1 - 2*smoothstep(2, 2.6, t))",
+        0.0,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      2.05,
+      4.58,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.5,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       },
+       "info": "الكروموسوم الطويل يحمل جين لون الزهرة: A للوردي (سائد) و a للأبيض."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.09,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.2,
+        0.08,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        -0.2,
+        0.08,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.05 + (0.5)*smoothstep(2, 2.6, t)",
+      4.0,
+      "0.35*sin(pi*smoothstep(2, 2.6, t))"
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.32,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       },
+       "info": "الكروموسوم القصير يحمل جين موضع الزهرة: R للوضع الإبطي (سائد) و r للوضع الطرفي."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0576,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        "-0.2*(1 - 2*smoothstep(2, 2.6, t))",
+        0.0,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        "-0.2*(1 - 2*smoothstep(2, 2.6, t))",
+        0.0,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      2.55,
+      4.58,
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.5,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       },
+       "info": "الكروموسوم الطويل يحمل جين لون الزهرة: A للوردي (سائد) و a للأبيض."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.09,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        0.2,
+        0.08,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.55 + (-0.5)*smoothstep(2, 2.6, t)",
+      4.0,
+      "-0.35*sin(pi*smoothstep(2, 2.6, t))"
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.075,
+       "height": 0.32,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       },
+       "info": "الكروموسوم القصير يحمل جين موضع الزهرة: R للوضع الإبطي (سائد) و r للوضع الطرفي."
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.0975,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0576,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        "0.2*(1 - 2*smoothstep(2, 2.6, t))",
+        0.0,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FFF6E6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "gametes2",
+   "visible": "mode == 2",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      "-2.55 + (-0.9)*smoothstep(0.8, 2, t) + (0.3)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(0.8, 2, t) + (-2.3)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.55 + (-0.7)*smoothstep(0.8, 2, t) + (0.3)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(0.8, 2, t) + (-2.3)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "-3.35 + (0.3)*smoothstep(4, 5.2, t)",
+      "2.65 + (-2.3)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.3, 2, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.55 + (-0.2)*smoothstep(2.6, 3.8, t) + (-0.4)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(2.6, 3.8, t) + (-3.2)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.55 + (0)*smoothstep(2.6, 3.8, t) + (-0.4)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(2.6, 3.8, t) + (-3.2)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "-2.65 + (-0.4)*smoothstep(4, 5.2, t)",
+      "2.65 + (-3.2)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(3.1, 3.8, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.05 + (0)*smoothstep(2.6, 3.8, t) + (-1.1)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(2.6, 3.8, t) + (-4.1)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.05 + (0.2)*smoothstep(2.6, 3.8, t) + (-1.1)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(2.6, 3.8, t) + (-4.1)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 1
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "-1.95 + (-1.1)*smoothstep(4, 5.2, t)",
+      "2.65 + (-4.1)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(3.1, 3.8, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.05 + (0.7)*smoothstep(0.8, 2, t) + (-1.8)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(0.8, 2, t) + (-5)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "group",
+     "position": [
+      "-2.05 + (0.9)*smoothstep(0.8, 2, t) + (-1.8)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(0.8, 2, t) + (-5)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "f1"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "f1 < 0.5"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "-1.25 + (-1.8)*smoothstep(4, 5.2, t)",
+      "2.65 + (-5)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.3, 2, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.05 + (-0.9)*smoothstep(0.8, 2, t) + (-3.4)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(0.8, 2, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.05 + (-0.7)*smoothstep(0.8, 2, t) + (-3.4)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(0.8, 2, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "1.25 + (-3.4)*smoothstep(4, 5.2, t)",
+      "2.65 + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.3, 2, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.05 + (-0.2)*smoothstep(2.6, 3.8, t) + (-3.2)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(2.6, 3.8, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.05 + (0)*smoothstep(2.6, 3.8, t) + (-3.2)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(2.6, 3.8, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "1.95 + (-3.2)*smoothstep(4, 5.2, t)",
+      "2.65 + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(3.1, 3.8, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.55 + (0)*smoothstep(2.6, 3.8, t) + (-3)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(2.6, 3.8, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.55 + (0.2)*smoothstep(2.6, 3.8, t) + (-3)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(2.6, 3.8, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": "m0"
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "R",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 > 0.5"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6",
+       "visible": "m0 < 0.5"
+      }
+     ],
+     "visible": "t >= 2.6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "2.65 + (-3)*smoothstep(4, 5.2, t)",
+      "2.65 + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(3.1, 3.8, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.55 + (0.7)*smoothstep(0.8, 2, t) + (-2.8)*smoothstep(4, 5.2, t)",
+      "4.58 + (-1.88)*smoothstep(0.8, 2, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.42,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.0756,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        -0.17,
+        0.06,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "group",
+     "position": [
+      "2.55 + (0.9)*smoothstep(0.8, 2, t) + (-2.8)*smoothstep(4, 5.2, t)",
+      "4 + (-1.41)*smoothstep(0.8, 2, t) + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.06,
+       "height": 0.27,
+       "color": {
+        "mix": [
+         "#2FA84F",
+         "#D6336C"
+        ],
+        "t": 0
+       }
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.078,
+       "height": 0.06,
+       "position": [
+        0,
+        0.048600000000000004,
+        0
+       ],
+       "color": "#FFF3B0"
+      },
+      {
+       "type": "text",
+       "text": "r",
+       "position": [
+        0.17,
+        -0.02,
+        0
+       ],
+       "size": 0.68,
+       "color": "#FFF6E6"
+      }
+     ],
+     "visible": "t >= 0.8"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.34,
+     "position": [
+      "3.35 + (-2.8)*smoothstep(4, 5.2, t)",
+      "2.65 + (-1.45)*smoothstep(4, 5.2, t)",
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.14,
+     "scale": "max(0.01, smoothstep(1.3, 2, t))",
+     "segments": 20,
+     "info": "مشيج: يحمل كروموسوماً واحداً من كل زوج. اتجاه كل زوج مستقل عن الآخر، فتتكون أربعة أنواع من الأمشاج بنسب متساوية."
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "punnett2",
+   "visible": "mode == 2",
+   "children": [
+    {
+     "type": "text",
+     "text": "أمشاج مذكرة",
+     "position": [
+      -0.8,
+      1.88,
+      0
+     ],
+     "size": 0.72,
+     "color": "#9FB3C8",
+     "visible": "t >= 5.2"
+    },
+    {
+     "type": "text",
+     "text": "أمشاج مؤنثة",
+     "position": [
+      -2.8499999999999996,
+      1.02,
+      0
+     ],
+     "size": 0.72,
+     "color": "#9FB3C8",
+     "visible": "t >= 5.2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -2.15,
+      0.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.15,
+      0.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(5.4, 5.75, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0 || cross == 2)"
+      },
+      {
+       "type": "text",
+       "text": "$AARR$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -1.25,
+      0.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -1.25,
+      0.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(5.5, 5.85, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0 || cross == 2)"
+      },
+      {
+       "type": "text",
+       "text": "$AARr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -0.35,
+      0.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -0.35,
+      0.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(5.6, 5.95, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0 || cross == 2)"
+      },
+      {
+       "type": "text",
+       "text": "$AaRR$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      0.55,
+      0.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      0.55,
+      0.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(5.7, 6.05, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": null
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -2.15,
+      -0.55,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.15,
+      -0.55,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(5.8, 6.15, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$AARr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$Aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -1.25,
+      -0.55,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -1.25,
+      -0.55,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(5.9, 6.25, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$AArr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$Aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -0.35,
+      -0.55,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -0.35,
+      -0.55,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6, 6.35, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0 || cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$Aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      0.55,
+      -0.55,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      0.55,
+      -0.55,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.1, 6.45, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$Aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1 || cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": 1
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -2.15,
+      -1.45,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.15,
+      -1.45,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.2, 6.55, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$AaRR$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$aaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 1 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -1.25,
+      -1.45,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -1.25,
+      -1.45,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.3, 6.65, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0 || cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$aaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 1 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -0.35,
+      -1.45,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -0.35,
+      -1.45,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.4, 6.75, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$aaRR$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$aaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 0 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      0.55,
+      -1.45,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      0.55,
+      -1.45,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.5, 6.85, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$aaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1 || cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*(1))",
+          "((0.33) + ((0.07) - (0.33))*(1))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 0 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -2.15,
+      -2.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.15,
+      -2.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.6, 6.95, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0 || cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 1 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -1.25,
+      -2.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -1.25,
+      -2.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.7, 7.05, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$Aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 1 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      -0.35,
+      -2.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      -0.35,
+      -2.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.8, 7.15, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$aaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1)"
+      },
+      {
+       "type": "text",
+       "text": "$aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 1 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 0 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.84,
+      0.84,
+      0.04
+     ],
+     "position": [
+      0.55,
+      -2.35,
+      -0.35
+     ],
+     "color": "#1A2B47",
+     "opacity": 0.9
+    },
+    {
+     "type": "group",
+     "position": [
+      0.55,
+      -2.35,
+      0
+     ],
+     "scale": "max(0.001, smoothstep(6.9, 7.25, t))",
+     "children": [
+      {
+       "type": "text",
+       "text": "$AaRr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 0)"
+      },
+      {
+       "type": "text",
+       "text": "$aarr$",
+       "position": [
+        0,
+        0.3,
+        0
+       ],
+       "size": 0.62,
+       "color": "#FFF6E6",
+       "visible": "(cross == 1 || cross == 2)"
+      },
+      {
+       "type": "group",
+       "position": [
+        0.0,
+        -0.14,
+        0
+       ],
+       "scale": 0.68,
+       "children": [
+        {
+         "type": "cylinder",
+         "radius": 0.025,
+         "height": 0.6,
+         "color": "#3E9A5E",
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        },
+        {
+         "type": "sphere",
+         "radius": 0.07,
+         "scale": [
+          1.9,
+          0.55,
+          0.9
+         ],
+         "position": [
+          0.13,
+          -0.04,
+          0
+         ],
+         "rotation": [
+          0,
+          0,
+          "25*deg"
+         ],
+         "color": "#3E9A5E",
+         "segments": 12
+        },
+        {
+         "type": "sphere",
+         "radius": 0.11,
+         "position": [
+          "((0) + ((0.12) - (0))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          "((0.33) + ((0.07) - (0.33))*((cross == 0 ? 1 : (cross == 1 ? 0 : 0))))",
+          0.02
+         ],
+         "color": {
+          "mix": [
+           "#F5F5F5",
+           "#F48FB1"
+          ],
+          "t": "(cross == 0 ? 1 : (cross == 1 ? 0 : 0))"
+         },
+         "segments": 14,
+         "info": "فرد من الجيل الثاني: لون الزهرة يحدده زوج الكروموسومات الطويل، وموضعها يحدده الزوج القصير."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "كل الأبناء $AaRr$ وردية إبطية",
+     "position": [
+      -0.8,
+      -3.12,
+      0
+     ],
+     "size": 0.8,
+     "color": "#E3A33B",
+     "visible": "cross == 0 && t >= 7.4"
+    },
+    {
+     "type": "text",
+     "text": "وردي إبطي : وردي طرفي : أبيض إبطي : أبيض طرفي\n٩ : ٣ : ٣ : ١",
+     "position": [
+      -0.8,
+      -3.12,
+      0
+     ],
+     "size": 0.8,
+     "color": "#E3A33B",
+     "visible": "cross == 1 && t >= 7.4"
+    },
+    {
+     "type": "text",
+     "text": "١ : ١ : ١ : ١",
+     "position": [
+      -0.8,
+      -3.12,
+      0
+     ],
+     "size": 0.8,
+     "color": "#E3A33B",
+     "visible": "cross == 2 && t >= 7.4"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "sample",
+   "children": [
+    {
+     "type": "particles",
+     "id": "sampleD",
+     "count": 256,
+     "shape": "sphere",
+     "size": "sz",
+     "color": {
+      "mix": [
+       "#B5773C",
+       "#F48FB1"
+      ],
+      "t": "mode - 1"
+     },
+     "position": [
+      "(i < dA ? xdA : xdB) + (mod((i < dA ? i : i - dA), per) - (per - 1)/2)*sp",
+      "((i < dA + dB) && t >= (7.4 + 2.6*(i < dA ? i/max(1, dA) : (i - dA)/max(1, dB)))) ? -1.95 + floor((i < dA ? i : i - dA)/per)*sp + 0.6*(1 - smoothstep((7.4 + 2.6*(i < dA ? i/max(1, dA) : (i - dA)/max(1, dB))), (7.4 + 2.6*(i < dA ? i/max(1, dA) : (i - dA)/max(1, dB))) + 0.3, t)) : -100",
+      0.1
+     ],
+     "info": "كل نقطة فرد من أبناء العينة يحمل الشكل السائد (بني، أو زهرة وردية). ارتفاع العمود يمثل عدد الأفراد."
+    },
+    {
+     "type": "particles",
+     "id": "sampleW",
+     "count": 256,
+     "shape": "sphere",
+     "size": "sz",
+     "color": "#ECECEC",
+     "position": [
+      "(i < wA ? xwA : xwB) + (mod((i < wA ? i : i - wA), per) - (per - 1)/2)*sp",
+      "((i < wA + wB) && t >= (7.4 + 2.6*(i < wA ? i/max(1, wA) : (i - wA)/max(1, wB)))) ? -1.95 + floor((i < wA ? i : i - wA)/per)*sp + 0.6*(1 - smoothstep((7.4 + 2.6*(i < wA ? i/max(1, wA) : (i - wA)/max(1, wB))), (7.4 + 2.6*(i < wA ? i/max(1, wA) : (i - wA)/max(1, wB))) + 0.3, t)) : -100",
+      0.1
+     ],
+     "info": "كل نقطة فرد من أبناء العينة يحمل الشكل المتنحي (أبيض)."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.35,
+       "-1.95 - sp/2 + (N*pD)/per*sp",
+       0.15
+      ],
+      [
+       2.65,
+       "-1.95 - sp/2 + (N*pD)/per*sp",
+       0.15
+      ]
+     ],
+     "dashed": true,
+     "width": 1.6,
+     "color": "#7FD1FF",
+     "visible": "(mode == 1) && (t >= 7.4) && (N*pD > 0.01)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       2.75,
+       "-1.95 - sp/2 + (N*(1 - pD))/per*sp",
+       0.15
+      ],
+      [
+       4.05,
+       "-1.95 - sp/2 + (N*(1 - pD))/per*sp",
+       0.15
+      ]
+     ],
+     "dashed": true,
+     "width": 1.6,
+     "color": "#7FD1FF",
+     "visible": "(mode == 1) && (t >= 7.4) && (N*(1 - pD) > 0.01)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.1,
+       "-1.95 - sp/2 + (N*pD*pD)/per*sp",
+       0.15
+      ],
+      [
+       1.9,
+       "-1.95 - sp/2 + (N*pD*pD)/per*sp",
+       0.15
+      ]
+     ],
+     "dashed": true,
+     "width": 1.6,
+     "color": "#7FD1FF",
+     "visible": "(mode == 2) && (t >= 7.4) && (N*pD*pD > 0.01)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.9,
+       "-1.95 - sp/2 + (N*pD*(1 - pD))/per*sp",
+       0.15
+      ],
+      [
+       2.6999999999999997,
+       "-1.95 - sp/2 + (N*pD*(1 - pD))/per*sp",
+       0.15
+      ]
+     ],
+     "dashed": true,
+     "width": 1.6,
+     "color": "#7FD1FF",
+     "visible": "(mode == 2) && (t >= 7.4) && (N*pD*(1 - pD) > 0.01)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       2.7,
+       "-1.95 - sp/2 + (N*(1 - pD)*pD)/per*sp",
+       0.15
+      ],
+      [
+       3.5,
+       "-1.95 - sp/2 + (N*(1 - pD)*pD)/per*sp",
+       0.15
+      ]
+     ],
+     "dashed": true,
+     "width": 1.6,
+     "color": "#7FD1FF",
+     "visible": "(mode == 2) && (t >= 7.4) && (N*(1 - pD)*pD > 0.01)"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       3.5,
+       "-1.95 - sp/2 + (N*(1 - pD)^2)/per*sp",
+       0.15
+      ],
+      [
+       4.3,
+       "-1.95 - sp/2 + (N*(1 - pD)^2)/per*sp",
+       0.15
+      ]
+     ],
+     "dashed": true,
+     "width": 1.6,
+     "color": "#7FD1FF",
+     "visible": "(mode == 2) && (t >= 7.4) && (N*(1 - pD)^2 > 0.01)"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.0,
+      -2.35,
+      0
+     ],
+     "scale": 0.42,
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.32,
+       "scale": [
+        1.35,
+        0.82,
+        0.9
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 20
+      },
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "position": [
+        0.45,
+        0.08,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 16
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0.38,
+        0.28,
+        0.06
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 1
+       },
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.035,
+       "position": [
+        0.58,
+        0.13,
+        0.13
+       ],
+       "color": "#1a1a1a",
+       "segments": 8
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.022,
+       "height": 0.5,
+       "position": [
+        -0.62,
+        0.05,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "70*deg"
+       ],
+       "color": "#E8A0A8"
+      }
+     ],
+     "visible": "mode == 1"
+    },
+    {
+     "type": "group",
+     "position": [
+      3.4,
+      -2.35,
+      0
+     ],
+     "scale": 0.42,
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 0.32,
+       "scale": [
+        1.35,
+        0.82,
+        0.9
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 0
+       },
+       "segments": 20
+      },
+      {
+       "type": "sphere",
+       "radius": 0.2,
+       "position": [
+        0.45,
+        0.08,
+        0
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 0
+       },
+       "segments": 16
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0.38,
+        0.28,
+        0.06
+       ],
+       "color": {
+        "mix": [
+         "#F2F2F2",
+         "#8B5A2B"
+        ],
+        "t": 0
+       },
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.035,
+       "position": [
+        0.58,
+        0.13,
+        0.13
+       ],
+       "color": "#1a1a1a",
+       "segments": 8
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.022,
+       "height": 0.5,
+       "position": [
+        -0.62,
+        0.05,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "70*deg"
+       ],
+       "color": "#E8A0A8"
+      }
+     ],
+     "visible": "mode == 1"
+    },
+    {
+     "type": "group",
+     "position": [
+      1.5,
+      -2.4,
+      0
+     ],
+     "scale": 0.6,
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.025,
+       "height": 0.6,
+       "color": "#3E9A5E"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "scale": [
+        1.9,
+        0.55,
+        0.9
+       ],
+       "position": [
+        0.13,
+        -0.04,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "25*deg"
+       ],
+       "color": "#3E9A5E",
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.11,
+       "position": [
+        "((0) + ((0.12) - (0))*(1))",
+        "((0.33) + ((0.07) - (0.33))*(1))",
+        0.02
+       ],
+       "color": {
+        "mix": [
+         "#F5F5F5",
+         "#F48FB1"
+        ],
+        "t": 1
+       },
+       "segments": 14
+      }
+     ],
+     "visible": "mode == 2"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.3,
+      -2.4,
+      0
+     ],
+     "scale": 0.6,
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.025,
+       "height": 0.6,
+       "color": "#3E9A5E"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "scale": [
+        1.9,
+        0.55,
+        0.9
+       ],
+       "position": [
+        0.13,
+        -0.04,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "25*deg"
+       ],
+       "color": "#3E9A5E",
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.11,
+       "position": [
+        "((0) + ((0.12) - (0))*(0))",
+        "((0.33) + ((0.07) - (0.33))*(0))",
+        0.02
+       ],
+       "color": {
+        "mix": [
+         "#F5F5F5",
+         "#F48FB1"
+        ],
+        "t": 1
+       },
+       "segments": 14
+      }
+     ],
+     "visible": "mode == 2"
+    },
+    {
+     "type": "group",
+     "position": [
+      3.1,
+      -2.4,
+      0
+     ],
+     "scale": 0.6,
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.025,
+       "height": 0.6,
+       "color": "#3E9A5E"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "scale": [
+        1.9,
+        0.55,
+        0.9
+       ],
+       "position": [
+        0.13,
+        -0.04,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "25*deg"
+       ],
+       "color": "#3E9A5E",
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.11,
+       "position": [
+        "((0) + ((0.12) - (0))*(1))",
+        "((0.33) + ((0.07) - (0.33))*(1))",
+        0.02
+       ],
+       "color": {
+        "mix": [
+         "#F5F5F5",
+         "#F48FB1"
+        ],
+        "t": 0
+       },
+       "segments": 14
+      }
+     ],
+     "visible": "mode == 2"
+    },
+    {
+     "type": "group",
+     "position": [
+      3.9,
+      -2.4,
+      0
+     ],
+     "scale": 0.6,
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.025,
+       "height": 0.6,
+       "color": "#3E9A5E"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "scale": [
+        1.9,
+        0.55,
+        0.9
+       ],
+       "position": [
+        0.13,
+        -0.04,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        "25*deg"
+       ],
+       "color": "#3E9A5E",
+       "segments": 12
+      },
+      {
+       "type": "sphere",
+       "radius": 0.11,
+       "position": [
+        "((0) + ((0.12) - (0))*(0))",
+        "((0.33) + ((0.07) - (0.33))*(0))",
+        0.02
+       ],
+       "color": {
+        "mix": [
+         "#F5F5F5",
+         "#F48FB1"
+        ],
+        "t": 0
+       },
+       "segments": 14
+      }
+     ],
+     "visible": "mode == 2"
+    },
+    {
+     "type": "text",
+     "text": "عينة من الأبناء",
+     "position": [
+      2.7,
+      -2.87,
+      0
+     ],
+     "size": 0.75,
+     "color": "#C9D4E2"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "السائد في العينة",
+   "expr": "Kd",
+   "digits": 0
+  },
+  {
+   "label": "نسبته في العينة",
+   "expr": "100*Kd/N",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "label": "النسبة المتوقعة",
+   "expr": "100*pD",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#D6336C",
+   "label": "جين سائد"
+  },
+  {
+   "color": "#2FA84F",
+   "label": "جين متنحٍّ"
+  },
+  {
+   "color": "#7FD1FF",
+   "label": "العدد المتوقع"
+  }
+ ],
+ "steps": [
+  {
+   "title": "جيل الآباء (الشكل ١٢)",
+   "text": "فأر بني نقي $BB$ (يسار) وفأر أبيض نقي $bb$ (يمين). في الخلية الجسدية لكل منهما **زوج واحد** من الكروموسومات المتماثلة يحمل جين لون الفرو: الوردي يحمل الجين السائد B والأخضر يحمل المتنحي b. اضغط «التالي» لتبدأ الحركة.",
+   "params": {
+    "mode": 1,
+    "cross": 0,
+    "N": 64,
+    "s": 0
+   },
+   "time": 0.4,
+   "playing": false,
+   "highlight": [
+    "parentF",
+    "parentM"
+   ]
+  },
+  {
+   "title": "الانقسام الاختزالي",
+   "text": "ينفصل الكروموسومان المتماثلان فيحمل كل **مشيج** كروموسوماً واحداً (n): أمشاج الفأر البني كلها B وأمشاج الفأر الأبيض كلها b. هذا هو قانون انعزال الصفات مفسَّراً بسلوك الكروموسومات.",
+   "params": {
+    "mode": 1,
+    "cross": 0
+   },
+   "time": 0.6,
+   "playing": true,
+   "highlight": [
+    "gametes1"
+   ]
+  },
+  {
+   "title": "الإخصاب والجيل الأول",
+   "text": "يلتقي مشيج من كل من الأبوين فيعود الزوج من جديد (2n). كل خلايا مربع الأبناء $Bb$، أي إن جميع أفراد الجيل الأول بنية اللون هجينة، لأن اللون البني سائد. لاحظ في العينة أن الخط المتقطع للأبيض عند الصفر.",
+   "params": {
+    "mode": 1,
+    "cross": 0
+   },
+   "time": 5.2,
+   "playing": true,
+   "highlight": [
+    "punnett1"
+   ]
+  },
+  {
+   "title": "مثال الكتاب: الجيل الثاني",
+   "text": "تزاوج فأرين بنيين من الجيل الأول ($Bb \\times Bb$): نصف أمشاج كل منهما B ونصفها b، فتنتج التراكيب BB و Bb و Bb و bb، أي بني : أبيض = ٣ : ١، والنسبة المتوقعة للبني **٧٥٪**. في عينة من ٢٥٦ ابناً تقترب النسبة من ٧٥٪. صغّر العينة إلى ١٦ وغيّر رقمها: النسبة في العينات الصغيرة تبتعد أكثر عن المتوقع.",
+   "params": {
+    "mode": 1,
+    "cross": 1,
+    "N": 256,
+    "s": 0
+   },
+   "time": 3.9,
+   "playing": true,
+   "highlight": [
+    "punnett1",
+    "sample"
+   ]
+  },
+  {
+   "title": "النشاط (٦): صفتان، الجيل الأول",
+   "text": "بازلاء وردية الأزهار إبطية $AARR$ × بيضاء طرفية $aarr$. لكل صفة زوج مستقل من الكروموسومات: الطويل يحمل جين اللون (A وردي، a أبيض) والقصير جين الموضع (R إبطي، r طرفي). أمشاج الأول كلها AR وأمشاج الثاني ar، فكل أفراد الجيل الأول $AaRr$ وردية إبطية.",
+   "params": {
+    "mode": 2,
+    "cross": 0,
+    "N": 64
+   },
+   "time": 0.4,
+   "playing": true,
+   "highlight": [
+    "parents2"
+   ]
+  },
+  {
+   "title": "النشاط (٦): الجيل الثاني",
+   "text": "في الفرد $AaRr$ يتجه زوجا الكروموسومات في الانقسام الاختزالي **بترتيبين** متساويين في الاحتمال، فتتكون أربعة أنواع من الأمشاج AR و Ar و aR و ar بنسب متساوية (التوزيع الحر). يعطي مربع بونيت (١٦ خلية) النسبة ٩ : ٣ : ٣ : ١، أما كل صفة وحدها فنسبتها ٣ : ١: انظر نسبة الأزهار الوردية في العينة (٧٥٪).",
+   "params": {
+    "mode": 2,
+    "cross": 1,
+    "N": 256,
+    "s": 0
+   },
+   "time": 0.4,
+   "playing": true,
+   "highlight": [
+    "gametes2"
+   ]
+  }
+ ]
+}

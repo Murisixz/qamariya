@@ -1,0 +1,1349 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "حدود مفكوك ذات الحدين",
+ "description": "نأخذ المفكوك $(أ س + ب)^{ن}$ عند قيمة معينة للمتغير س، فحدوده $ح_{ر + ١} = {}^{ن}ق_{ر} (أ س)^{ن - ر} ب^{ر}$ ، $ر = ٠ ، ١ ، \\ldots ، ن$ . كل حد عمود ارتفاعه يتناسب مع قيمته المطلقة (نسبة إلى أكبر الحدود)؛ الأزرق موجب والأحمر سالب. الحلقة الذهبية تحت الحد الأوسط (أو الحدين الأوسطين)، والحلقة الفيروزية على رأس أكبر الحدود قيمةً مطلقة. السهم بين العمود المختار والعمود السابق له يمثل النسبة $\\frac{ح_{ر + ١}}{ح_{ر}} = \\frac{ن - ر + ١}{ر} \\times \\frac{ب}{أ س}$ ، ولوحة الرسم تبين قيمتها المطلقة لكل ر مع الخط ١: ما دامت أكبر من ١ تكبر الحدود، وعندما تصبح أصغر من ١ تبدأ بالتناقص.",
+ "camera": {
+  "position": [
+   0,
+   4.2,
+   17.0
+  ],
+  "target": [
+   0,
+   2.6,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "nn",
+   "label": "ن",
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "value": 9
+  },
+  {
+   "id": "p",
+   "label": "معامل الحد الأول أ",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "value": 3
+  },
+  {
+   "id": "q",
+   "label": "الحد الثاني ب",
+   "min": -4,
+   "max": 4,
+   "step": 1,
+   "value": 4
+  },
+  {
+   "id": "xv",
+   "label": "قيمة س",
+   "min": 0.1,
+   "max": 3,
+   "step": 0.1,
+   "value": 1
+  },
+  {
+   "id": "sel",
+   "label": "رتبة الحد المختار ر + ١",
+   "min": 2,
+   "max": 13,
+   "step": 1,
+   "value": 6
+  }
+ ],
+ "vars": {
+  "A1": "p*xv",
+  "B1": "q",
+  "c0": "1",
+  "c1": "c0*(nn - 0)/1",
+  "c2": "c1*(nn - 1)/2",
+  "c3": "c2*(nn - 2)/3",
+  "c4": "c3*(nn - 3)/4",
+  "c5": "c4*(nn - 4)/5",
+  "c6": "c5*(nn - 5)/6",
+  "c7": "c6*(nn - 6)/7",
+  "c8": "c7*(nn - 7)/8",
+  "c9": "c8*(nn - 8)/9",
+  "c10": "c9*(nn - 9)/10",
+  "c11": "c10*(nn - 10)/11",
+  "c12": "c11*(nn - 11)/12",
+  "T0": "c0*A1^(nn - 0)*B1^0",
+  "T1": "c1*A1^(nn - 1)*B1^1",
+  "T2": "c2*A1^(nn - 2)*B1^2",
+  "T3": "c3*A1^(nn - 3)*B1^3",
+  "T4": "c4*A1^(nn - 4)*B1^4",
+  "T5": "c5*A1^(nn - 5)*B1^5",
+  "T6": "c6*A1^(nn - 6)*B1^6",
+  "T7": "c7*A1^(nn - 7)*B1^7",
+  "T8": "c8*A1^(nn - 8)*B1^8",
+  "T9": "c9*A1^(nn - 9)*B1^9",
+  "T10": "c10*A1^(nn - 10)*B1^10",
+  "T11": "c11*A1^(nn - 11)*B1^11",
+  "T12": "c12*A1^(nn - 12)*B1^12",
+  "M": "max(abs(T0), abs(T1), abs(T2), abs(T3), abs(T4), abs(T5), abs(T6), abs(T7), abs(T8), abs(T9), abs(T10), abs(T11), abs(T12))",
+  "im": "abs(T0) >= M*0.999999 ? 0 : (abs(T1) >= M*0.999999 ? 1 : (abs(T2) >= M*0.999999 ? 2 : (abs(T3) >= M*0.999999 ? 3 : (abs(T4) >= M*0.999999 ? 4 : (abs(T5) >= M*0.999999 ? 5 : (abs(T6) >= M*0.999999 ? 6 : (abs(T7) >= M*0.999999 ? 7 : (abs(T8) >= M*0.999999 ? 8 : (abs(T9) >= M*0.999999 ? 9 : (abs(T10) >= M*0.999999 ? 10 : (abs(T11) >= M*0.999999 ? 11 : (12))))))))))))",
+  "sk": "min(sel, nn + 1) - 1",
+  "Ts": "sk == 0 ? T0 : (sk == 1 ? T1 : (sk == 2 ? T2 : (sk == 3 ? T3 : (sk == 4 ? T4 : (sk == 5 ? T5 : (sk == 6 ? T6 : (sk == 7 ? T7 : (sk == 8 ? T8 : (sk == 9 ? T9 : (sk == 10 ? T10 : (sk == 11 ? T11 : (T12))))))))))))",
+  "Tp": "(sk - 1) == 0 ? T0 : ((sk - 1) == 1 ? T1 : ((sk - 1) == 2 ? T2 : ((sk - 1) == 3 ? T3 : ((sk - 1) == 4 ? T4 : ((sk - 1) == 5 ? T5 : ((sk - 1) == 6 ? T6 : ((sk - 1) == 7 ? T7 : ((sk - 1) == 8 ? T8 : ((sk - 1) == 9 ? T9 : ((sk - 1) == 10 ? T10 : ((sk - 1) == 11 ? T11 : (T12))))))))))))",
+  "ratio": "(nn - sk + 1)/sk*q/(p*xv)",
+  "H": "2.5",
+  "dx": "min(0.78, 6.4/(nn + 1))",
+  "w": "dx*0.66",
+  "hs": "max(0.03, H*abs(Ts)/M)",
+  "hp": "max(0.03, H*abs(Tp)/M)",
+  "xs": "(nn/2 - sk)*dx",
+  "xp": "(nn/2 - sk + 1)*dx"
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "bars",
+   "children": [
+    {
+     "type": "box",
+     "id": "bar0",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T0)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 0)*dx",
+      "max(0.03, H*abs(T0)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T0 < 0 ? 1 : 0"
+     },
+     "visible": "0 <= nn",
+     "info": "الحد $ح_{١} = {}^{ن}ق_{٠} (أ س)^{ن - ٠} ب^{٠}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar1",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T1)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 1)*dx",
+      "max(0.03, H*abs(T1)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T1 < 0 ? 1 : 0"
+     },
+     "visible": "1 <= nn",
+     "info": "الحد $ح_{٢} = {}^{ن}ق_{١} (أ س)^{ن - ١} ب^{١}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar2",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T2)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 2)*dx",
+      "max(0.03, H*abs(T2)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T2 < 0 ? 1 : 0"
+     },
+     "visible": "2 <= nn",
+     "info": "الحد $ح_{٣} = {}^{ن}ق_{٢} (أ س)^{ن - ٢} ب^{٢}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar3",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T3)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 3)*dx",
+      "max(0.03, H*abs(T3)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T3 < 0 ? 1 : 0"
+     },
+     "visible": "3 <= nn",
+     "info": "الحد $ح_{٤} = {}^{ن}ق_{٣} (أ س)^{ن - ٣} ب^{٣}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar4",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T4)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 4)*dx",
+      "max(0.03, H*abs(T4)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T4 < 0 ? 1 : 0"
+     },
+     "visible": "4 <= nn",
+     "info": "الحد $ح_{٥} = {}^{ن}ق_{٤} (أ س)^{ن - ٤} ب^{٤}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar5",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T5)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 5)*dx",
+      "max(0.03, H*abs(T5)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T5 < 0 ? 1 : 0"
+     },
+     "visible": "5 <= nn",
+     "info": "الحد $ح_{٦} = {}^{ن}ق_{٥} (أ س)^{ن - ٥} ب^{٥}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar6",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T6)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 6)*dx",
+      "max(0.03, H*abs(T6)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T6 < 0 ? 1 : 0"
+     },
+     "visible": "6 <= nn",
+     "info": "الحد $ح_{٧} = {}^{ن}ق_{٦} (أ س)^{ن - ٦} ب^{٦}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar7",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T7)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 7)*dx",
+      "max(0.03, H*abs(T7)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T7 < 0 ? 1 : 0"
+     },
+     "visible": "7 <= nn",
+     "info": "الحد $ح_{٨} = {}^{ن}ق_{٧} (أ س)^{ن - ٧} ب^{٧}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar8",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T8)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 8)*dx",
+      "max(0.03, H*abs(T8)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T8 < 0 ? 1 : 0"
+     },
+     "visible": "8 <= nn",
+     "info": "الحد $ح_{٩} = {}^{ن}ق_{٨} (أ س)^{ن - ٨} ب^{٨}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar9",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T9)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 9)*dx",
+      "max(0.03, H*abs(T9)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T9 < 0 ? 1 : 0"
+     },
+     "visible": "9 <= nn",
+     "info": "الحد $ح_{١٠} = {}^{ن}ق_{٩} (أ س)^{ن - ٩} ب^{٩}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar10",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T10)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 10)*dx",
+      "max(0.03, H*abs(T10)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T10 < 0 ? 1 : 0"
+     },
+     "visible": "10 <= nn",
+     "info": "الحد $ح_{١١} = {}^{ن}ق_{١٠} (أ س)^{ن - ١٠} ب^{١٠}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar11",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T11)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 11)*dx",
+      "max(0.03, H*abs(T11)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T11 < 0 ? 1 : 0"
+     },
+     "visible": "11 <= nn",
+     "info": "الحد $ح_{١٢} = {}^{ن}ق_{١١} (أ س)^{ن - ١١} ب^{١١}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    },
+    {
+     "type": "box",
+     "id": "bar12",
+     "size": [
+      "w",
+      "max(0.03, H*abs(T12)/M)",
+      "w"
+     ],
+     "position": [
+      "(nn/2 - 12)*dx",
+      "max(0.03, H*abs(T12)/M)/2",
+      0
+     ],
+     "color": {
+      "mix": [
+       "#2E86DE",
+       "#B5383A"
+      ],
+      "t": "T12 < 0 ? 1 : 0"
+     },
+     "visible": "12 <= nn",
+     "info": "الحد $ح_{١٣} = {}^{ن}ق_{١٢} (أ س)^{ن - ١٢} ب^{١٢}$ ؛ ارتفاعه يتناسب مع قيمته المطلقة."
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "labels",
+   "children": [
+    {
+     "type": "text",
+     "text": "$ح_{١}$",
+     "position": [
+      "(nn/2 - 0)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "0 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٢}$",
+     "position": [
+      "(nn/2 - 1)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "1 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٣}$",
+     "position": [
+      "(nn/2 - 2)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "2 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٤}$",
+     "position": [
+      "(nn/2 - 3)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "3 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٥}$",
+     "position": [
+      "(nn/2 - 4)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "4 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٦}$",
+     "position": [
+      "(nn/2 - 5)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "5 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٧}$",
+     "position": [
+      "(nn/2 - 6)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "6 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٨}$",
+     "position": [
+      "(nn/2 - 7)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "7 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{٩}$",
+     "position": [
+      "(nn/2 - 8)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "8 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{١٠}$",
+     "position": [
+      "(nn/2 - 9)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "9 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{١١}$",
+     "position": [
+      "(nn/2 - 10)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "10 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{١٢}$",
+     "position": [
+      "(nn/2 - 11)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "11 <= nn"
+    },
+    {
+     "type": "text",
+     "text": "$ح_{١٣}$",
+     "position": [
+      "(nn/2 - 12)*dx",
+      -0.32,
+      0.2
+     ],
+     "size": 0.82,
+     "color": "#FFF6E6",
+     "visible": "12 <= nn"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "middle",
+   "children": [
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 0)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "0 <= nn && abs(0 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 0)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "0 <= nn && abs(0 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 1)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "1 <= nn && abs(1 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 1)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "1 <= nn && abs(1 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 2)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "2 <= nn && abs(2 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 2)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "2 <= nn && abs(2 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 3)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "3 <= nn && abs(3 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 3)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "3 <= nn && abs(3 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 4)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "4 <= nn && abs(4 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 4)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "4 <= nn && abs(4 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 5)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "5 <= nn && abs(5 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 5)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "5 <= nn && abs(5 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 6)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "6 <= nn && abs(6 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 6)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "6 <= nn && abs(6 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 7)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "7 <= nn && abs(7 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 7)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "7 <= nn && abs(7 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 8)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "8 <= nn && abs(8 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 8)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "8 <= nn && abs(8 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 9)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "9 <= nn && abs(9 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 9)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "9 <= nn && abs(9 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 10)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "10 <= nn && abs(10 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 10)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "10 <= nn && abs(10 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 11)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "11 <= nn && abs(11 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 11)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "11 <= nn && abs(11 - nn/2) < 0.6"
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.42",
+     "outerRadius": "dx*0.52",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 12)*dx",
+      0.02,
+      0
+     ],
+     "color": "#E3A33B",
+     "emissive": true,
+     "visible": "12 <= nn && abs(12 - nn/2) < 0.6"
+    },
+    {
+     "type": "text",
+     "text": "أوسط",
+     "position": [
+      "(nn/2 - 12)*dx",
+      -0.78,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#E3A33B",
+     "visible": "12 <= nn && abs(12 - nn/2) < 0.6"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "largest",
+   "children": [
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 0)*dx",
+      "max(0.03, H*abs(T0)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "0 <= nn && abs(T0) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 1)*dx",
+      "max(0.03, H*abs(T1)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "1 <= nn && abs(T1) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 2)*dx",
+      "max(0.03, H*abs(T2)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "2 <= nn && abs(T2) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 3)*dx",
+      "max(0.03, H*abs(T3)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "3 <= nn && abs(T3) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 4)*dx",
+      "max(0.03, H*abs(T4)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "4 <= nn && abs(T4) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 5)*dx",
+      "max(0.03, H*abs(T5)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "5 <= nn && abs(T5) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 6)*dx",
+      "max(0.03, H*abs(T6)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "6 <= nn && abs(T6) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 7)*dx",
+      "max(0.03, H*abs(T7)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "7 <= nn && abs(T7) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 8)*dx",
+      "max(0.03, H*abs(T8)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "8 <= nn && abs(T8) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 9)*dx",
+      "max(0.03, H*abs(T9)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "9 <= nn && abs(T9) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 10)*dx",
+      "max(0.03, H*abs(T10)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "10 <= nn && abs(T10) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 11)*dx",
+      "max(0.03, H*abs(T11)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "11 <= nn && abs(T11) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": "dx*0.4",
+     "outerRadius": "dx*0.56",
+     "axis": "y",
+     "position": [
+      "(nn/2 - 12)*dx",
+      "max(0.03, H*abs(T12)/M) + 0.03",
+      0
+     ],
+     "color": "#2FA39A",
+     "emissive": true,
+     "visible": "12 <= nn && abs(T12) >= M*0.999999 && M > 0",
+     "info": "أكبر حدود المفكوك قيمةً مطلقة."
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "id": "selbox",
+   "size": [
+    "w + 0.14",
+    "hs + 0.14",
+    "w + 0.14"
+   ],
+   "position": [
+    "xs",
+    "hs/2",
+    0
+   ],
+   "color": "#E3A33B",
+   "opacity": 0.35,
+   "info": "الحد المختار $ح_{ر + ١}$ ."
+  },
+  {
+   "type": "arrow",
+   "id": "ratioArrow",
+   "from": [
+    "xp",
+    "hp + 0.25",
+    0.35
+   ],
+   "to": [
+    "xs",
+    "hs + 0.25",
+    0.35
+   ],
+   "color": {
+    "mix": [
+     "#E67E22",
+     "#27AE60"
+    ],
+    "t": "abs(ratio) > 1 ? 1 : 0"
+   },
+   "thickness": 0.04,
+   "headSize": 0.12
+  },
+  {
+   "type": "text",
+   "text": "$\\frac{ح_{ر + ١}}{ح_{ر}}$",
+   "position": [
+    "(xs + xp)/2",
+    "max(hs, hp) + 0.75",
+    0.35
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(nn/2 + 0.7)*dx",
+     0,
+     0
+    ],
+    [
+     "-(nn/2 + 0.7)*dx",
+     0,
+     0
+    ]
+   ],
+   "color": "#5d6f86",
+   "width": 2
+  },
+  {
+   "type": "plot",
+   "id": "plot",
+   "position": [
+    0,
+    4.5,
+    -0.5
+   ],
+   "size": [
+    5.0,
+    1.8
+   ],
+   "x": [
+    0,
+    "nn + 0.5"
+   ],
+   "y": [
+    0,
+    4
+   ],
+   "grid": true,
+   "title": "النسبة بين كل حد والحد السابق له",
+   "functions": [
+    {
+     "expr": "abs((nn - x + 1)/x*q/(p*xv))",
+     "color": "#27AE60"
+    },
+    {
+     "expr": "1",
+     "color": "#E3A33B",
+     "dashed": true
+    }
+   ],
+   "marker": {
+    "x": "sk"
+   },
+   "xLabel": "ر",
+   "yLabel": "النسبة"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -2.72,
+    4.05,
+    -0.5
+   ],
+   "size": 0.8,
+   "color": "#E3A33B"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "عدد الحدود ن + ١",
+   "expr": "nn + 1",
+   "digits": 0
+  },
+  {
+   "label": "قيمة الحد المختار",
+   "expr": "Ts",
+   "digits": 3
+  },
+  {
+   "label": "النسبة ح(ر+١) ÷ ح(ر)",
+   "expr": "ratio",
+   "digits": 3
+  },
+  {
+   "label": "رتبة أكبر حد (بالقيمة المطلقة)",
+   "expr": "im + 1",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#2E86DE",
+   "label": "حد موجب"
+  },
+  {
+   "color": "#B5383A",
+   "label": "حد سالب"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الحد الأوسط"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "أكبر حد"
+  }
+ ],
+ "steps": [
+  {
+   "title": "عدد الحدود والحد الأوسط",
+   "params": {
+    "nn": 8,
+    "p": 1,
+    "q": 1,
+    "xv": 1,
+    "sel": 5
+   },
+   "highlight": [
+    "middle"
+   ],
+   "text": "للمفكوك $(أ + ب)^{ن}$ عدد $ن + ١$ من الحدود. عند $ن = ٨$ (زوجي) تسعة حدود لها حد أوسط واحد رتبته $\\frac{ن}{٢} + ١ = ٥$ . اجعل $ن = ٩$ (فردي): عشرة حدود لها حدان أوسطان رتبتاهما $\\frac{ن + ١}{٢} = ٥$ و $\\frac{ن + ١}{٢} + ١ = ٦$ ."
+  },
+  {
+   "title": "مثال (٢ – ٣٢) من الكتاب",
+   "params": {
+    "nn": 9,
+    "p": 3,
+    "q": 4,
+    "xv": 1,
+    "sel": 6
+   },
+   "highlight": [
+    "bar4",
+    "bar5",
+    "bar6"
+   ],
+   "text": "في $(٣س + ٤ص)^{٩}$ عند $س = ص = ١$ معاملات $ح_{٥} ، ح_{٦} ، ح_{٧}$ بنسبة $٢٧ : ٣٦ : ٣٢$ : النسبة عند الحد السادس $\\frac{٣٦}{٢٧} \\approx ١٫٣٣٣$ (قارن بالقراءة)، وعند السابع $\\frac{٣٢}{٣٦} \\approx ٠٫٨٨٩$ ؛ إذن $ح_{٦}$ أكبرها."
+  },
+  {
+   "title": "متى تكبر الحدود؟",
+   "params": {
+    "nn": 9,
+    "p": 3,
+    "q": 4,
+    "xv": 1,
+    "sel": 7
+   },
+   "highlight": [
+    "plot"
+   ],
+   "text": "النسبة بين كل حد والحد السابق له $\\frac{ن - ر + ١}{ر} \\times \\frac{ب}{أ س}$ تتناقص كلما كبر ر. ما دامت أكبر من ١ (فوق الخط الذهبي في اللوحة) تزداد الحدود، وعندما تصبح أصغر من ١ تبدأ بالتناقص. حرّك منزلق الرتبة وراقب السهم بين العمودين."
+  },
+  {
+   "title": "ب سالبة: مثال (٢ – ٢٢)",
+   "params": {
+    "nn": 5,
+    "p": 2,
+    "q": -3,
+    "xv": 1,
+    "sel": 4
+   },
+   "text": "في $(٢س - ٣ص)^{٥}$ عند $س = ص = ١$ تتناوب إشارات الحدود: $٣٢ ، -٢٤٠ ، ٧٢٠ ، -١٠٨٠ ، ٨١٠ ، -٢٤٣$ (الأحمر سالب). القراءة تعطي $ح_{٤} = -١٠٨٠$ كما في الكتاب."
+  },
+  {
+   "title": "أثر قيمة س",
+   "params": {
+    "nn": 9,
+    "p": 3,
+    "q": 4,
+    "xv": 2,
+    "sel": 6
+   },
+   "text": "غيّر قيمة س: كلما كبرت س كبر الحد الأول $أ س$ بالنسبة للحد الثاني، فتصغر النسبة $\\frac{ب}{أ س}$ وينتقل أكبر حد نحو بداية المفكوك (نحو $ح_{١}$). عند $س = ٢$ تساوي النسبة $\\frac{ح_{٥}}{ح_{٤}}$ العدد ١ تماماً، فيتساوى $ح_{٤}$ و $ح_{٥}$ وكلاهما أكبر حد (حلقتان فيروزيتان). جرّب $س = ٠٫٥$: ينتقل أكبر حد إلى $ح_{٨}$ ."
+  }
+ ]
+}

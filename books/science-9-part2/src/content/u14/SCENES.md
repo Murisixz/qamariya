@@ -1,0 +1,33 @@
+# الوحدة الرابعة عشرة «الإنسان يستثمر موارد البيئة الحية» — مقترحات المشاهد ثلاثية الأبعاد
+
+## 1. `scenes/u14-beehive.json` — خلية تقليدية وخلية حديثة
+* Lesson **u14l1**, page **115** (الشكلان ٩ و١٠، نشاط ٤، الجدول ٥).
+* **Shows:** side by side: (a) a traditional hive — a horizontal clay/wooden cylinder (`cylinder`) with combs (`box` slabs, hexagon texture) fixed to the ceiling inside, one small entrance; (b) a modern Langstroth hive — stacked boxes (`box`): floor, brood box, queen excluder (thin grid), honey super, lid; 10 removable wooden frames (`box` frames with wax foundation) hanging in each box. Bees as `particles` flying around the entrance. Tools: smoker, hive tool, centrifuge extractor (`cylinder` with rotating frames).
+* **Rule:** honey yield per season (illustrative): traditional ≈ 3–5 kg, modern ≈ 15–30 kg; inspection time: traditional requires breaking combs (brood damage counter increases), modern lifts frames (no damage). Disease state: if inspections = 0 → mite/wax-moth level rises each "week" step; each inspection + treatment resets it. Comb reuse in the modern hive saves wax building (≈ 8 kg honey per 1 kg wax) → higher yield.
+* **Controls:** button «افتح الخلية» (for each hive); drag a frame out of the modern hive; button «افحص وكافح الآفات»; button «اجنِ العسل»; slider «عدد الأسابيع» 0–20.
+* **Readouts:** «العسل المنتج (كجم)», «أقراص متضررة», «مستوى الآفات», «سهولة الحصول على الغذاء الملكي: سهل/صعب».
+* **Tour:** 1) name the colony (طائفة) and its home (خلية); 2) try opening the traditional hive — combs are fixed and break; 3) open the modern hive and lift a frame — brood, honey and the queen visible; 4) run 20 weeks without inspection, then with weekly inspection — disease level and yield differ; 5) harvest: centrifuge the frames and return the empty combs — compare yields (جدول ٥).
+
+## 2. `scenes/u14-palm-offshoot.json` — زراعة فسيلة النخيل خطوة بخطوة
+* Lesson **u14l1**, page **116** (الشكل ٥ والإطار).
+* **Shows:** a mother date palm (`cylinder` trunk with leaf-scar texture, crown of fronds as `tube`s with leaflets) with 2–3 offshoots (فسائل) at its base, a ground plane cut away to show roots. A long chisel-like tool («عتلة»), a planting pit, piles of soil and sand, burlap (خيش) and dry fronds (سعف), a watering hose. Calendar/thermometer panel.
+* **Rule:** the steps of the book in order: separate the offshoot with roots → dig a pit and mix soil + sand → plant and fill the pit to half the offshoot height → cover with burlap/fronds → heavy watering daily for 45 days. Survival probability (illustrative) drops if a step is skipped: no roots −40 %, no cover in summer (T > 40 °C) −30 %, watering < 45 days −35 %. Offshoot = clone of the mother (same variety, female) versus seed palm: 50 % male, variable fruit, late fruiting.
+* **Controls:** step buttons «التالي/السابق»; toggle «غطِّ بالخيش»; slider «أيام الري» 0–60; choice «فسيلة / بذرة»; slider «حرارة الجو».
+* **Readouts:** «احتمال نجاح الغرس (٪)», «جنس النخلة الناتجة وصفاتها», «اليوم».
+* **Tour:** 1) find the offshoots at the base of the mother; 2) separate one with its roots; 3) dig the pit and fill with soil + sand; 4) plant, fill to half, cover with burlap; 5) water heavily — watch the day counter reach 45; 6) compare with a palm grown from a seed: half the seedlings are males and the fruit differs from the mother.
+
+## 3. `scenes/u14-milk-curdling.json` — كيف يتجبن اللبن؟
+* Lesson **u14l2**, page **121** (الشكل ٤ وإطار التجبن الحمضي والإنزيمي).
+* **Shows:** a glass of fresh milk with a zoom window into the milk: casein micelles (`sphere`s ≈ 100 nm, with a "hairy" κ-casein layer drawn as short `tube`s), fat globules (larger yellow `sphere`s), lactose molecules and lactic acid bacteria (rods). A pH meter (`text`) and a thermometer. Three buttons for the book's three paths.
+* **Rule:** (1) left in air at T: bacteria convert lactose → lactic acid; pH(t) falls from 6.7 at a rate ∝ bacterial growth (doubling every ~30 min at 37 °C, slower at 25 °C, almost stopped at 4 °C). (2) dilute acid: pH set directly. Acid path: when pH ≤ 4.6 (isoelectric point) the micelles lose charge/calcium and aggregate → gel (curd) — the glass content becomes a solid; whey separates. (3) rennet (chymosin): cuts the κ-casein hairs at rate ∝ enzyme dose and temperature (optimum 35–40 °C); when ≥ 80 % cut and Ca²⁺ present, paracaseinate micelles aggregate at pH ≈ 6.5 → firm curd.
+* **Controls:** buttons «اتركه في الجو العادي», «أضف حمضاً مخففاً», «أضف المنفحة (الرنين)»; slider «درجة الحرارة» 4–45 °C; slider «كمية المنفحة»; toggle «أظهر الجزيئات».
+* **Readouts:** «pH», «الزمن», «الحالة: سائل / هلامي (خثرة) + شرش», «نسبة الكازين المقطوع بالرنين».
+* **Tour:** 1) fresh milk pH ≈ 6.7, micelles dispersed; 2) leave it warm: lactic acid builds up, pH falls, at 4.6 it curdles — acid curdling; 3) reset, add dilute acid — same result quickly; 4) reset, add rennet at 37 °C — hairs are cut, paracaseinate clumps with Ca²⁺ — enzymatic curdling, the most used in cheese making; 5) try rennet at 4 °C: almost no curd — temperature matters.
+
+## 4. `scenes/u14-cheese-making.json` — خط صناعة الجبن المحلي بالطريقة المحسنة
+* Lesson **u14l2**, page **122** (الشكل ٥ وأسئلته).
+* **Shows:** a small dairy room: milk churn, cheesecloth funnel, heating vat with thermometer, salt jar and scale, rennet bottle with a measuring syringe, coagulation tub, metal moulds lined with cloth, a press with 5 kg and 10 kg weights, a hygrometer, a smoking chamber with burning wood. Each station is a numbered stop on a path (the 9 boxes of شكل ٥).
+* **Rule:** state machine following the book: filter → warm to 40 °C → salt (realistic few %; the book's «٧٠٪» flagged) → filter → rennet 1 ml / 2 L at 35–37 °C, stir 3–5 min → set 3–4 h at room temperature → fill moulds with cloth → drain 4–5 h without pressure → press 5 kg, turn every 12 h, after day 1 for 2 days 10 kg until moisture 46–48 % → smoke ≈ 1 h → golden colour. Moisture(t) decreases with pressing weight; wrong temperature or rennet dose → weak curd (quality score drops); unfiltered milk → contamination indicator.
+* **Controls:** «التالي»; sliders «درجة الحرارة», «كمية المنفحة», «ثقل الكبس», «زمن التدخين»; toggle «لبن غير مصفى (الطريقة التقليدية)».
+* **Readouts:** «الخطوة», «نسبة الرطوبة (٪)», «جودة الخثرة», «لون الجبن», «مؤشر التلوث».
+* **Tour:** 1) filter the milk with gauze — impurities stay on the cloth; 2) warm to 40 °C and salt; 3) add rennet at 35–37 °C and wait for the curd; 4) fill and drain the moulds — whey (الشرش) drips out; 5) press and turn until the hygrometer reads 46–48 %; 6) smoke for an hour — the cheese turns golden; 7) repeat with the traditional settings and compare the contamination indicator (جدول ٢).

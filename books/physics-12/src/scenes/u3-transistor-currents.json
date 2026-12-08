@@ -1,0 +1,917 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تيارات الترانزستور",
+ "description": "ترانزستور من النوع N-P-N (أو P-N-P) موصل كما في الشكل (١٤): الوصلة بين الباعث والقاعدة في انحياز أمامي، والوصلة بين القاعدة والمجمع في انحياز عكسي. الجزء الأكبر من حاملات الشحنة الخارجة من الباعث يعبر القاعدة الرقيقة إلى المجمع، والجزء الباقي يخرج من القاعدة، فيكون تيار الباعث = تيار المجمع + تيار القاعدة. الأسهم البرتقالية تبين اتجاه التيار الاصطلاحي.",
+ "camera": {
+  "position": [
+   0,
+   0.15,
+   22
+  ],
+  "target": [
+   0,
+   0.15,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "IE",
+   "label": "تيار الباعث",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "value": 20,
+   "unit": "مللي أمبير"
+  },
+  {
+   "id": "al",
+   "label": "نسبة ما يصل إلى المجمع",
+   "min": 0.9,
+   "max": 0.995,
+   "step": 0.005,
+   "value": 0.95
+  },
+  {
+   "id": "typ",
+   "label": "نوع الترانزستور",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "N-P-N",
+     "value": 1
+    },
+    {
+     "label": "P-N-P",
+     "value": 2
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "IC": "al*IE",
+  "IB": "IE - IC",
+  "npn": "typ == 1 ? 1 : 0",
+  "nBp": "round(70*(1 - al))",
+  "spm": "0.05 + 0.25*IE/100",
+  "spb": "spm*4.9/2.8",
+  "sg": "npn ? 1 : -1",
+  "nH": "70"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 200,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "box",
+   "id": "emitter",
+   "size": [
+    2.0,
+    1.2,
+    1.0
+   ],
+   "position": [
+    -1.6,
+    0,
+    0
+   ],
+   "color": "#2E6FD8",
+   "opacity": 0.4,
+   "visible": "npn",
+   "info": "الباعث E: بلورة صغيرة المساحة كثيرة الشوائب، تخرج منها حاملات الشحنة نحو القاعدة."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.0,
+    1.2,
+    1.0
+   ],
+   "position": [
+    -1.6,
+    0,
+    0
+   ],
+   "color": "#C0392B",
+   "opacity": 0.4,
+   "visible": "!npn"
+  },
+  {
+   "type": "box",
+   "id": "base",
+   "size": [
+    0.35,
+    1.2,
+    1.0
+   ],
+   "position": [
+    -0.42,
+    0,
+    0
+   ],
+   "color": "#C0392B",
+   "opacity": 0.55,
+   "visible": "npn",
+   "info": "القاعدة B: بلورة رقيقة جداً وقليلة الشوائب، لذلك لا يخرج منها إلا جزء صغير من التيار."
+  },
+  {
+   "type": "box",
+   "id": "baseP",
+   "size": [
+    0.35,
+    1.2,
+    1.0
+   ],
+   "position": [
+    -0.42,
+    0,
+    0
+   ],
+   "color": "#2E6FD8",
+   "opacity": 0.55,
+   "visible": "!npn"
+  },
+  {
+   "type": "box",
+   "id": "collector",
+   "size": [
+    2.6,
+    1.2,
+    1.0
+   ],
+   "position": [
+    1.05,
+    0,
+    0
+   ],
+   "color": "#5A8FE0",
+   "opacity": 0.3,
+   "visible": "npn",
+   "info": "المجمع C: بلورة كبيرة المساحة، يجذب معظم حاملات الشحنة القادمة من الباعث."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.6,
+    1.2,
+    1.0
+   ],
+   "position": [
+    1.05,
+    0,
+    0
+   ],
+   "color": "#D9665A",
+   "opacity": 0.3,
+   "visible": "!npn"
+  },
+  {
+   "type": "text",
+   "text": "N",
+   "position": [
+    -1.6,
+    0,
+    0.55
+   ],
+   "size": 1.3,
+   "color": "#9CC2FF",
+   "visible": "npn"
+  },
+  {
+   "type": "text",
+   "text": "P",
+   "position": [
+    -0.42,
+    0,
+    0.55
+   ],
+   "size": 1.3,
+   "color": "#FFB3A8",
+   "visible": "npn"
+  },
+  {
+   "type": "text",
+   "text": "N",
+   "position": [
+    1.05,
+    0,
+    0.55
+   ],
+   "size": 1.3,
+   "color": "#9CC2FF",
+   "visible": "npn"
+  },
+  {
+   "type": "text",
+   "text": "P",
+   "position": [
+    -1.6,
+    0,
+    0.55
+   ],
+   "size": 1.3,
+   "color": "#FFB3A8",
+   "visible": "!npn"
+  },
+  {
+   "type": "text",
+   "text": "N",
+   "position": [
+    -0.42,
+    0,
+    0.55
+   ],
+   "size": 1.3,
+   "color": "#9CC2FF",
+   "visible": "!npn"
+  },
+  {
+   "type": "text",
+   "text": "P",
+   "position": [
+    1.05,
+    0,
+    0.55
+   ],
+   "size": 1.3,
+   "color": "#FFB3A8",
+   "visible": "!npn"
+  },
+  {
+   "type": "text",
+   "text": "الباعث E",
+   "position": [
+    -1.75,
+    0.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "القاعدة B",
+   "position": [
+    -0.42,
+    1.5,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.42,
+     0.65,
+     0
+    ],
+    [
+     -0.42,
+     1.3,
+     0
+    ]
+   ],
+   "color": "#6b7f99",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "text": "المجمع C",
+   "position": [
+    1.2,
+    0.95,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "ترانزستور N-P-N",
+   "position": [
+    0,
+    2.25,
+    0
+   ],
+   "size": 1.05,
+   "color": "#E0A030",
+   "visible": "npn"
+  },
+  {
+   "type": "text",
+   "text": "ترانزستور P-N-P",
+   "position": [
+    0,
+    2.25,
+    0
+   ],
+   "size": 1.05,
+   "color": "#E0A030",
+   "visible": "!npn"
+  },
+  {
+   "type": "text",
+   "text": "$ت_{E} = ت_{C} + ت_{B}$",
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "particles",
+   "id": "elec",
+   "count": 70,
+   "shape": "sphere",
+   "size": 0.07,
+   "color": "#7FB4FF",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "position": [
+    "((i < nBp) ? (fract(rand(i) + spb*t) < 0.75 ? -2.55 + 2.13*fract(rand(i) + spb*t)/0.75 : -0.42) : -2.55 + 4.9*fract(rand(i) + spm*t))",
+    "((i < nBp) ? (fract(rand(i) + spb*t) < 0.75 ? (-0.45 + 0.9*rand(i + 50)) : (-0.45 + 0.9*rand(i + 50)) - ((-0.45 + 0.9*rand(i + 50)) + 0.66)*(fract(rand(i) + spb*t) - 0.75)/0.25) : (-0.45 + 0.9*rand(i + 50)))",
+    "npn ? (IE < 0.5 ? 1000 : (-0.35 + 0.7*rand(i + 90))) : 1000"
+   ],
+   "info": "إلكترونات تخرج من الباعث: معظمها يعبر القاعدة إلى المجمع، وقليل منها يخرج من القاعدة."
+  },
+  {
+   "type": "repeat",
+   "count": "nH",
+   "var": "i",
+   "template": {
+    "type": "ring",
+    "innerRadius": 0.045,
+    "outerRadius": 0.085,
+    "axis": "z",
+    "color": "#F5B7C5",
+    "emissive": true,
+    "emissiveIntensity": 0.4,
+    "visible": "!npn && IE >= 0.5",
+    "position": [
+     "((i < nBp) ? (fract(rand(i) + spb*t) < 0.75 ? -2.55 + 2.13*fract(rand(i) + spb*t)/0.75 : -0.42) : -2.55 + 4.9*fract(rand(i) + spm*t))",
+     "((i < nBp) ? (fract(rand(i) + spb*t) < 0.75 ? (-0.45 + 0.9*rand(i + 50)) : (-0.45 + 0.9*rand(i + 50)) - ((-0.45 + 0.9*rand(i + 50)) + 0.66)*(fract(rand(i) + spb*t) - 0.75)/0.25) : (-0.45 + 0.9*rand(i + 50)))",
+     "0.52"
+    ]
+   }
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.6,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     -2.6,
+     0
+    ],
+    [
+     -0.42,
+     -2.6,
+     0
+    ],
+    [
+     3.0,
+     -2.6,
+     0
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     2.35,
+     0,
+     0
+    ]
+   ],
+   "color": "#B8C2D0",
+   "width": 3
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.42,
+     -0.6,
+     0
+    ],
+    [
+     -0.42,
+     -2.6,
+     0
+    ]
+   ],
+   "color": "#B8C2D0",
+   "width": 3
+  },
+  {
+   "type": "sphere",
+   "radius": 0.06,
+   "position": [
+    -0.42,
+    -2.6,
+    0
+   ],
+   "color": "#B8C2D0"
+  },
+  {
+   "type": "disc",
+   "id": "mE",
+   "radius": 0.42,
+   "axis": "z",
+   "position": [
+    -3.0,
+    -1.3,
+    0
+   ],
+   "color": "#E8EEF5",
+   "info": "ملي أميتر يقيس تيار الباعث."
+  },
+  {
+   "type": "torus",
+   "radius": 0.42,
+   "tube": 0.035,
+   "axis": "z",
+   "position": [
+    -3.0,
+    -1.3,
+    0.01
+   ],
+   "color": "#5d6f86"
+  },
+  {
+   "type": "curve",
+   "x": "-3.0 + 0.3*sin(u)",
+   "y": "-1.3 + 0.3*cos(u)",
+   "z": "0.02",
+   "range": [
+    -1.05,
+    1.05
+   ],
+   "samples": 24,
+   "color": "#8899AA",
+   "width": 1.5
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -3.0,
+    -1.3,
+    0.03
+   ],
+   "to": [
+    "0.34*sin((IE/100*120 - 60)*deg)",
+    "0.34*cos((IE/100*120 - 60)*deg)",
+    0
+   ],
+   "relative": true,
+   "color": "#C0453F",
+   "thickness": 0.025,
+   "headSize": 0.07
+  },
+  {
+   "type": "text",
+   "text": "mA",
+   "position": [
+    -3.0,
+    -1.5,
+    0.04
+   ],
+   "size": 0.6,
+   "color": "#33475f"
+  },
+  {
+   "type": "text",
+   "text": "$ت_{E}$",
+   "position": [
+    -2.25,
+    -1.3,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "disc",
+   "id": "mB",
+   "radius": 0.42,
+   "axis": "z",
+   "position": [
+    -0.42,
+    -1.55,
+    0
+   ],
+   "color": "#E8EEF5",
+   "info": "ملي أميتر يقيس تيار القاعدة: صغير جداً."
+  },
+  {
+   "type": "torus",
+   "radius": 0.42,
+   "tube": 0.035,
+   "axis": "z",
+   "position": [
+    -0.42,
+    -1.55,
+    0.01
+   ],
+   "color": "#5d6f86"
+  },
+  {
+   "type": "curve",
+   "x": "-0.42 + 0.3*sin(u)",
+   "y": "-1.55 + 0.3*cos(u)",
+   "z": "0.02",
+   "range": [
+    -1.05,
+    1.05
+   ],
+   "samples": 24,
+   "color": "#8899AA",
+   "width": 1.5
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.42,
+    -1.55,
+    0.03
+   ],
+   "to": [
+    "0.34*sin((IB/100*120 - 60)*deg)",
+    "0.34*cos((IB/100*120 - 60)*deg)",
+    0
+   ],
+   "relative": true,
+   "color": "#C0453F",
+   "thickness": 0.025,
+   "headSize": 0.07
+  },
+  {
+   "type": "text",
+   "text": "mA",
+   "position": [
+    -0.42,
+    -1.75,
+    0.04
+   ],
+   "size": 0.6,
+   "color": "#33475f"
+  },
+  {
+   "type": "text",
+   "text": "$ت_{B}$",
+   "position": [
+    0.33,
+    -1.55,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "disc",
+   "id": "mC",
+   "radius": 0.42,
+   "axis": "z",
+   "position": [
+    3.0,
+    -1.3,
+    0
+   ],
+   "color": "#E8EEF5",
+   "info": "ملي أميتر يقيس تيار المجمع."
+  },
+  {
+   "type": "torus",
+   "radius": 0.42,
+   "tube": 0.035,
+   "axis": "z",
+   "position": [
+    3.0,
+    -1.3,
+    0.01
+   ],
+   "color": "#5d6f86"
+  },
+  {
+   "type": "curve",
+   "x": "3.0 + 0.3*sin(u)",
+   "y": "-1.3 + 0.3*cos(u)",
+   "z": "0.02",
+   "range": [
+    -1.05,
+    1.05
+   ],
+   "samples": 24,
+   "color": "#8899AA",
+   "width": 1.5
+  },
+  {
+   "type": "arrow",
+   "from": [
+    3.0,
+    -1.3,
+    0.03
+   ],
+   "to": [
+    "0.34*sin((IC/100*120 - 60)*deg)",
+    "0.34*cos((IC/100*120 - 60)*deg)",
+    0
+   ],
+   "relative": true,
+   "color": "#C0453F",
+   "thickness": 0.025,
+   "headSize": 0.07
+  },
+  {
+   "type": "text",
+   "text": "mA",
+   "position": [
+    3.0,
+    -1.5,
+    0.04
+   ],
+   "size": 0.6,
+   "color": "#33475f"
+  },
+  {
+   "type": "text",
+   "text": "$ت_{C}$",
+   "position": [
+    3.75,
+    -1.3,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.22,
+   "height": 1.0,
+   "axis": "x",
+   "position": [
+    -1.75,
+    -2.6,
+    0
+   ],
+   "color": "#3a4a66"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.225,
+   "height": 0.32,
+   "axis": "x",
+   "position": [
+    "-1.75 + 0.34*sg",
+    -2.6,
+    0
+   ],
+   "color": "#C0453F"
+  },
+  {
+   "type": "text",
+   "text": "+",
+   "position": [
+    "-1.75 + 0.35*sg",
+    -3.05,
+    0
+   ],
+   "size": 1.2,
+   "color": "#FF8A7A"
+  },
+  {
+   "type": "text",
+   "text": "−",
+   "position": [
+    "-1.75 - 0.35*sg",
+    -3.05,
+    0
+   ],
+   "size": 1.2,
+   "color": "#9CC2FF"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.22,
+   "height": 1.0,
+   "axis": "x",
+   "position": [
+    1.35,
+    -2.6,
+    0
+   ],
+   "color": "#3a4a66"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.225,
+   "height": 0.32,
+   "axis": "x",
+   "position": [
+    "1.35 + 0.34*sg",
+    -2.6,
+    0
+   ],
+   "color": "#C0453F"
+  },
+  {
+   "type": "text",
+   "text": "+",
+   "position": [
+    "1.35 + 0.35*sg",
+    -3.05,
+    0
+   ],
+   "size": 1.2,
+   "color": "#FF8A7A"
+  },
+  {
+   "type": "text",
+   "text": "−",
+   "position": [
+    "1.35 - 0.35*sg",
+    -3.05,
+    0
+   ],
+   "size": 1.2,
+   "color": "#9CC2FF"
+  },
+  {
+   "type": "text",
+   "text": "انحياز أمامي",
+   "position": [
+    -1.75,
+    -3.5,
+    0
+   ],
+   "size": 0.75,
+   "color": "#5FD08A"
+  },
+  {
+   "type": "text",
+   "text": "انحياز عكسي",
+   "position": [
+    1.35,
+    -3.5,
+    0
+   ],
+   "size": 0.75,
+   "color": "#F08A80"
+  },
+  {
+   "type": "arrow",
+   "id": "aE",
+   "from": [
+    -3.3,
+    "-0.25 + 0.3*sg",
+    0
+   ],
+   "to": [
+    0,
+    "-0.6*sg",
+    0
+   ],
+   "relative": true,
+   "color": "#E67E22",
+   "thickness": 0.04,
+   "headSize": 0.12,
+   "visible": "IE >= 0.5"
+  },
+  {
+   "type": "arrow",
+   "id": "aB",
+   "from": [
+    -0.72,
+    "-0.9 - 0.2*sg",
+    0
+   ],
+   "to": [
+    0,
+    "0.4*sg",
+    0
+   ],
+   "relative": true,
+   "color": "#E67E22",
+   "thickness": 0.04,
+   "headSize": 0.12,
+   "visible": "IB >= 0.05"
+  },
+  {
+   "type": "arrow",
+   "id": "aC",
+   "from": [
+    3.3,
+    "-0.25 - 0.3*sg",
+    0
+   ],
+   "to": [
+    0,
+    "0.6*sg",
+    0
+   ],
+   "relative": true,
+   "color": "#E67E22",
+   "thickness": 0.04,
+   "headSize": 0.12,
+   "visible": "IE >= 0.5"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "تيار الباعث",
+   "expr": "IE",
+   "unit": "مللي أمبير",
+   "digits": 2
+  },
+  {
+   "label": "تيار المجمع",
+   "expr": "IC",
+   "unit": "مللي أمبير",
+   "digits": 2
+  },
+  {
+   "label": "تيار القاعدة",
+   "expr": "IB",
+   "unit": "مللي أمبير",
+   "digits": 2
+  },
+  {
+   "label": "تيار المجمع ÷ تيار القاعدة",
+   "expr": "IB > 1e-9 ? IC/IB : 1/0",
+   "digits": 1
+  }
+ ],
+ "steps": [
+  {
+   "title": "مثال من الكتاب",
+   "text": "تيار الباعث ٢٠ مللي أمبير، يصل منه ١٩ مللي أمبير إلى المجمع، ويمر ١ مللي أمبير فقط في القاعدة: $ت_{B} = ت_{E} - ت_{C}$ = ٢٠ − ١٩ = ١ مللي أمبير (قانون كيرشوف). قارن مؤشرات الملي أميترات الثلاثة.",
+   "params": {
+    "IE": 20,
+    "al": 0.95,
+    "typ": 1
+   }
+  },
+  {
+   "title": "المثال المحلول",
+   "text": "تيار القاعدة ٥ مللي أمبير وتيار المجمع ٩٥ مللي أمبير، فتيار الباعث = ٩٥ + ٥ = ١٠٠ مللي أمبير. اقرأ القيم في الأعلى وتحقق من أن مجموع تياري المجمع والقاعدة يساوي تيار الباعث.",
+   "params": {
+    "IE": 100,
+    "al": 0.95,
+    "typ": 1
+   }
+  },
+  {
+   "title": "لماذا يصل معظم التيار إلى المجمع؟",
+   "text": "القاعدة (المظللة) رقيقة جداً وقليلة الشوائب، والبطاريتان متصلتان على التوالي فتولدان مجالاً شديداً بين الباعث والمجمع، فيعبر معظم الإلكترونات القاعدة إلى المجمع ولا يخرج من القاعدة إلا القليل.",
+   "params": {
+    "IE": 50,
+    "al": 0.95,
+    "typ": 1
+   },
+   "highlight": [
+    "base"
+   ]
+  },
+  {
+   "title": "التيار الحاكم",
+   "text": "حرّك منزلق تيار الباعث: كلما تغير تغيّر تيار المجمع معه. لذلك يسمى تيار الباعث التيار الحاكم وتيار المجمع التيار المحكوم. جرّب أيضاً نسبة ٠٫٩٩ ولاحظ صغر تيار القاعدة.",
+   "params": {
+    "IE": 40,
+    "al": 0.95,
+    "typ": 1
+   }
+  },
+  {
+   "title": "ترانزستور P-N-P",
+   "text": "في النوع P-N-P تُعكس أقطاب البطاريتين وتكون الفجوات (الحلقات الوردية) هي الناقلة للتيار، فتنعكس اتجاهات التيارات الاصطلاحية، وتبقى العلاقة نفسها: $ت_{E} = ت_{C} + ت_{B}$.",
+   "params": {
+    "IE": 20,
+    "al": 0.95,
+    "typ": 2
+   }
+  }
+ ]
+}

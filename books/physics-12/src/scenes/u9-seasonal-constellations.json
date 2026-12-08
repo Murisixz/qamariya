@@ -1,0 +1,1971 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "لماذا تختلف الكوكبات من فصل إلى آخر؟",
+ "description": "تدور الأرض حول الشمس مرة كل سنة. نرى النجوم ليلاً من الجانب المظلم للأرض، وهذا الجانب يواجه في كل فصل اتجاهاً مختلفاً من السماء، فتظهر كوكبات مختلفة؛ أما الكوكبات التي في جهة الشمس فهي في السماء نهاراً فلا نراها. الرسم تخطيطي وليس بمقياس رسم: النجوم أبعد من الشمس ملايين المرات، ونجوم الكوكبة الواحدة متباعدة سنوات ضوئية كثيرة، ووُضعت الكوكبات الأربع في منتصف الفصول للتوضيح. اليوم ٠ هو ٢١ ديسمبر (بداية الشتاء).",
+ "camera": {
+  "position": [
+   0,
+   30.5,
+   21.4
+  ],
+  "target": [
+   0,
+   0,
+   0.6
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#05070F",
+  "grid": false,
+  "light": "night"
+ },
+ "params": [
+  {
+   "id": "dd",
+   "label": "يوم السنة (٠ = ٢١ ديسمبر)",
+   "min": 0,
+   "max": 364,
+   "step": 1,
+   "value": 45
+  },
+  {
+   "id": "auto",
+   "label": "تحريك تلقائي",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "D": "auto == 1 ? mod(dd + 15*t, 365) : dd",
+  "phi": "2*pi*D/365"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "365/15",
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "count": 200,
+   "size": 0.3,
+   "color": {
+    "mix": [
+     "#7F8CA6",
+     "#FFFFFF"
+    ],
+    "t": "rand(i*3.3 + 1)"
+   },
+   "position": [
+    "70*sin(acos(1 - 2*fract(i*0.618034 + 0.31)))*cos((2*pi*fract(i*0.754877)))",
+    "70*cos(acos(1 - 2*fract(i*0.618034 + 0.31)))",
+    "70*sin(acos(1 - 2*fract(i*0.618034 + 0.31)))*sin((2*pi*fract(i*0.754877)))"
+   ]
+  },
+  {
+   "type": "group",
+   "id": "orion",
+   "info": "كوكبة الجبار (الصياد): تظهر ليلاً في الشتاء كصياد عملاق، ومن أشهر نجومها منكب الجوزاء (الأحمر) ورجل الجبار (الأزرق).",
+   "children": [
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       4.433,
+       1.717,
+       -6.063
+      ],
+      [
+       5.003,
+       1.99,
+       -6.453
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.003,
+       1.99,
+       -6.453
+      ],
+      [
+       5.573,
+       1.663,
+       -5.986
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       4.433,
+       1.717,
+       -6.063
+      ],
+      [
+       4.737,
+       1.145,
+       -5.246
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.573,
+       1.663,
+       -5.986
+      ],
+      [
+       5.269,
+       1.091,
+       -5.169
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       4.737,
+       1.145,
+       -5.246
+      ],
+      [
+       5.003,
+       1.118,
+       -5.207
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.003,
+       1.118,
+       -5.207
+      ],
+      [
+       5.269,
+       1.091,
+       -5.169
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       4.737,
+       1.145,
+       -5.246
+      ],
+      [
+       4.48,
+       0.519,
+       -4.351
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.269,
+       1.091,
+       -5.169
+      ],
+      [
+       5.62,
+       0.464,
+       -4.274
+      ]
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.15,
+     "position": [
+      4.433,
+      1.717,
+      -6.063
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FF9A6A"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      5.573,
+      1.663,
+      -5.986
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      5.003,
+      1.99,
+      -6.453
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      4.737,
+      1.145,
+      -5.246
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      5.003,
+      1.118,
+      -5.207
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      5.269,
+      1.091,
+      -5.169
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      4.48,
+      0.519,
+      -4.351
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.15,
+     "position": [
+      5.62,
+      0.464,
+      -4.274
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#BFD8FF"
+      ],
+      "t": "clamp((cos(phi - 0.7746) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "text",
+     "text": "الجبار (الصياد)",
+     "position": [
+      5.003,
+      2.235,
+      -6.803
+     ],
+     "size": 0.9,
+     "color": "#C9D8FF",
+     "background": "rgba(5,7,15,0.7)"
+    },
+    {
+     "type": "text",
+     "text": "لا تُرى (نهاراً)",
+     "position": [
+      5.003,
+      0.083,
+      -3.729
+     ],
+     "size": 0.8,
+     "color": "#FFB060",
+     "visible": "cos(phi - 0.7746) < -0.6"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "الشتاء",
+   "position": [
+    1.858,
+    0,
+    -1.819
+   ],
+   "size": 0.95,
+   "color": "#FFE08A",
+   "background": "rgba(208,138,18,0.35)",
+   "visible": "(mod(D - -0.6, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "text",
+   "text": "الشتاء",
+   "position": [
+    1.858,
+    0,
+    -1.819
+   ],
+   "size": 0.85,
+   "color": "#7D879C",
+   "visible": "1 - (mod(D - -0.6, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "group",
+   "id": "leo",
+   "info": "كوكبة الأسد: من كوكبات الربيع (الكتاب لا يسمي هذه الكوكبة في الشكل ٤).",
+   "children": [
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.02,
+       0.682,
+       -4.712
+      ],
+      [
+       -4.067,
+       1.009,
+       -5.179
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.067,
+       1.009,
+       -5.179
+      ],
+      [
+       -4.257,
+       1.254,
+       -5.53
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.257,
+       1.254,
+       -5.53
+      ],
+      [
+       -4.115,
+       1.499,
+       -5.88
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.115,
+       1.499,
+       -5.88
+      ],
+      [
+       -3.782,
+       1.608,
+       -6.035
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -3.782,
+       1.608,
+       -6.035
+      ],
+      [
+       -3.592,
+       1.445,
+       -5.802
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.257,
+       1.254,
+       -5.53
+      ],
+      [
+       -5.255,
+       1.2,
+       -5.452
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.255,
+       1.2,
+       -5.452
+      ],
+      [
+       -5.967,
+       0.982,
+       -5.14
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.967,
+       0.982,
+       -5.14
+      ],
+      [
+       -5.255,
+       0.846,
+       -4.946
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.255,
+       0.846,
+       -4.946
+      ],
+      [
+       -4.02,
+       0.682,
+       -4.712
+      ]
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.02,
+      0.682,
+      -4.712
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.067,
+      1.009,
+      -5.179
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.257,
+      1.254,
+      -5.53
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.115,
+      1.499,
+      -5.88
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -3.782,
+      1.608,
+      -6.035
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -3.592,
+      1.445,
+      -5.802
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.255,
+      1.2,
+      -5.452
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.967,
+      0.982,
+      -5.14
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.255,
+      0.846,
+      -4.946
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 2.3411) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "text",
+     "text": "الأسد",
+     "position": [
+      -4.875,
+      2.235,
+      -6.93
+     ],
+     "size": 0.9,
+     "color": "#C9D8FF",
+     "background": "rgba(5,7,15,0.7)"
+    },
+    {
+     "type": "text",
+     "text": "لا تُرى (نهاراً)",
+     "position": [
+      -4.875,
+      0.083,
+      -3.856
+     ],
+     "size": 0.8,
+     "color": "#FFB060",
+     "visible": "cos(phi - 2.3411) < -0.6"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "الربيع",
+   "position": [
+    -1.811,
+    0,
+    -1.866
+   ],
+   "size": 0.95,
+   "color": "#FFE08A",
+   "background": "rgba(208,138,18,0.35)",
+   "visible": "(mod(D - 90.4, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "text",
+   "text": "الربيع",
+   "position": [
+    -1.811,
+    0,
+    -1.866
+   ],
+   "size": 0.85,
+   "color": "#7D879C",
+   "visible": "1 - (mod(D - 90.4, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "group",
+   "id": "hercules",
+   "info": "كوكبة الجاثي: من كوكبات الصيف (الكتاب لا يسمي هذه الكوكبة في الشكل ٤).",
+   "children": [
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.33,
+       1.063,
+       4.62
+      ],
+      [
+       -4.76,
+       1.091,
+       4.581
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.76,
+       1.091,
+       4.581
+      ],
+      [
+       -4.712,
+       0.764,
+       5.048
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.712,
+       0.764,
+       5.048
+      ],
+      [
+       -5.282,
+       0.737,
+       5.086
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.282,
+       0.737,
+       5.086
+      ],
+      [
+       -5.33,
+       1.063,
+       4.62
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.33,
+       1.063,
+       4.62
+      ],
+      [
+       -5.662,
+       1.445,
+       4.075
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.662,
+       1.445,
+       4.075
+      ],
+      [
+       -5.9,
+       1.717,
+       3.686
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.76,
+       1.091,
+       4.581
+      ],
+      [
+       -4.475,
+       1.445,
+       4.075
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.475,
+       1.445,
+       4.075
+      ],
+      [
+       -4.237,
+       1.745,
+       3.647
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.282,
+       0.737,
+       5.086
+      ],
+      [
+       -5.615,
+       0.41,
+       5.553
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -5.615,
+       0.41,
+       5.553
+      ],
+      [
+       -5.852,
+       0.137,
+       5.942
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.712,
+       0.764,
+       5.048
+      ],
+      [
+       -4.38,
+       0.464,
+       5.476
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       -4.38,
+       0.464,
+       5.476
+      ],
+      [
+       -4.095,
+       0.219,
+       5.826
+      ]
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.33,
+      1.063,
+      4.62
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.76,
+      1.091,
+      4.581
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.712,
+      0.764,
+      5.048
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.282,
+      0.737,
+      5.086
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.662,
+      1.445,
+      4.075
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.9,
+      1.717,
+      3.686
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.475,
+      1.445,
+      4.075
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.237,
+      1.745,
+      3.647
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.615,
+      0.41,
+      5.553
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -5.852,
+      0.137,
+      5.942
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.38,
+      0.464,
+      5.476
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      -4.095,
+      0.219,
+      5.826
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 3.9076) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "text",
+     "text": "الجاثي",
+     "position": [
+      -5.045,
+      2.235,
+      2.946
+     ],
+     "size": 0.9,
+     "color": "#C9D8FF",
+     "background": "rgba(5,7,15,0.7)"
+    },
+    {
+     "type": "text",
+     "text": "لا تُرى (نهاراً)",
+     "position": [
+      -5.045,
+      0.083,
+      6.02
+     ],
+     "size": 0.8,
+     "color": "#FFB060",
+     "visible": "cos(phi - 3.9076) < -0.6"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "الصيف",
+   "position": [
+    -1.874,
+    0,
+    1.803
+   ],
+   "size": 0.95,
+   "color": "#FFE08A",
+   "background": "rgba(208,138,18,0.35)",
+   "visible": "(mod(D - 181.4, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "text",
+   "text": "الصيف",
+   "position": [
+    -1.874,
+    0,
+    1.803
+   ],
+   "size": 0.85,
+   "color": "#7D879C",
+   "visible": "1 - (mod(D - 181.4, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "group",
+   "id": "pegasus",
+   "info": "كوكبة الفرس الأعظم: من كوكبات الخريف، ويسهل تمييز مربعها الكبير (الكتاب لا يسمي هذه الكوكبة في الشكل ٤).",
+   "children": [
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       4.119,
+       1.254,
+       4.56
+      ],
+      [
+       5.544,
+       1.281,
+       4.521
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.544,
+       1.281,
+       4.521
+      ],
+      [
+       5.544,
+       0.491,
+       5.649
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.544,
+       0.491,
+       5.649
+      ],
+      [
+       4.119,
+       0.491,
+       5.649
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       4.119,
+       0.491,
+       5.649
+      ],
+      [
+       4.119,
+       1.254,
+       4.56
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       4.119,
+       1.254,
+       4.56
+      ],
+      [
+       3.454,
+       1.009,
+       4.91
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       3.454,
+       1.009,
+       4.91
+      ],
+      [
+       2.979,
+       0.927,
+       5.027
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.544,
+       1.281,
+       4.521
+      ],
+      [
+       5.829,
+       1.608,
+       4.054
+      ]
+     ]
+    },
+    {
+     "type": "line",
+     "width": 2,
+     "color": {
+      "mix": [
+       "#1E2840",
+       "#7FA8FF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "points": [
+      [
+       5.829,
+       1.608,
+       4.054
+      ],
+      [
+       6.161,
+       1.799,
+       3.781
+      ]
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      4.119,
+      1.254,
+      4.56
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      5.544,
+      1.281,
+      4.521
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      5.544,
+      0.491,
+      5.649
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      4.119,
+      0.491,
+      5.649
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      3.454,
+      1.009,
+      4.91
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      2.979,
+      0.927,
+      5.027
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      5.829,
+      1.608,
+      4.054
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "position": [
+      6.161,
+      1.799,
+      3.781
+     ],
+     "color": {
+      "mix": [
+       "#2A3550",
+       "#FFFFFF"
+      ],
+      "t": "clamp((cos(phi - 5.4741) - 0.35)/0.55, 0, 1)"
+     },
+     "emissive": true,
+     "emissiveIntensity": 1.2
+    },
+    {
+     "type": "text",
+     "text": "الفرس الأعظم",
+     "position": [
+      4.831,
+      2.235,
+      3.159
+     ],
+     "size": 0.9,
+     "color": "#C9D8FF",
+     "background": "rgba(5,7,15,0.7)"
+    },
+    {
+     "type": "text",
+     "text": "لا تُرى (نهاراً)",
+     "position": [
+      4.831,
+      0.083,
+      6.233
+     ],
+     "size": 0.8,
+     "color": "#FFB060",
+     "visible": "cos(phi - 5.4741) < -0.6"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "الخريف",
+   "position": [
+    1.794,
+    0,
+    1.881
+   ],
+   "size": 0.95,
+   "color": "#FFE08A",
+   "background": "rgba(208,138,18,0.35)",
+   "visible": "(mod(D - 272.4, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "text",
+   "text": "الخريف",
+   "position": [
+    1.794,
+    0,
+    1.881
+   ],
+   "size": 0.85,
+   "color": "#7D879C",
+   "visible": "1 - (mod(D - 272.4, 365) < 91.25 ? 1 : 0)"
+  },
+  {
+   "type": "sphere",
+   "id": "sun",
+   "radius": 0.9,
+   "color": "#FFC531",
+   "emissive": true,
+   "emissiveIntensity": 1.3,
+   "info": "الشمس: نهاراً يحجب ضوؤها النجوم التي خلفها."
+  },
+  {
+   "type": "sphere",
+   "radius": 1.25,
+   "color": "#FFB020",
+   "emissive": true,
+   "opacity": 0.22
+  },
+  {
+   "type": "ring",
+   "innerRadius": 3.5700000000000003,
+   "outerRadius": 3.63,
+   "axis": "y",
+   "color": "#6F86B0",
+   "opacity": 0.7
+  },
+  {
+   "type": "group",
+   "position": [
+    "3.6*cos(phi)",
+    0,
+    "-3.6*sin(phi)"
+   ],
+   "rotation": [
+    0,
+    "phi",
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "id": "earth",
+     "radius": 0.42,
+     "color": "#3B7FD9",
+     "emissive": true,
+     "emissiveIntensity": 0.35,
+     "info": "الأرض: نصفها المواجه للشمس نهار، ونصفها الآخر ليل نرى منه النجوم."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.44,
+     "position": [
+      0.2,
+      0,
+      0
+     ],
+     "scale": [
+      0.5,
+      1,
+      1
+     ],
+     "color": "#0A1020",
+     "info": "الجانب المظلم من الأرض (الليل): يواجه في كل فصل اتجاهاً مختلفاً من السماء."
+    },
+    {
+     "type": "cone",
+     "id": "cone",
+     "radius": 1.4,
+     "height": 3.0,
+     "axis": "x",
+     "rotation": [
+      0,
+      0,
+      "pi"
+     ],
+     "position": [
+      1.95,
+      0,
+      0
+     ],
+     "color": "#4C7BD9",
+     "opacity": 0.2,
+     "emissive": true,
+     "info": "الجزء من السماء الذي نراه منتصف الليل."
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "يوم السنة",
+   "expr": "floor(D)",
+   "unit": "",
+   "digits": 0
+  },
+  {
+   "label": "زاوية الأرض في مدارها",
+   "expr": "360*D/365",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "بعد الجبار عن اتجاه منتصف الليل",
+   "expr": "acos(cos(phi - 0.7746))/deg",
+   "unit": "°",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "سماء منتصف الليل"
+  },
+  {
+   "color": "#7FA8FF",
+   "label": "كوكبة ظاهرة ليلاً"
+  },
+  {
+   "color": "#2A3550",
+   "label": "كوكبة غير ظاهرة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الشتاء",
+   "params": {
+    "dd": 45,
+    "auto": 0
+   },
+   "highlight": [
+    "orion"
+   ],
+   "text": "الجانب المظلم من الأرض يواجه كوكبة الجبار، فنراها ليلاً كصياد عملاق. لاحظ أن المخروط الأزرق (سماء منتصف الليل) يتجه نحوها."
+  },
+  {
+   "title": "بعد ثلاثة أشهر",
+   "params": {
+    "dd": 136,
+    "auto": 0
+   },
+   "highlight": [
+    "leo"
+   ],
+   "text": "دارت الأرض ربع دورة حول الشمس (نحو ٩٠°)، فأصبح ليلها يواجه اتجاهاً آخر وتظهر كوكبة مختلفة (الأسد). حرّك منزلق يوم السنة ببطء وراقب المخروط."
+  },
+  {
+   "title": "الكوكبة المختفية",
+   "params": {
+    "dd": 227,
+    "auto": 0
+   },
+   "highlight": [
+    "sun"
+   ],
+   "text": "في الصيف تكون كوكبة الجبار في جهة الشمس (بعدها عن اتجاه منتصف الليل نحو ١٨٠°)، فهي في السماء نهاراً ولا نراها لأن ضوء الشمس يحجبها."
+  },
+  {
+   "title": "سنة كاملة",
+   "params": {
+    "dd": 0,
+    "auto": 1
+   },
+   "text": "شغّل التحريك التلقائي وتابع الأرض سنة كاملة: كل كوكبة تظهر ليلاً في فصل، ثم تعود إلى الظهور في الفصل نفسه من السنة التالية."
+  }
+ ]
+}

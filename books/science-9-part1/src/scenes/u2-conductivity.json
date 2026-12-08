@@ -1,0 +1,705 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "لماذا توصل محاليل الحموض والقواعد الكهرباء؟",
+ "description": "نشاطا (٧) و(٨): قطبا جرافيت مغموسان في محلول، وموصولان ببطارية ٤٫٥ فولت ومصباح. الحموض والقواعد تتفكك في الماء إلى **أيونات موجبة وسالبة**: تتجه الموجبة ($H^{+}$ أو $Na^{+}$ أو $K^{+}$) إلى **المهبط** والسالبة إلى **المصعد**، فيسري التيار ويضيء المصباح؛ لذلك تسمى **إلكتروليتات**. الماء المقطر لا يكاد يتأين فلا يضيء المصباح، وحمض الخليك يتأين قليل من جزيئاته فقط فيضيء المصباح ضعيفاً. عدد الجزيئات والأيونات وشدة الإضاءة نموذج توضيحي.",
+ "camera": {
+  "position": [
+   0.3,
+   3.4,
+   11.6
+  ],
+  "target": [
+   0.25,
+   2.55,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "liq",
+   "label": "السائل في الكأس",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "ماء مقطر",
+     "value": 0
+    },
+    {
+     "label": "HCl",
+     "value": 1
+    },
+    {
+     "label": "HNO₃",
+     "value": 2
+    },
+    {
+     "label": "H₂SO₄",
+     "value": 3
+    },
+    {
+     "label": "NaOH",
+     "value": 4
+    },
+    {
+     "label": "KOH",
+     "value": 5
+    },
+    {
+     "label": "حمض الخليك",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "sw",
+   "label": "أغلق المفتاح",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "nM": "liq == 0 ? 0 : (liq == 6 ? 1 : 14)",
+  "nP": "liq == 3 ? 28 : nM",
+  "nN": "nM",
+  "nU": "liq == 6 ? 13 : 0",
+  "ions": "nP + nN",
+  "b": "sw*min(1, ions/30)",
+  "base": "liq == 4 || liq == 5 ? 1 : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 60
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "id": "beaker",
+   "radius": 1.3,
+   "height": 2.2,
+   "position": [
+    0,
+    1.1,
+    0
+   ],
+   "open": true,
+   "color": "#CFE8F5",
+   "opacity": 0.16
+  },
+  {
+   "type": "disc",
+   "radius": 1.3,
+   "axis": "y",
+   "position": [
+    0,
+    0.01,
+    0
+   ],
+   "color": "#CFE8F5",
+   "opacity": 0.2
+  },
+  {
+   "type": "cylinder",
+   "id": "liquid",
+   "radius": 1.27,
+   "height": 1.6,
+   "position": [
+    0,
+    0.81,
+    0
+   ],
+   "color": "#BFE3F2",
+   "opacity": 0.22,
+   "info": "المحلول في الكأس."
+  },
+  {
+   "type": "box",
+   "id": "cathode",
+   "size": [
+    0.16,
+    2.45,
+    0.16
+   ],
+   "position": [
+    -0.75,
+    1.525,
+    0
+   ],
+   "color": "#3A3F46",
+   "info": "المهبط (القطب السالب): تتجه إليه الأيونات الموجبة."
+  },
+  {
+   "type": "box",
+   "id": "anode",
+   "size": [
+    0.16,
+    2.45,
+    0.16
+   ],
+   "position": [
+    0.75,
+    1.525,
+    0
+   ],
+   "color": "#3A3F46",
+   "info": "المصعد (القطب الموجب): تتجه إليه الأيونات السالبة."
+  },
+  {
+   "type": "text",
+   "text": "**المهبط −**",
+   "position": [
+    -1.45,
+    2.55,
+    0
+   ],
+   "size": 0.78,
+   "color": "#90CAF9"
+  },
+  {
+   "type": "text",
+   "text": "**المصعد +**",
+   "position": [
+    1.45,
+    2.55,
+    0
+   ],
+   "size": 0.78,
+   "color": "#EF9A9A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -0.75,
+    2.75,
+    0
+   ],
+   "to": [
+    -0.75,
+    3.9,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -0.75,
+    3.9,
+    0
+   ],
+   "to": [
+    -0.55,
+    3.9,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.75,
+    2.75,
+    0
+   ],
+   "to": [
+    0.75,
+    3.05,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.75,
+    3.05,
+    0
+   ],
+   "to": [
+    1.6,
+    3.05,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    1.6,
+    3.05,
+    0
+   ],
+   "to": [
+    1.6,
+    3.15,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    1.85,
+    3.45,
+    0
+   ],
+   "to": [
+    2.0,
+    3.45,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    2.0,
+    3.45,
+    0
+   ],
+   "to": [
+    2.0,
+    3.9,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    2.0,
+    3.9,
+    0
+   ],
+   "to": [
+    1.3,
+    3.9,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.9,
+    3.9,
+    0
+   ],
+   "to": [
+    0.55,
+    3.9,
+    0
+   ],
+   "radius": 0.028,
+   "color": "#C77D3A"
+  },
+  {
+   "type": "box",
+   "id": "battery",
+   "size": [
+    1.1,
+    0.42,
+    0.42
+   ],
+   "position": [
+    0,
+    3.9,
+    0
+   ],
+   "color": "#2E3440",
+   "info": "بطارية ٤٫٥ فولت."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.43,
+    0.43
+   ],
+   "position": [
+    0.38,
+    3.9,
+    0
+   ],
+   "color": "#C0392B"
+  },
+  {
+   "type": "text",
+   "text": "**٤٫٥ فولت**",
+   "position": [
+    -0.2,
+    3.45,
+    0.3
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "+",
+   "position": [
+    0.62,
+    4.25,
+    0
+   ],
+   "size": 0.9,
+   "color": "#EF9A9A"
+  },
+  {
+   "type": "text",
+   "text": "−",
+   "position": [
+    -0.62,
+    4.25,
+    0
+   ],
+   "size": 0.9,
+   "color": "#90CAF9"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    1.3,
+    3.9,
+    0
+   ],
+   "color": "#9AA3AD"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    0.9,
+    3.9,
+    0
+   ],
+   "color": "#9AA3AD"
+  },
+  {
+   "type": "rod",
+   "id": "switch",
+   "from": [
+    1.3,
+    3.9,
+    0
+   ],
+   "to": [
+    "sw ? 0.9 : 0.98",
+    "sw ? 3.9 : 4.2",
+    0
+   ],
+   "radius": 0.03,
+   "color": "#E0E0E0",
+   "info": "المفتاح."
+  },
+  {
+   "type": "text",
+   "text": "المفتاح",
+   "position": [
+    1.1,
+    4.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#C9D1D9"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.13,
+   "height": 0.25,
+   "position": [
+    1.6,
+    3.27,
+    0
+   ],
+   "color": "#9AA3AD"
+  },
+  {
+   "type": "sphere",
+   "id": "bulb",
+   "radius": 0.3,
+   "position": [
+    1.6,
+    3.65,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#8A8F96",
+     "#FFE066"
+    ],
+    "t": "b"
+   },
+   "emissive": true,
+   "emissiveIntensity": "0.05 + 1.4*b",
+   "opacity": 0.92,
+   "info": "المصباح: يضيء إذا سرى التيار الكهربائي في الدائرة."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.7,
+   "position": [
+    1.6,
+    3.65,
+    0
+   ],
+   "color": "#FFE066",
+   "emissive": true,
+   "opacity": "0.28*b",
+   "visible": "b > 0.02"
+  },
+  {
+   "type": "particles",
+   "id": "pos",
+   "count": 28,
+   "shape": "sphere",
+   "size": 0.07,
+   "color": {
+    "mix": [
+     "#E53935",
+     "#AB47BC"
+    ],
+    "t": "base"
+   },
+   "position": [
+    "sw ? 1.1 - mod(1.1 - (-1.1 + 2.2*rand(i + 11)) + 0.32*t, 1.75) : (-1.1 + 2.2*rand(i + 11)) + 0.06*sin(2.3*t + 3*i)",
+    "i < nP && 1 ? (0.18 + 1.35*rand(i + 12)) + 0.05*sin(1.7*t + 5*i) : -60",
+    "(-0.75 + 1.5*rand(i + 13))"
+   ],
+   "info": "أيونات موجبة: $H^{+}$ في الحموض، و$Na^{+}$ أو $K^{+}$ في القواعد. تتجه إلى المهبط."
+  },
+  {
+   "type": "particles",
+   "id": "neg",
+   "count": 28,
+   "shape": "sphere",
+   "size": "liq == 3 ? 0.13 : 0.1",
+   "color": "#7CB342",
+   "position": [
+    "sw ? -1.1 + mod((-1.1 + 2.2*rand(i + 41)) + 1.1 + 0.32*t, 1.75) : (-1.1 + 2.2*rand(i + 41)) + 0.06*sin(2.3*t + 3*i)",
+    "i < nN && 1 ? (0.18 + 1.35*rand(i + 42)) + 0.05*sin(1.7*t + 5*i) : -60",
+    "(-0.75 + 1.5*rand(i + 43))"
+   ],
+   "info": "أيونات سالبة: $Cl^{-}$ أو $NO_{3}^{-}$ أو $SO_{4}^{2-}$ أو $OH^{-}$ أو $CH_{3}COO^{-}$. تتجه إلى المصعد."
+  },
+  {
+   "type": "particles",
+   "id": "mol",
+   "count": 13,
+   "shape": "sphere",
+   "size": 0.1,
+   "color": "#90A4AE",
+   "position": [
+    "(-1.05 + 2.1*rand(i + 71)) + 0.05*sin(2.1*t + i)",
+    "i < nU ? (0.2 + 1.3*rand(i + 72)) : -60",
+    "(-0.75 + 1.5*rand(i + 73))"
+   ],
+   "info": "جزيئات حمض الخليك غير المتأينة: لا تحمل شحنة فلا تنقل التيار."
+  },
+  {
+   "type": "particles",
+   "count": 13,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#E53935",
+   "position": [
+    "(-1.05 + 2.1*rand(i + 71)) + 0.05*sin(2.1*t + i) + 0.13",
+    "i < nU ? (0.2 + 1.3*rand(i + 72)) + 0.06 : -60",
+    "(-0.75 + 1.5*rand(i + 73))"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "الماء المقطر: لا يتأين تقريباً",
+   "position": [
+    0.2,
+    4.85,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "liq == 0",
+   "id": "eq0"
+  },
+  {
+   "type": "text",
+   "text": "$HCl \\longrightarrow H^{+} + Cl^{-}$",
+   "position": [
+    0.2,
+    4.85,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "liq == 1",
+   "id": "eq1"
+  },
+  {
+   "type": "text",
+   "text": "$HNO_{3} \\longrightarrow H^{+} + NO_{3}^{-}$",
+   "position": [
+    0.2,
+    4.85,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "liq == 2",
+   "id": "eq2"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2}SO_{4} \\longrightarrow 2H^{+} + SO_{4}^{2-}$",
+   "position": [
+    0.2,
+    4.85,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "liq == 3",
+   "id": "eq3"
+  },
+  {
+   "type": "text",
+   "text": "$NaOH \\longrightarrow Na^{+} + OH^{-}$",
+   "position": [
+    0.2,
+    4.85,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "liq == 4",
+   "id": "eq4"
+  },
+  {
+   "type": "text",
+   "text": "$KOH \\longrightarrow K^{+} + OH^{-}$",
+   "position": [
+    0.2,
+    4.85,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "liq == 5",
+   "id": "eq5"
+  },
+  {
+   "type": "text",
+   "text": "$CH_{3}COOH \\rightleftharpoons H^{+} + CH_{3}COO^{-}$ (قليل)",
+   "position": [
+    0.2,
+    4.85,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "visible": "liq == 6",
+   "id": "eq6"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الأيونات في الكأس (نموذج)",
+   "expr": "ions",
+   "digits": 0
+  },
+  {
+   "label": "إضاءة المصباح (نسبية)",
+   "expr": "100*b",
+   "unit": "%",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E53935",
+   "label": "أيون الهيدروجين H⁺"
+  },
+  {
+   "color": "#AB47BC",
+   "label": "أيون فلز موجب"
+  },
+  {
+   "color": "#7CB342",
+   "label": "أيون سالب"
+  },
+  {
+   "color": "#90A4AE",
+   "label": "جزيء غير متأين"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الماء المقطر",
+   "text": "اغمس القطبين في الماء المقطر وأغلق المفتاح: **لا يضيء المصباح**، لأن الماء المقطر لا يكاد يحتوي على أيونات.",
+   "params": {
+    "liq": 0,
+    "sw": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "نشاط (٧): حمض الهيدروكلوريك",
+   "text": "في محلول حمض الهيدروكلوريك **يضيء المصباح**: الحمض يتفكك $HCl \\longrightarrow H^{+} + Cl^{-}$، فتتجه أيونات $H^{+}$ الموجبة إلى المهبط وأيونات $Cl^{-}$ السالبة إلى المصعد.",
+   "params": {
+    "liq": 1,
+    "sw": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "cathode",
+    "anode"
+   ]
+  },
+  {
+   "title": "حمض الكبريتيك",
+   "text": "كل جزيء من حمض الكبريتيك يعطي **أيوني هيدروجين** وأيون كبريتات واحداً شحنته ثنائية: $H_{2}SO_{4} \\longrightarrow 2H^{+} + SO_{4}^{2-}$. الحموض كلها تعطي أيونات $H^{+}$.",
+   "params": {
+    "liq": 3,
+    "sw": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "نشاط (٨): القواعد",
+   "text": "محلول هيدروكسيد الصوديوم يوصل التيار أيضاً: $NaOH \\longrightarrow Na^{+} + OH^{-}$. القواعد تعطي أيونات الهيدروكسيد $OH^{-}$ السالبة.",
+   "params": {
+    "liq": 4,
+    "sw": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "حمض الخليك",
+   "text": "في حمض الخليك يتأين **قليل** من الجزيئات فقط (الرمادية غير متأينة)، فتكون الأيونات قليلة ويضيء المصباح **ضعيفاً**. ستعرف في الدرس الثاني أنه حمض ضعيف.",
+   "params": {
+    "liq": 6,
+    "sw": 1
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

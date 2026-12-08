@@ -1,0 +1,2349 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "عائلات الحموض الأمينية",
+ "description": "الحمض الأميني حمض كربوكسيلي استُبدلت فيه ذرة هيدروجين على ذرة الكربون $\\alpha$ (المجاورة لمجموعة الكربوكسيل) بمجموعة أمينو، وصيغته العامة $H_{2}N-CH(R)-COOH$ . على ذرة الكربون $\\alpha$ (في الوسط) أربع روابط في ترتيب رباعي الأوجه: مجموعة الأمينو $-NH_{2}$ (الهالة الزرقاء)، ومجموعة الكربوكسيل $-COOH$ (الهالة الحمراء)، وذرة هيدروجين، والمجموعة R . اختر الحمض الأميني لتتغيّر المجموعة R ، وقارن عدد مجموعات الأمينو والكربوكسيل وصنف الحمض في الكتاب (١ إلى ٥) ولون ورقة دوار الشمس. اسحب لتدوير الجزيء، والمس أي مجموعة لتقرأ وصفها.",
+ "camera": {
+  "position": [
+   1.4,
+   2.0,
+   26.5
+  ],
+  "target": [
+   0.5,
+   -0.6,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#14161C",
+  "grid": false,
+  "light": "studio"
+ },
+ "params": [
+  {
+   "id": "R",
+   "label": "الحمض الأميني",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "الجلايسين",
+     "value": 0
+    },
+    {
+     "label": "الألآنين",
+     "value": 1
+    },
+    {
+     "label": "حمض الأسبارتيك",
+     "value": 2
+    },
+    {
+     "label": "حمض الجلوتاميك",
+     "value": 3
+    },
+    {
+     "label": "لايسين",
+     "value": 4
+    },
+    {
+     "label": "سستين",
+     "value": 5
+    },
+    {
+     "label": "ميثونين",
+     "value": 6
+    },
+    {
+     "label": "فينيل الآنين",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "id": "showGroups",
+   "label": "تلوين المجموعات الوظيفية",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "nN": "R == 4 ? 2 : 1",
+  "nC": "(R == 2 || R == 3) ? 2 : 1",
+  "M": "R == 0 ? 75 : (R == 1 ? 89 : (R == 2 ? 133 : (R == 3 ? 147 : (R == 4 ? 146 : (R == 5 ? 121 : (R == 6 ? 149 : 165))))))",
+  "cls": "R <= 1 ? 1 : (R <= 3 ? 2 : (R == 4 ? 3 : (R <= 6 ? 4 : 5)))",
+  "lit": "clamp((nN - nC + 1)/2, 0, 1)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 10,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "kCA",
+   "radius": 0.3,
+   "position": [
+    0.0,
+    1.1,
+    0.0
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "info": "ذرة الكربون ألفا $\\alpha$ : المجاورة لمجموعة الكربوكسيل، وتحمل مجموعة الأمينو والمجموعة R ."
+  },
+  {
+   "type": "sphere",
+   "id": "kC2",
+   "radius": 0.3,
+   "position": [
+    0.76,
+    2.341,
+    -0.439
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "info": "مجموعة كربوكسيل $-COOH$ : مسؤولة عن الخواص الحمضية."
+  },
+  {
+   "type": "sphere",
+   "id": "kO3",
+   "radius": 0.28,
+   "position": [
+    0.322,
+    3.44,
+    -0.186
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "info": "مجموعة كربوكسيل $-COOH$ : مسؤولة عن الخواص الحمضية."
+  },
+  {
+   "type": "sphere",
+   "id": "kO4",
+   "radius": 0.28,
+   "position": [
+    1.916,
+    2.218,
+    -1.106
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "info": "مجموعة كربوكسيل $-COOH$ : مسؤولة عن الخواص الحمضية."
+  },
+  {
+   "type": "sphere",
+   "id": "kH5",
+   "radius": 0.18,
+   "position": [
+    2.086,
+    1.268,
+    -1.205
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "مجموعة كربوكسيل $-COOH$ : مسؤولة عن الخواص الحمضية."
+  },
+  {
+   "type": "sphere",
+   "id": "kN6",
+   "radius": 0.3,
+   "position": [
+    -1.335,
+    1.1,
+    -0.615
+   ],
+   "color": "#4C7BD9",
+   "segments": 24,
+   "info": "مجموعة أمينو $-NH_{2}$ : مسؤولة عن الخواص القاعدية."
+  },
+  {
+   "type": "sphere",
+   "id": "kH7",
+   "radius": 0.18,
+   "position": [
+    -1.442,
+    1.925,
+    -1.188
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "مجموعة أمينو $-NH_{2}$ : مسؤولة عن الخواص القاعدية."
+  },
+  {
+   "type": "sphere",
+   "id": "kH8",
+   "radius": 0.18,
+   "position": [
+    -1.442,
+    0.275,
+    -1.188
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "info": "مجموعة أمينو $-NH_{2}$ : مسؤولة عن الخواص القاعدية."
+  },
+  {
+   "type": "sphere",
+   "id": "kH9",
+   "radius": 0.18,
+   "position": [
+    -0.1,
+    1.1,
+    1.085
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "kCA",
+   "to": "kC2",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "kC2",
+   "to": "kO3",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "order": 2
+  },
+  {
+   "type": "rod",
+   "from": "kC2",
+   "to": "kO4",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "kO4",
+   "to": "kH5",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "kCA",
+   "to": "kN6",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "kN6",
+   "to": "kH7",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "kN6",
+   "to": "kH8",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "rod",
+   "from": "kCA",
+   "to": "kH9",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "radius": 1.12,
+   "position": [
+    0.76,
+    2.341,
+    -0.439
+   ],
+   "color": "#E0524A",
+   "opacity": 0.2,
+   "segments": 28,
+   "visible": "showGroups",
+   "id": "h_cooh"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.88,
+   "position": [
+    -1.562,
+    1.1,
+    -0.72
+   ],
+   "color": "#4C9BFF",
+   "opacity": 0.2,
+   "segments": 28,
+   "visible": "showGroups",
+   "id": "h_nh2"
+  },
+  {
+   "type": "group",
+   "id": "side0",
+   "visible": "R == 0",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r0H1",
+     "radius": 0.18,
+     "position": [
+      0.545,
+      0.21,
+      -0.315
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "في الجلايسين المجموعة R ذرة هيدروجين: أبسط الحموض الأمينية."
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r0H1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "side1",
+   "visible": "R == 1",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r1C1",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -0.149,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "في الألآنين المجموعة R هي $-CH_{3}$ ."
+    },
+    {
+     "type": "sphere",
+     "id": "r1H2",
+     "radius": 0.18,
+     "position": [
+      0.138,
+      -0.743,
+      -1.108
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r1H3",
+     "radius": 0.18,
+     "position": [
+      1.673,
+      0.147,
+      -0.966
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r1H4",
+     "radius": 0.18,
+     "position": [
+      1.028,
+      -0.743,
+      0.434
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r1C1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r1C1",
+     "to": "r1H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r1C1",
+     "to": "r1H3",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r1C1",
+     "to": "r1H4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "side2",
+   "visible": "R == 2",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r2C1",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -0.149,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r2H2",
+     "radius": 0.18,
+     "position": [
+      1.755,
+      -0.149,
+      0.015
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r2H3",
+     "radius": 0.18,
+     "position": [
+      0.865,
+      -0.149,
+      -1.527
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r2C4",
+     "radius": 0.3,
+     "position": [
+      0.005,
+      -1.39,
+      -0.003
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r2O5",
+     "radius": 0.28,
+     "position": [
+      0.443,
+      -2.489,
+      -0.256
+     ],
+     "color": "#C0453F",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r2O6",
+     "radius": 0.28,
+     "position": [
+      -1.151,
+      -1.267,
+      0.664
+     ],
+     "color": "#C0453F",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r2H7",
+     "radius": 0.18,
+     "position": [
+      -1.321,
+      -0.318,
+      0.763
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r2C1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r2C1",
+     "to": "r2H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r2C1",
+     "to": "r2H3",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r2C1",
+     "to": "r2C4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r2C4",
+     "to": "r2O5",
+     "radius": 0.06,
+     "color": "#AEB6C0",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "r2C4",
+     "to": "r2O6",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r2O6",
+     "to": "r2H7",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "radius": 1.12,
+     "position": [
+      0.005,
+      -1.39,
+      -0.003
+     ],
+     "color": "#E0524A",
+     "opacity": 0.2,
+     "segments": 28,
+     "visible": "showGroups"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "side3",
+   "visible": "R == 3",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r3C1",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -0.149,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r3H2",
+     "radius": 0.18,
+     "position": [
+      1.755,
+      -0.149,
+      0.015
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r3H3",
+     "radius": 0.18,
+     "position": [
+      0.865,
+      -0.149,
+      -1.527
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r3C4",
+     "radius": 0.3,
+     "position": [
+      0.0,
+      -1.398,
+      0.0
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r3H5",
+     "radius": 0.18,
+     "position": [
+      -0.1,
+      -1.398,
+      1.085
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r3H6",
+     "radius": 0.18,
+     "position": [
+      -0.99,
+      -1.398,
+      -0.456
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r3C7",
+     "radius": 0.3,
+     "position": [
+      0.76,
+      -2.64,
+      -0.439
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r3O8",
+     "radius": 0.28,
+     "position": [
+      1.803,
+      -2.529,
+      -1.041
+     ],
+     "color": "#C0453F",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r3O9",
+     "radius": 0.28,
+     "position": [
+      0.274,
+      -3.857,
+      -0.158
+     ],
+     "color": "#C0453F",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r3H10",
+     "radius": 0.18,
+     "position": [
+      -0.558,
+      -3.726,
+      0.322
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "مجموعة كربوكسيل ثانية في السلسلة الجانبية: تجعل الحمض الأميني حمضياً."
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r3C1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3C1",
+     "to": "r3H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3C1",
+     "to": "r3H3",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3C1",
+     "to": "r3C4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3C4",
+     "to": "r3H5",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3C4",
+     "to": "r3H6",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3C4",
+     "to": "r3C7",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3C7",
+     "to": "r3O8",
+     "radius": 0.06,
+     "color": "#AEB6C0",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "r3C7",
+     "to": "r3O9",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r3O9",
+     "to": "r3H10",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "radius": 1.12,
+     "position": [
+      0.76,
+      -2.64,
+      -0.439
+     ],
+     "color": "#E0524A",
+     "opacity": 0.2,
+     "segments": 28,
+     "visible": "showGroups"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "side4",
+   "visible": "R == 4",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r4C1",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -0.149,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r4H2",
+     "radius": 0.18,
+     "position": [
+      1.755,
+      -0.149,
+      0.015
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4H3",
+     "radius": 0.18,
+     "position": [
+      0.865,
+      -0.149,
+      -1.527
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4C4",
+     "radius": 0.3,
+     "position": [
+      0.0,
+      -1.398,
+      0.0
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r4H5",
+     "radius": 0.18,
+     "position": [
+      -0.1,
+      -1.398,
+      1.085
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4H6",
+     "radius": 0.18,
+     "position": [
+      -0.99,
+      -1.398,
+      -0.456
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4C7",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -2.648,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r4H8",
+     "radius": 0.18,
+     "position": [
+      1.755,
+      -2.648,
+      0.015
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4H9",
+     "radius": 0.18,
+     "position": [
+      0.865,
+      -2.648,
+      -1.527
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4C10",
+     "radius": 0.3,
+     "position": [
+      0.0,
+      -3.897,
+      0.0
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r4H11",
+     "radius": 0.18,
+     "position": [
+      -0.1,
+      -3.897,
+      1.085
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4H12",
+     "radius": 0.18,
+     "position": [
+      -0.99,
+      -3.897,
+      -0.456
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r4N13",
+     "radius": 0.3,
+     "position": [
+      0.735,
+      -5.097,
+      -0.424
+     ],
+     "color": "#4C7BD9",
+     "segments": 24,
+     "info": "مجموعة أمينو ثانية في السلسلة الجانبية: تجعل الحمض الأميني قاعدياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r4H14",
+     "radius": 0.18,
+     "position": [
+      0.082,
+      -5.848,
+      -0.597
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "مجموعة أمينو ثانية في السلسلة الجانبية: تجعل الحمض الأميني قاعدياً."
+    },
+    {
+     "type": "sphere",
+     "id": "r4H15",
+     "radius": 0.18,
+     "position": [
+      1.248,
+      -4.896,
+      -1.271
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "مجموعة أمينو ثانية في السلسلة الجانبية: تجعل الحمض الأميني قاعدياً."
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r4C1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C1",
+     "to": "r4H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C1",
+     "to": "r4H3",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C1",
+     "to": "r4C4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C4",
+     "to": "r4H5",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C4",
+     "to": "r4H6",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C4",
+     "to": "r4C7",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C7",
+     "to": "r4H8",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C7",
+     "to": "r4H9",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C7",
+     "to": "r4C10",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C10",
+     "to": "r4H11",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C10",
+     "to": "r4H12",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4C10",
+     "to": "r4N13",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4N13",
+     "to": "r4H14",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r4N13",
+     "to": "r4H15",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.88,
+     "position": [
+      0.86,
+      -5.301,
+      -0.497
+     ],
+     "color": "#4C9BFF",
+     "opacity": 0.2,
+     "segments": 28,
+     "visible": "showGroups"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "side5",
+   "visible": "R == 5",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r5C1",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -0.149,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r5H2",
+     "radius": 0.18,
+     "position": [
+      1.755,
+      -0.149,
+      0.015
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r5H3",
+     "radius": 0.18,
+     "position": [
+      0.865,
+      -0.149,
+      -1.527
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r5S4",
+     "radius": 0.34,
+     "position": [
+      -0.145,
+      -1.635,
+      0.084
+     ],
+     "color": "#E3C93B",
+     "segments": 24,
+     "info": "مجموعة ثيول $-SH$ : تحتوي على الكبريت."
+    },
+    {
+     "type": "sphere",
+     "id": "r5H5",
+     "radius": 0.18,
+     "position": [
+      0.525,
+      -2.729,
+      -0.303
+     ],
+     "color": "#F2F2F2",
+     "segments": 24,
+     "info": "مجموعة ثيول $-SH$ : تحتوي على الكبريت."
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r5C1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r5C1",
+     "to": "r5H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r5C1",
+     "to": "r5H3",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r5C1",
+     "to": "r5S4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r5S4",
+     "to": "r5H5",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.95,
+     "position": [
+      0.005,
+      -1.88,
+      -0.003
+     ],
+     "color": "#F2D33B",
+     "opacity": 0.2,
+     "segments": 28,
+     "visible": "showGroups"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "side6",
+   "visible": "R == 6",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r6C1",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -0.149,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r6H2",
+     "radius": 0.18,
+     "position": [
+      1.755,
+      -0.149,
+      0.015
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r6H3",
+     "radius": 0.18,
+     "position": [
+      0.865,
+      -0.149,
+      -1.527
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r6C4",
+     "radius": 0.3,
+     "position": [
+      0.0,
+      -1.398,
+      0.0
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r6H5",
+     "radius": 0.18,
+     "position": [
+      -0.1,
+      -1.398,
+      1.085
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r6H6",
+     "radius": 0.18,
+     "position": [
+      -0.99,
+      -1.398,
+      -0.456
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r6S7",
+     "radius": 0.34,
+     "position": [
+      0.91,
+      -2.885,
+      -0.525
+     ],
+     "color": "#E3C93B",
+     "segments": 24,
+     "info": "مجموعة كبريتيدية $-S-CH_{3}$ : تحتوي على الكبريت."
+    },
+    {
+     "type": "sphere",
+     "id": "r6C8",
+     "radius": 0.3,
+     "position": [
+      0.005,
+      -4.362,
+      -0.003
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "مجموعة كبريتيدية $-S-CH_{3}$ : تحتوي على الكبريت."
+    },
+    {
+     "type": "sphere",
+     "id": "r6H9",
+     "radius": 0.18,
+     "position": [
+      -0.985,
+      -4.362,
+      -0.459
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r6H10",
+     "radius": 0.18,
+     "position": [
+      0.55,
+      -5.252,
+      -0.318
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r6H11",
+     "radius": 0.18,
+     "position": [
+      -0.095,
+      -4.362,
+      1.083
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r6C1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C1",
+     "to": "r6H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C1",
+     "to": "r6H3",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C1",
+     "to": "r6C4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C4",
+     "to": "r6H5",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C4",
+     "to": "r6H6",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C4",
+     "to": "r6S7",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6S7",
+     "to": "r6C8",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C8",
+     "to": "r6H9",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C8",
+     "to": "r6H10",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r6C8",
+     "to": "r6H11",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.85,
+     "position": [
+      0.91,
+      -2.885,
+      -0.525
+     ],
+     "color": "#F2D33B",
+     "opacity": 0.2,
+     "segments": 28,
+     "visible": "showGroups"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "side7",
+   "visible": "R == 7",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r7C1",
+     "radius": 0.3,
+     "position": [
+      0.765,
+      -0.149,
+      -0.442
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "المجموعة R : السلسلة الجانبية التي تميّز كل حمض أميني."
+    },
+    {
+     "type": "sphere",
+     "id": "r7H2",
+     "radius": 0.18,
+     "position": [
+      1.755,
+      -0.149,
+      0.015
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r7H3",
+     "radius": 0.18,
+     "position": [
+      0.865,
+      -0.149,
+      -1.527
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r7C4",
+     "radius": 0.3,
+     "position": [
+      0.01,
+      -1.382,
+      -0.006
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "حلقة بنزين (مجموعة فينيل $-C_{6}H_{5}$): فينيل الآنين مشتق أروماتي."
+    },
+    {
+     "type": "sphere",
+     "id": "r7C5",
+     "radius": 0.3,
+     "position": [
+      0.514,
+      -2.645,
+      -0.297
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "حلقة بنزين (مجموعة فينيل $-C_{6}H_{5}$): فينيل الآنين مشتق أروماتي."
+    },
+    {
+     "type": "sphere",
+     "id": "r7H6",
+     "radius": 0.18,
+     "position": [
+      1.445,
+      -2.744,
+      -0.834
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r7C7",
+     "radius": 0.3,
+     "position": [
+      -0.181,
+      -3.78,
+      0.105
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "حلقة بنزين (مجموعة فينيل $-C_{6}H_{5}$): فينيل الآنين مشتق أروماتي."
+    },
+    {
+     "type": "sphere",
+     "id": "r7H8",
+     "radius": 0.18,
+     "position": [
+      0.21,
+      -4.76,
+      -0.121
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r7C9",
+     "radius": 0.3,
+     "position": [
+      -1.38,
+      -3.652,
+      0.797
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "حلقة بنزين (مجموعة فينيل $-C_{6}H_{5}$): فينيل الآنين مشتق أروماتي."
+    },
+    {
+     "type": "sphere",
+     "id": "r7H10",
+     "radius": 0.18,
+     "position": [
+      -1.92,
+      -4.534,
+      1.109
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r7C11",
+     "radius": 0.3,
+     "position": [
+      -1.884,
+      -2.39,
+      1.088
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "حلقة بنزين (مجموعة فينيل $-C_{6}H_{5}$): فينيل الآنين مشتق أروماتي."
+    },
+    {
+     "type": "sphere",
+     "id": "r7H12",
+     "radius": 0.18,
+     "position": [
+      -2.815,
+      -2.29,
+      1.625
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "sphere",
+     "id": "r7C13",
+     "radius": 0.3,
+     "position": [
+      -1.189,
+      -1.255,
+      0.686
+     ],
+     "color": "#3A3A3A",
+     "segments": 24,
+     "info": "حلقة بنزين (مجموعة فينيل $-C_{6}H_{5}$): فينيل الآنين مشتق أروماتي."
+    },
+    {
+     "type": "sphere",
+     "id": "r7H14",
+     "radius": 0.18,
+     "position": [
+      -1.58,
+      -0.274,
+      0.912
+     ],
+     "color": "#F2F2F2",
+     "segments": 24
+    },
+    {
+     "type": "rod",
+     "from": "kCA",
+     "to": "r7C1",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C1",
+     "to": "r7H2",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C1",
+     "to": "r7H3",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C5",
+     "to": "r7H6",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C7",
+     "to": "r7H8",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C9",
+     "to": "r7H10",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C11",
+     "to": "r7H12",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C13",
+     "to": "r7H14",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C1",
+     "to": "r7C4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C4",
+     "to": "r7C5",
+     "radius": 0.06,
+     "color": "#AEB6C0",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "r7C5",
+     "to": "r7C7",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C7",
+     "to": "r7C9",
+     "radius": 0.06,
+     "color": "#AEB6C0",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "r7C9",
+     "to": "r7C11",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "rod",
+     "from": "r7C11",
+     "to": "r7C13",
+     "radius": 0.06,
+     "color": "#AEB6C0",
+     "order": 2
+    },
+    {
+     "type": "rod",
+     "from": "r7C13",
+     "to": "r7C4",
+     "radius": 0.06,
+     "color": "#AEB6C0"
+    },
+    {
+     "type": "sphere",
+     "radius": 1.75,
+     "position": [
+      -0.685,
+      -2.517,
+      0.395
+     ],
+     "color": "#B07CFF",
+     "opacity": 0.2,
+     "segments": 28,
+     "visible": "showGroups"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "alpha",
+   "text": "$\\alpha$",
+   "position": [
+    -0.55,
+    1.35,
+    0.3
+   ],
+   "size": 1.1,
+   "color": "#FFD166"
+  },
+  {
+   "type": "text",
+   "text": "$-NH_{2}$",
+   "position": [
+    -1.885,
+    0.15000000000000013,
+    -0.615
+   ],
+   "size": 0.9,
+   "color": "#8FC1FF",
+   "background": "#14161Cc0",
+   "visible": "showGroups"
+  },
+  {
+   "type": "text",
+   "text": "$-COOH$",
+   "position": [
+    2.21,
+    2.5410000000000004,
+    -0.439
+   ],
+   "size": 0.9,
+   "color": "#FF9C94",
+   "background": "#14161Cc0",
+   "visible": "showGroups"
+  },
+  {
+   "type": "text",
+   "text": "R = $-H$",
+   "position": [
+    0.55,
+    -0.54,
+    0
+   ],
+   "size": 0.9,
+   "color": "#DDDDDD",
+   "background": "#14161Cc0",
+   "visible": "R == 0 && showGroups"
+  },
+  {
+   "type": "text",
+   "text": "R = $-CH_{3}$",
+   "position": [
+    0.9,
+    -1.49,
+    0
+   ],
+   "size": 0.9,
+   "color": "#DDDDDD",
+   "background": "#14161Cc0",
+   "visible": "R == 1 && showGroups"
+  },
+  {
+   "type": "text",
+   "text": "$-COOH$",
+   "position": [
+    2.75,
+    -2.29,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FF9C94",
+   "background": "#14161Cc0",
+   "visible": "R == 2 && showGroups"
+  },
+  {
+   "type": "text",
+   "text": "$-COOH$",
+   "position": [
+    2.8,
+    -3.66,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FF9C94",
+   "background": "#14161Cc0",
+   "visible": "R == 3 && showGroups"
+  },
+  {
+   "type": "text",
+   "text": "$-NH_{2}$",
+   "position": [
+    2.75,
+    -5.65,
+    0
+   ],
+   "size": 0.9,
+   "color": "#8FC1FF",
+   "background": "#14161Cc0",
+   "visible": "R == 4 && showGroups"
+  },
+  {
+   "type": "text",
+   "text": "$-SH$",
+   "position": [
+    2.75,
+    -2.53,
+    0
+   ],
+   "size": 0.9,
+   "color": "#F6E27A",
+   "background": "#14161Cc0",
+   "visible": "R == 5 && showGroups"
+  },
+  {
+   "type": "text",
+   "text": "$-S-CH_{3}$",
+   "position": [
+    2.75,
+    -5.05,
+    0
+   ],
+   "size": 0.9,
+   "color": "#F6E27A",
+   "background": "#14161Cc0",
+   "visible": "R == 6 && showGroups"
+  },
+  {
+   "type": "text",
+   "text": "$-C_{6}H_{5}$",
+   "position": [
+    2.75,
+    -4.56,
+    0
+   ],
+   "size": 0.9,
+   "color": "#D2B6FF",
+   "background": "#14161Cc0",
+   "visible": "R == 7 && showGroups"
+  },
+  {
+   "type": "text",
+   "id": "name0",
+   "text": "الجلايسين $H_{2}N-CH_{2}-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 0"
+  },
+  {
+   "type": "text",
+   "id": "name1",
+   "text": "الألآنين $CH_{3}-CH(NH_{2})-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 1"
+  },
+  {
+   "type": "text",
+   "id": "name2",
+   "text": "حمض الأسبارتيك $HOOC-CH_{2}-CH(NH_{2})-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 2"
+  },
+  {
+   "type": "text",
+   "id": "name3",
+   "text": "حمض الجلوتاميك $HOOC-(CH_{2})_{2}-CH(NH_{2})-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 3"
+  },
+  {
+   "type": "text",
+   "id": "name4",
+   "text": "لايسين $H_{2}N-(CH_{2})_{4}-CH(NH_{2})-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 4"
+  },
+  {
+   "type": "text",
+   "id": "name5",
+   "text": "سستين $HS-CH_{2}-CH(NH_{2})-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 5"
+  },
+  {
+   "type": "text",
+   "id": "name6",
+   "text": "ميثونين $CH_{3}-S-(CH_{2})_{2}-CH(NH_{2})-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 6"
+  },
+  {
+   "type": "text",
+   "id": "name7",
+   "text": "فينيل الآنين $C_{6}H_{5}-CH_{2}-CH(NH_{2})-COOH$",
+   "position": [
+    0.3,
+    5.0,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "R == 7"
+  },
+  {
+   "type": "text",
+   "id": "cls1",
+   "text": "(١) أليفاتي أحادي الأمينو أحادي الكربوكسيل: متعادل تقريباً",
+   "position": [
+    0.3,
+    4.2,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "cls == 1"
+  },
+  {
+   "type": "text",
+   "id": "cls2",
+   "text": "(٢) أليفاتي أحادي الأمينو ثنائي الكربوكسيل: حمضي",
+   "position": [
+    0.3,
+    4.2,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "cls == 2"
+  },
+  {
+   "type": "text",
+   "id": "cls3",
+   "text": "(٣) أليفاتي ثنائي الأمينو أحادي الكربوكسيل: قاعدي",
+   "position": [
+    0.3,
+    4.2,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "cls == 3"
+  },
+  {
+   "type": "text",
+   "id": "cls4",
+   "text": "(٤) يحتوي على الكبريت",
+   "position": [
+    0.3,
+    4.2,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "cls == 4"
+  },
+  {
+   "type": "text",
+   "id": "cls5",
+   "text": "(٥) مشتق أروماتي",
+   "position": [
+    0.3,
+    4.2,
+    0
+   ],
+   "size": 0.88,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "cls == 5"
+  },
+  {
+   "type": "box",
+   "id": "litmus",
+   "size": [
+    0.32,
+    2.2,
+    0.05
+   ],
+   "position": [
+    3.0,
+    0.1,
+    0
+   ],
+   "emissive": true,
+   "emissiveIntensity": 0.25,
+   "color": {
+    "mix": [
+     "#D63A3A",
+     "#3A5FD6"
+    ],
+    "t": "lit"
+   },
+   "info": "ورقة دوار الشمس: تحمرّ في المحلول الحمضي وتزرقّ في المحلول القاعدي، ولا يتغيّر لونها في المحلول المتعادل."
+  },
+  {
+   "type": "text",
+   "text": "دوار الشمس",
+   "position": [
+    3.0,
+    1.6,
+    0
+   ],
+   "size": 0.8,
+   "color": "#CFD6E0"
+  },
+  {
+   "type": "text",
+   "text": "تحمرّ: حمضي",
+   "position": [
+    3.0,
+    -1.4,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FF8C84",
+   "background": "#14161Cc0",
+   "visible": "nC > nN"
+  },
+  {
+   "type": "text",
+   "text": "تزرقّ: قاعدي",
+   "position": [
+    3.0,
+    -1.4,
+    0
+   ],
+   "size": 0.8,
+   "color": "#8FB0FF",
+   "background": "#14161Cc0",
+   "visible": "nN > nC"
+  },
+  {
+   "type": "text",
+   "text": "متعادل تقريباً",
+   "position": [
+    3.0,
+    -1.4,
+    0
+   ],
+   "size": 0.8,
+   "color": "#D9C2F0",
+   "background": "#14161Cc0",
+   "visible": "nN == nC"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "مجموعات الأمينو",
+   "expr": "nN",
+   "digits": 0
+  },
+  {
+   "label": "مجموعات الكربوكسيل",
+   "expr": "nC",
+   "digits": 0
+  },
+  {
+   "label": "الصنف في الكتاب",
+   "expr": "cls",
+   "digits": 0
+  },
+  {
+   "label": "الكتلة المولية",
+   "expr": "M",
+   "unit": "جم/مول",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#3A3A3A",
+   "label": "C"
+  },
+  {
+   "color": "#F2F2F2",
+   "label": "H"
+  },
+  {
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "color": "#4C7BD9",
+   "label": "N"
+  },
+  {
+   "color": "#E3C93B",
+   "label": "S"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الصيغة العامة للحمض الأميني",
+   "text": "الصيغة العامة $H_{2}N-CH(R)-COOH$ : مجموعة أمينو $-NH_{2}$ (قاعدية) ومجموعة كربوكسيل $-COOH$ (حمضية) مرتبطتان بذرة الكربون $\\alpha$ نفسها، ومعهما ذرة هيدروجين والمجموعة R .",
+   "params": {
+    "R": 0,
+    "showGroups": 1
+   },
+   "camera": {
+    "position": [
+     1.1,
+     2.8,
+     18.5
+    ],
+    "target": [
+     0.5,
+     1.6,
+     0
+    ]
+   },
+   "highlight": [
+    "kCA",
+    "alpha",
+    "h_nh2",
+    "h_cooh"
+   ]
+  },
+  {
+   "title": "مثال الكتاب: الجلايسين",
+   "text": "باستبدال ذرة هيدروجين على ذرة الكربون $\\alpha$ في حمض الأسيتيك $CH_{3}COOH$ (٦٠ جم/مول) بمجموعة أمينو نحصل على ألفا أمينو إيثانويك (الجلايسين): $٦٠ - ١ + ١٦ = ٧٥$ جم/مول. في الجلايسين R ذرة هيدروجين.",
+   "params": {
+    "R": 0,
+    "showGroups": 1
+   },
+   "camera": {
+    "position": [
+     1.1,
+     2.8,
+     18.5
+    ],
+    "target": [
+     0.5,
+     1.6,
+     0
+    ]
+   },
+   "highlight": [
+    "h_nh2"
+   ]
+  },
+  {
+   "title": "الألآنين",
+   "text": "في الألآنين المجموعة R هي $-CH_{3}$ (٨٩ جم/مول). الجلايسين والألآنين من الصنف الأول: مجموعة أمينو واحدة ومجموعة كربوكسيل واحدة، فهما متعادلان تقريباً.",
+   "params": {
+    "R": 1,
+    "showGroups": 1
+   },
+   "camera": {
+    "position": [
+     1.1,
+     2.8,
+     18.5
+    ],
+    "target": [
+     0.5,
+     1.6,
+     0
+    ]
+   },
+   "highlight": [
+    "side1"
+   ]
+  },
+  {
+   "title": "حموض أمينية حمضية",
+   "text": "حمض الأسبارتيك (١٣٣ جم/مول) وحمض الجلوتاميك (١٤٧ جم/مول): مجموعة أمينو واحدة ومجموعتا كربوكسيل، فهما حمضيان وتحمرّ ورقة دوار الشمس. اختر حمض الجلوتاميك من الإعدادات وقارن.",
+   "params": {
+    "R": 2,
+    "showGroups": 1
+   },
+   "camera": {
+    "position": [
+     1.4,
+     2.0,
+     26.5
+    ],
+    "target": [
+     0.5,
+     -0.6,
+     0
+    ]
+   },
+   "highlight": [
+    "side2"
+   ]
+  },
+  {
+   "title": "حمض أميني قاعدي",
+   "text": "اللايسين (١٤٦ جم/مول): مجموعتا أمينو ومجموعة كربوكسيل واحدة، فهو قاعدي وتزرقّ ورقة دوار الشمس.",
+   "params": {
+    "R": 4,
+    "showGroups": 1
+   },
+   "camera": {
+    "position": [
+     1.4,
+     2.0,
+     26.5
+    ],
+    "target": [
+     0.5,
+     -0.6,
+     0
+    ]
+   },
+   "highlight": [
+    "side4"
+   ]
+  },
+  {
+   "title": "الحموض المحتوية على الكبريت",
+   "text": "السستين (١٢١ جم/مول) فيه مجموعة ثيول $-SH$ ، والميثونين (١٤٩ جم/مول) فيه مجموعة كبريتيدية $-S-CH_{3}$ . اختر الميثونين من الإعدادات.",
+   "params": {
+    "R": 5,
+    "showGroups": 1
+   },
+   "camera": {
+    "position": [
+     1.4,
+     2.0,
+     26.5
+    ],
+    "target": [
+     0.5,
+     -0.6,
+     0
+    ]
+   },
+   "highlight": [
+    "side5"
+   ]
+  },
+  {
+   "title": "مشتق أروماتي",
+   "text": "فينيل الآنين (١٦٥ جم/مول) يحتوي على حلقة بنزين أروماتية في المجموعة R ، وهو من الحموض الأمينية الأساسية التي لا يبنيها الجسم.",
+   "params": {
+    "R": 7,
+    "showGroups": 1
+   },
+   "camera": {
+    "position": [
+     1.4,
+     2.0,
+     26.5
+    ],
+    "target": [
+     0.5,
+     -0.6,
+     0
+    ]
+   },
+   "highlight": [
+    "side7"
+   ]
+  }
+ ]
+}

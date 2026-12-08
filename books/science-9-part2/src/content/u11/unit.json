@@ -1,0 +1,44 @@
+{
+ "id": "u11",
+ "number": 11,
+ "title": "خواص الأجسام",
+ "titleEn": "Properties of Matter",
+ "color": "#B5383A",
+ "pages": [
+  42,
+  77
+ ],
+ "objectives": [
+  "عرِّف خاصية المرونة والمتانة، وقبول السحب والطرق والصلادة والصلابة للأجسام الصلبة.",
+  "ما دور الخاصية الشعرية في رفع الماء في الأنابيب الضيقة؟",
+  "ما معنى الجريان الانسيابي المنتظم للسوائل في الأنابيب؟",
+  "ما سبب حدوث اللزوجة؟ وما فائدتها في الحياة؟",
+  "وضح معنى ظاهرة التوتر السطحي للسوائل من خلال التجربة.",
+  "وضح بالتجربة العملية معنى ظاهرة الانتشار في السوائل."
+ ],
+ "image": "fig:p042-3",
+ "lessons": [
+  {
+   "include": "content/u11/l1.json"
+  },
+  {
+   "include": "content/u11/l2.json"
+  },
+  {
+   "include": "content/u11/l3.json"
+  },
+  {
+   "include": "content/u11/l4.json"
+  },
+  {
+   "include": "content/u11/l5.json"
+  },
+  {
+   "include": "content/u11/l6.json"
+  },
+  {
+   "include": "content/u11/l7.json"
+  }
+ ],
+ "questions": "content/u11/review.json"
+}

@@ -1,0 +1,974 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "من الأرض إلى المجرات",
+ "description": "حرّك منزلق «مستوى التكبير» لتبتعد خطوة بعد خطوة: من الأرض والقمر، إلى الشمس والكواكب القريبة، إلى المجموعة الشمسية كلها، إلى مجرة درب التبانة، ثم إلى مجرة المرأة المسلسلة (الأندروميدا). في كل مرحلة تقرأ المسافة الحقيقية بالكيلومتر وبالوحدة الضوئية: المسافة التي يقطعها الضوء (نحو ٣٠٠٠٠٠ كم في الثانية) في ثانية أو دقيقة أو ساعة أو سنة. **الأحجام والمسافات في الرسم ليست بمقياس رسم**: فكل مرحلة أكبر من التي قبلها مئات أو ملايين المرات، ونبضة الضوء بين الشمس والأرض مُسرَّعة مئة مرة.",
+ "camera": {
+  "position": [
+   0,
+   6.3,
+   11.2
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#05070F",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "stage",
+   "label": "مستوى التكبير",
+   "min": 0,
+   "max": 4,
+   "step": 0.01,
+   "value": 0
+  },
+  {
+   "id": "light",
+   "label": "أرسل نبضة ضوء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "v0": "clamp(1 - abs(stage - 0), 0, 1)",
+  "s0": "pow(4, 0 - stage)",
+  "v1": "clamp(1 - abs(stage - 1), 0, 1)",
+  "s1": "pow(4, 1 - stage)",
+  "v2": "clamp(1 - abs(stage - 2), 0, 1)",
+  "s2": "pow(4, 2 - stage)",
+  "v3": "clamp(1 - abs(stage - 3), 0, 1)",
+  "s3": "pow(4, 3 - stage)",
+  "v4": "clamp(1 - abs(stage - 4), 0, 1)",
+  "s4": "pow(4, 4 - stage)",
+  "p0": "clamp(fract(t/3.5)*3.5/1.28, 0, 1)",
+  "p1": "clamp(fract(t/7)*7/5, 0, 1)",
+  "c": "300000",
+  "ly": "c*365*86400",
+  "k": "round(stage)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 14
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "count": 30,
+   "shape": "dot",
+   "size": 0.12,
+   "color": "#FFFFFF",
+   "opacity": 0.8,
+   "position": [
+    "30*sin(3.1416*rand(i + 1))*cos(6.2832*rand(i + 2))",
+    "-6 + 30*cos(3.1416*rand(i + 1))",
+    "-14 + 18*sin(3.1416*rand(i + 1))*sin(6.2832*rand(i + 2))"
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stage0",
+   "position": [
+    "stage < 0 ? 0 : (stage - 0)*pow(4, 1 - stage)*1.3626",
+    "stage < 0 ? 0 : (stage - 0)*pow(4, 1 - stage)*0.0000",
+    "stage < 0 ? 0 : (stage - 0)*pow(4, 1 - stage)*0.4959"
+   ],
+   "scale": "s0",
+   "visible": "v0 > 0.01",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "earth",
+     "radius": 0.45,
+     "color": "#2E86DE",
+     "opacity": "1*v0",
+     "info": "الأرض: كوكب يدور حول الشمس."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.17,
+     "scale": [
+      1,
+      1,
+      0.35
+     ],
+     "position": [
+      0.18,
+      0.25,
+      0.33
+     ],
+     "rotation": [
+      0,
+      0.49934672168013006,
+      0
+     ],
+     "color": "#27AE60",
+     "opacity": "1*v0"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.14,
+     "scale": [
+      1,
+      1,
+      0.35
+     ],
+     "position": [
+      -0.2,
+      -0.05,
+      0.38
+     ],
+     "rotation": [
+      0,
+      -0.4844779290370232,
+      0
+     ],
+     "color": "#27AE60",
+     "opacity": "1*v0"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "scale": [
+      1,
+      1,
+      0.35
+     ],
+     "position": [
+      0.3,
+      -0.25,
+      0.23
+     ],
+     "rotation": [
+      0,
+      0.9167136023805363,
+      0
+     ],
+     "color": "#27AE60",
+     "opacity": "1*v0"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.5,
+     "color": "#7FC4EE",
+     "opacity": "0.15*v0"
+    },
+    {
+     "type": "sphere",
+     "id": "moon",
+     "radius": 0.13,
+     "position": [
+      1.6674068675917082,
+      0,
+      0.9109085233479857
+     ],
+     "color": "#BDC3C7",
+     "opacity": "1*v0",
+     "info": "القمر: يبعد عن الأرض نحو ٣٨٤ ألف كم."
+    },
+    {
+     "type": "torus",
+     "radius": 1.9,
+     "tube": 0.008,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.6*v0"
+    },
+    {
+     "type": "sphere",
+     "id": "pulse0",
+     "radius": 0.06,
+     "color": "#FFE38A",
+     "emissive": true,
+     "position": [
+      "1.667*p0",
+      0,
+      "0.911*p0"
+     ],
+     "visible": "light && v0 > 0.6 && p0 > 0 && p0 < 1",
+     "info": "نبضة ضوء تقطع المسافة من الأرض إلى القمر في نحو ١٫٣ ثانية."
+    },
+    {
+     "type": "text",
+     "text": "الأرض",
+     "position": [
+      0,
+      0.75,
+      0
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 0) < 0.3"
+    },
+    {
+     "type": "text",
+     "text": "القمر",
+     "position": [
+      1.6674068675917082,
+      0.4,
+      0.9109085233479857
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 0) < 0.3"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stage1",
+   "position": [
+    "stage < 1 ? -(1 - stage)*s1*1.3626 : (stage - 1)*pow(4, 2 - stage)*0.0000",
+    "stage < 1 ? -(1 - stage)*s1*0.0000 : (stage - 1)*pow(4, 2 - stage)*0.0000",
+    "stage < 1 ? -(1 - stage)*s1*0.4959 : (stage - 1)*pow(4, 2 - stage)*0.0000"
+   ],
+   "scale": "s1",
+   "visible": "v1 > 0.01",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "sun1",
+     "radius": 0.42,
+     "color": "#FDB813",
+     "emissive": true,
+     "opacity": "1*v1",
+     "info": "الشمس: نجم يشع الضوء والحرارة من ذاته."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.55,
+     "color": "#FDB813",
+     "opacity": "0.18*v1"
+    },
+    {
+     "type": "torus",
+     "radius": 0.75,
+     "tube": 0.007,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.6*v1"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.05,
+     "position": [
+      -0.44137583794150936,
+      0,
+      -0.6063723028646926
+     ],
+     "color": "#B0A28F",
+     "opacity": "1*v1"
+    },
+    {
+     "type": "torus",
+     "radius": 1.05,
+     "tube": 0.007,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.6*v1"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.08,
+     "position": [
+      -0.6863258019067926,
+      0,
+      0.7946426200733246
+     ],
+     "color": "#E8C27A",
+     "opacity": "1*v1"
+    },
+    {
+     "type": "torus",
+     "radius": 1.45,
+     "tube": 0.007,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.6*v1"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.09,
+     "position": [
+      1.3625543001395672,
+      0,
+      0.4959292078222196
+     ],
+     "color": "#2E86DE",
+     "opacity": "1*v1"
+    },
+    {
+     "type": "torus",
+     "radius": 2.1,
+     "tube": 0.007,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.6*v1"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.07,
+     "position": [
+      0.9525518549937124,
+      0,
+      -1.8715354561290145
+     ],
+     "color": "#C0453F",
+     "opacity": "1*v1"
+    },
+    {
+     "type": "sphere",
+     "id": "pulse1",
+     "radius": 0.06,
+     "color": "#FFE38A",
+     "emissive": true,
+     "position": [
+      "1.363*p1",
+      0,
+      "0.496*p1"
+     ],
+     "visible": "light && v1 > 0.6 && p1 > 0 && p1 < 1"
+    },
+    {
+     "type": "text",
+     "text": "الشمس",
+     "position": [
+      0,
+      0.8,
+      0
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 1) < 0.3"
+    },
+    {
+     "type": "text",
+     "text": "الأرض",
+     "position": [
+      1.3625543001395672,
+      0.35,
+      0.4959292078222196
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 1) < 0.3"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stage2",
+   "position": [
+    "stage < 2 ? -(2 - stage)*s2*0.0000 : (stage - 2)*pow(4, 3 - stage)*-1.0672",
+    "stage < 2 ? -(2 - stage)*s2*0.0000 : (stage - 2)*pow(4, 3 - stage)*0.0000",
+    "stage < 2 ? -(2 - stage)*s2*0.0000 : (stage - 2)*pow(4, 3 - stage)*0.5487"
+   ],
+   "scale": "s2",
+   "visible": "v2 > 0.01",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.16,
+     "color": "#FDB813",
+     "emissive": true,
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 0.2622899159327327,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      -0.15435790857122392,
+      0,
+      -0.212060453789757
+     ],
+     "color": "#B0A28F",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 0.3563818177180199,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      -0.23294670174316226,
+      0,
+      0.2697106489313727
+     ],
+     "color": "#E8C27A",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 0.42,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      0.3945365393958991,
+      0,
+      0.14401707913128955
+     ],
+     "color": "#2E86DE",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 0.517810776249394,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      0.23487695973909256,
+      0,
+      -0.46147677491258504
+     ],
+     "color": "#C0453F",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 0.957747357083276,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -0.8658727046294565,
+      0,
+      -0.4093219507645175
+     ],
+     "color": "#D9A066",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 1.2999661534055416,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      0.6090558149967197,
+      0,
+      1.1484611505047444
+     ],
+     "color": "#E3C93B",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 1.840347793217358,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      1.5189045775627177,
+      0,
+      -1.039138529869344
+     ],
+     "color": "#7FD1E8",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "torus",
+     "radius": 2.304265609689994,
+     "tube": 0.006,
+     "axis": "y",
+     "color": "#6F7F99",
+     "opacity": "0.55*v2"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.075,
+     "position": [
+      -2.0663695789588368,
+      0,
+      1.0196846390690997
+     ],
+     "color": "#4C7BD9",
+     "opacity": "1*v2"
+    },
+    {
+     "type": "text",
+     "text": "الشمس",
+     "position": [
+      0,
+      0.4,
+      0
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 2) < 0.3"
+    },
+    {
+     "type": "text",
+     "text": "نبتون",
+     "position": [
+      -2.0663695789588368,
+      0.3,
+      1.0196846390690997
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 2) < 0.3"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stage3",
+   "position": [
+    "stage < 3 ? -(3 - stage)*s3*-1.0672 : (stage - 3)*pow(4, 4 - stage)*-1.2500",
+    "stage < 3 ? -(3 - stage)*s3*0.0000 : (stage - 3)*pow(4, 4 - stage)*0.0000",
+    "stage < 3 ? -(3 - stage)*s3*0.5487 : (stage - 3)*pow(4, 4 - stage)*0.5500"
+   ],
+   "scale": "s3",
+   "visible": "v3 > 0.01",
+   "children": [
+    {
+     "type": "particles",
+     "id": "milkyway",
+     "count": 50,
+     "shape": "dot",
+     "size": 0.075,
+     "opacity": "0.95*v3",
+     "color": "#F5F0E1",
+     "position": [
+      "(0.300*sqrt(rand(i + 11)))*cos((6.2832*rand(i + 13)))",
+      "(0.140)*(2*rand(i + 15) - 1)",
+      "(0.300*sqrt(rand(i + 11)))*sin((6.2832*rand(i + 13)))"
+     ],
+     "info": "مجرة درب التبانة: مئات الآلاف من ملايين النجوم في قرص حلزوني قطره نحو ١٠٠ ألف سنة ضوئية."
+    },
+    {
+     "type": "particles",
+     "id": "milkywayArms1",
+     "count": 125,
+     "shape": "dot",
+     "size": 0.075,
+     "opacity": "0.95*v3",
+     "color": "#F5F0E1",
+     "position": [
+      "(0.250 + 2.050*pow(rand((i + 50) + 12), 0.85))*cos((1.7*ln((0.250 + 2.050*pow(rand((i + 50) + 12), 0.85))/0.250) + 3.1416*mod((i + 50), 2) + 0.38*(rand((i + 50) + 14) - 0.5)))",
+      "(0.040)*(2*rand((i + 50) + 15) - 1)",
+      "(0.250 + 2.050*pow(rand((i + 50) + 12), 0.85))*sin((1.7*ln((0.250 + 2.050*pow(rand((i + 50) + 12), 0.85))/0.250) + 3.1416*mod((i + 50), 2) + 0.38*(rand((i + 50) + 14) - 0.5)))"
+     ],
+     "info": "مجرة درب التبانة: مئات الآلاف من ملايين النجوم في قرص حلزوني قطره نحو ١٠٠ ألف سنة ضوئية."
+    },
+    {
+     "type": "particles",
+     "id": "milkywayArms2",
+     "count": 125,
+     "shape": "dot",
+     "size": 0.075,
+     "opacity": "0.95*v3",
+     "color": "#A9C1F5",
+     "position": [
+      "(0.250 + 2.050*pow(rand((i + 175) + 12), 0.85))*cos((1.7*ln((0.250 + 2.050*pow(rand((i + 175) + 12), 0.85))/0.250) + 3.1416*mod((i + 175), 2) + 0.38*(rand((i + 175) + 14) - 0.5)))",
+      "(0.040)*(2*rand((i + 175) + 15) - 1)",
+      "(0.250 + 2.050*pow(rand((i + 175) + 12), 0.85))*sin((1.7*ln((0.250 + 2.050*pow(rand((i + 175) + 12), 0.85))/0.250) + 3.1416*mod((i + 175), 2) + 0.38*(rand((i + 175) + 14) - 0.5)))"
+     ],
+     "info": "مجرة درب التبانة: مئات الآلاف من ملايين النجوم في قرص حلزوني قطره نحو ١٠٠ ألف سنة ضوئية."
+    },
+    {
+     "type": "disc",
+     "radius": 2.3,
+     "axis": "y",
+     "color": "#9DB7F5",
+     "opacity": "0.07*v3"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.22,
+     "color": "#F5E6C8",
+     "emissive": true,
+     "emissiveIntensity": 0.5,
+     "scale": [
+      1,
+      0.45,
+      1
+     ],
+     "opacity": "0.5*v3"
+    },
+    {
+     "type": "sphere",
+     "id": "sunMark",
+     "radius": 0.06,
+     "position": [
+      -1.0671811231890427,
+      0,
+      0.5487480754489923
+     ],
+     "color": "#C0453F",
+     "emissive": true,
+     "opacity": "1*v3",
+     "info": "هنا تقريباً تقع مجموعتنا الشمسية، على بعد نحو ٢٦ ألف سنة ضوئية من مركز المجرة."
+    },
+    {
+     "type": "text",
+     "text": "**مجموعتنا الشمسية هنا**",
+     "position": [
+      -1.0671811231890427,
+      0.42,
+      0.5487480754489923
+     ],
+     "size": 0.8,
+     "color": "#E5786D",
+     "visible": "abs(stage - 3) < 0.3",
+     "background": "rgba(5,7,15,0.8)"
+    },
+    {
+     "type": "text",
+     "text": "مجرة درب التبانة",
+     "position": [
+      0,
+      0.75,
+      -1.6
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 3) < 0.3"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stage4",
+   "position": [
+    "stage < 4 ? -(4 - stage)*s4*-1.2500 : 0",
+    "stage < 4 ? -(4 - stage)*s4*0.0000 : 0",
+    "stage < 4 ? -(4 - stage)*s4*0.5500 : 0"
+   ],
+   "scale": "s4",
+   "visible": "v4 > 0.01",
+   "children": [
+    {
+     "type": "particles",
+     "count": 80,
+     "shape": "dot",
+     "size": 0.045,
+     "opacity": "0.95*v4",
+     "color": "#F5F0E1",
+     "position": [
+      "-1.25 + (i < 15 ? 0.072*sqrt(rand(i + 31)) : 0.060 + 0.490*pow(rand(i + 32), 0.85))*cos((i < 15 ? 6.2832*rand(i + 33) : 1.7*ln((i < 15 ? 0.072*sqrt(rand(i + 31)) : 0.060 + 0.490*pow(rand(i + 32), 0.85))/0.060) + 3.1416*mod(i, 2) + 0.38*(rand(i + 34) - 0.5)))",
+      "(i < 15 ? 0.033 : 0.010)*(2*rand(i + 35) - 1)",
+      "0.55 + (i < 15 ? 0.072*sqrt(rand(i + 31)) : 0.060 + 0.490*pow(rand(i + 32), 0.85))*sin((i < 15 ? 6.2832*rand(i + 33) : 1.7*ln((i < 15 ? 0.072*sqrt(rand(i + 31)) : 0.060 + 0.490*pow(rand(i + 32), 0.85))/0.060) + 3.1416*mod(i, 2) + 0.38*(rand(i + 34) - 0.5)))"
+     ]
+    },
+    {
+     "type": "group",
+     "position": [
+      1.25,
+      0.35,
+      -0.7
+     ],
+     "rotation": [
+      0.55,
+      0,
+      0.35
+     ],
+     "children": [
+      {
+       "type": "particles",
+       "id": "andromeda",
+       "count": 30,
+       "shape": "dot",
+       "size": 0.06,
+       "opacity": "0.95*v4",
+       "color": "#F5F0E1",
+       "position": [
+        "(0.143*sqrt(rand(i + 51)))*cos((6.2832*rand(i + 53)))",
+        "(0.067)*(2*rand(i + 55) - 1)",
+        "(0.143*sqrt(rand(i + 51)))*sin((6.2832*rand(i + 53)))"
+       ],
+       "info": "مجرة المرأة المسلسلة (الأندروميدا): أقرب مجرة حلزونية كبيرة إلينا، على بعد نحو ٢٫٥ مليون سنة ضوئية."
+      },
+      {
+       "type": "particles",
+       "id": "andromedaArms",
+       "count": 120,
+       "shape": "dot",
+       "size": 0.06,
+       "opacity": "0.95*v4",
+       "color": "#E2D7F8",
+       "position": [
+        "(0.120 + 0.980*pow(rand((i + 30) + 52), 0.85))*cos((1.7*ln((0.120 + 0.980*pow(rand((i + 30) + 52), 0.85))/0.120) + 3.1416*mod((i + 30), 2) + 0.38*(rand((i + 30) + 54) - 0.5)))",
+        "(0.019)*(2*rand((i + 30) + 55) - 1)",
+        "(0.120 + 0.980*pow(rand((i + 30) + 52), 0.85))*sin((1.7*ln((0.120 + 0.980*pow(rand((i + 30) + 52), 0.85))/0.120) + 3.1416*mod((i + 30), 2) + 0.38*(rand((i + 30) + 54) - 0.5)))"
+       ],
+       "info": "مجرة المرأة المسلسلة (الأندروميدا): أقرب مجرة حلزونية كبيرة إلينا، على بعد نحو ٢٫٥ مليون سنة ضوئية."
+      },
+      {
+       "type": "sphere",
+       "radius": 0.1,
+       "scale": [
+        1,
+        0.45,
+        1
+       ],
+       "color": "#EDE3FF",
+       "emissive": true,
+       "emissiveIntensity": 0.5,
+       "opacity": "0.6*v4"
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 12,
+     "shape": "dot",
+     "size": 0.03,
+     "opacity": "0.9*v4",
+     "color": "#CFE0FF",
+     "position": [
+      "-0.55 + 0.13*(2*rand(i + 71) - 1)",
+      "-0.15 + 0.06*(2*rand(i + 72) - 1)",
+      "1.05 + 0.09*(2*rand(i + 73) - 1)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 10,
+     "shape": "dot",
+     "size": 0.03,
+     "opacity": "0.9*v4",
+     "color": "#CFE0FF",
+     "position": [
+      "-0.25 + 0.13*(2*rand(i + 81) - 1)",
+      "-0.15 + 0.06*(2*rand(i + 82) - 1)",
+      "1.3 + 0.09*(2*rand(i + 83) - 1)"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "درب التبانة",
+     "position": [
+      -1.25,
+      0.45,
+      0.55
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 4) < 0.3"
+    },
+    {
+     "type": "text",
+     "text": "المرأة المسلسلة",
+     "position": [
+      1.25,
+      1.3,
+      -0.7
+     ],
+     "size": 0.8,
+     "color": "#FFF6E6",
+     "visible": "abs(stage - 4) < 0.3"
+    },
+    {
+     "type": "text",
+     "text": "سحابتا ماجلان",
+     "position": [
+      -0.3,
+      -0.45,
+      1.25
+     ],
+     "size": 0.72,
+     "color": "#CFE0FF",
+     "visible": "abs(stage - 4) < 0.3"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "سرعة الضوء",
+   "expr": "c/1000",
+   "unit": "ألف كم/ث",
+   "digits": 0
+  },
+  {
+   "label": "المسافة بين الأرض والقمر",
+   "expr": "384",
+   "unit": "ألف كم",
+   "digits": 0,
+   "visible": "k == 0"
+  },
+  {
+   "label": "المسافة نفسها بالوحدة الضوئية",
+   "expr": "384000/c",
+   "unit": "ثانية ضوئية",
+   "digits": 2,
+   "visible": "k == 0"
+  },
+  {
+   "label": "بُعد الشمس عن الأرض",
+   "expr": "150",
+   "unit": "مليون كم",
+   "digits": 0,
+   "visible": "k == 1"
+  },
+  {
+   "label": "المسافة نفسها بالوحدة الضوئية",
+   "expr": "150e6/c/60",
+   "unit": "دقيقة ضوئية",
+   "digits": 1,
+   "visible": "k == 1"
+  },
+  {
+   "label": "بُعد نبتون عن الشمس",
+   "expr": "4500",
+   "unit": "مليون كم",
+   "digits": 0,
+   "visible": "k == 2"
+  },
+  {
+   "label": "المسافة نفسها بالوحدة الضوئية",
+   "expr": "4500e6/c/3600",
+   "unit": "ساعة ضوئية",
+   "digits": 1,
+   "visible": "k == 2"
+  },
+  {
+   "label": "قطر مجرة درب التبانة",
+   "expr": "100",
+   "unit": "ألف سنة ضوئية",
+   "digits": 0,
+   "visible": "k == 3"
+  },
+  {
+   "label": "القطر بالكيلومتر",
+   "expr": "100000*ly",
+   "unit": "كم",
+   "digits": 2,
+   "visible": "k == 3"
+  },
+  {
+   "label": "بُعد مجرة المرأة المسلسلة",
+   "expr": "2.5",
+   "unit": "مليون سنة ضوئية",
+   "digits": 1,
+   "visible": "k == 4"
+  },
+  {
+   "label": "البعد بالكيلومتر",
+   "expr": "2.5e6*ly",
+   "unit": "كم",
+   "digits": 2,
+   "visible": "k == 4"
+  },
+  {
+   "label": "زمن رحلة نبضة الضوء",
+   "expr": "p0*384000/c",
+   "unit": "ث",
+   "digits": 2,
+   "visible": "k == 0 && light"
+  },
+  {
+   "label": "زمن رحلة نبضة الضوء",
+   "expr": "p1*150e6/c/60",
+   "unit": "دقيقة",
+   "digits": 2,
+   "visible": "k == 1 && light"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الأرض والقمر",
+   "text": "يبعد القمر عن الأرض نحو ٣٨٤ ألف كم. شاهد نبضة الضوء: تقطع هذه المسافة في **١٫٢٨ ثانية** تقريباً، أي أن القمر يبعد عنا نحو ١٫٣ **ثانية ضوئية**.",
+   "params": {
+    "stage": 0,
+    "light": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "moon"
+   ]
+  },
+  {
+   "title": "الشمس والأرض",
+   "text": "حرّك المنزلق إلى ١. الشمس نجم يبعد عنا ١٥٠ مليون كم، ويصل ضوؤها إلى الأرض في نحو **٨ دقائق و٢٠ ثانية** (١٥٠٠٠٠٠٠٠ ÷ ٣٠٠٠٠٠ = ٥٠٠ ثانية)، أي أن بعدها نحو **٨٫٣ دقيقة ضوئية**.",
+   "params": {
+    "stage": 1,
+    "light": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "sun1"
+   ]
+  },
+  {
+   "title": "المجموعة الشمسية كلها",
+   "text": "ابتعد إلى ٢: ضوء الشمس يحتاج إلى أكثر من **٤ ساعات** ليصل إلى نبتون، أبعد كواكب المجموعة الشمسية.",
+   "params": {
+    "stage": 2
+   },
+   "playing": true
+  },
+  {
+   "title": "مجرة درب التبانة",
+   "text": "ابتعد إلى ٣: المجموعة الشمسية كلها نقطة صغيرة داخل مجرة درب التبانة التي يبلغ قطرها نحو **١٠٠ ألف سنة ضوئية**. لهذا تقاس المسافات بين النجوم بالسنة الضوئية لا بالكيلومتر.",
+   "params": {
+    "stage": 3
+   },
+   "playing": true,
+   "highlight": [
+    "sunMark"
+   ]
+  },
+  {
+   "title": "مجرة المرأة المسلسلة",
+   "text": "ابتعد إلى ٤: مجرة المرأة المسلسلة (الأندروميدا) أقرب مجرة حلزونية كبيرة إلينا، على بعد نحو **٢٫٥ مليون سنة ضوئية**. والكون يضم عدداً هائلاً من المجرات، **فالمجرة هي وحدة بناء الكون**.",
+   "params": {
+    "stage": 4
+   },
+   "playing": true,
+   "highlight": [
+    "stage4"
+   ]
+  }
+ ]
+}

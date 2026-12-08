@@ -1,0 +1,1575 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "خريطة الغدد الصماء في الجسم",
+ "description": "جسم إنسان شفاف تظهر فيه **الغدد الصماء** في مواقعها كما في الشكل (٧) والجدول (٢): النخامية أسفل الدماغ، والدرقية أمام القصبة الهوائية والجاردرقية خلفها، والكظريتان فوق الكليتين، وجزر لانجرهانز في البنكرياس، وأنسجة صماء في المعدة والأمعاء، والخصية أو المبيض، والمشيمة داخل الرحم أثناء الحمل. المس أي غدة لتعرف موقعها وهرموناتها، وشغّل **أسهم السيطرة** لترى الغدد والأعضاء التي تتحكم فيها الغدة النخامية. أحجام الغدد مكبرة، و**الرسم ليس بمقياس رسم**.",
+ "camera": {
+  "position": [
+   0,
+   3.9,
+   21.5
+  ],
+  "target": [
+   0,
+   3.55,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "sex",
+   "label": "الجسم",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "ذكر",
+     "value": 0
+    },
+    {
+     "label": "أنثى",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "pregnant",
+   "label": "أثناء الحمل (للأنثى)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "control",
+   "label": "أسهم سيطرة النخامية",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "labels",
+   "label": "الأسماء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "preg": "sex == 1 && pregnant ? 1 : 0"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": 10
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "body",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.82,
+     "scale": [
+      0.9,
+      1.05,
+      0.95
+     ],
+     "position": [
+      0,
+      7.0,
+      0
+     ],
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.33,
+     "height": 0.8,
+     "position": [
+      0,
+      6.0,
+      0
+     ],
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "cylinder",
+     "radiusTop": 1.45,
+     "radiusBottom": 1.12,
+     "height": 3.3,
+     "position": [
+      0,
+      3.85,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      0.55
+     ],
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "sphere",
+     "radius": 1,
+     "scale": [
+      1.45,
+      0.35,
+      0.55
+     ],
+     "position": [
+      0,
+      5.5,
+      0
+     ],
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "cylinder",
+     "radiusTop": 1.12,
+     "radiusBottom": 1.2,
+     "height": 1.0,
+     "position": [
+      0,
+      1.7,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      0.58
+     ],
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "rod",
+     "from": [
+      -0.6,
+      1.3,
+      0
+     ],
+     "to": [
+      -0.6,
+      -0.2,
+      0
+     ],
+     "radius": 0.5,
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "rod",
+     "from": [
+      0.6,
+      1.3,
+      0
+     ],
+     "to": [
+      0.6,
+      -0.2,
+      0
+     ],
+     "radius": 0.5,
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.65,
+      5.35,
+      0
+     ],
+     "to": [
+      -1.95,
+      3.35,
+      0
+     ],
+     "radius": 0.3,
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.95,
+      3.35,
+      0
+     ],
+     "to": [
+      -2.05,
+      1.6,
+      0
+     ],
+     "radius": 0.25,
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "rod",
+     "from": [
+      1.65,
+      5.35,
+      0
+     ],
+     "to": [
+      1.95,
+      3.35,
+      0
+     ],
+     "radius": 0.3,
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "rod",
+     "from": [
+      1.95,
+      3.35,
+      0
+     ],
+     "to": [
+      2.05,
+      1.6,
+      0
+     ],
+     "radius": 0.25,
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "sphere",
+     "radius": 0.33,
+     "scale": [
+      1,
+      0.85,
+      0.65
+     ],
+     "position": [
+      -0.62,
+      4.75,
+      0.5
+     ],
+     "visible": "sex == 1",
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    },
+    {
+     "type": "sphere",
+     "radius": 0.33,
+     "scale": [
+      1,
+      0.85,
+      0.65
+     ],
+     "position": [
+      0.62,
+      4.75,
+      0.5
+     ],
+     "visible": "sex == 1",
+     "color": "#F0C2A8",
+     "opacity": 0.26
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.62,
+   "scale": [
+    0.85,
+    0.72,
+    0.95
+   ],
+   "position": [
+    0,
+    7.25,
+    -0.05
+   ],
+   "color": "#E9D9C8",
+   "opacity": 0.35
+  },
+  {
+   "type": "sphere",
+   "id": "hypo",
+   "radius": 0.11,
+   "position": [
+    0,
+    6.86,
+    0.05
+   ],
+   "color": "#F0A04B",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "تحت المهاد (الهيبوثالامس): جزء من الدماغ يسيطر على إفرازات الغدة النخامية."
+  },
+  {
+   "type": "sphere",
+   "id": "pit",
+   "radius": 0.1,
+   "scale": [
+    1.2,
+    1,
+    1
+   ],
+   "position": [
+    0,
+    6.62,
+    0.12
+   ],
+   "color": "#FF7FB5",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "info": "الغدة النخامية: أسفل الدماغ في قاع الجمجمة. يفرز فصها الأمامي هرمونات النمو STH والحافزة FSH وLH (ICSH) وTSH وACTH والبرولاكتين وMSH، ويطلق فصها الخلفي ADH والأوكسيتوسين؛ لذا تسمى ملكة الغدد."
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    6.75,
+    0.08
+   ],
+   "to": [
+    0,
+    6.66,
+    0.11
+   ],
+   "radius": 0.03,
+   "color": "#FF7FB5"
+  },
+  {
+   "type": "cylinder",
+   "id": "trachea",
+   "radius": 0.1,
+   "height": 1.0,
+   "position": [
+    0,
+    5.85,
+    0.16
+   ],
+   "color": "#EDEDED",
+   "opacity": 0.8,
+   "info": "القصبة الهوائية: تقع الغدة الدرقية على سطحها الأمامي أسفل الحنجرة."
+  },
+  {
+   "type": "group",
+   "id": "thyroid",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "scale": [
+      1,
+      1.7,
+      0.8
+     ],
+     "position": [
+      -0.15,
+      5.8,
+      0.25
+     ],
+     "color": "#C0392B"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "scale": [
+      1,
+      1.7,
+      0.8
+     ],
+     "position": [
+      0.15,
+      5.8,
+      0.25
+     ],
+     "color": "#C0392B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.08,
+      0.08
+     ],
+     "position": [
+      0,
+      5.72,
+      0.3
+     ],
+     "color": "#C0392B"
+    }
+   ],
+   "info": "الغدة الدرقية: على السطح الأمامي للقصبة الهوائية أسفل الحنجرة، من فصين متصلين في الوسط. تفرز الثيروكسين الذي ينشط عمليات الأيض وينظم النمو، وهي أكبر الغدد الصماء (٢٥–٣٠ جم)."
+  },
+  {
+   "type": "group",
+   "id": "para",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      -0.17,
+      5.92,
+      0.12
+     ],
+     "color": "#FFD54F",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    },
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      -0.17,
+      5.68,
+      0.12
+     ],
+     "color": "#FFD54F",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    },
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      0.17,
+      5.92,
+      0.12
+     ],
+     "color": "#FFD54F",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    },
+    {
+     "type": "sphere",
+     "radius": 0.045,
+     "position": [
+      0.17,
+      5.68,
+      0.12
+     ],
+     "color": "#FFD54F",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    }
+   ],
+   "info": "الغدد الجاردرقية: أربعة فصوص صغيرة جداً على السطح الخلفي للغدة الدرقية، تفرز الباراثورمون الذي ينظم نسبة الكالسيوم في الدم."
+  },
+  {
+   "type": "sphere",
+   "id": "stomach",
+   "radius": 0.42,
+   "scale": [
+    1.15,
+    0.75,
+    0.6
+   ],
+   "rotation": [
+    0,
+    0,
+    -0.5
+   ],
+   "position": [
+    0.42,
+    3.95,
+    0.25
+   ],
+   "color": "#E58FA0",
+   "opacity": 0.85,
+   "info": "المعدة: بعض خلايا جدارها نسيج صماء يفرز الجاسترين الذي يحفز المعدة على إفراز عصارتها الهاضمة."
+  },
+  {
+   "type": "tube",
+   "id": "intestine",
+   "x": "0.75*cos(6*pi*u)*(0.55 + 0.45*u)",
+   "y": "2.95 - 0.95*u + 0.12*sin(6*pi*u)",
+   "z": "0.1 + 0.15*sin(6*pi*u)",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 90,
+   "radius": 0.11,
+   "color": "#D98B7A",
+   "opacity": 0.75,
+   "info": "الأمعاء: خلايا في الاثني عشر تفرز السكريتين والكولسستوكينين، وخلايا في اللفائفي تفرز الإنتيروكرينين."
+  },
+  {
+   "type": "sphere",
+   "id": "pancreas",
+   "radius": 1,
+   "scale": [
+    0.62,
+    0.13,
+    0.13
+   ],
+   "rotation": [
+    0,
+    0,
+    0.12
+   ],
+   "position": [
+    0.05,
+    3.5,
+    -0.05
+   ],
+   "color": "#F2C94C",
+   "emissive": true,
+   "emissiveIntensity": 0.2,
+   "info": "البنكرياس: غدة قنوية وصماء في الوقت نفسه؛ فيه جزر لانجرهانز: خلايا ألفا تفرز الجلوكاجون وخلايا بيتا تفرز الأنسولين."
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "scale": [
+    0.2,
+    0.36,
+    0.17
+   ],
+   "position": [
+    -0.62,
+    3.15,
+    -0.3
+   ],
+   "color": "#7A2A2A",
+   "id": "kidL",
+   "info": "الكلية: يؤثر فيها الهرمون المضاد للتبول ADH فيزيد إعادة امتصاص الماء في أنابيبها."
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "scale": [
+    0.2,
+    0.36,
+    0.17
+   ],
+   "position": [
+    0.62,
+    3.15,
+    -0.3
+   ],
+   "color": "#7A2A2A",
+   "id": "kidR",
+   "info": "الكلية: يؤثر فيها الهرمون المضاد للتبول ADH فيزيد إعادة امتصاص الماء في أنابيبها."
+  },
+  {
+   "type": "group",
+   "id": "adrenal",
+   "children": [
+    {
+     "type": "cone",
+     "radius": 0.17,
+     "height": 0.24,
+     "position": [
+      -0.62,
+      3.62,
+      -0.3
+     ],
+     "color": "#F08A24"
+    },
+    {
+     "type": "cone",
+     "radius": 0.17,
+     "height": 0.24,
+     "position": [
+      0.62,
+      3.62,
+      -0.3
+     ],
+     "color": "#F08A24"
+    }
+   ],
+   "info": "الغدة الكظرية (فوق الكلوية): غدة فوق كل كلية. تفرز قشرتها الكورتيزول والألدوستيرون والهرمونات الجنسية، ويفرز نخاعها الأدرينالين."
+  },
+  {
+   "type": "group",
+   "id": "testes",
+   "visible": "sex == 0",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "scale": [
+      1,
+      1.3,
+      1
+     ],
+     "position": [
+      -0.15,
+      0.95,
+      0.42
+     ],
+     "color": "#6FA8FF",
+     "emissive": true,
+     "emissiveIntensity": 0.25
+    },
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "scale": [
+      1,
+      1.3,
+      1
+     ],
+     "position": [
+      0.15,
+      0.95,
+      0.42
+     ],
+     "color": "#6FA8FF",
+     "emissive": true,
+     "emissiveIntensity": 0.25
+    }
+   ],
+   "info": "الخصيتان: تفرز الخلايا البينية فيهما التستوستيرون الذي يبرز مظاهر الرجولة ويستكمل نمو الجهاز التناسلي الذكري."
+  },
+  {
+   "type": "group",
+   "id": "ovaries",
+   "visible": "sex == 1",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "scale": [
+      1.4,
+      0.9,
+      0.9
+     ],
+     "position": [
+      -0.62,
+      1.95,
+      0.05
+     ],
+     "color": "#B07CE0",
+     "emissive": true,
+     "emissiveIntensity": 0.25
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "scale": [
+      1.4,
+      0.9,
+      0.9
+     ],
+     "position": [
+      0.62,
+      1.95,
+      0.05
+     ],
+     "color": "#B07CE0",
+     "emissive": true,
+     "emissiveIntensity": 0.25
+    }
+   ],
+   "info": "المبيضان: يفرزان الإستروجين، ويفرز الجسم الأصفر فيهما البروجسترون الذي يهيئ الرحم للحمل."
+  },
+  {
+   "type": "sphere",
+   "id": "uterus",
+   "radius": "preg ? 0.62 : 0.26",
+   "scale": [
+    1,
+    1.15,
+    0.8
+   ],
+   "position": [
+    0,
+    "preg ? 2.25 : 1.85",
+    0.1
+   ],
+   "color": "#E6A1B5",
+   "opacity": 0.7,
+   "visible": "sex == 1",
+   "info": "الرحم: تتكون فيه المشيمة أثناء الحمل."
+  },
+  {
+   "type": "sphere",
+   "id": "placenta",
+   "radius": 0.3,
+   "scale": [
+    1,
+    1,
+    0.35
+   ],
+   "position": [
+    0.18,
+    2.5,
+    0.48
+   ],
+   "color": "#8E2F4F",
+   "emissive": true,
+   "emissiveIntensity": 0.25,
+   "visible": "preg",
+   "info": "المشيمة: غدة صماء مؤقتة داخل الرحم أثناء الحمل، تفرز البروجسترون."
+  },
+  {
+   "type": "text",
+   "text": "تحت المهاد",
+   "position": [
+    -2.85,
+    7.35,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.3,
+     7.35,
+     0.6
+    ],
+    [
+     -0.1,
+     6.88,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "النخامية",
+   "position": [
+    -2.85,
+    6.75,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.3,
+     6.75,
+     0.6
+    ],
+    [
+     -0.1,
+     6.62,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "الدرقية",
+   "position": [
+    -2.85,
+    6.05,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.3,
+     6.05,
+     0.6
+    ],
+    [
+     -0.25,
+     5.85,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "الجاردرقية",
+   "position": [
+    2.85,
+    6.05,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.3,
+     6.05,
+     0.6
+    ],
+    [
+     0.2,
+     5.9,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "البنكرياس",
+   "position": [
+    -2.85,
+    3.95,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.3,
+     3.95,
+     0.6
+    ],
+    [
+     -0.45,
+     3.5,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "المعدة",
+   "position": [
+    2.85,
+    4.5,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.3,
+     4.5,
+     0.6
+    ],
+    [
+     0.75,
+     4.05,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "الكظرية",
+   "position": [
+    2.85,
+    3.85,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.3,
+     3.85,
+     0.6
+    ],
+    [
+     0.7,
+     3.65,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "الكلية",
+   "position": [
+    2.85,
+    3.2,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.3,
+     3.2,
+     0.6
+    ],
+    [
+     0.8,
+     3.15,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "الأمعاء",
+   "position": [
+    -2.85,
+    2.6,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.3,
+     2.6,
+     0.6
+    ],
+    [
+     -0.7,
+     2.6,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "الخصية",
+   "position": [
+    2.85,
+    1.0,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (sex == 0)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.3,
+     1.0,
+     0.6
+    ],
+    [
+     0.28,
+     0.95,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (sex == 0)"
+  },
+  {
+   "type": "text",
+   "text": "المبيض",
+   "position": [
+    2.85,
+    1.65,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (sex == 1)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     2.3,
+     1.65,
+     0.6
+    ],
+    [
+     0.78,
+     1.95,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (sex == 1)"
+  },
+  {
+   "type": "text",
+   "text": "المشيمة",
+   "position": [
+    -2.85,
+    1.75,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#C9D4E2",
+   "visible": "labels && !control && (preg)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -2.3,
+     1.75,
+     0.6
+    ],
+    [
+     0.0,
+     2.5,
+     0.45
+    ]
+   ],
+   "color": "#7F8FA8",
+   "width": 1.0,
+   "visible": "labels && !control && (preg)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl0",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*0.85 + u^2*0.22",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*6.55 + u^2*5.95",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#9B6FE0",
+   "width": 2.2,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0.384,
+    6.127,
+    0.55
+   ],
+   "to": [
+    0.22,
+    5.95,
+    0.55
+   ],
+   "color": "#9B6FE0",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "TSH",
+   "position": [
+    1.25,
+    6.55,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#CDB6FF",
+   "visible": "control && (1)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl1",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*1.55 + u^2*0.62",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*5.1 + u^2*3.78",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#9B6FE0",
+   "width": 2.2,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0.854,
+    4.206,
+    0.55
+   ],
+   "to": [
+    0.62,
+    3.78,
+    0.55
+   ],
+   "color": "#9B6FE0",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "ACTH",
+   "position": [
+    1.95,
+    5.2,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#CDB6FF",
+   "visible": "control && (1)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl2",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*1.55 + u^2*0.2",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*2.8 + u^2*1.15",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#9B6FE0",
+   "width": 2.2,
+   "visible": "control && (sex == 0)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0.558,
+    1.733,
+    0.55
+   ],
+   "to": [
+    0.2,
+    1.15,
+    0.55
+   ],
+   "color": "#9B6FE0",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (sex == 0)"
+  },
+  {
+   "type": "text",
+   "text": "FSH و ICSH",
+   "position": [
+    2.05,
+    2.5,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#CDB6FF",
+   "visible": "control && (sex == 0)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl3",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*1.55 + u^2*0.7",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*2.9 + u^2*2.05",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#9B6FE0",
+   "width": 2.2,
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0.911,
+    2.394,
+    0.55
+   ],
+   "to": [
+    0.7,
+    2.05,
+    0.55
+   ],
+   "color": "#9B6FE0",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "text",
+   "text": "FSH و LH",
+   "position": [
+    2.05,
+    2.5,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#CDB6FF",
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl4",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*-1.4 + u^2*-0.6",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*3.4 + u^2*0.4",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#9B6FE0",
+   "width": 2.2,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.8,
+    1.365,
+    0.55
+   ],
+   "to": [
+    -0.6,
+    0.4,
+    0.55
+   ],
+   "color": "#9B6FE0",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "STH",
+   "position": [
+    -1.85,
+    2.6,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#CDB6FF",
+   "visible": "control && (1)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl5",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*-1.15 + u^2*-0.62",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*5.7 + u^2*4.85",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#9B6FE0",
+   "width": 2.2,
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.747,
+    5.123,
+    0.55
+   ],
+   "to": [
+    -0.62,
+    4.85,
+    0.55
+   ],
+   "color": "#9B6FE0",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "text",
+   "text": "البرولاكتين",
+   "position": [
+    -1.6,
+    5.95,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#CDB6FF",
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl6",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*-0.75 + u^2*-0.65",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*4.7 + u^2*3.4",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#3EC98A",
+   "width": 2.2,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.66,
+    3.831,
+    0.55
+   ],
+   "to": [
+    -0.65,
+    3.4,
+    0.55
+   ],
+   "color": "#3EC98A",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (1)"
+  },
+  {
+   "type": "text",
+   "text": "ADH",
+   "position": [
+    -1.25,
+    4.3,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#8FF0C0",
+   "visible": "control && (1)"
+  },
+  {
+   "type": "curve",
+   "id": "ctl7",
+   "x": "(1 - u)^2*0.0 + 2*(1 - u)*u*-0.35 + u^2*-0.12",
+   "y": "(1 - u)^2*6.58 + 2*(1 - u)*u*3.6 + u^2*2.0",
+   "z": "0.55",
+   "range": [
+    0,
+    0.86
+   ],
+   "samples": 30,
+   "color": "#3EC98A",
+   "width": 2.2,
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -0.179,
+    2.547,
+    0.55
+   ],
+   "to": [
+    -0.12,
+    2.0,
+    0.55
+   ],
+   "color": "#3EC98A",
+   "thickness": 0.035,
+   "headSize": 0.14,
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "text",
+   "text": "الأوكسيتوسين",
+   "position": [
+    -0.95,
+    3.25,
+    0.7
+   ],
+   "size": 0.72,
+   "color": "#8FF0C0",
+   "visible": "control && (sex == 1)"
+  },
+  {
+   "type": "text",
+   "text": "الغدة النخامية",
+   "position": [
+    -1.15,
+    6.95,
+    0.7
+   ],
+   "size": 0.75,
+   "color": "#FF9FCB",
+   "visible": "control"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "أنواع الغدد الصماء الظاهرة (الجدول ٢)",
+   "expr": "7 + preg",
+   "digits": 0
+  },
+  {
+   "label": "عدد أسهم هرمونات النخامية",
+   "expr": "control ? (sex == 1 ? 7 : 5) : 0/0",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#9B6FE0",
+   "label": "هرمونات الفص الأمامي"
+  },
+  {
+   "color": "#3EC98A",
+   "label": "هرمونات الفص الخلفي"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الجدول (٢)",
+   "text": "الغدد الصماء منتشرة في الجسم: **غدد كاملة** كالدرقية والنخامية، أو **نسيج في عضو** كالمعدة والأمعاء، أو **نسيج داخل غدة قنوية** كالبنكرياس. المس أي غدة لتقرأ عنها، ودوّر الجسم بإصبعك.",
+   "params": {
+    "sex": 0,
+    "pregnant": 0,
+    "control": 0,
+    "labels": 1
+   }
+  },
+  {
+   "title": "ملكة الغدد",
+   "text": "تسيطر **الغدة النخامية** على معظم الغدد الصماء بهرمونات حافزة: TSH للدرقية، وACTH لقشرة الكظرية، وFSH وLH للمناسل، وSTH للعظام والعضلات. ويطلق فصها الخلفي ADH (إلى الكلية) والأوكسيتوسين.",
+   "params": {
+    "sex": 0,
+    "control": 1
+   },
+   "highlight": [
+    "pit"
+   ],
+   "camera": {
+    "position": [
+     0,
+     4.2,
+     18.5
+    ],
+    "target": [
+     0,
+     3.9,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "الدرقية وجاراتها",
+   "text": "ننظر إلى العنق من الخلف: **الجاردرقية** أربعة فصوص صغيرة على السطح الخلفي للغدة الدرقية، تفرز **الباراثورمون** الذي ينظم الكالسيوم في الدم.",
+   "params": {
+    "control": 0,
+    "labels": 0
+   },
+   "highlight": [
+    "para"
+   ],
+   "camera": {
+    "position": [
+     2.4,
+     6.7,
+     -10.5
+    ],
+    "target": [
+     0,
+     5.9,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "فوق الكلية والبنكرياس",
+   "text": "**الكظرية** فوق كل كلية: قشرة ونخاع لكل منهما هرموناته. و**البنكرياس** غدة قنوية وصماء في الوقت نفسه: جزر لانجرهانز فيه تفرز الأنسولين والجلوكاجون إلى الدم مباشرة.",
+   "params": {
+    "control": 0,
+    "labels": 1
+   },
+   "highlight": [
+    "adrenal",
+    "pancreas"
+   ],
+   "camera": {
+    "position": [
+     0.6,
+     4.0,
+     20.5
+    ],
+    "target": [
+     0,
+     3.45,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "title": "المناسل والمشيمة",
+   "text": "المبيض يفرز **الإستروجين** و**البروجسترون**، والمشيمة تفرز البروجسترون داخل الرحم **أثناء الحمل** فقط؛ لذلك زاد عدد أنواع الغدد الظاهرة إلى ٨. بدّل إلى «ذكر» لترى الخصية.",
+   "params": {
+    "sex": 1,
+    "pregnant": 1,
+    "control": 0,
+    "labels": 1
+   },
+   "highlight": [
+    "ovaries",
+    "placenta"
+   ],
+   "camera": {
+    "position": [
+     0,
+     3.3,
+     21
+    ],
+    "target": [
+     0,
+     3.0,
+     0
+    ],
+    "fov": 40
+   }
+  }
+ ]
+}

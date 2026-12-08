@@ -1,0 +1,24 @@
+{
+ "id": "u4",
+ "number": 4,
+ "title": "حساب المثلثات",
+ "titleEn": "Trigonometry",
+ "color": "#7A4FA0",
+ "pages": [
+  167,
+  194
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u4/l1.json"
+  },
+  {
+   "include": "content/u4/l2.json"
+  },
+  {
+   "include": "content/u4/l3.json"
+  }
+ ],
+ "questions": "content/u4/review.json"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "u5",
+ "number": 5,
+ "title": "الهندسة الفضائية",
+ "titleEn": "Solid Geometry",
+ "color": "#C77D1A",
+ "pages": [
+  135,
+  155
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u5/l1.json"
+  },
+  {
+   "include": "content/u5/l2.json"
+  },
+  {
+   "include": "content/u5/l3.json"
+  }
+ ],
+ "questions": "content/u5/review.json"
+}

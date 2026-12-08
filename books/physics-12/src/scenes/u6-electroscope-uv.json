@@ -1,0 +1,1229 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الكشاف الكهربائي والأشعة فوق البنفسجية",
+ "description": "تجربة النشاط (١): لوح زنك نظيف مثبت على قرص كشاف كهربائي، ومصباح بخار الزئبق يسقط عليه **أشعة فوق بنفسجية**. عندما يكون اللوح **سالب الشحنة** تتحرر منه **إلكترونات ضوئية** وتبتعد، فتقل شحنة الكشاف وينطبق الورقتان. عندما يكون **موجب الشحنة** تجذب الشحنة الموجبة الإلكترونات المتحررة فتعود إليه، فلا يقل الانفراج. و**اللوح الزجاجي** يمتص الأشعة فوق البنفسجية فلا تحدث الظاهرة.\nالشحنة بوحدات نسبية (١ = أقصى شحنة)، وعدد الإلكترونات المرسومة وسرعتها للتوضيح فقط وليسا بمقياس حقيقي.",
+ "camera": {
+  "position": [
+   0.0,
+   3.1,
+   12.6
+  ],
+  "target": [
+   0,
+   2.2,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "sg",
+   "label": "نوع شحنة اللوح",
+   "type": "choice",
+   "value": -1,
+   "options": [
+    {
+     "label": "سالبة −",
+     "value": -1
+    },
+    {
+     "label": "موجبة +",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "q0",
+   "label": "الشحنة الابتدائية (نسبية)",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "value": 0.8
+  },
+  {
+   "id": "Iuv",
+   "label": "شدة الأشعة فوق البنفسجية",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "value": 70,
+   "unit": "٪"
+  },
+  {
+   "id": "lamp",
+   "label": "تشغيل المصباح",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "glass",
+   "label": "وضع اللوح الزجاجي",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "act": "lamp*(1 - glass)",
+  "Rr": "12*Iuv/100",
+  "RrS": "max(Rr, 0.01)",
+  "P": "24/RrS",
+  "kq": "0.15*Iuv/100",
+  "Td": "act*kq > 0 ? q0/kq : 1e9",
+  "qq": "sg < 0 ? -max(0, q0 - act*kq*t) : min(1, q0 + 0.04*act*(1 - exp(-3*kq*t)))",
+  "aq": "abs(qq)",
+  "th": "40*sqrt(aq)",
+  "cs": "glass > 0 ? 0.589 : 1",
+  "Lr": "glass > 0 ? 0.61 : 1.06"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 16,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    2.8,
+    0.22,
+    1.7
+   ],
+   "position": [
+    0,
+    0.11,
+    0
+   ],
+   "color": "#8B5A2B",
+   "roughness": 0.8,
+   "info": "قاعدة خشبية عازلة يقف عليها الكشاف."
+  },
+  {
+   "type": "cylinder",
+   "id": "jar",
+   "radius": 1.0,
+   "height": 1.9,
+   "position": [
+    0,
+    1.17,
+    0
+   ],
+   "color": "#CFE8F0",
+   "opacity": 0.14,
+   "roughness": 0.1,
+   "info": "وعاء زجاجي يحمي الورقتين من تيارات الهواء."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.3,
+   "height": 0.14,
+   "position": [
+    0,
+    2.17,
+    0
+   ],
+   "color": "#2B2B30",
+   "info": "سدادة عازلة تمنع تسرب الشحنة إلى الوعاء."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.045,
+   "height": 1.8,
+   "position": [
+    0,
+    1.9,
+    0
+   ],
+   "color": "#C9A227",
+   "metalness": 0.6,
+   "roughness": 0.3,
+   "info": "ساق نحاسية موصلة: تنقل الشحنة من لوح الزنك إلى الورقتين."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.16,
+    0.12,
+    0.08
+   ],
+   "position": [
+    0,
+    1.06,
+    0
+   ],
+   "color": "#C9A227",
+   "metalness": 0.6
+  },
+  {
+   "type": "torus",
+   "radius": 0.92,
+   "tube": 0.012,
+   "arc": "100*deg",
+   "axis": "z",
+   "position": [
+    0,
+    1.06,
+    -0.05
+   ],
+   "rotation": [
+    0,
+    0,
+    "-40*deg"
+   ],
+   "color": "#8C9AAD",
+   "opacity": 0.7
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.5,
+   "height": 0.06,
+   "position": [
+    0,
+    2.81,
+    0
+   ],
+   "color": "#C9A227",
+   "metalness": 0.6,
+   "roughness": 0.3
+  },
+  {
+   "type": "box",
+   "id": "plate",
+   "size": [
+    1.5,
+    0.06,
+    1.0
+   ],
+   "position": [
+    0,
+    2.87,
+    0
+   ],
+   "color": "#B8BCC2",
+   "metalness": 0.45,
+   "roughness": 0.35,
+   "label": {
+    "text": "لوح زنك",
+    "offset": [
+     1.05,
+     0.05,
+     0.45
+    ]
+   },
+   "info": "لوح زنك نظيف مثبت على قرص الكشاف. عندما تسقط عليه الأشعة فوق البنفسجية تتحرر منه إلكترونات ضوئية."
+  },
+  {
+   "type": "group",
+   "id": "leafL",
+   "position": [
+    0,
+    1.06,
+    -0.012
+   ],
+   "rotation": [
+    0,
+    0,
+    "-1*th*deg"
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.13,
+      0.8,
+      0.012
+     ],
+     "position": [
+      0,
+      -0.4,
+      0
+     ],
+     "color": "#E8C547",
+     "metalness": 0.55,
+     "roughness": 0.3,
+     "emissive": "#5A4510",
+     "emissiveIntensity": 0.4,
+     "info": "ورقة ذهبية رقيقة: تتنافر الورقتان لأنهما تحملان شحنة من النوع نفسه، ويزداد الانفراج بزيادة الشحنة."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "position": [
+      0,
+      -0.3,
+      -0.03
+     ],
+     "color": "#2F6FD6",
+     "emissive": true,
+     "emissiveIntensity": 0.5,
+     "visible": "sg < 0 && aq > 0.25"
+    },
+    {
+     "type": "group",
+     "position": [
+      0,
+      -0.3,
+      -0.03
+     ],
+     "visible": "sg > 0 && aq > 0.25",
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        0.14,
+        0.04,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      },
+      {
+       "type": "box",
+       "size": [
+        0.04,
+        0.14,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "position": [
+      0,
+      -0.6,
+      -0.03
+     ],
+     "color": "#2F6FD6",
+     "emissive": true,
+     "emissiveIntensity": 0.5,
+     "visible": "sg < 0 && aq > 0.6"
+    },
+    {
+     "type": "group",
+     "position": [
+      0,
+      -0.6,
+      -0.03
+     ],
+     "visible": "sg > 0 && aq > 0.6",
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        0.14,
+        0.04,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      },
+      {
+       "type": "box",
+       "size": [
+        0.04,
+        0.14,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "leafR",
+   "position": [
+    0,
+    1.06,
+    0.012
+   ],
+   "rotation": [
+    0,
+    0,
+    "1*th*deg"
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.13,
+      0.8,
+      0.012
+     ],
+     "position": [
+      0,
+      -0.4,
+      0
+     ],
+     "color": "#E8C547",
+     "metalness": 0.55,
+     "roughness": 0.3,
+     "emissive": "#5A4510",
+     "emissiveIntensity": 0.4,
+     "info": "ورقة ذهبية رقيقة: تتنافر الورقتان لأنهما تحملان شحنة من النوع نفسه، ويزداد الانفراج بزيادة الشحنة."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "position": [
+      0,
+      -0.3,
+      0.03
+     ],
+     "color": "#2F6FD6",
+     "emissive": true,
+     "emissiveIntensity": 0.5,
+     "visible": "sg < 0 && aq > 0.25"
+    },
+    {
+     "type": "group",
+     "position": [
+      0,
+      -0.3,
+      0.03
+     ],
+     "visible": "sg > 0 && aq > 0.25",
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        0.14,
+        0.04,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      },
+      {
+       "type": "box",
+       "size": [
+        0.04,
+        0.14,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "position": [
+      0,
+      -0.6,
+      0.03
+     ],
+     "color": "#2F6FD6",
+     "emissive": true,
+     "emissiveIntensity": 0.5,
+     "visible": "sg < 0 && aq > 0.6"
+    },
+    {
+     "type": "group",
+     "position": [
+      0,
+      -0.6,
+      0.03
+     ],
+     "visible": "sg > 0 && aq > 0.6",
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        0.14,
+        0.04,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      },
+      {
+       "type": "box",
+       "size": [
+        0.04,
+        0.14,
+        0.04
+       ],
+       "color": "#D64545",
+       "emissive": true,
+       "emissiveIntensity": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "ورقتا الكشاف",
+   "position": [
+    1.3,
+    0.55,
+    0.5
+   ],
+   "size": 0.85,
+   "color": "#E8C547"
+  },
+  {
+   "type": "box",
+   "id": "lamp",
+   "size": [
+    1.1,
+    0.7,
+    0.75
+   ],
+   "position": [
+    0,
+    4.33,
+    0
+   ],
+   "color": "#B39DDB",
+   "roughness": 0.4,
+   "label": {
+    "text": "مصباح بخار الزئبق",
+    "offset": [
+     -1.45,
+     0.1,
+     0
+    ]
+   },
+   "info": "مصباح بخار الزئبق: مصدر للأشعة فوق البنفسجية."
+  },
+  {
+   "type": "plane",
+   "size": [
+    0.9,
+    0.55
+   ],
+   "axis": "y",
+   "position": [
+    0,
+    3.975,
+    0
+   ],
+   "color": "#8A2BE2",
+   "emissive": true,
+   "emissiveIntensity": 1.2,
+   "visible": "lamp"
+  },
+  {
+   "type": "cone",
+   "id": "uvcone",
+   "radius": 0.6520312500000001,
+   "height": 1.07,
+   "color": "#8A2BE2",
+   "opacity": 0.13,
+   "emissive": true,
+   "emissiveIntensity": 0.6,
+   "position": [
+    0,
+    "3.98 - 0.535*cs",
+    0
+   ],
+   "scale": [
+    "cs",
+    "cs",
+    "cs"
+   ],
+   "visible": "lamp",
+   "info": "أشعة فوق بنفسجية: غير مرئية في الحقيقة، ورُسمت هنا باللون البنفسجي."
+  },
+  {
+   "type": "curve",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 60,
+   "color": "#B08CFF",
+   "width": 2.2,
+   "x": "-0.55*(0.3 + 0.7*(u*Lr)/1.07) + 0.055*sin(34*(u*Lr) - 16*t)",
+   "y": "3.96 - (u*Lr)",
+   "z": "0.15*(0.3 + 0.7*(u*Lr)/1.07)",
+   "visible": "lamp"
+  },
+  {
+   "type": "curve",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 60,
+   "color": "#B08CFF",
+   "width": 2.2,
+   "x": "-0.2*(0.3 + 0.7*(u*Lr)/1.07) + 0.055*sin(34*(u*Lr) - 16*t)",
+   "y": "3.96 - (u*Lr)",
+   "z": "-0.25*(0.3 + 0.7*(u*Lr)/1.07)",
+   "visible": "lamp"
+  },
+  {
+   "type": "curve",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 60,
+   "color": "#B08CFF",
+   "width": 2.2,
+   "x": "0.2*(0.3 + 0.7*(u*Lr)/1.07) + 0.055*sin(34*(u*Lr) - 16*t)",
+   "y": "3.96 - (u*Lr)",
+   "z": "0.25*(0.3 + 0.7*(u*Lr)/1.07)",
+   "visible": "lamp"
+  },
+  {
+   "type": "curve",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 60,
+   "color": "#B08CFF",
+   "width": 2.2,
+   "x": "0.55*(0.3 + 0.7*(u*Lr)/1.07) + 0.055*sin(34*(u*Lr) - 16*t)",
+   "y": "3.96 - (u*Lr)",
+   "z": "-0.15*(0.3 + 0.7*(u*Lr)/1.07)",
+   "visible": "lamp"
+  },
+  {
+   "type": "box",
+   "id": "glassSheet",
+   "size": [
+    1.4,
+    0.05,
+    1.2
+   ],
+   "position": [
+    "glass > 0 ? 0 : 1.8",
+    3.32,
+    0
+   ],
+   "color": "#BFEFFF",
+   "opacity": 0.32,
+   "roughness": 0.05,
+   "info": "لوح من الزجاج العادي: يسمح بمرور الضوء المرئي لكنه يمتص الأشعة فوق البنفسجية."
+  },
+  {
+   "type": "plane",
+   "size": [
+    1.1,
+    0.9
+   ],
+   "axis": "y",
+   "position": [
+    0,
+    3.3499999999999996,
+    0
+   ],
+   "color": "#8A2BE2",
+   "opacity": 0.35,
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "visible": "lamp*glass"
+  },
+  {
+   "type": "text",
+   "text": "لوح زجاجي",
+   "position": [
+    1.8,
+    3.6399999999999997,
+    0
+   ],
+   "size": 0.85,
+   "color": "#BFEFFF",
+   "visible": "1 - glass"
+  },
+  {
+   "type": "text",
+   "text": "لوح زجاجي",
+   "position": [
+    1.25,
+    3.27,
+    0
+   ],
+   "size": 0.85,
+   "color": "#BFEFFF",
+   "visible": "glass"
+  },
+  {
+   "type": "particles",
+   "id": "electrons",
+   "count": 24,
+   "shape": "sphere",
+   "size": 0.048,
+   "color": "#6FA8FF",
+   "emissive": true,
+   "emissiveIntensity": 0.8,
+   "position": [
+    "(act > 0 && Rr > 0.05 && t - mod(t - i/RrS, P) >= 0 && mod(t - i/RrS, P) < ((sg < 0 && t - mod(t - i/RrS, P) < Td) ? 1.7 : (1.25 + 0.6*rand(i*5.31 + 1.7))/2)) ? ((sg < 0 && t - mod(t - i/RrS, P) < Td) ? (-0.62 + 1.24*rand(i*3.17 + 0.5)) + ((-0.62 + 1.24*rand(i*3.17 + 0.5)) >= 0 ? 1 : -1)*((0.9 + 0.7*rand(i*2.13 + 4.1))*mod(t - i/RrS, P) + 0.45*mod(t - i/RrS, P)^2) : (-0.62 + 1.24*rand(i*3.17 + 0.5)) + 0.55*(rand(i*2.13 + 4.1) - 0.5)*mod(t - i/RrS, P)) : 0",
+    "(act > 0 && Rr > 0.05 && t - mod(t - i/RrS, P) >= 0 && mod(t - i/RrS, P) < ((sg < 0 && t - mod(t - i/RrS, P) < Td) ? 1.7 : (1.25 + 0.6*rand(i*5.31 + 1.7))/2)) ? ((sg < 0 && t - mod(t - i/RrS, P) < Td) ? 2.9 + (0.45 + 0.4*rand(i*5.31 + 1.7))*mod(t - i/RrS, P) + 0.2*mod(t - i/RrS, P)^2 : 2.9 + (1.25 + 0.6*rand(i*5.31 + 1.7))*mod(t - i/RrS, P) - 2*mod(t - i/RrS, P)^2) : -60",
+    "(act > 0 && Rr > 0.05 && t - mod(t - i/RrS, P) >= 0 && mod(t - i/RrS, P) < ((sg < 0 && t - mod(t - i/RrS, P) < Td) ? 1.7 : (1.25 + 0.6*rand(i*5.31 + 1.7))/2)) ? ((sg < 0 && t - mod(t - i/RrS, P) < Td) ? (-0.38 + 0.76*rand(i*7.77 + 2.9)) + 0.5*(rand(i*7.77 + 2.9) - 0.5)*mod(t - i/RrS, P) : (-0.38 + 0.76*rand(i*7.77 + 2.9)) + 0.4*(rand(i*7.77 + 2.9) - 0.5)*mod(t - i/RrS, P)) : 0"
+   ],
+   "info": "إلكترونات ضوئية تحررت من سطح الزنك بعد امتصاص الأشعة فوق البنفسجية."
+  },
+  {
+   "type": "text",
+   "text": "✓ تحدث الظاهرة الكهروضوئية",
+   "position": [
+    0,
+    -0.55,
+    0.9
+   ],
+   "size": 0.95,
+   "color": "#BFF5D2",
+   "background": "rgba(46,125,79,0.85)",
+   "visible": "act"
+  },
+  {
+   "type": "text",
+   "text": "✗ لا تحدث: الزجاج يمتص الأشعة",
+   "position": [
+    0,
+    -0.55,
+    0.9
+   ],
+   "size": 0.95,
+   "color": "#FFD6D3",
+   "background": "rgba(160,50,45,0.85)",
+   "visible": "lamp*glass"
+  },
+  {
+   "type": "text",
+   "text": "المصباح مطفأ",
+   "position": [
+    0,
+    -0.55,
+    0.9
+   ],
+   "size": 0.95,
+   "color": "#E6ECF5",
+   "background": "rgba(60,72,92,0.85)",
+   "visible": "1 - lamp"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    -0.54,
+    2.9899999999999998,
+    0.3
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.111"
+  },
+  {
+   "type": "group",
+   "position": [
+    -0.54,
+    2.9899999999999998,
+    0.3
+   ],
+   "visible": "sg > 0 && aq > 0.111",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    -0.18,
+    2.9899999999999998,
+    0.3
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.222"
+  },
+  {
+   "type": "group",
+   "position": [
+    -0.18,
+    2.9899999999999998,
+    0.3
+   ],
+   "visible": "sg > 0 && aq > 0.222",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    0.18,
+    2.9899999999999998,
+    0.3
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.333"
+  },
+  {
+   "type": "group",
+   "position": [
+    0.18,
+    2.9899999999999998,
+    0.3
+   ],
+   "visible": "sg > 0 && aq > 0.333",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    0.54,
+    2.9899999999999998,
+    0.3
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.444"
+  },
+  {
+   "type": "group",
+   "position": [
+    0.54,
+    2.9899999999999998,
+    0.3
+   ],
+   "visible": "sg > 0 && aq > 0.444",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    -0.54,
+    2.9899999999999998,
+    -0.12
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.556"
+  },
+  {
+   "type": "group",
+   "position": [
+    -0.54,
+    2.9899999999999998,
+    -0.12
+   ],
+   "visible": "sg > 0 && aq > 0.556",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    -0.18,
+    2.9899999999999998,
+    -0.12
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.667"
+  },
+  {
+   "type": "group",
+   "position": [
+    -0.18,
+    2.9899999999999998,
+    -0.12
+   ],
+   "visible": "sg > 0 && aq > 0.667",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    0.18,
+    2.9899999999999998,
+    -0.12
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.778"
+  },
+  {
+   "type": "group",
+   "position": [
+    0.18,
+    2.9899999999999998,
+    -0.12
+   ],
+   "visible": "sg > 0 && aq > 0.778",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "size": [
+    0.14,
+    0.04,
+    0.04
+   ],
+   "position": [
+    0.54,
+    2.9899999999999998,
+    -0.12
+   ],
+   "color": "#2F6FD6",
+   "emissive": true,
+   "emissiveIntensity": 0.5,
+   "visible": "sg < 0 && aq > 0.889"
+  },
+  {
+   "type": "group",
+   "position": [
+    0.54,
+    2.9899999999999998,
+    -0.12
+   ],
+   "visible": "sg > 0 && aq > 0.889",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.04,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.04,
+      0.14,
+      0.04
+     ],
+     "color": "#D64545",
+     "emissive": true,
+     "emissiveIntensity": 0.5
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "شحنة الكشاف q",
+   "expr": "qq",
+   "unit": "(نسبية)",
+   "digits": 2
+  },
+  {
+   "label": "زاوية الانفراج θ",
+   "expr": "th",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "إلكترونات متحررة",
+   "expr": "act*floor(Rr*t)",
+   "unit": "",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#6FA8FF",
+   "label": "إلكترون ضوئي"
+  },
+  {
+   "color": "#2F6FD6",
+   "label": "شحنة سالبة −"
+  },
+  {
+   "color": "#D64545",
+   "label": "شحنة موجبة +"
+  }
+ ],
+ "steps": [
+  {
+   "title": "لوح سالب الشحنة",
+   "text": "لوح الزنك مشحون بشحنة **سالبة** والمصباح يعمل. تتحرر **الإلكترونات الضوئية** من سطح الزنك وتبتعد عنه، فتقل الشحنة ويقل انفراج الورقتين تدريجياً حتى **تنطبقا** عندما يصبح الكشاف متعادلاً: هذه هي **الظاهرة الكهروضوئية** (الخطوة ٣ من النشاط).",
+   "params": {
+    "sg": -1,
+    "q0": 0.8,
+    "Iuv": 70,
+    "lamp": 1,
+    "glass": 0
+   },
+   "time": 0,
+   "highlight": [
+    "plate"
+   ]
+  },
+  {
+   "title": "أشعة أضعف",
+   "text": "خفّضنا شدة الأشعة إلى ٢٥٪: تتحرر إلكترونات أقل في كل ثانية فيبطؤ تفريغ الكشاف، لكن الظاهرة **ما زالت تحدث**. جرّب منزلق الشدة بنفسك.",
+   "params": {
+    "sg": -1,
+    "q0": 0.8,
+    "Iuv": 25,
+    "lamp": 1,
+    "glass": 0
+   },
+   "time": 0
+  },
+  {
+   "title": "اللوح الزجاجي",
+   "text": "وضعنا لوحاً زجاجياً بين المصباح والزنك (الخطوة ٤). الزجاج العادي **يمتص الأشعة فوق البنفسجية** فلا تصل إلى الزنك، فلا تتحرر إلكترونات ويبقى الانفراج ثابتاً.",
+   "params": {
+    "sg": -1,
+    "q0": 0.8,
+    "Iuv": 70,
+    "lamp": 1,
+    "glass": 1
+   },
+   "time": 0,
+   "highlight": [
+    "glassSheet"
+   ]
+  },
+  {
+   "title": "لوح موجب الشحنة",
+   "text": "اشحن اللوح بشحنة **موجبة** وأزل الزجاج (الخطوة ٥). تتحرر الإلكترونات لكن الشحنة الموجبة **تجذبها فتعود** إلى اللوح، فلا تقل شحنته بل تزداد إيجابية قليلاً، وتبقى الورقتان منفرجتين.",
+   "params": {
+    "sg": 1,
+    "q0": 0.8,
+    "Iuv": 70,
+    "lamp": 1,
+    "glass": 0
+   },
+   "time": 0,
+   "highlight": [
+    "electrons"
+   ]
+  }
+ ]
+}

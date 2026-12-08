@@ -1,0 +1,863 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "إنتاج الأنسولين بالهندسة الوراثية",
+ "description": "خطوات الشكل (٩): يفصل الحمض النووي من خلية إنسان تنتج الأنسولين ومن خلية بكتيرية فيها **حمض نووي ناقل** حلقي، ويقطع **جين الأنسولين** (الأحمر) من DNA الإنسان ويفتح الحمض النووي الناقل في المكان المخصص، ثم يلصق الجين فيه ويعاد إلى البكتيريا، فتنقسم البكتيريا وتنتج كل خلية جديدة الهرمون. زمن الانقسام (٢٠ دقيقة افتراضياً) وكمية الهرمون **قيم تقريبية للتوضيح**: عدد الخلايا = ٢ أس عدد الانقسامات. الخلايا والجزيئات ليست بمقياس رسم.",
+ "camera": {
+  "position": [
+   0.15,
+   2.5,
+   23.5
+  ],
+  "target": [
+   0.15,
+   1.35,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "stg",
+   "label": "الخطوة",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "١ الفصل",
+     "value": 1
+    },
+    {
+     "label": "٢ القطع",
+     "value": 2
+    },
+    {
+     "label": "٣ اللصق",
+     "value": 3
+    },
+    {
+     "label": "٤ النقل",
+     "value": 4
+    },
+    {
+     "label": "٥ الانقسام",
+     "value": 5
+    },
+    {
+     "label": "٦ الإنتاج",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "tmin",
+   "label": "زمن التكاثر (الخطوتان ٥ و٦)",
+   "min": 0,
+   "max": 180,
+   "step": 10,
+   "value": 0,
+   "unit": "دقيقة"
+  },
+  {
+   "id": "td",
+   "label": "زمن الانقسام الواحد",
+   "min": 15,
+   "max": 60,
+   "step": 5,
+   "value": 20,
+   "unit": "دقيقة"
+  },
+  {
+   "id": "old",
+   "label": "قارن بالطريقة القديمة (الخطوتان ٥ و٦)",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "uu": "clamp(fract(t/4)*1.25, 0, 1)",
+  "ee": "smoothstep(0, 1, uu)",
+  "Xp": "stg == 1 ? ee : (stg > 1 ? 1 : 0)",
+  "Cp": "stg == 2 ? ee : (stg > 2 ? 1 : 0)",
+  "Pp": "stg == 3 ? ee : (stg > 3 ? 1 : 0)",
+  "Tp": "stg == 4 ? ee : (stg > 4 ? 1 : 0)",
+  "gap": "0.75*Cp",
+  "PX": "stg <= 3 ? lerp(2.55, 1.55, Xp) : lerp(1.55, 2.55, Tp)",
+  "PY": "stg <= 3 ? lerp(2.6, 0.55, Xp) : lerp(0.55, 2.6, Tp)",
+  "PS": "stg <= 3 ? lerp(1, 2.2, Xp) : lerp(2.2, 1, Tp)",
+  "gen": "floor(tmin/td)",
+  "NB": "2^gen",
+  "NS": "min(NB, 64)",
+  "fill": "min(1, gen/12)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 4
+ },
+ "objects": [
+  {
+   "type": "text",
+   "text": "١ يتم فصل الحمض النووي من الخليتين",
+   "position": [
+    0,
+    4.55,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFE680",
+   "visible": "stg == 1",
+   "id": "cap1",
+   "background": "rgba(26,42,69,0.85)"
+  },
+  {
+   "type": "text",
+   "text": "٢ يقطع الـ DNA في خلية الإنسان\nلفصل الجين الخاص بإنتاج الهرمون",
+   "position": [
+    0,
+    4.55,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFE680",
+   "visible": "stg == 2",
+   "id": "cap2",
+   "background": "rgba(26,42,69,0.85)"
+  },
+  {
+   "type": "text",
+   "text": "٣ يتم لصق الجين الخاص بإنتاج الهرمون\nفي المكان المخصص",
+   "position": [
+    0,
+    4.55,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFE680",
+   "visible": "stg == 3",
+   "id": "cap3",
+   "background": "rgba(26,42,69,0.85)"
+  },
+  {
+   "type": "text",
+   "text": "٤ ينقل الحمض النووي الجديد\nمرة أخرى إلى البكتيريا",
+   "position": [
+    0,
+    4.55,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFE680",
+   "visible": "stg == 4",
+   "id": "cap4",
+   "background": "rgba(26,42,69,0.85)"
+  },
+  {
+   "type": "text",
+   "text": "٥ تتاح الفرصة للخلية البكتيرية للانقسام",
+   "position": [
+    0,
+    4.55,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFE680",
+   "visible": "stg == 5",
+   "id": "cap5",
+   "background": "rgba(26,42,69,0.85)"
+  },
+  {
+   "type": "text",
+   "text": "٦ الخلايا البكتيرية الجديدة\nقادرة على إنتاج الهرمون المطلوب",
+   "position": [
+    0,
+    4.55,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFE680",
+   "visible": "stg == 6",
+   "id": "cap6",
+   "background": "rgba(26,42,69,0.85)"
+  },
+  {
+   "type": "group",
+   "id": "human",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 1.15,
+     "position": [
+      -2.2,
+      2.6,
+      0
+     ],
+     "color": "#F4B6C2",
+     "opacity": 0.3,
+     "info": "خلية إنسان تنتج هرمون الأنسولين."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.5,
+     "position": [
+      -2.2,
+      2.6,
+      0
+     ],
+     "color": "#7E57C2",
+     "opacity": 0.5,
+     "info": "النواة وفيها الحمض النووي DNA."
+    },
+    {
+     "type": "text",
+     "text": "خلية إنسان تنتج الهرمون",
+     "position": [
+      -2.2,
+      4.0,
+      0
+     ],
+     "size": 0.7,
+     "color": "#F4B6C2"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "hdna",
+   "visible": "stg <= 4",
+   "position": [
+    "lerp(-2.2, -1.35, Xp)",
+    "lerp(2.6, 0.55, Xp)",
+    0.6
+   ],
+   "scale": [
+    "lerp(0.3, 1, Xp)",
+    "lerp(0.3, 1, Xp)",
+    "lerp(0.3, 1, Xp)"
+   ],
+   "children": [
+    {
+     "type": "tube",
+     "x": "u",
+     "y": "0.11*cos(7*u + 0)",
+     "z": "0.11*sin(7*u + 0)",
+     "range": [
+      -1.1,
+      -0.3
+     ],
+     "radius": 0.035,
+     "samples": 40,
+     "color": "#4C7BD9",
+     "position": [
+      "-0.3*Cp",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "tube",
+     "x": "u",
+     "y": "0.11*cos(7*u + 3.1416)",
+     "z": "0.11*sin(7*u + 3.1416)",
+     "range": [
+      -1.1,
+      -0.3
+     ],
+     "radius": 0.035,
+     "samples": 40,
+     "color": "#4C7BD9",
+     "position": [
+      "-0.3*Cp",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "tube",
+     "x": "u",
+     "y": "0.11*cos(7*u + 0)",
+     "z": "0.11*sin(7*u + 0)",
+     "range": [
+      0.3,
+      1.1
+     ],
+     "radius": 0.035,
+     "samples": 40,
+     "color": "#4C7BD9",
+     "position": [
+      "0.3*Cp",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "tube",
+     "x": "u",
+     "y": "0.11*cos(7*u + 3.1416)",
+     "z": "0.11*sin(7*u + 3.1416)",
+     "range": [
+      0.3,
+      1.1
+     ],
+     "radius": 0.035,
+     "samples": 40,
+     "color": "#4C7BD9",
+     "position": [
+      "0.3*Cp",
+      0,
+      0
+     ]
+    },
+    {
+     "type": "tube",
+     "x": "u",
+     "y": "0.11*cos(7*u + 0)",
+     "z": "0.11*sin(7*u + 0)",
+     "range": [
+      -0.3,
+      0.3
+     ],
+     "radius": 0.035,
+     "samples": 40,
+     "color": "#D33A2C",
+     "id": "gene",
+     "position": [
+      0,
+      "0.45*Cp",
+      0
+     ],
+     "visible": "Pp < 0.02"
+    },
+    {
+     "type": "tube",
+     "x": "u",
+     "y": "0.11*cos(7*u + 3.1416)",
+     "z": "0.11*sin(7*u + 3.1416)",
+     "range": [
+      -0.3,
+      0.3
+     ],
+     "radius": 0.035,
+     "samples": 40,
+     "color": "#D33A2C",
+     "position": [
+      0,
+      "0.45*Cp",
+      0
+     ],
+     "visible": "Pp < 0.02"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "DNA",
+   "position": [
+    -2.1,
+    0.15000000000000002,
+    0.6
+   ],
+   "size": 0.7,
+   "color": "#4C7BD9",
+   "visible": "stg >= 1 && Xp > 0.95 && stg <= 4"
+  },
+  {
+   "type": "text",
+   "text": "الجين الخاص\nبإنتاج الهرمون",
+   "position": [
+    -1.35,
+    -0.04999999999999993,
+    0.6
+   ],
+   "size": 0.62,
+   "color": "#F08A80",
+   "visible": "Xp > 0.95 && stg <= 2"
+  },
+  {
+   "type": "cone",
+   "radius": 0.09,
+   "height": 0.4,
+   "rotation": [
+    0,
+    0,
+    "pi"
+   ],
+   "color": "#C9D4E2",
+   "position": [
+    -1.6500000000000001,
+    "0.55 + 0.95 - 0.7*wave(Cp)",
+    0.6
+   ],
+   "visible": "stg == 2",
+   "id": "scis",
+   "info": "إنزيم قاطع يعمل كمقص يقطع الـ DNA عند مكان محدد."
+  },
+  {
+   "type": "cone",
+   "radius": 0.09,
+   "height": 0.4,
+   "rotation": [
+    0,
+    0,
+    "pi"
+   ],
+   "color": "#C9D4E2",
+   "position": [
+    -1.05,
+    "0.55 + 0.95 - 0.7*wave(Cp)",
+    0.6
+   ],
+   "visible": "stg == 2",
+   "info": "إنزيم قاطع يعمل كمقص يقطع الـ DNA عند مكان محدد."
+  },
+  {
+   "type": "text",
+   "text": "مقص جزيئي (إنزيم)",
+   "position": [
+    -1.35,
+    2.05,
+    0.6
+   ],
+   "size": 0.6,
+   "color": "#C9D4E2",
+   "visible": "stg == 2"
+  },
+  {
+   "type": "group",
+   "id": "bact",
+   "visible": "stg <= 4",
+   "children": [
+    {
+     "type": "cylinder",
+     "axis": "x",
+     "radius": 0.55,
+     "height": 1.7,
+     "position": [
+      2.0,
+      2.6,
+      0
+     ],
+     "color": "#F3D36B",
+     "opacity": 0.35,
+     "info": "خلية بكتيرية فيها حمض نووي (كروموسوم) وحمض نووي ناقل حلقي."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.55,
+     "position": [
+      1.15,
+      2.6,
+      0
+     ],
+     "color": "#F3D36B",
+     "opacity": 0.35
+    },
+    {
+     "type": "sphere",
+     "radius": 0.55,
+     "position": [
+      2.85,
+      2.6,
+      0
+     ],
+     "color": "#F3D36B",
+     "opacity": 0.35
+    },
+    {
+     "type": "tube",
+     "x": "1.55 + 0.55*cos(3*u) + 0.12*sin(11*u)",
+     "y": "2.6 + 0.22*sin(5*u) + 0.06*cos(13*u)",
+     "z": "0.15*sin(7*u)",
+     "range": [
+      0,
+      6.2832
+     ],
+     "radius": 0.025,
+     "samples": 120,
+     "color": "#8D6E63"
+    },
+    {
+     "type": "text",
+     "text": "خلية بكتيرية",
+     "position": [
+      2.0,
+      3.55,
+      0
+     ],
+     "size": 0.7,
+     "color": "#F3D36B"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "plasmid",
+   "visible": "stg <= 4",
+   "position": [
+    "PX",
+    "PY",
+    0.65
+   ],
+   "scale": [
+    "PS",
+    "PS",
+    "PS"
+   ],
+   "children": [
+    {
+     "type": "torus",
+     "radius": 0.28,
+     "tube": 0.045,
+     "axis": "z",
+     "arc": "6.2832 - gap",
+     "rotation": [
+      0,
+      0,
+      "pi/2 + gap/2"
+     ],
+     "color": "#1F3C88",
+     "info": "حمض نووي ناقل حلقي (بلازميد) في الخلية البكتيرية."
+    }
+   ]
+  },
+  {
+   "type": "torus",
+   "id": "genearc",
+   "radius": 0.28,
+   "tube": 0.05,
+   "axis": "z",
+   "arc": "max(0.01, gap)",
+   "rotation": [
+    0,
+    0,
+    "pi/2 - gap/2"
+   ],
+   "color": "#D33A2C",
+   "visible": "stg >= 3 && stg <= 4",
+   "position": [
+    "stg == 3 ? lerp(-1.35, PX, Pp) : PX",
+    "stg == 3 ? lerp(0.55 + 0.45 - 0.6160000000000001, PY, Pp) : PY",
+    0.66
+   ],
+   "scale": [
+    "PS",
+    "PS",
+    "PS"
+   ],
+   "info": "جين الأنسولين بعد لصقه في الحمض النووي الناقل."
+  },
+  {
+   "type": "text",
+   "text": "حمض نووي ناقل",
+   "position": [
+    1.55,
+    -0.3999999999999999,
+    0.6
+   ],
+   "size": 0.66,
+   "color": "#7FA4F0",
+   "visible": "Xp > 0.95 && stg <= 3"
+  },
+  {
+   "type": "text",
+   "text": "المكان المخصص للصق الجين",
+   "position": [
+    1.55,
+    1.5,
+    0.6
+   ],
+   "size": 0.6,
+   "color": "#C9D4E2",
+   "visible": "stg == 2"
+  },
+  {
+   "type": "repeat",
+   "id": "colony",
+   "count": 64,
+   "var": "k",
+   "template": {
+    "type": "group",
+    "visible": "stg >= 5 && k < NS",
+    "position": [
+     "-2.45 + 0.7*mod(k, 8)",
+     "0.95 - 0.42*floor(k/8)",
+     0
+    ],
+    "children": [
+     {
+      "type": "sphere",
+      "radius": 1,
+      "scale": [
+       0.27,
+       0.13,
+       0.13
+      ],
+      "color": "#F3D36B",
+      "opacity": 0.85
+     },
+     {
+      "type": "torus",
+      "radius": 0.06,
+      "tube": 0.018,
+      "axis": "z",
+      "position": [
+       0.08,
+       0,
+       0.12
+      ],
+      "color": "#D33A2C"
+     }
+    ]
+   },
+   "info": "خلايا بكتيرية جديدة يحمل كل منها جين الأنسولين."
+  },
+  {
+   "type": "text",
+   "text": "يُعرض ٦٤ خلية فقط",
+   "position": [
+    -4.440892098500626e-16,
+    -2.46,
+    0
+   ],
+   "size": 0.6,
+   "color": "#C9D4E2",
+   "visible": "stg >= 5 && NB > 64"
+  },
+  {
+   "type": "particles",
+   "id": "ins",
+   "count": 200,
+   "shape": "sphere",
+   "size": 0.045,
+   "color": "#E3A33B",
+   "position": [
+    "stg == 6 ? lerp(-2.45 + 0.7*mod(mod(i, NS), 8), 3.15, fract(t/4 + i/n)) : -5000",
+    "lerp(0.95 - 0.42*floor(mod(i, NS)/8), -1.55 + 0.8, fract(t/4 + i/n)) + 0.9*sin(pi*fract(t/4 + i/n))",
+    "0.3*sin(i)"
+   ],
+   "info": "هرمون الأنسولين الذي تنتجه البكتيريا."
+  },
+  {
+   "type": "group",
+   "id": "beaker",
+   "visible": "stg == 6",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.4,
+     "height": 1.3,
+     "position": [
+      3.15,
+      -1.55,
+      0
+     ],
+     "color": "#DDE6F0",
+     "opacity": 0.3,
+     "open": true
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.37,
+     "height": 1,
+     "position": [
+      3.15,
+      "-2.18 + 0.6*max(0.02, fill)",
+      0
+     ],
+     "scale": [
+      1,
+      "1.2*max(0.02, fill)",
+      1
+     ],
+     "color": "#E3A33B",
+     "opacity": 0.85,
+     "info": "يمر الهرمون بعدة عمليات معقدة لتنقيته وجعله جاهزاً للاستخدام."
+    },
+    {
+     "type": "text",
+     "text": "أنسولين",
+     "position": [
+      3.15,
+      -2.5,
+      0
+     ],
+     "size": 0.66,
+     "color": "#E3A33B"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "oldway",
+   "visible": "old && stg >= 5",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 1,
+     "scale": [
+      1.1,
+      0.33,
+      0.33
+     ],
+     "position": [
+      1.75,
+      2.6,
+      0
+     ],
+     "color": "#C98B8B",
+     "info": "في السابق كان الأنسولين يستخلص من أنسجة الحيوانات (البنكرياس)."
+    },
+    {
+     "type": "sphere",
+     "radius": 1,
+     "scale": [
+      0.42,
+      0.3,
+      0.32
+     ],
+     "position": [
+      2.85,
+      2.68,
+      0
+     ],
+     "color": "#C98B8B"
+    },
+    {
+     "type": "text",
+     "text": "الطريقة القديمة: استخلاص\nالهرمون من أنسجة الحيوانات",
+     "position": [
+      2.0,
+      1.85,
+      0
+     ],
+     "size": 0.62,
+     "color": "#F08A80"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "عدد الانقسامات",
+   "expr": "gen",
+   "digits": 0
+  },
+  {
+   "label": "البكتيريا الحاملة للجين",
+   "expr": "NB",
+   "digits": 0
+  },
+  {
+   "label": "الأنسولين (وحدة نسبية)",
+   "expr": "stg == 6 ? NB : 0",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "DNA الإنسان"
+  },
+  {
+   "color": "#D33A2C",
+   "label": "جين الأنسولين"
+  },
+  {
+   "color": "#1F3C88",
+   "label": "حمض نووي ناقل"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "أنسولين"
+  }
+ ],
+ "steps": [
+  {
+   "title": "خليتان",
+   "text": "خلية إنسان تنتج الأنسولين، وخلية بكتيرية فيها حمض نووي ناقل حلقي. أولاً يفصل الحمض النووي من الخليتين: لاحظ خروج DNA الإنسان والحمض النووي الناقل إلى منطقة العمل.",
+   "params": {
+    "stg": 1,
+    "tmin": 0,
+    "td": 20,
+    "old": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "human",
+    "bact"
+   ]
+  },
+  {
+   "title": "القطع",
+   "text": "يقطع DNA الإنسان لفصل الجين الخاص بإنتاج الأنسولين (الأحمر)، ويُفتح الحمض النووي الحلقي للبكتيريا في المكان المخصص للصق الجين.",
+   "params": {
+    "stg": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "gene",
+    "scis",
+    "plasmid"
+   ]
+  },
+  {
+   "title": "اللصق",
+   "text": "يلصق جين الأنسولين في المكان المخصص فينتج حمض نووي جديد يحمل الجين.",
+   "params": {
+    "stg": 3
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "genearc"
+   ]
+  },
+  {
+   "title": "النقل إلى البكتيريا",
+   "text": "ينقل الحمض النووي الجديد مرة أخرى إلى البكتيريا، فتصبح الخلية البكتيرية قادرة على إنتاج الهرمون.",
+   "params": {
+    "stg": 4
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "plasmid",
+    "genearc"
+   ]
+  },
+  {
+   "title": "الانقسام: بعد ٣ ساعات",
+   "text": "تتاح الفرصة للخلية البكتيرية للانقسام، وكل خلية جديدة تحمل الجين. إذا كان زمن الانقسام ٢٠ دقيقة، فبعد ١٨٠ دقيقة تحدث $\\frac{١٨٠}{٢٠} = ٩$ انقسامات، فتصبح الخلية الواحدة $٢^{٩} = ٥١٢$ خلية. حرّك منزلق زمن التكاثر وراقب العدد يتضاعف.",
+   "params": {
+    "stg": 5,
+    "tmin": 180,
+    "td": 20,
+    "old": 0
+   },
+   "highlight": [
+    "colony"
+   ]
+  },
+  {
+   "title": "الإنتاج والتنقية",
+   "text": "تنتج الخلايا البكتيرية الجديدة الهرمون المطلوب، ثم يمر بعمليات معقدة لتنقيته. شغّل «الطريقة القديمة» وقارن: كان الأنسولين يستخلص في السابق من أنسجة الحيوانات.",
+   "params": {
+    "stg": 6,
+    "tmin": 180,
+    "td": 20,
+    "old": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "beaker",
+    "ins"
+   ]
+  }
+ ]
+}

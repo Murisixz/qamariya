@@ -1,0 +1,708 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تآكل الحديد وحمايته",
+ "description": "قطرة ماء مالح على لوح حديد تكوّن **خلية كهروكيميائية صغيرة**: في وسط القطرة (أكسجين أقل) يتأكسد الحديد $Fe \\to Fe^{2+} + 2e^{-}$ فيعمل **أنوداً**، وتنتقل الإلكترونات عبر الفلز نفسه إلى حافة القطرة (أكسجين أكثر) فتعمل **كاثوداً**، ثم يؤكسد الأكسجين المنحل أيونات $Fe^{2+}$ إلى الصدأ. نصف تفاعل الأكسجين معروض موزوناً: $O_{2} + 4H^{+} + 4e^{-} \\to 2H_{2}O$. قارن بين طلاء الزنك (الحديد المجلفن) وطلاء القصدير عند خدشهما، وطبقة الأكسيد على الألمونيوم. معدل التآكل وكمية الصدأ قيم نسبية، وفرق الجهد محسوب من جهود الاختزال في جدول (٣-٢): للأكسجين في قطرة متعادلة القيمة $+0.82$ فولت (السطر $O_{2}/H_{2}O$ عند pH ٧، أما $+1.23$ فللوسط الحمضي القياسي)، ولأيون الهيدروجين في الوسط الحمضي $0.00$، و$Fe$: $-0.45$، $Zn$: $-0.76$، $Sn$: $-0.14$، $Al$: $-1.66$ فولت. الأيونات رمزية وليست بمقياس رسم.",
+ "camera": {
+  "position": [
+   0,
+   7.4,
+   10.6
+  ],
+  "target": [
+   0,
+   0.35,
+   0.2
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "coat",
+   "label": "سطح اللوح",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "حديد بدون طلاء",
+     "value": 0
+    },
+    {
+     "label": "حديد مطلي بالزنك (مجلفن)",
+     "value": 1
+    },
+    {
+     "label": "حديد مطلي بالقصدير",
+     "value": 2
+    },
+    {
+     "label": "ألمونيوم (طبقة أكسيد)",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "scratch",
+   "label": "خدش طبقة الطلاء",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "acid",
+   "label": "وسط حمضي",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "rFe": "(coat == 0 ? 1 : coat == 2 && scratch ? 1.5 : 0)*(acid ? 2 : 1)",
+  "rZn": "(coat == 1 ? (scratch ? 1 : 0.3) : 0)*(acid ? 2 : 1)",
+  "act": "rFe > 0 || rZn > 0 || (coat == 3 && t < 2.2) ? 1 : 0",
+  "rust": "rFe*t",
+  "rustv": "clamp(rust/30, 0, 1)",
+  "Ean": "(coat == 1 ? -0.76 : coat == 3 ? -1.66 : -0.45)",
+  "dE": "act ? (acid ? 0 : 0.82) - Ean : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 30
+ },
+ "objects": [
+  {
+   "type": "box",
+   "id": "plate",
+   "size": [
+    5.2,
+    0.3,
+    3.4
+   ],
+   "position": [
+    0,
+    -0.15,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#7D7D7D",
+     "#C9CED6"
+    ],
+    "t": "coat == 3"
+   },
+   "metalness": 0.5,
+   "roughness": 0.55,
+   "info": "لوح من الحديد ($E^{\\circ} = -0.45$ فولت). في خيار الألمونيوم يصبح اللوح من الألمونيوم."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.45,
+    0.06,
+    3.4
+   ],
+   "position": [
+    -1.375,
+    0.03,
+    0
+   ],
+   "color": "#A9B4BE",
+   "metalness": 0.6,
+   "roughness": 0.35,
+   "visible": "coat == 1",
+   "info": "طبقة من زنك تغطي الحديد."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.45,
+    0.06,
+    3.4
+   ],
+   "position": [
+    -1.375,
+    0.03,
+    0
+   ],
+   "color": "#E1E4E8",
+   "metalness": 0.6,
+   "roughness": 0.35,
+   "visible": "coat == 2",
+   "info": "طبقة من قصدير تغطي الحديد."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.45,
+    0.06,
+    3.4
+   ],
+   "position": [
+    1.375,
+    0.03,
+    0
+   ],
+   "color": "#A9B4BE",
+   "metalness": 0.6,
+   "roughness": 0.35,
+   "visible": "coat == 1",
+   "info": "طبقة من زنك تغطي الحديد."
+  },
+  {
+   "type": "box",
+   "size": [
+    2.45,
+    0.06,
+    3.4
+   ],
+   "position": [
+    1.375,
+    0.03,
+    0
+   ],
+   "color": "#E1E4E8",
+   "metalness": 0.6,
+   "roughness": 0.35,
+   "visible": "coat == 2",
+   "info": "طبقة من قصدير تغطي الحديد."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.31,
+    0.06,
+    3.4
+   ],
+   "position": [
+    0,
+    0.03,
+    0
+   ],
+   "color": "#A9B4BE",
+   "metalness": 0.6,
+   "roughness": 0.35,
+   "visible": "coat == 1 && scratch == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.31,
+    0.06,
+    3.4
+   ],
+   "position": [
+    0,
+    0.03,
+    0
+   ],
+   "color": "#E1E4E8",
+   "metalness": 0.6,
+   "roughness": 0.35,
+   "visible": "coat == 2 && scratch == 0"
+  },
+  {
+   "type": "box",
+   "size": [
+    5.2,
+    0.04,
+    3.4
+   ],
+   "position": [
+    0,
+    0.02,
+    0
+   ],
+   "color": "#F4F6F8",
+   "opacity": "coat == 3 ? 0.55*smoothstep(0.5, 2.5, t) : 0",
+   "visible": "coat == 3",
+   "info": "طبقة رقيقة من أكسيد الألمونيوم ملتصقة بالسطح تمنع استمرار التآكل."
+  },
+  {
+   "type": "disc",
+   "radius": "0.05 + 0.5*rustv",
+   "position": [
+    0,
+    "coat == 2 ? 0.065 : 0.004",
+    0
+   ],
+   "axis": "y",
+   "color": "#2F2723",
+   "scale": [
+    "coat == 2 ? 0.35 : 1",
+    1,
+    1
+   ],
+   "visible": "rustv > 0.01",
+   "info": "حفرة: مكان ذوبان الحديد (الأنود)."
+  },
+  {
+   "type": "torus",
+   "id": "rust",
+   "radius": "coat == 2 ? 0.5 : 1.0",
+   "tube": "0.03 + 0.17*rustv",
+   "position": [
+    0,
+    0.07,
+    0
+   ],
+   "axis": "y",
+   "scale": [
+    "coat == 2 ? 0.45 : 1",
+    0.35,
+    "coat == 2 ? 1.9 : 1"
+   ],
+   "color": "#8B3A1E",
+   "roughness": 1,
+   "visible": "rustv > 0.01",
+   "info": "الصدأ: أكسيد الحديد المائي $Fe_{2}O_{3} \\cdot nH_{2}O$، يتكون حيث يلتقي $Fe^{2+}$ بالأكسجين المنحل في الماء."
+  },
+  {
+   "type": "surface",
+   "id": "drop",
+   "x": "1.65*sin(v)*cos(u)",
+   "y": "0.07 + 0.5*cos(v)",
+   "z": "1.65*sin(v)*sin(u)",
+   "uRange": [
+    0,
+    6.2832
+   ],
+   "vRange": [
+    0,
+    1.5708
+   ],
+   "segments": [
+    48,
+    16
+   ],
+   "color": "#7FB8F0",
+   "opacity": 0.28,
+   "info": "قطرة ماء مالح: إلكتروليت يصل بين جزء من الفلز يعمل أنوداً (وسط القطرة، أكسجين أقل) وجزء يعمل كاثوداً (حافة القطرة، أكسجين أكثر)."
+  },
+  {
+   "type": "particles",
+   "id": "fe2",
+   "count": 22,
+   "shape": "sphere",
+   "size": 0.065,
+   "color": "#C2702E",
+   "position": [
+    "(coat == 2 ? 0.12*(rand(i + 3) - 0.5) : 0.45*rand(i + 3)*cos(6.2832*rand(i + 2))) + (coat == 2 ? 0.55 : 0.9)*fract(rand(i + 1) + 0.12*t)*cos(6.2832*rand(i + 2))",
+    "rFe > 0 ? 0.1 + 0.25*sin(3.1416*fract(rand(i + 1) + 0.12*t)) : -60",
+    "(coat == 2 ? 1.4*(rand(i + 4) - 0.5) : 0.45*rand(i + 3)*sin(6.2832*rand(i + 2))) + (coat == 2 ? 0.25 : 0.9)*fract(rand(i + 1) + 0.12*t)*sin(6.2832*rand(i + 2))"
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "zn2",
+   "count": 18,
+   "shape": "sphere",
+   "size": 0.065,
+   "color": "#8FA3B8",
+   "position": [
+    "(mod(i, 2)*2 - 1)*(0.2 + 0.5*rand(i + 11)) + 0.3*fract(rand(i + 1) + 0.12*t)*(mod(i, 2)*2 - 1)",
+    "rZn > 0 && rand(i + 12) < (scratch ? 1 : 0.35) ? 0.1 + 0.25*sin(3.1416*fract(rand(i + 1) + 0.12*t)) : -60",
+    "1.6*(rand(i + 13) - 0.5)"
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "al3",
+   "count": 12,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#B9C2CC",
+   "position": [
+    "0.6*rand(i + 21)*cos(6.2832*rand(i + 2)) + 0.5*fract(rand(i + 1) + 0.12*t)*cos(6.2832*rand(i + 2))",
+    "coat == 3 && t < 2.2 ? 0.1 + 0.25*sin(3.1416*fract(rand(i + 1) + 0.12*t)) : -60",
+    "0.6*rand(i + 21)*sin(6.2832*rand(i + 2)) + 0.5*fract(rand(i + 1) + 0.12*t)*sin(6.2832*rand(i + 2))"
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "electrons",
+   "count": 18,
+   "shape": "sphere",
+   "size": 0.045,
+   "color": "#FFD23F",
+   "emissive": true,
+   "position": [
+    "lerp(coat == 1 ? 0.25*(mod(i, 2)*2 - 1) : 0.2, 1.45, fract(rand(i + 31) + 0.35*t))*cos(6.2832*rand(i + 32))",
+    "act ? 0.09 : -60",
+    "lerp(coat == 1 ? 0.25 : 0.2, 1.45, fract(rand(i + 31) + 0.35*t))*sin(6.2832*rand(i + 32))"
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 10,
+   "shape": "sphere",
+   "size": 0.055,
+   "color": "#C0453F",
+   "position": [
+    "(1.95 - 0.6*fract(rand(i + 41) + 0.2*t))*cos(6.2832*rand(i + 42)) + -0.05",
+    "act ? 1.0 - 0.85*fract(rand(i + 41) + 0.2*t) : -60",
+    "(1.95 - 0.6*fract(rand(i + 41) + 0.2*t))*sin(6.2832*rand(i + 42)) + -0.05"
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 10,
+   "shape": "sphere",
+   "size": 0.055,
+   "color": "#C0453F",
+   "position": [
+    "(1.95 - 0.6*fract(rand(i + 41) + 0.2*t))*cos(6.2832*rand(i + 42)) + 0.05",
+    "act ? 1.0 - 0.85*fract(rand(i + 41) + 0.2*t) : -60",
+    "(1.95 - 0.6*fract(rand(i + 41) + 0.2*t))*sin(6.2832*rand(i + 42)) + 0.05"
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "h2",
+   "count": 14,
+   "shape": "sphere",
+   "size": 0.05,
+   "color": "#F4F8FF",
+   "position": [
+    "0.5*rand(i + 51)*cos(6.2832*rand(i + 52))",
+    "acid && act ? 0.1 + 0.45*fract(rand(i + 53) + 0.4*t) : -60",
+    "0.5*rand(i + 51)*sin(6.2832*rand(i + 52))"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "**المصعد:** $Fe \\to Fe^{2+} + 2e^{-}$",
+   "position": [
+    0,
+    1.05,
+    0
+   ],
+   "size": 0.66,
+   "color": "#FFB4AE",
+   "visible": "rFe > 0",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**المصعد:** $Zn \\to Zn^{2+} + 2e^{-}$",
+   "position": [
+    0,
+    1.05,
+    0
+   ],
+   "size": 0.66,
+   "color": "#FFB4AE",
+   "visible": "rZn > 0",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**المصعد:** $Al \\to Al^{3+} + 3e^{-}$",
+   "position": [
+    0,
+    1.05,
+    0
+   ],
+   "size": 0.66,
+   "color": "#FFB4AE",
+   "visible": "coat == 3 && t < 2.2",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**المهبط:** $O_{2} + 4H^{+} + 4e^{-} \\to 2H_{2}O$",
+   "position": [
+    0,
+    0.3,
+    2.1
+   ],
+   "size": 0.66,
+   "color": "#B9CCFF",
+   "visible": "act && acid == 0",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**المهبط:** $2H^{+} + 2e^{-} \\to H_{2}$",
+   "position": [
+    0,
+    0.3,
+    2.1
+   ],
+   "size": 0.66,
+   "color": "#B9CCFF",
+   "visible": "act && acid",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**الصدأ** $Fe_{2}O_{3} \\cdot nH_{2}O$",
+   "position": [
+    1.25,
+    0.75,
+    0.6
+   ],
+   "size": 0.66,
+   "color": "#E39A7A",
+   "visible": "rustv > 0.08",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**طبقة أكسيد تمنع استمرار التآكل**",
+   "position": [
+    0,
+    1.05,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "coat == 3 && t >= 2.2",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "**طبقة القصدير السليمة تعزل الحديد**",
+   "position": [
+    0,
+    1.05,
+    0
+   ],
+   "size": 0.66,
+   "color": "#E8EEF6",
+   "visible": "coat == 2 && scratch == 0",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "قطرة الماء المالح إلكتروليت يصل بين أنود وكاثود على سطح الحديد نفسه",
+   "position": [
+    0,
+    2.15,
+    -0.6
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "coat == 0"
+  },
+  {
+   "type": "text",
+   "text": "الزنك (−٠٫٧٦) أكثر فاعلية من الحديد (−٠٫٤٥) فيتأكسد بدلاً منه",
+   "position": [
+    0,
+    2.15,
+    -0.6
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "coat == 1"
+  },
+  {
+   "type": "text",
+   "text": "القصدير (−٠٫١٤) أقل فاعلية من الحديد (−٠٫٤٥): إذا خُدش تآكل الحديد أسرع",
+   "position": [
+    0,
+    2.15,
+    -0.6
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "coat == 2"
+  },
+  {
+   "type": "text",
+   "text": "الألمونيوم يكوّن طبقة أكسيد رقيقة ملتصقة بسطحه",
+   "position": [
+    0,
+    2.15,
+    -0.6
+   ],
+   "size": 0.7,
+   "color": "#E3A33B",
+   "visible": "coat == 3"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "معدل تآكل الحديد (نسبي)",
+   "expr": "rFe",
+   "unit": "",
+   "digits": 1
+  },
+  {
+   "label": "الصدأ المتكون (نسبي)",
+   "expr": "rust",
+   "unit": "",
+   "digits": 1
+  },
+  {
+   "label": "فرق جهد خلية التآكل",
+   "expr": "dE",
+   "unit": "فولت",
+   "digits": 2
+  }
+ ],
+ "legend": [
+  {
+   "color": "#C2702E",
+   "label": "Fe²⁺"
+  },
+  {
+   "color": "#8FA3B8",
+   "label": "Zn²⁺"
+  },
+  {
+   "color": "#FFD23F",
+   "label": "إلكترون"
+  },
+  {
+   "color": "#C0453F",
+   "label": "O₂"
+  }
+ ],
+ "steps": [
+  {
+   "title": "خلية تآكل صغيرة",
+   "text": "قطرة الماء المالح إلكتروليت يصل بين جزء من الحديد يعمل **أنوداً** (وسط القطرة) وجزء آخر يعمل **كاثوداً** (حافة القطرة، حيث يدخل الأكسجين من الهواء).",
+   "params": {
+    "coat": 0,
+    "scratch": 0,
+    "acid": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "drop"
+   ]
+  },
+  {
+   "title": "تأكسد الحديد",
+   "text": "يتأكسد الحديد في وسط القطرة إلى $Fe^{2+}$ فتتكون حفرة، وتنتقل الإلكترونات **عبر الفلز نفسه** إلى حافة القطرة حيث يُختزل الأكسجين.",
+   "params": {
+    "coat": 0,
+    "scratch": 0,
+    "acid": 0
+   },
+   "time": 6,
+   "playing": true,
+   "highlight": [
+    "fe2",
+    "electrons"
+   ],
+   "camera": {
+    "position": [
+     0,
+     5.4,
+     7.2
+    ],
+    "target": [
+     0,
+     0.3,
+     0
+    ]
+   }
+  },
+  {
+   "title": "تكون الصدأ",
+   "text": "يؤكسد الأكسجين المنحل في الماء أيونات $Fe^{2+}$ إلى أكسيد الحديد المائي (الصدأ) $Fe_{2}O_{3} \\cdot nH_{2}O$ فتظهر حلقة بنية حول الحفرة.",
+   "params": {
+    "coat": 0,
+    "scratch": 0,
+    "acid": 0
+   },
+   "time": 22,
+   "playing": true,
+   "camera": {
+    "position": [
+     0,
+     7.4,
+     10.6
+    ],
+    "target": [
+     0,
+     0.35,
+     0.2
+    ]
+   }
+  },
+  {
+   "title": "في وسط حمضي",
+   "text": "إذا كان تركيز $H^{+}$ عالياً انطلقت فقاعات الهيدروجين: $Fe + 2H^{+} \\to Fe^{2+} + H_{2}$، وفرق الجهد = ٠٫٠٠ − (−٠٫٤٥) = **٠٫٤٥ فولت** (جدول ٣-٢)، ويتضاعف معدل التآكل.",
+   "params": {
+    "coat": 0,
+    "scratch": 0,
+    "acid": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "h2"
+   ],
+   "camera": {
+    "position": [
+     0,
+     7.4,
+     10.6
+    ],
+    "target": [
+     0,
+     0.35,
+     0.2
+    ]
+   }
+  },
+  {
+   "title": "الحديد المجلفن",
+   "text": "الزنك أكثر فاعلية من الحديد (−٠٫٧٦ أقل من −٠٫٤٥) فيتأكسد هو بدلاً منه ويبقى الحديد محمياً حتى لو خُدشت الطبقة: لا صدأ.",
+   "params": {
+    "coat": 1,
+    "scratch": 1,
+    "acid": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "zn2"
+   ],
+   "camera": {
+    "position": [
+     0,
+     7.4,
+     10.6
+    ],
+    "target": [
+     0,
+     0.35,
+     0.2
+    ]
+   }
+  },
+  {
+   "title": "طلاء بفلز أقل فاعلية",
+   "text": "القصدير أقل فاعلية من الحديد (−٠٫١٤ أكبر من −٠٫٤٥)، فإذا خُدشت طبقته صار الحديد المكشوف أنوداً وتآكل بسرعة على طول الخدش.",
+   "params": {
+    "coat": 2,
+    "scratch": 1,
+    "acid": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "fe2"
+   ],
+   "camera": {
+    "position": [
+     0,
+     7.4,
+     10.6
+    ],
+    "target": [
+     0,
+     0.35,
+     0.2
+    ]
+   }
+  }
+ ]
+}

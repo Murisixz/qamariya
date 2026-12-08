@@ -1,0 +1,432 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "العمود من المركز على الوتر",
+ "description": "دائرة مركزها م فيها الوتر أ ب، و س منتصفه. ==المستقيم الواصل من مركز الدائرة إلى منتصف أي وتر فيها يكون عمودياً على الوتر== (مبرهنة ٥ – ١)، و==العمود النازل من المركز على أي وتر ينصِّفه== (عكسها). المثلثان م س أ ، م س ب قائمان متطابقان، ومنهما: $نق^{٢} = \\lvert م س \\rvert^{٢} + \\lvert أ س \\rvert^{٢}$.",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   22
+  ],
+  "target": [
+   0,
+   0.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "نصف القطر نق",
+   "min": 2,
+   "max": 10,
+   "step": 0.5,
+   "value": 10,
+   "unit": "سم"
+  },
+  {
+   "id": "d",
+   "label": "بعد الوتر عن المركز |م س|",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "value": 6,
+   "unit": "سم"
+  },
+  {
+   "id": "ph",
+   "label": "اتجاه الوتر",
+   "min": 0,
+   "max": 180,
+   "step": 1,
+   "value": 0,
+   "unit": "°"
+  },
+  {
+   "id": "tri",
+   "label": "إظهار المثلثين المتطابقين",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "K": "0.4",
+  "dd": "min(d, r)",
+  "al": "(ph - 90)*deg",
+  "nx": "cos(al)",
+  "ny": "sin(al)",
+  "tx": "-sin(al)",
+  "ty": "cos(al)",
+  "h": "sqrt(max(r*r - dd*dd, 0))",
+  "Ax": "K*(dd*nx + h*tx)",
+  "Ay": "K*(dd*ny + h*ty)",
+  "Bx": "K*(dd*nx - h*tx)",
+  "By": "K*(dd*ny - h*ty)"
+ },
+ "time": {
+  "autoplay": false
+ },
+ "objects": [
+  {
+   "type": "curve",
+   "x": "0 + K*r*cos(u)",
+   "y": "0 + K*r*sin(u)",
+   "z": "0",
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 160,
+   "color": "#FFF6E6",
+   "width": 2.2,
+   "id": "circ",
+   "info": "**الدائرة م**."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "0",
+    "0",
+    0.02
+   ],
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "م",
+   "position": [
+    "0 + -0.3*nx - 0.2*tx",
+    "0 + -0.3*ny - 0.2*ty",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "surface",
+   "x": "(1 - u)*0 + u*((1 - v)*K*dd*nx + v*Ax)",
+   "y": "(1 - u)*0 + u*((1 - v)*K*dd*ny + v*Ay)",
+   "z": "-0.01",
+   "segments": [
+    2,
+    2
+   ],
+   "color": "#2FA39A",
+   "opacity": 0.22,
+   "visible": "tri == 1"
+  },
+  {
+   "type": "surface",
+   "x": "(1 - u)*0 + u*((1 - v)*K*dd*nx + v*Bx)",
+   "y": "(1 - u)*0 + u*((1 - v)*K*dd*ny + v*By)",
+   "z": "-0.01",
+   "segments": [
+    2,
+    2
+   ],
+   "color": "#2FA39A",
+   "opacity": 0.22,
+   "visible": "tri == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Ax",
+     "Ay",
+     0.0
+    ],
+    [
+     "Bx",
+     "By",
+     0.0
+    ]
+   ],
+   "color": "#E0A030",
+   "width": 4,
+   "id": "chord",
+   "info": "**الوتر أ ب**."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0",
+     "0",
+     0.0
+    ],
+    [
+     "Ax",
+     "Ay",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 2.2,
+   "dashed": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0",
+     "0",
+     0.0
+    ],
+    [
+     "Bx",
+     "By",
+     0.0
+    ]
+   ],
+   "color": "#8E99A4",
+   "width": 2.2,
+   "dashed": true
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0",
+     "0",
+     0.0
+    ],
+    [
+     "K*dd*nx",
+     "K*dd*ny",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 3,
+   "visible": "dd > 0.05",
+   "id": "MS",
+   "info": "**م س** عمودي على الوتر وينصفه."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "K*dd*nx + 0.22*(-nx)",
+     "K*dd*ny + 0.22*(-ny)",
+     0.01
+    ],
+    [
+     "K*dd*nx + 0.22*(-nx) + 0.22*(tx)",
+     "K*dd*ny + 0.22*(-ny) + 0.22*(ty)",
+     0.01
+    ],
+    [
+     "K*dd*nx + 0.22*(tx)",
+     "K*dd*ny + 0.22*(ty)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "dd > 0.4"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(Ax + K*dd*nx)/2 + 0.0*(tx) - 0.14*(ty)",
+     "(Ay + K*dd*ny)/2 + 0.0*(ty) + 0.14*(tx)",
+     0.01
+    ],
+    [
+     "(Ax + K*dd*nx)/2 + 0.0*(tx) + 0.14*(ty)",
+     "(Ay + K*dd*ny)/2 + 0.0*(ty) - 0.14*(tx)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "h > 0.3"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(Bx + K*dd*nx)/2 + 0.0*(tx) - 0.14*(ty)",
+     "(By + K*dd*ny)/2 + 0.0*(ty) + 0.14*(tx)",
+     0.01
+    ],
+    [
+     "(Bx + K*dd*nx)/2 + 0.0*(tx) + 0.14*(ty)",
+     "(By + K*dd*ny)/2 + 0.0*(ty) - 0.14*(tx)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "h > 0.3"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "Ax",
+    "Ay",
+    0.02
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    "Ax + 0.3*tx + 0.2*nx",
+    "Ay + 0.3*ty + 0.2*ny",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "Bx",
+    "By",
+    0.02
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "Bx + -0.3*tx + 0.2*nx",
+    "By + -0.3*ty + 0.2*ny",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "K*dd*nx",
+    "K*dd*ny",
+    0.02
+   ],
+   "color": "#2FA39A"
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    "K*dd*nx + 0.35*nx",
+    "K*dd*ny + 0.35*ny",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|م س|",
+   "expr": "dd",
+   "unit": "سم",
+   "digits": 1
+  },
+  {
+   "label": "|أ س| = |س ب|",
+   "expr": "h",
+   "unit": "سم",
+   "digits": 2
+  },
+  {
+   "label": "|أ ب|",
+   "expr": "2*h",
+   "unit": "سم",
+   "digits": 2
+  },
+  {
+   "label": "|م س|² + |أ س|²",
+   "expr": "dd*dd + h*h",
+   "unit": "= نق²",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0A030",
+   "label": "الوتر أ ب"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "م س والعلامات"
+  },
+  {
+   "color": "#8E99A4",
+   "label": "نصفا القطرين"
+  }
+ ],
+ "steps": [
+  {
+   "title": "من المركز إلى منتصف الوتر",
+   "text": "س منتصف الوتر أ ب. لاحظ علامة الزاوية القائمة: ==م س عمودي على أ ب==. حرّك منزلق اتجاه الوتر: تبقى الزاوية قائمة.",
+   "params": {
+    "r": 10,
+    "d": 6,
+    "ph": 0,
+    "tri": 0
+   },
+   "highlight": [
+    "MS"
+   ]
+  },
+  {
+   "title": "العمود ينصِّف الوتر",
+   "text": "علامتا التساوي على أ س و س ب تعنيان أن ==العمود من المركز ينصِّف الوتر==. أظهر المثلثين: م س أ ≅ م س ب (وتر وضلع في مثلثين قائمين).",
+   "params": {
+    "tri": 1,
+    "ph": 30
+   }
+  },
+  {
+   "title": "تمرين من الكتاب (السؤال ١)",
+   "text": "نق = ١٠ سم ، |م س| = ٦ سم: $\\lvert أ س \\rvert = \\sqrt{١٠٠ - ٣٦} = \\sqrt{٦٤} = ٨$ سم ، إذن $\\lvert أ ب \\rvert = ١٦$ سم.",
+   "params": {
+    "r": 10,
+    "d": 6,
+    "ph": 0,
+    "tri": 1
+   },
+   "highlight": [
+    "chord"
+   ]
+  },
+  {
+   "title": "تمرين من الكتاب (السؤال ٢)",
+   "text": "س منتصف الوتر و |أ س| = ٣ سم و |س م| = ٤ سم: $نق = \\sqrt{٩ + ١٦} = \\sqrt{٢٥} = ٥$ سم.",
+   "params": {
+    "r": 5,
+    "d": 4,
+    "ph": 0,
+    "tri": 1
+   }
+  },
+  {
+   "title": "كلما اقترب الوتر من المركز طال",
+   "text": "حرّك منزلق البعد من ١٠ إلى صفر: يطول الوتر حتى يصبح ==قطراً== طوله ٢ نق = ٢٠ سم عندما يمر بالمركز.",
+   "params": {
+    "r": 10,
+    "d": 2,
+    "tri": 0
+   }
+  }
+ ]
+}

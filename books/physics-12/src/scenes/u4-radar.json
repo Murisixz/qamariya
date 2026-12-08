@@ -1,0 +1,688 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "محطة الرادار: الصدى وبعد الهدف",
+ "description": "يرسل المرسل حزمة ضيقة من الموجات اللاسلكية القصيرة جداً من هوائي على شكل قطع مكافئ، فتنعكس عن الهدف وتعود إلى المستقبل، فتظهر على شاشة الكاشف (الكينوسكوب) قمتان: قمة الموجة المرسلة وقمة الصدى. من تدريج الشاشة نقرأ زمن الذهاب والإياب ز، ثم: بعد الهدف = سرعة الموجات × نصف الزمن، وسرعة الموجات اللاسلكية $٣ \\times ١٠^{٨}$ م/ث. حركة الموجات مبطأة جداً، والمسافات ليست بمقياس رسم.",
+ "camera": {
+  "position": [
+   1.2,
+   6.2,
+   24.5
+  ],
+  "target": [
+   0.2,
+   3.3,
+   -1.5
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "d",
+   "label": "بعد الطائرة عن المحطة",
+   "min": 10,
+   "max": 300,
+   "step": 5,
+   "value": 150,
+   "unit": "كم"
+  },
+  {
+   "id": "ex",
+   "label": "هدف مثال الكتاب (بعيد جداً)",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "c": "3e8",
+  "D": "ex ? 20000 : d",
+  "te": "2*D*1000/c*1000",
+  "Tf": "ex ? 200 : 2.5",
+  "x0": "0.04*Tf",
+  "w": "0.014*Tf",
+  "Px": "ex ? 3.4 : -2.5 + 0.017*d",
+  "Py": "ex ? 3.7 : 3.1",
+  "Pz": "ex ? -8 : 2.6 - 0.03*d",
+  "ax": "Px - (-3.3)",
+  "ay": "Py - 1.25",
+  "az": "Pz - 2.6",
+  "La": "sqrt(ax^2 + ay^2 + az^2)",
+  "ux": "ax/La",
+  "uy": "ay/La",
+  "uz": "az/La",
+  "nx0": "-uy*ux",
+  "ny0": "1 - uy*uy",
+  "nz0": "-uy*uz",
+  "nn": "sqrt(nx0^2 + ny0^2 + nz0^2)",
+  "bx": "-1.7 - Px",
+  "by": "1.25 - Py",
+  "bz": "2.6 - Pz",
+  "Lb": "sqrt(bx^2 + by^2 + bz^2)",
+  "vx": "bx/Lb",
+  "vy": "by/Lb",
+  "vz": "bz/Lb",
+  "mx0": "-vy*vx",
+  "my0": "1 - vy*vy",
+  "mz0": "-vy*vz",
+  "mm": "sqrt(mx0^2 + my0^2 + mz0^2)",
+  "vis": "5",
+  "Tc": "7",
+  "tc": "mod(t, Tc)",
+  "tg": "La/vis",
+  "tr": "Lb/vis",
+  "sa": "vis*tc",
+  "sb": "vis*(tc - tg)",
+  "xs": "min(Tf, x0 + te*tc/(tg + tr))",
+  "angT": "atan2(ay, sqrt(ax^2 + az^2))",
+  "yawT": "atan2(-az, ax)",
+  "angR": "atan2(-by, sqrt(bx^2 + bz^2))",
+  "yawR": "atan2(bz, -bx)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "Tc*4",
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "plane",
+   "size": [
+    60,
+    44
+   ],
+   "axis": "y",
+   "position": [
+    0,
+    0,
+    -8
+   ],
+   "color": "#142132",
+   "info": "سطح الأرض."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.12,
+   "height": 1.0,
+   "position": [
+    -3.3,
+    0.5,
+    2.6
+   ],
+   "color": "#6B7785"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.9,
+    0.5,
+    0.9
+   ],
+   "position": [
+    -3.3,
+    0.25,
+    2.6
+   ],
+   "color": "#3A4656"
+  },
+  {
+   "type": "group",
+   "id": "tx",
+   "position": [
+    -3.3,
+    1.25,
+    2.6
+   ],
+   "rotation": [
+    0,
+    "yawT",
+    "angT"
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radiusBottom": 0.1,
+     "radiusTop": 0.8,
+     "height": 0.42,
+     "axis": "x",
+     "open": true,
+     "position": [
+      0.1,
+      0,
+      0
+     ],
+     "color": "#C9D4E2",
+     "metalness": 0.5,
+     "doubleSided": true,
+     "info": "هوائي المرسل (صحن على شكل قطع مكافئ سطحه عاكس): يرسل حزمة متوازية من الموجات اللاسلكية القصيرة."
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.025,
+     "height": 0.75,
+     "axis": "x",
+     "position": [
+      0.3,
+      0,
+      0
+     ],
+     "color": "#8C9AAD"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.07,
+     "position": [
+      0.68,
+      0,
+      0
+     ],
+     "color": "#C77D1A",
+     "info": "الملف في بؤرة الهوائي."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "المرسل",
+   "position": [
+    -3.3,
+    -0.35,
+    3.2
+   ],
+   "color": "#C9D4E2",
+   "size": 0.85
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.12,
+   "height": 1.0,
+   "position": [
+    -1.7,
+    0.5,
+    2.6
+   ],
+   "color": "#6B7785"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.9,
+    0.5,
+    0.9
+   ],
+   "position": [
+    -1.7,
+    0.25,
+    2.6
+   ],
+   "color": "#3A4656"
+  },
+  {
+   "type": "group",
+   "id": "rx",
+   "position": [
+    -1.7,
+    1.25,
+    2.6
+   ],
+   "rotation": [
+    0,
+    "yawR",
+    "angR"
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radiusBottom": 0.1,
+     "radiusTop": 0.8,
+     "height": 0.42,
+     "axis": "x",
+     "open": true,
+     "position": [
+      0.1,
+      0,
+      0
+     ],
+     "color": "#C9D4E2",
+     "metalness": 0.5,
+     "doubleSided": true,
+     "info": "هوائي المستقبل: يجمع الموجات المنعكسة (الصدى) في بؤرته فتتولد تيارات تأثيرية تُكبَّر وترسل إلى الكاشف."
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.025,
+     "height": 0.75,
+     "axis": "x",
+     "position": [
+      0.3,
+      0,
+      0
+     ],
+     "color": "#8C9AAD"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.07,
+     "position": [
+      0.68,
+      0,
+      0
+     ],
+     "color": "#C77D1A",
+     "info": "الملف في بؤرة الهوائي."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "المستقبل",
+   "position": [
+    -1.7,
+    -0.35,
+    3.2
+   ],
+   "color": "#C9D4E2",
+   "size": 0.85
+  },
+  {
+   "type": "group",
+   "id": "plane",
+   "position": [
+    "Px",
+    "Py",
+    "Pz"
+   ],
+   "rotation": [
+    0,
+    "-0.5",
+    0
+   ],
+   "visible": "!ex",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.11,
+     "height": 1.1,
+     "axis": "x",
+     "color": "#E6ECF2",
+     "info": "الطائرة: الهدف الذي تنعكس عنه الموجات."
+    },
+    {
+     "type": "cone",
+     "radius": 0.11,
+     "height": 0.25,
+     "axis": "x",
+     "position": [
+      0.67,
+      0,
+      0
+     ],
+     "color": "#E6ECF2"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.32,
+      0.03,
+      1.3
+     ],
+     "position": [
+      0.05,
+      0,
+      0
+     ],
+     "color": "#B8C4D0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.18,
+      0.3,
+      0.03
+     ],
+     "position": [
+      -0.48,
+      0.17,
+      0
+     ],
+     "color": "#B8C4D0"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.15,
+      0.03,
+      0.45
+     ],
+     "position": [
+      -0.48,
+      0.02,
+      0
+     ],
+     "color": "#B8C4D0"
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "target",
+   "radius": 0.3,
+   "position": [
+    "Px",
+    "Py",
+    "Pz"
+   ],
+   "color": "#9AA5B1",
+   "visible": "ex",
+   "info": "هدف بعيد جداً (مثال الكتاب): على بعد $٢ \\times ١٠^{٤}$ كم."
+  },
+  {
+   "type": "text",
+   "text": "الهدف",
+   "position": [
+    "Px",
+    "Py + 0.7",
+    "Pz"
+   ],
+   "color": "#C9D4E2",
+   "size": 0.85,
+   "visible": "ex"
+  },
+  {
+   "type": "text",
+   "text": "≈ ليس بمقياس رسم",
+   "position": [
+    "(Px + -3.3)/2 + 0.6",
+    "(Py + 1.25)/2",
+    "(Pz + 2.6)/2"
+   ],
+   "color": "#9AA5B1",
+   "size": 0.8,
+   "visible": "ex"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -3.3,
+     1.25,
+     2.6
+    ],
+    [
+     "Px",
+     "Py",
+     "Pz"
+    ]
+   ],
+   "color": "#5B4A78",
+   "dashed": true,
+   "width": 1
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px",
+     "Py",
+     "Pz"
+    ],
+    [
+     -1.7,
+     1.25,
+     2.6
+    ]
+   ],
+   "color": "#6B5A35",
+   "dashed": true,
+   "width": 1
+  },
+  {
+   "type": "curve",
+   "id": "pulse",
+   "x": "-3.3 + ux*clamp(sa + 0.55*u, 0, 1e9) + nx0/nn*0.2*sin(2*pi*3*u)*cos(pi*u/2)^2",
+   "y": "1.25 + uy*clamp(sa + 0.55*u, 0, 1e9) + ny0/nn*0.2*sin(2*pi*3*u)*cos(pi*u/2)^2",
+   "z": "2.6 + uz*clamp(sa + 0.55*u, 0, 1e9) + nz0/nn*0.2*sin(2*pi*3*u)*cos(pi*u/2)^2",
+   "range": [
+    -1,
+    1
+   ],
+   "samples": 60,
+   "width": 3,
+   "color": "#B48CE0",
+   "visible": "tc < tg",
+   "info": "الموجة المرسلة: حزمة من الموجات اللاسلكية تنتشر بسرعة الضوء $٣ \\times ١٠^{٨}$ م/ث."
+  },
+  {
+   "type": "curve",
+   "id": "echo",
+   "x": "Px + vx*clamp(sb + 0.55*u, 0, 1e9) + mx0/mm*0.2*sin(2*pi*3*u)*cos(pi*u/2)^2",
+   "y": "Py + vy*clamp(sb + 0.55*u, 0, 1e9) + my0/mm*0.2*sin(2*pi*3*u)*cos(pi*u/2)^2",
+   "z": "Pz + vz*clamp(sb + 0.55*u, 0, 1e9) + mz0/mm*0.2*sin(2*pi*3*u)*cos(pi*u/2)^2",
+   "range": [
+    -1,
+    1
+   ],
+   "samples": 60,
+   "width": 3,
+   "color": "#E3A33B",
+   "visible": "tc >= tg && tc < tg + tr",
+   "info": "الموجة المنعكسة (الصدى): ترتد عن الهدف إلى المستقبل."
+  },
+  {
+   "type": "text",
+   "text": "موجة مرسلة",
+   "position": [
+    "-3.3 + ux*sa",
+    "1.25 + uy*sa + 0.55",
+    "2.6 + uz*sa"
+   ],
+   "color": "#B48CE0",
+   "size": 0.85,
+   "visible": "tc < tg"
+  },
+  {
+   "type": "text",
+   "text": "موجة منعكسة",
+   "position": [
+    "Px + vx*sb",
+    "Py + vy*sb + 0.55",
+    "Pz + vz*sb"
+   ],
+   "color": "#E3A33B",
+   "size": 0.85,
+   "visible": "tc >= tg && tc < tg + tr"
+  },
+  {
+   "type": "box",
+   "size": [
+    6.5,
+    2.55,
+    0.3
+   ],
+   "position": [
+    0,
+    6.6,
+    -0.25
+   ],
+   "color": "#2A3342",
+   "info": "الكاشف (الكينوسكوب): أنبوبة أشعة كاثود تتحرك فيها النقطة المضيئة أفقياً بانتظام، وتصعد إلى أعلى محدثة قمة عند وصول الموجة."
+  },
+  {
+   "type": "plot",
+   "id": "kino",
+   "position": [
+    0,
+    6.6,
+    0
+   ],
+   "size": [
+    6,
+    2.1
+   ],
+   "x": [
+    0,
+    "Tf"
+   ],
+   "y": [
+    -0.15,
+    1.2
+   ],
+   "grid": true,
+   "background": "#0B260E",
+   "backgroundOpacity": 1,
+   "functions": [
+    {
+     "expr": "x <= max(xs, 0.01*Tf) ? exp(-((x - x0)/w)^2) + 0.6*exp(-((x - x0 - te)/w)^2) : 1/0",
+     "color": "#7CFC7C",
+     "width": 2.6,
+     "samples": 200
+    }
+   ],
+   "marker": {
+    "x": "xs",
+    "color": "#EFFFEF"
+   }
+  },
+  {
+   "type": "text",
+   "text": "الكاشف (الكينوسكوب)",
+   "position": [
+    0,
+    8.2,
+    0
+   ],
+   "color": "#C9D4E2",
+   "size": 0.9
+  },
+  {
+   "type": "text",
+   "text": "القسم = ٠٫٢٥ مللي ثانية",
+   "position": [
+    -1.9,
+    5.1,
+    0
+   ],
+   "color": "#9AA5B1",
+   "size": 0.8,
+   "visible": "!ex"
+  },
+  {
+   "type": "text",
+   "text": "القسم = ٢٠ مللي ثانية",
+   "position": [
+    -1.9,
+    5.1,
+    0
+   ],
+   "color": "#9AA5B1",
+   "size": 0.8,
+   "visible": "ex"
+  },
+  {
+   "type": "text",
+   "text": "المرسلة",
+   "position": [
+    "-3 + 6*x0/Tf + 0.1",
+    7.55,
+    0.05
+   ],
+   "color": "#B48CE0",
+   "size": 0.75
+  },
+  {
+   "type": "text",
+   "text": "الصدى",
+   "position": [
+    "-3 + 6*(x0 + te)/Tf",
+    7.1,
+    0.05
+   ],
+   "color": "#E3A33B",
+   "size": 0.75,
+   "visible": "xs > x0 + te"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "زمن الذهاب والإياب ز",
+   "expr": "te",
+   "unit": "مللي ثانية",
+   "digits": 2
+  },
+  {
+   "label": "بعد الهدف = ع × ز ÷ ٢",
+   "expr": "c*(te/1000)/2/1000",
+   "unit": "كم",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#B48CE0",
+   "label": "موجة مرسلة"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "موجة منعكسة (صدى)"
+  }
+ ],
+ "steps": [
+  {
+   "title": "المرسل",
+   "text": "يرسل المرسل حزمة ضيقة من الموجات اللاسلكية القصيرة جداً من هوائي على شكل قطع مكافئ سطحه عاكس، وفي اللحظة نفسها تظهر قمة على يسار شاشة الكاشف، ثم تتحرك النقطة المضيئة أفقياً بانتظام.",
+   "params": {
+    "d": 150,
+    "ex": 0
+   },
+   "time": 0,
+   "highlight": [
+    "tx",
+    "pulse"
+   ]
+  },
+  {
+   "title": "الصدى",
+   "text": "تصطدم الموجات بالطائرة وتنعكس مرتدة إلى المستقبل، فيحدث فرق جهد بين اللوحين ص١، ص٢ وتصعد النقطة المضيئة محدثة قمة الصدى. المسافة بين القمتين على الشاشة تعطي زمن الذهاب والإياب: ١ مللي ثانية لطائرة على بعد ١٥٠ كم.",
+   "time": 2.6,
+   "highlight": [
+    "rx",
+    "echo",
+    "kino"
+   ]
+  },
+  {
+   "title": "أبعد الطائرة",
+   "text": "اجعل بعد الطائرة ٣٠٠ كم: يتضاعف زمن الذهاب والإياب إلى ٢ مللي ثانية فتبتعد قمة الصدى على الشاشة إلى اليمين.",
+   "params": {
+    "d": 300
+   },
+   "time": 0,
+   "highlight": [
+    "kino"
+   ]
+  },
+  {
+   "title": "من الزمن إلى البعد",
+   "text": "اجعل البعد ٣٠ كم: يصبح الزمن ٠٫٢ مللي ثانية $= ٢ \\times ١٠^{-٤}$ ث، فبعد الهدف $= ٣ \\times ١٠^{٨} \\times \\frac{٢ \\times ١٠^{-٤}}{٢} = ٣ \\times ١٠^{٤}$ م = ٣٠ كم.",
+   "params": {
+    "d": 30
+   },
+   "time": 0
+  },
+  {
+   "title": "مثال من الكتاب",
+   "text": "زمن الذهاب والإياب $\\frac{٤}{٣٠}$ ث ≈ ١٣٣٫٣ مللي ثانية: بعد الهدف $= ٣ \\times ١٠^{٨} \\times \\frac{١}{٢} \\times \\frac{٤}{٣٠} = ٢ \\times ١٠^{٧}$ م $= ٢ \\times ١٠^{٤}$ كم. لاحظ أن تدريج الشاشة تغير: القسم الآن ٢٠ مللي ثانية.",
+   "params": {
+    "ex": 1
+   },
+   "time": 0,
+   "highlight": [
+    "target",
+    "kino"
+   ]
+  }
+ ]
+}

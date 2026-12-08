@@ -1,0 +1,1009 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الدوران حول محور الصادات: الحلقات الأفقية",
+ "description": "عند الدوران حول محور الصادات نكتب كل منحنى على الصورة $س = تا(ص)$، ونأخذ حدود التكامل على محور الصادات. كل مقطع أفقي في الجسم الناتج حلقة نصف قطرها الخارجي $تا(ص)$ والداخلي $هـ(ص)$، فمساحتها $\\pi [(تا(ص))^{٢} - (هـ(ص))^{٢}]$، ومجموع أحجام الحلقات الرقيقة يقترب من $ح = \\pi \\int_{أ}^{ب} [(تا(ص))^{٢} - (هـ(ص))^{٢}] \\, ءص$. اختر مثالاً، وأدر المنطقة، وحرّك الحلقة، وزد عددها. (كل حلقة في المجموع تأخذ نصفي قطريها من الحد الأسفل لجزئها.)",
+ "camera": {
+  "position": [
+   3.0,
+   5.0,
+   16.5
+  ],
+  "target": [
+   0.5,
+   1.5,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "ex",
+   "label": "المثال",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "مثال (٧ − ٣٨)",
+     "value": 0
+    },
+    {
+     "label": "مثال (٧ − ٣٦)",
+     "value": 1
+    },
+    {
+     "label": "مثال (٧ − ٣٧) أسطوانة",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "th",
+   "label": "زاوية الدوران θ",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "value": 360,
+   "unit": "°"
+  },
+  {
+   "id": "ys",
+   "label": "ارتفاع الحلقة (من أ إلى ب)",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "value": 50,
+   "unit": "٪"
+  },
+  {
+   "id": "ns",
+   "label": "عدد الحلقات ن",
+   "min": 1,
+   "max": 64,
+   "step": 1,
+   "value": 6
+  },
+  {
+   "id": "sd",
+   "label": "إظهار الحلقات",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "an",
+   "label": "الحركة",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "يدوي",
+     "value": 0
+    },
+    {
+     "label": "دوّر",
+     "value": 1
+    },
+    {
+     "label": "زد عدد الحلقات",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "rr",
+   "label": "نق (مثال ٧ − ٣٧)",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.1,
+   "value": 2
+  },
+  {
+   "id": "hh",
+   "label": "ع (مثال ٧ − ٣٧)",
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "value": 3
+  }
+ ],
+ "vars": {
+  "A": "0",
+  "B": "ex == 0 ? 4 : (ex == 1 ? 2 : hh)",
+  "K": "ex == 0 ? 1 : (ex == 1 ? 0.55 : 0.75)",
+  "OY": "1.6 - K*(A + B)/2",
+  "c0": "ex == 1 ? 16 : (ex == 2 ? rr^2 : 0)",
+  "c1": "ex == 0 ? 1 : (ex == 1 ? -32 : 0)",
+  "c2": "ex == 0 ? -0.25 : (ex == 1 ? 24 : 0)",
+  "c3": "ex == 1 ? -8 : 0",
+  "c4": "ex == 1 ? 1 : 0",
+  "TH": "(an == 1 ? 360*clamp(t/4, 0, 1) : th)*deg",
+  "NS": "an == 2 ? 2^(1 + min(floor(t/1.3), 5)) : ns",
+  "H": "(B - A)/NS",
+  "YS": "A + (B - A)*ys/100",
+  "TY": "(ex == 0 ? sqrt(max(YS, 0)) : (ex == 1 ? ((YS) - 2)^2 : rr))",
+  "HY": "(ex == 0 ? (YS)/2 : 0)",
+  "Q0": "NS",
+  "Q1": "NS*(NS - 1)/2",
+  "Q2": "(NS - 1)*NS*(2*NS - 1)/6",
+  "Q3": "Q1^2",
+  "Q4": "(NS - 1)*NS*(2*NS - 1)*(3*(NS - 1)^2 + 3*(NS - 1) - 1)/30",
+  "S1": "A*Q0 + H*Q1",
+  "S2": "A^2*Q0 + 2*A*H*Q1 + H^2*Q2",
+  "S3": "A^3*Q0 + 3*A^2*H*Q1 + 3*A*H^2*Q2 + H^3*Q3",
+  "S4": "A^4*Q0 + 4*A^3*H*Q1 + 6*A^2*H^2*Q2 + 4*A*H^3*Q3 + H^4*Q4",
+  "SUM": "pi*H*(c0*Q0 + c1*S1 + c2*S2 + c3*S3 + c4*S4)",
+  "VEX": "pi*(c0*(B - A) + c1*(B^2 - A^2)/2 + c2*(B^3 - A^3)/3 + c3*(B^4 - A^4)/4 + c4*(B^5 - A^5)/5)",
+  "SD": "an == 2 || sd"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "an == 2 ? 10 : 7"
+ },
+ "objects": [
+  {
+   "type": "arrow",
+   "id": "yaxis",
+   "from": [
+    0,
+    "OY - 0.9",
+    0
+   ],
+   "to": [
+    0,
+    "K*B + OY + 1.3",
+    0
+   ],
+   "thickness": 0.026,
+   "headSize": 0.11,
+   "color": "#C9D4E2",
+   "info": "محور الصادات: محور الدوران. حدود التكامل تؤخذ عليه (ص من أ إلى ب)."
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    "OY",
+    0
+   ],
+   "to": [
+    2.85,
+    "OY",
+    0
+   ],
+   "thickness": 0.016,
+   "headSize": 0.08,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    "OY",
+    0
+   ],
+   "to": [
+    0,
+    "OY",
+    3.2
+   ],
+   "thickness": 0.016,
+   "headSize": 0.08,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    -0.3,
+    "K*B + OY + 1.4",
+    0
+   ],
+   "size": 0.95,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    3.05,
+    "OY - 0.25",
+    0
+   ],
+   "size": 0.95,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "ع",
+   "position": [
+    0,
+    "OY - 0.3",
+    3.35
+   ],
+   "size": 0.95,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "repeat",
+   "count": 6,
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      -0.07,
+      "K*i + OY",
+      0
+     ],
+     [
+      0.07,
+      "K*i + OY",
+      0
+     ]
+    ],
+    "color": "#8A97A8",
+    "width": 1.2,
+    "visible": "i < B + 0.5"
+   }
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.13,
+     "K*B + OY",
+     0
+    ],
+    [
+     0.13,
+     "K*B + OY",
+     0
+    ]
+   ],
+   "color": "#FFF6E6",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "text": "٠",
+   "position": [
+    -0.3,
+    "OY",
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "ex != 2"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.3,
+    "K*B + OY",
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "ex == 0"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.3,
+    "K*B + OY",
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "ex == 1"
+  },
+  {
+   "type": "surface",
+   "id": "region",
+   "x": "K*((ex == 0 ? ((A + (B - A)*u))/2 : 0) + v*((ex == 0 ? sqrt(max((A + (B - A)*u), 0)) : (ex == 1 ? (((A + (B - A)*u)) - 2)^2 : rr)) - (ex == 0 ? ((A + (B - A)*u))/2 : 0)))",
+   "y": "K*(A + (B - A)*u) + OY",
+   "z": "0",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    48,
+    2
+   ],
+   "color": "#E9B7CB",
+   "opacity": 0.5,
+   "info": "المنطقة المستوية المحصورة بين $س = تا(ص)$ و $س = هـ(ص)$ على الفترة [أ ، ب] من محور الصادات."
+  },
+  {
+   "type": "surface",
+   "id": "regionrot",
+   "x": "K*((ex == 0 ? ((A + (B - A)*u))/2 : 0) + v*((ex == 0 ? sqrt(max((A + (B - A)*u), 0)) : (ex == 1 ? (((A + (B - A)*u)) - 2)^2 : rr)) - (ex == 0 ? ((A + (B - A)*u))/2 : 0)))*cos(TH)",
+   "y": "K*(A + (B - A)*u) + OY",
+   "z": "K*((ex == 0 ? ((A + (B - A)*u))/2 : 0) + v*((ex == 0 ? sqrt(max((A + (B - A)*u), 0)) : (ex == 1 ? (((A + (B - A)*u)) - 2)^2 : rr)) - (ex == 0 ? ((A + (B - A)*u))/2 : 0)))*sin(-TH)",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    1
+   ],
+   "segments": [
+    48,
+    2
+   ],
+   "color": "#D0508A",
+   "opacity": 0.55,
+   "visible": "TH > 0.01 && TH < 6.27",
+   "info": "المنطقة نفسها بعد أن دارت بالزاوية θ حول محور الصادات."
+  },
+  {
+   "type": "curve",
+   "id": "tcurve",
+   "x": "K*(ex == 0 ? sqrt(max(u, 0)) : (ex == 1 ? ((u) - 2)^2 : rr))",
+   "y": "K*u + OY",
+   "z": "0",
+   "range": [
+    "A",
+    "B"
+   ],
+   "samples": 120,
+   "color": "#D0508A",
+   "width": 3.2,
+   "info": "المنحنى الأبعد عن محور الدوران مكتوباً بدلالة ص: $س = تا(ص)$."
+  },
+  {
+   "type": "curve",
+   "id": "hcurve",
+   "x": "K*(ex == 0 ? (u)/2 : 0)",
+   "y": "K*u + OY",
+   "z": "0",
+   "range": [
+    "A",
+    "B"
+   ],
+   "samples": 40,
+   "color": "#2FA39A",
+   "width": 3.2,
+   "visible": "ex == 0",
+   "info": "المنحنى الأقرب إلى محور الدوران: $س = هـ(ص) = \\frac{ص}{٢}$."
+  },
+  {
+   "type": "curve",
+   "x": "K*(ex == 0 ? sqrt(max(u, 0)) : (ex == 1 ? ((u) - 2)^2 : rr))*cos(TH)",
+   "y": "K*u + OY",
+   "z": "K*(ex == 0 ? sqrt(max(u, 0)) : (ex == 1 ? ((u) - 2)^2 : rr))*sin(-TH)",
+   "range": [
+    "A",
+    "B"
+   ],
+   "samples": 100,
+   "color": "#D0508A",
+   "width": 2.2,
+   "visible": "TH > 0.01 && TH < 6.27"
+  },
+  {
+   "type": "curve",
+   "x": "K*(ex == 0 ? (u)/2 : 0)*cos(TH)",
+   "y": "K*u + OY",
+   "z": "K*(ex == 0 ? (u)/2 : 0)*sin(-TH)",
+   "range": [
+    "A",
+    "B"
+   ],
+   "samples": 30,
+   "color": "#2FA39A",
+   "width": 2.2,
+   "visible": "ex == 0 && TH > 0.01 && TH < 6.27"
+  },
+  {
+   "type": "surface",
+   "id": "solid",
+   "x": "K*(ex == 0 ? sqrt(max((A + (B - A)*u), 0)) : (ex == 1 ? (((A + (B - A)*u)) - 2)^2 : rr))*cos(v)",
+   "y": "K*(A + (B - A)*u) + OY",
+   "z": "K*(ex == 0 ? sqrt(max((A + (B - A)*u), 0)) : (ex == 1 ? (((A + (B - A)*u)) - 2)^2 : rr))*sin(-v)",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    "TH"
+   ],
+   "segments": [
+    48,
+    40
+   ],
+   "color": "#E9B7CB",
+   "opacity": "SD ? 0.16 : 0.4",
+   "info": "الجسم الناتج عن دوران المنطقة حول محور الصادات."
+  },
+  {
+   "type": "surface",
+   "id": "inner",
+   "visible": "ex == 0",
+   "x": "K*(ex == 0 ? ((A + (B - A)*u))/2 : 0)*cos(v)",
+   "y": "K*(A + (B - A)*u) + OY",
+   "z": "K*(ex == 0 ? ((A + (B - A)*u))/2 : 0)*sin(-v)",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    "TH"
+   ],
+   "segments": [
+    24,
+    40
+   ],
+   "color": "#2FA39A",
+   "opacity": "SD ? 0.14 : 0.35",
+   "info": "السطح الداخلي (مخروط) الناتج عن دوران $س = \\frac{ص}{٢}$: الجسم مجوّف."
+  },
+  {
+   "type": "surface",
+   "x": "K*((ex == 0 ? (A)/2 : 0) + u*((ex == 0 ? sqrt(max(A, 0)) : (ex == 1 ? ((A) - 2)^2 : rr)) - (ex == 0 ? (A)/2 : 0)))*cos(v)",
+   "y": "K*A + OY",
+   "z": "K*((ex == 0 ? (A)/2 : 0) + u*((ex == 0 ? sqrt(max(A, 0)) : (ex == 1 ? ((A) - 2)^2 : rr)) - (ex == 0 ? (A)/2 : 0)))*sin(-v)",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    "TH"
+   ],
+   "segments": [
+    2,
+    40
+   ],
+   "color": "#E9B7CB",
+   "opacity": "SD ? 0.14 : 0.35"
+  },
+  {
+   "type": "surface",
+   "x": "K*((ex == 0 ? (B)/2 : 0) + u*((ex == 0 ? sqrt(max(B, 0)) : (ex == 1 ? ((B) - 2)^2 : rr)) - (ex == 0 ? (B)/2 : 0)))*cos(v)",
+   "y": "K*B + OY",
+   "z": "K*((ex == 0 ? (B)/2 : 0) + u*((ex == 0 ? sqrt(max(B, 0)) : (ex == 1 ? ((B) - 2)^2 : rr)) - (ex == 0 ? (B)/2 : 0)))*sin(-v)",
+   "uRange": [
+    0,
+    1
+   ],
+   "vRange": [
+    0,
+    "TH"
+   ],
+   "segments": [
+    2,
+    40
+   ],
+   "color": "#E9B7CB",
+   "opacity": "SD ? 0.14 : 0.35"
+  },
+  {
+   "type": "repeat",
+   "count": 8,
+   "var": "k",
+   "template": {
+    "type": "curve",
+    "x": "K*(ex == 0 ? sqrt(max(u, 0)) : (ex == 1 ? ((u) - 2)^2 : rr))*cos(k*TH/8)",
+    "y": "K*u + OY",
+    "z": "K*(ex == 0 ? sqrt(max(u, 0)) : (ex == 1 ? ((u) - 2)^2 : rr))*sin(-k*TH/8)",
+    "range": [
+     "A",
+     "B"
+    ],
+    "samples": 60,
+    "color": "#A33F6B",
+    "width": 1.2,
+    "opacity": 0.8,
+    "visible": "TH > 0.01 && !SD"
+   }
+  },
+  {
+   "type": "repeat",
+   "count": 7,
+   "var": "k",
+   "template": {
+    "type": "curve",
+    "x": "K*(ex == 0 ? sqrt(max((A + k*(B - A)/6), 0)) : (ex == 1 ? (((A + k*(B - A)/6)) - 2)^2 : rr))*cos(u)",
+    "y": "K*(A + k*(B - A)/6) + OY",
+    "z": "K*(ex == 0 ? sqrt(max((A + k*(B - A)/6), 0)) : (ex == 1 ? (((A + k*(B - A)/6)) - 2)^2 : rr))*sin(-u)",
+    "range": [
+     0,
+     "TH"
+    ],
+    "samples": 64,
+    "color": "#A33F6B",
+    "width": 1.2,
+    "opacity": 0.8,
+    "visible": "TH > 0.01 && !SD"
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "discs",
+   "count": "ex == 0 ? 0 : NS",
+   "visible": "SD",
+   "template": {
+    "type": "cylinder",
+    "radius": 1,
+    "height": 1,
+    "segments": 36,
+    "position": [
+     0,
+     "K*((A + i*H) + H/2) + OY",
+     0
+    ],
+    "scale": [
+     "max(K*(ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr)), 0.001)",
+     "K*H*0.9",
+     "max(K*(ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr)), 0.001)"
+    ],
+    "color": "#F2994A",
+    "opacity": 0.6,
+    "info": "قرص أفقي سمكه $\\Delta ص$ ونصف قطره $تا(ص_{ك})$، حجمه $\\pi (تا(ص_{ك}))^{٢} \\Delta ص$."
+   }
+  },
+  {
+   "type": "repeat",
+   "id": "washers",
+   "count": "ex == 0 ? NS : 0",
+   "visible": "SD",
+   "template": {
+    "type": "surface",
+    "x": "K*(u < 1 ? ((ex == 0 ? ((A + i*H))/2 : 0)) + u*(((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) - ((ex == 0 ? ((A + i*H))/2 : 0))) : (u < 2 ? ((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) : (u < 3 ? ((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) - (u - 2)*(((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) - ((ex == 0 ? ((A + i*H))/2 : 0))) : ((ex == 0 ? ((A + i*H))/2 : 0)))))*cos(v)",
+    "y": "K*(((A + i*H) + H/2) + (0.45*H)*(u < 1 ? -1 : (u < 2 ? 2*u - 3 : (u < 3 ? 1 : 7 - 2*u)))) + OY",
+    "z": "K*(u < 1 ? ((ex == 0 ? ((A + i*H))/2 : 0)) + u*(((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) - ((ex == 0 ? ((A + i*H))/2 : 0))) : (u < 2 ? ((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) : (u < 3 ? ((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) - (u - 2)*(((ex == 0 ? sqrt(max((A + i*H), 0)) : (ex == 1 ? (((A + i*H)) - 2)^2 : rr))) - ((ex == 0 ? ((A + i*H))/2 : 0))) : ((ex == 0 ? ((A + i*H))/2 : 0)))))*sin(-v)",
+    "uRange": [
+     0,
+     4
+    ],
+    "vRange": [
+     0,
+     "2*pi"
+    ],
+    "segments": [
+     4,
+     36
+    ],
+    "color": "#F2994A",
+    "opacity": 0.6,
+    "info": "حلقة أفقية سمكها $\\Delta ص$: حجمها $\\pi [(تا(ص_{ك}))^{٢} - (هـ(ص_{ك}))^{٢}] \\Delta ص$."
+   }
+  },
+  {
+   "type": "surface",
+   "x": "K*(u < 1 ? (HY) + u*((TY) - (HY)) : (u < 2 ? (TY) : (u < 3 ? (TY) - (u - 2)*((TY) - (HY)) : (HY))))*cos(v)",
+   "y": "K*((YS) + (0.05/K)*(u < 1 ? -1 : (u < 2 ? 2*u - 3 : (u < 3 ? 1 : 7 - 2*u)))) + OY",
+   "z": "K*(u < 1 ? (HY) + u*((TY) - (HY)) : (u < 2 ? (TY) : (u < 3 ? (TY) - (u - 2)*((TY) - (HY)) : (HY))))*sin(-v)",
+   "uRange": [
+    0,
+    4
+   ],
+   "vRange": [
+    0,
+    "TH"
+   ],
+   "segments": [
+    4,
+    36
+   ],
+   "id": "slice",
+   "color": "#F2994A",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "المقطع الأفقي عند الارتفاع ص: حلقة نصف قطرها الخارجي $تا(ص)$ والداخلي $هـ(ص)$، مساحتها $\\pi [(تا(ص))^{٢} - (هـ(ص))^{٢}]$."
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    "K*YS + OY",
+    0
+   ],
+   "to": [
+    "K*TY",
+    "K*YS + OY",
+    0
+   ],
+   "radius": 0.03,
+   "color": "#D0508A"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    "K*YS + OY",
+    0.02
+   ],
+   "to": [
+    "K*HY",
+    "K*YS + OY",
+    0.02
+   ],
+   "radius": 0.038,
+   "color": "#2FA39A",
+   "visible": "ex == 0"
+  },
+  {
+   "type": "text",
+   "text": "تا(ص)",
+   "position": [
+    "K*TY + 0.55",
+    "K*YS + OY + 0.05",
+    0
+   ],
+   "size": 0.8,
+   "color": "#D0508A",
+   "background": "rgba(14,22,38,0.7)"
+  },
+  {
+   "type": "text",
+   "text": "هـ(ص)",
+   "position": [
+    "K*HY*0.5",
+    "K*YS + OY + 0.3",
+    0
+   ],
+   "size": 0.75,
+   "color": "#2FA39A",
+   "visible": "ex == 0 && HY > 0.3",
+   "background": "rgba(14,22,38,0.7)"
+  },
+  {
+   "type": "text",
+   "text": "$ص = س^{٢} \\Leftrightarrow س = \\sqrt{ص}$",
+   "position": [
+    2.35,
+    0.75,
+    0
+   ],
+   "size": 0.85,
+   "color": "#D0508A",
+   "visible": "ex == 0",
+   "id": "labT",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "$ص = ٢ س \\Leftrightarrow س = \\frac{ص}{٢}$",
+   "position": [
+    -1.25,
+    3.0,
+    0
+   ],
+   "size": 0.85,
+   "color": "#2FA39A",
+   "visible": "ex == 0",
+   "id": "labH",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "$(ص - ٢)^{٢} = س$",
+   "position": [
+    1.9,
+    1.9,
+    0
+   ],
+   "size": 0.85,
+   "color": "#D0508A",
+   "visible": "ex == 1",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "text",
+   "text": "$س = نق$",
+   "position": [
+    "K*rr + 0.6",
+    "OY + K*hh*0.75",
+    0
+   ],
+   "size": 0.85,
+   "color": "#D0508A",
+   "visible": "ex == 2",
+   "background": "rgba(14,22,38,0.75)"
+  },
+  {
+   "type": "group",
+   "id": "points",
+   "visible": "ex == 0",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "position": [
+      0,
+      "OY",
+      0.02
+     ],
+     "color": "#FFFFFF",
+     "info": "نقطة التقاطع (٠ ، ٠)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "position": [
+      2,
+      "4 + OY",
+      0.02
+     ],
+     "color": "#FFFFFF",
+     "info": "نقطة التقاطع (٢ ، ٤): $\\frac{ص}{٢} = \\sqrt{ص}$ تعطي $ص^{٢} - ٤ ص = ٠$ أي $ص = ٠$ أو $ص = ٤$."
+    },
+    {
+     "type": "text",
+     "text": "(٢ ، ٤)",
+     "position": [
+      2.55,
+      "4 + OY + 0.1",
+      0.05
+     ],
+     "size": 0.8,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "rect",
+   "visible": "ex == 2",
+   "children": [
+    {
+     "type": "line",
+     "points": [
+      [
+       0,
+       "OY",
+       0.01
+      ],
+      [
+       "K*rr",
+       "OY",
+       0.01
+      ],
+      [
+       "K*rr",
+       "K*hh + OY",
+       0.01
+      ],
+      [
+       0,
+       "K*hh + OY",
+       0.01
+      ]
+     ],
+     "color": "#FFF6E6",
+     "width": 2,
+     "closed": true
+    },
+    {
+     "type": "text",
+     "text": "أ",
+     "position": [
+      "K*rr + 0.25",
+      "K*hh + OY + 0.2",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "ب",
+     "position": [
+      "K*rr + 0.25",
+      "OY - 0.25",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "م",
+     "position": [
+      -0.3,
+      "OY - 0.25",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "جـ",
+     "position": [
+      -0.35,
+      "K*hh + OY + 0.15",
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "$ح = \\pi \\int_{٠}^{٤} [ص - \\frac{١}{٤} ص^{٢}] \\, ءص = \\frac{٨}{٣} \\pi \\approx ٨٫٣٨$",
+   "position": [
+    0.6,
+    -1.55,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "ex == 0",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "$ح = \\pi \\int_{٠}^{٢} (ص - ٢)^{٤} \\, ءص = \\frac{٣٢}{٥} \\pi \\approx ٢٠٫١١$",
+   "position": [
+    0.6,
+    -1.55,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "ex == 1",
+   "background": "rgba(14,22,38,0.8)"
+  },
+  {
+   "type": "text",
+   "text": "$ح = \\pi \\int_{٠}^{ع} نق^{٢} \\, ءص = \\pi \\, نق^{٢} \\, ع$",
+   "position": [
+    0.6,
+    -1.55,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "ex == 2",
+   "background": "rgba(14,22,38,0.8)"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "تا(ص) الخارجي",
+   "expr": "TY",
+   "digits": 3
+  },
+  {
+   "label": "هـ(ص) الداخلي",
+   "expr": "HY",
+   "digits": 3
+  },
+  {
+   "label": "مجموع الحلقات",
+   "expr": "SUM",
+   "digits": 3
+  },
+  {
+   "label": "الحجم الحقيقي",
+   "expr": "VEX",
+   "digits": 3
+  }
+ ],
+ "legend": [
+  {
+   "color": "#D0508A",
+   "label": "تا(ص)"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "هـ(ص)"
+  },
+  {
+   "color": "#E9B7CB",
+   "label": "المنطقة والجسم"
+  },
+  {
+   "color": "#F2994A",
+   "label": "الحلقة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "اكتب المنحنيين بدلالة ص",
+   "text": "عند الدوران حول محور الصادات نكتب كل منحنى على الصورة $س = تا(ص)$: المنحنى $ص = س^{٢}$ يصبح $س = \\sqrt{ص}$، والمستقيم $ص = ٢ س$ يصبح $س = \\frac{ص}{٢}$. المنطقة الوردية محصورة بينهما.",
+   "params": {
+    "ex": 0,
+    "an": 0,
+    "th": 0,
+    "sd": 0,
+    "ys": 50,
+    "ns": 6
+   },
+   "highlight": [
+    "labT",
+    "labH"
+   ]
+  },
+  {
+   "title": "حدود التكامل على محور الصادات",
+   "text": "نقاط التقاطع: $\\frac{ص}{٢} = \\sqrt{ص} \\Rightarrow ص^{٢} - ٤ ص = ٠ \\Rightarrow ص = ٠$ أو $ص = ٤$، فحدود التكامل على محور الصادات من ٠ إلى ٤ (النقطتان (٠ ، ٠) و (٢ ، ٤)).",
+   "params": {
+    "ex": 0,
+    "an": 0,
+    "th": 0,
+    "sd": 0
+   },
+   "highlight": [
+    "points",
+    "yaxis"
+   ]
+  },
+  {
+   "title": "الدوران والحلقة الأفقية",
+   "text": "تدور المنطقة حول محور الصادات فتولّد جسماً مجوّفاً، وكل مقطع أفقي فيه حلقة نصف قطرها الخارجي $\\sqrt{ص}$ والداخلي $\\frac{ص}{٢}$. عند $ص = ٢$: $تا = \\sqrt{٢} \\approx ١٫٤١$ و $هـ = ١$. حرّك منزلق «ارتفاع الحلقة».",
+   "params": {
+    "ex": 0,
+    "an": 1,
+    "sd": 0,
+    "ys": 50
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "slice"
+   ]
+  },
+  {
+   "title": "مثال (٧ − ٣٨) من الكتاب",
+   "text": "نجمع أحجام الحلقات الرقيقة $\\pi [(تا(ص))^{٢} - (هـ(ص))^{٢}] \\Delta ص$ ويتضاعف عددها حتى ٦٤: $ح = \\pi \\int_{٠}^{٤} [ص - \\frac{١}{٤} ص^{٢}] \\, ءص = \\pi [\\frac{١}{٢} ص^{٢} - \\frac{ص^{٣}}{١٢}]_{٠}^{٤} = \\frac{٨}{٣} \\pi \\approx ٨٫٣٨$ وحدة مكعبة.",
+   "params": {
+    "ex": 0,
+    "an": 2,
+    "th": 360
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "washers"
+   ]
+  },
+  {
+   "title": "مثال (٧ − ٣٦)",
+   "text": "المنطقة بين القطع $(ص - ٢)^{٢} = س$ والمحورين: $تا(ص) = (ص - ٢)^{٢}$ على $[٠ ، ٢]$ ولا يوجد منحنى داخلي. $ح = \\pi \\int_{٠}^{٢} (ص - ٢)^{٤} \\, ءص = \\frac{٣٢}{٥} \\pi \\approx ٢٠٫١١$ وحدة مكعبة. فعّل «إظهار الحلقات» (وهي هنا أقراص مصمتة لأنه لا يوجد منحنى داخلي)، وزد عددها، وقارن مجموعها بالحجم الحقيقي.",
+   "params": {
+    "ex": 1,
+    "an": 1,
+    "sd": 0,
+    "ns": 8,
+    "ys": 30
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "مثال (٧ − ٣٧): الأسطوانة",
+   "text": "دوران المستطيل أ ب م جـ حول محور الصادات يولّد أسطوانة نصف قطرها $نق$ وارتفاعها $ع$: $ح = \\pi \\int_{٠}^{ع} نق^{٢} \\, ءص = \\pi \\, نق^{٢} \\, ع$. مع $نق = ٢$ و $ع = ٣$ يكون $ح = ١٢ \\pi \\approx ٣٧٫٧$. غيّر نق و ع وتحقق من القانون.",
+   "params": {
+    "ex": 2,
+    "an": 1,
+    "sd": 0,
+    "rr": 2,
+    "hh": 3,
+    "ys": 50
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "rect"
+   ]
+  }
+ ]
+}

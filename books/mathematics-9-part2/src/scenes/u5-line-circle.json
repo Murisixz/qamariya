@@ -1,0 +1,426 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الأوضاع النسبية لدائرة ومستقيم",
+ "description": "مستقيم ودائرة مركزها م ونصف قطرها نق. قارن ==بعد المستقيم عن المركز== بنصف القطر: إذا كان البعد أكبر من نق فالمستقيم ==خارج الدائرة==، وإذا ساواه فهو ==مماس==، وإذا كان أصغر منه فهو ==قاطع== يقطع الدائرة في نقطتين والقطعة بينهما ==وتر==.",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   22
+  ],
+  "target": [
+   0,
+   0.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "r",
+   "label": "نصف القطر نق",
+   "min": 1,
+   "max": 5,
+   "step": 0.1,
+   "value": 3,
+   "unit": "سم"
+  },
+  {
+   "id": "d",
+   "label": "بعد المستقيم عن المركز",
+   "min": 0,
+   "max": 7,
+   "step": 0.1,
+   "value": 5,
+   "unit": "سم"
+  },
+  {
+   "id": "th",
+   "label": "دوران المستقيم",
+   "min": 0,
+   "max": 180,
+   "step": 1,
+   "value": 0,
+   "unit": "°"
+  },
+  {
+   "id": "perp",
+   "label": "إظهار العمود من المركز",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "K": "0.8",
+  "al": "(th + 90)*deg",
+  "nx": "cos(al)",
+  "ny": "sin(al)",
+  "tx": "-sin(al)",
+  "ty": "cos(al)",
+  "nn": "abs(d - r) < 0.05 ? 1 : (d < r ? 2 : 0)",
+  "h": "sqrt(max(r*r - d*d, 0))",
+  "Kx": "K*(d*nx + h*tx)",
+  "Ky": "K*(d*ny + h*ty)",
+  "Lx": "K*(d*nx - h*tx)",
+  "Ly": "K*(d*ny - h*ty)"
+ },
+ "time": {
+  "autoplay": false
+ },
+ "objects": [
+  {
+   "type": "curve",
+   "x": "0 + K*r*cos(u)",
+   "y": "0 + K*r*sin(u)",
+   "z": "0",
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 160,
+   "color": "#FFF6E6",
+   "width": 2.2,
+   "id": "circ",
+   "info": "**الدائرة م** ونصف قطرها نق."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "0",
+    "0",
+    0.02
+   ],
+   "color": "#FFF6E6",
+   "id": "M"
+  },
+  {
+   "type": "text",
+   "text": "م",
+   "position": [
+    "0 + -0.3",
+    "0 + -0.3",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "arrow",
+   "id": "line",
+   "from": [
+    "K*d*nx",
+    "K*d*ny",
+    0
+   ],
+   "to": [
+    "K*d*nx + 6.5*tx",
+    "K*d*ny + 6.5*ty",
+    0
+   ],
+   "color": "#E0A030",
+   "thickness": 0.035,
+   "headSize": 0.2,
+   "info": "**المستقيم**: حرّك بعده عن المركز وأدِره."
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "K*d*nx",
+    "K*d*ny",
+    0
+   ],
+   "to": [
+    "K*d*nx - 6.5*tx",
+    "K*d*ny - 6.5*ty",
+    0
+   ],
+   "color": "#E0A030",
+   "thickness": 0.035,
+   "headSize": 0.2
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0",
+     "0",
+     0.0
+    ],
+    [
+     "K*d*nx",
+     "K*d*ny",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2.2,
+   "dashed": true,
+   "visible": "perp == 1 && d > 0.05",
+   "id": "perpseg"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "K*d*nx + 0.22*(-nx)",
+     "K*d*ny + 0.22*(-ny)",
+     0.01
+    ],
+    [
+     "K*d*nx + 0.22*(-nx) + 0.22*(tx)",
+     "K*d*ny + 0.22*(-ny) + 0.22*(ty)",
+     0.01
+    ],
+    [
+     "K*d*nx + 0.22*(tx)",
+     "K*d*ny + 0.22*(ty)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "perp == 1 && d > 0.15"
+  },
+  {
+   "type": "text",
+   "text": "و",
+   "position": [
+    "K*d*nx + -0.35*nx + 0.4*tx",
+    "K*d*ny + -0.35*ny + 0.4*ty",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#2FA39A",
+   "visible": "perp == 1 && nn != 1 && d > 0.3"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Kx",
+     "Ky",
+     0.08
+    ],
+    [
+     "Lx",
+     "Ly",
+     0.08
+    ]
+   ],
+   "color": "#E0704F",
+   "width": 5,
+   "visible": "nn == 2",
+   "id": "chord"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "Kx",
+    "Ky",
+    0.02
+   ],
+   "color": "#E0704F",
+   "visible": "nn == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.08,
+   "position": [
+    "Lx",
+    "Ly",
+    0.02
+   ],
+   "color": "#E0704F",
+   "visible": "nn == 2"
+  },
+  {
+   "type": "text",
+   "text": "ك",
+   "position": [
+    "Kx + 0.35*tx + 0.25*nx",
+    "Ky + 0.35*ty + 0.25*ny",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#E0704F",
+   "visible": "nn == 2"
+  },
+  {
+   "type": "text",
+   "text": "ل",
+   "position": [
+    "Lx + -0.35*tx + 0.25*nx",
+    "Ly + -0.35*ty + 0.25*ny",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#E0704F",
+   "visible": "nn == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.11,
+   "position": [
+    "K*d*nx",
+    "K*d*ny",
+    0.02
+   ],
+   "color": "#E0704F",
+   "visible": "nn == 1",
+   "id": "T"
+  },
+  {
+   "type": "text",
+   "text": "ن",
+   "position": [
+    "K*d*nx + 0.35*nx",
+    "K*d*ny + 0.35*ny",
+    0.05
+   ],
+   "size": 0.95,
+   "color": "#E0704F",
+   "visible": "nn == 1"
+  },
+  {
+   "type": "text",
+   "text": "مستقيم خارج الدائرة: لا توجد نقطة مشتركة",
+   "position": [
+    0,
+    5.6,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "nn == 0"
+  },
+  {
+   "type": "text",
+   "text": "مماس: نقطة مشتركة واحدة هي نقطة التماس ن",
+   "position": [
+    0,
+    5.6,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "nn == 1"
+  },
+  {
+   "type": "text",
+   "text": "قاطع: نقطتان مشتركتان ك ، ل",
+   "position": [
+    0,
+    5.6,
+    0
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "#1A2A45",
+   "visible": "nn == 2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "نق",
+   "expr": "r",
+   "unit": "سم",
+   "digits": 1
+  },
+  {
+   "label": "البعد",
+   "expr": "d",
+   "unit": "سم",
+   "digits": 1
+  },
+  {
+   "label": "عدد النقاط المشتركة",
+   "expr": "nn",
+   "unit": "",
+   "digits": 0
+  },
+  {
+   "label": "طول الوتر ك ل",
+   "expr": "2*h",
+   "unit": "سم",
+   "digits": 2,
+   "visible": "nn == 2"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0A030",
+   "label": "المستقيم"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "العمود من المركز"
+  },
+  {
+   "color": "#E0704F",
+   "label": "النقاط المشتركة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مستقيم خارج الدائرة",
+   "text": "نق = ٣ سم وبعد المستقيم عن المركز ٥ سم. ==البعد أكبر من نصف القطر==: لا توجد نقطة مشتركة بين المستقيم والدائرة.",
+   "params": {
+    "r": 3,
+    "d": 5,
+    "th": 0,
+    "perp": 1
+   }
+  },
+  {
+   "title": "مماس",
+   "text": "اجعل البعد ٣ سم. ==البعد يساوي نصف القطر==: نقطة مشتركة واحدة ن هي ==نقطة التماس==، ويسمى المستقيم مماساً.",
+   "params": {
+    "r": 3,
+    "d": 3
+   },
+   "highlight": [
+    "T"
+   ]
+  },
+  {
+   "title": "قاطع",
+   "text": "اجعل البعد ١٫٨ سم. ==البعد أصغر من نصف القطر==: نقطتان مشتركتان ك ، ل، ويسمى المستقيم قاطعاً، و $\\overline{ك ل}$ وتر. أدِر المستقيم: الحالة لا تتغير ما دام البعد ثابتاً.",
+   "params": {
+    "r": 3,
+    "d": 1.8
+   },
+   "highlight": [
+    "chord"
+   ]
+  },
+  {
+   "title": "القطر أطول وتر",
+   "text": "اجعل البعد صفراً: يمر المستقيم بالمركز فيصبح الوتر ==قطراً== طوله $٢ \\times ٣ = ٦$ سم، وهو أطول وتر في الدائرة.",
+   "params": {
+    "r": 3,
+    "d": 0
+   },
+   "highlight": [
+    "chord"
+   ]
+  },
+  {
+   "title": "تمرين: نصف القطر ٥ سم",
+   "text": "إذا كان نصف قطر الدائرة ٥ سم فإن قطرها = $٢ \\times ٥ = ١٠$ سم (اقرأ طول الوتر ك ل).",
+   "params": {
+    "r": 5,
+    "d": 0
+   }
+  }
+ ]
+}

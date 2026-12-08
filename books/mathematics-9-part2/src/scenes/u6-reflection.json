@@ -1,0 +1,1239 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الانعكاس في مستقيم",
+ "description": "صورة النقطة أ بالانعكاس في المستقيم ل هي النقطة أ١ بحيث يكون ل ==عمودياً على أ أ١ وينصفها==. والانعكاس ==يحفظ الأطوال وقياسات الزوايا==. في محور السينات: (س ، ص) ← (س ، −ص)، وفي محور الصادات: (س ، ص) ← (−س ، ص).",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   20
+  ],
+  "target": [
+   0,
+   0.3,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "am",
+   "label": "محور الانعكاس ل",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "محور الصادات"
+    },
+    {
+     "value": 1,
+     "label": "محور السينات"
+    },
+    {
+     "value": 2,
+     "label": "مستقيم آخر"
+    }
+   ],
+   "value": 0
+  },
+  {
+   "id": "shw",
+   "label": "الشكل",
+   "type": "choice",
+   "options": [
+    {
+     "value": 0,
+     "label": "نقطة"
+    },
+    {
+     "value": 1,
+     "label": "قطعة"
+    },
+    {
+     "value": 2,
+     "label": "مثلث"
+    }
+   ],
+   "value": 2
+  },
+  {
+   "id": "th",
+   "label": "ميل المستقيم ل (مستقيم آخر)",
+   "min": 0,
+   "max": 180,
+   "step": 5,
+   "value": 45,
+   "unit": "°"
+  },
+  {
+   "id": "q",
+   "label": "بعد ل عن نقطة الأصل (مستقيم آخر)",
+   "min": -6,
+   "max": 6,
+   "step": 0.5,
+   "value": 0
+  },
+  {
+   "id": "perp",
+   "label": "إظهار الأعمدة على المحور",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "sym",
+   "label": "شكل متناظر (مثلث متساوي الساقين)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "ax",
+   "label": "س أ",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 3
+  },
+  {
+   "id": "ay",
+   "label": "ص أ",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 5
+  },
+  {
+   "id": "bx",
+   "label": "س ب",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 6
+  },
+  {
+   "id": "by",
+   "label": "ص ب",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 2
+  },
+  {
+   "id": "cx",
+   "label": "س جـ",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 2
+  },
+  {
+   "id": "cy",
+   "label": "ص جـ",
+   "min": -8,
+   "max": 8,
+   "step": 0.5,
+   "value": 1
+  }
+ ],
+ "vars": {
+  "TH": "am == 0 ? 90 : (am == 1 ? 0 : th)",
+  "QQ": "am == 2 ? q : 0",
+  "ux": "cos(TH*deg)",
+  "uy": "sin(TH*deg)",
+  "Qx": "QQ*uy",
+  "Qy": "-QQ*ux",
+  "Ax": "sym == 1 ? 0 : ax",
+  "Ay": "sym == 1 ? 5 : ay",
+  "Bx": "sym == 1 ? -3 : bx",
+  "By": "sym == 1 ? -1 : by",
+  "Cx": "sym == 1 ? 3 : cx",
+  "Cy": "sym == 1 ? -1 : cy",
+  "sA": "(Ax - Qx)*ux + (Ay - Qy)*uy",
+  "FAx": "Qx + sA*ux",
+  "FAy": "Qy + sA*uy",
+  "A1x": "2*FAx - Ax",
+  "A1y": "2*FAy - Ay",
+  "dA": "hypot(Ax - FAx, Ay - FAy)",
+  "sB": "(Bx - Qx)*ux + (By - Qy)*uy",
+  "FBx": "Qx + sB*ux",
+  "FBy": "Qy + sB*uy",
+  "B1x": "2*FBx - Bx",
+  "B1y": "2*FBy - By",
+  "dB": "hypot(Bx - FBx, By - FBy)",
+  "sC": "(Cx - Qx)*ux + (Cy - Qy)*uy",
+  "FCx": "Qx + sC*ux",
+  "FCy": "Qy + sC*uy",
+  "C1x": "2*FCx - Cx",
+  "C1y": "2*FCy - Cy",
+  "dC": "hypot(Cx - FCx, Cy - FCy)",
+  "Gx": "(Ax + Bx + Cx)/3",
+  "Gy": "(Ay + By + Cy)/3",
+  "G1x": "(A1x + B1x + C1x)/3",
+  "G1y": "(A1y + B1y + C1y)/3",
+  "s": "0"
+ },
+ "time": {
+  "autoplay": false
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 21,
+   "var": "j",
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      "0.5*(-10 + j)",
+      -5.0,
+      -0.03
+     ],
+     [
+      "0.5*(-10 + j)",
+      5.0,
+      -0.03
+     ]
+    ],
+    "color": "#1E2C44",
+    "width": 1
+   }
+  },
+  {
+   "type": "repeat",
+   "count": 21,
+   "var": "j",
+   "template": {
+    "type": "line",
+    "points": [
+     [
+      -5.0,
+      "0.5*(-10 + j)",
+      -0.03
+     ],
+     [
+      5.0,
+      "0.5*(-10 + j)",
+      -0.03
+     ]
+    ],
+    "color": "#1E2C44",
+    "width": 1
+   }
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -5.0,
+    0,
+    -0.02
+   ],
+   "to": [
+    5.35,
+    0,
+    -0.02
+   ],
+   "color": "#8E99A4",
+   "thickness": 0.018,
+   "headSize": 0.16
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -5.0,
+    -0.02
+   ],
+   "to": [
+    0,
+    5.35,
+    -0.02
+   ],
+   "color": "#8E99A4",
+   "thickness": 0.018,
+   "headSize": 0.16
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    5.35,
+    -0.35,
+    0
+   ],
+   "size": 0.85,
+   "color": "#8E99A4"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    0.35,
+    5.35,
+    0
+   ],
+   "size": 0.85,
+   "color": "#8E99A4"
+  },
+  {
+   "type": "text",
+   "text": "و",
+   "position": [
+    -0.25,
+    -0.28,
+    0
+   ],
+   "size": 0.8,
+   "color": "#8E99A4"
+  },
+  {
+   "type": "text",
+   "text": "$-٨$",
+   "position": [
+    -4.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٦$",
+   "position": [
+    -3.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٤$",
+   "position": [
+    -2.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٢$",
+   "position": [
+    -1.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٢$",
+   "position": [
+    1.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٤$",
+   "position": [
+    2.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٦$",
+   "position": [
+    3.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٨$",
+   "position": [
+    4.0,
+    -0.3,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٨$",
+   "position": [
+    -0.32,
+    -4.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٦$",
+   "position": [
+    -0.32,
+    -3.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٤$",
+   "position": [
+    -0.32,
+    -2.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$-٢$",
+   "position": [
+    -0.32,
+    -1.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٢$",
+   "position": [
+    -0.32,
+    1.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٤$",
+   "position": [
+    -0.32,
+    2.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٦$",
+   "position": [
+    -0.32,
+    3.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "text",
+   "text": "$٨$",
+   "position": [
+    -0.32,
+    4.0,
+    0
+   ],
+   "size": 0.7,
+   "color": "#7D8A9B"
+  },
+  {
+   "type": "line",
+   "id": "axis",
+   "points": [
+    [
+     "0.5*(Qx - 14*ux)",
+     "0.5*(Qy - 14*uy)",
+     0.01
+    ],
+    [
+     "0.5*(Qx + 14*ux)",
+     "0.5*(Qy + 14*uy)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 4,
+   "info": "**محور الانعكاس ل**."
+  },
+  {
+   "type": "text",
+   "text": "ل",
+   "position": [
+    "0.5*(Qx + 7.5*ux) + 0.3*(-uy)",
+    "0.5*(Qy + 7.5*uy) + 0.3*ux",
+    0.05
+   ],
+   "size": 1,
+   "color": "#2FA39A"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Ax)",
+     "0.5*(Ay)",
+     0
+    ],
+    [
+     "0.5*(Bx)",
+     "0.5*(By)",
+     0
+    ],
+    [
+     "0.5*(Cx)",
+     "0.5*(Cy)",
+     0
+    ]
+   ],
+   "closed": true,
+   "color": "#E8E2D4",
+   "width": 3,
+   "visible": "shw == 2",
+   "id": "T0"
+  },
+  {
+   "type": "surface",
+   "x": "(1 - u)*0.5*(Ax) + u*((1 - v)*0.5*(Bx) + v*0.5*(Cx))",
+   "y": "(1 - u)*0.5*(Ay) + u*((1 - v)*0.5*(By) + v*0.5*(Cy))",
+   "z": "-0.01",
+   "segments": [
+    2,
+    2
+   ],
+   "color": "#E8E2D4",
+   "opacity": 0.18,
+   "visible": "shw == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "position": [
+    "0.5*(Ax)",
+    "0.5*(Ay)",
+    0.02
+   ],
+   "color": "#E8E2D4",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "position": [
+    "0.5*(Bx)",
+    "0.5*(By)",
+    0.02
+   ],
+   "color": "#E8E2D4",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "position": [
+    "0.5*(Cx)",
+    "0.5*(Cy)",
+    0.02
+   ],
+   "color": "#E8E2D4",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(A1x)",
+     "0.5*(A1y)",
+     0
+    ],
+    [
+     "0.5*(B1x)",
+     "0.5*(B1y)",
+     0
+    ],
+    [
+     "0.5*(C1x)",
+     "0.5*(C1y)",
+     0
+    ]
+   ],
+   "closed": true,
+   "color": "#5CC48A",
+   "width": 3,
+   "visible": "shw == 2",
+   "id": "T1"
+  },
+  {
+   "type": "surface",
+   "x": "(1 - u)*0.5*(A1x) + u*((1 - v)*0.5*(B1x) + v*0.5*(C1x))",
+   "y": "(1 - u)*0.5*(A1y) + u*((1 - v)*0.5*(B1y) + v*0.5*(C1y))",
+   "z": "-0.01",
+   "segments": [
+    2,
+    2
+   ],
+   "color": "#5CC48A",
+   "opacity": 0.18,
+   "visible": "shw == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "position": [
+    "0.5*(A1x)",
+    "0.5*(A1y)",
+    0.02
+   ],
+   "color": "#5CC48A",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "position": [
+    "0.5*(B1x)",
+    "0.5*(B1y)",
+    0.02
+   ],
+   "color": "#5CC48A",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.075,
+   "position": [
+    "0.5*(C1x)",
+    "0.5*(C1y)",
+    0.02
+   ],
+   "color": "#5CC48A",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Ax)",
+     "0.5*(Ay)",
+     0.0
+    ],
+    [
+     "0.5*(Bx)",
+     "0.5*(By)",
+     0.0
+    ]
+   ],
+   "color": "#E8E2D4",
+   "width": 3,
+   "visible": "shw == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(A1x)",
+     "0.5*(A1y)",
+     0.0
+    ],
+    [
+     "0.5*(B1x)",
+     "0.5*(B1y)",
+     0.0
+    ]
+   ],
+   "color": "#5CC48A",
+   "width": 3,
+   "visible": "shw == 1",
+   "id": "AB1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Ax)",
+     "0.5*(Ay)",
+     0.0
+    ],
+    [
+     "0.5*(A1x)",
+     "0.5*(A1y)",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "dashed": true,
+   "visible": "perp == 1 && dA > 0.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(FAx) + 0.17*(ux)",
+     "0.5*(FAy) + 0.17*(uy)",
+     0.01
+    ],
+    [
+     "0.5*(FAx) + 0.17*(ux) + 0.17*(-sign(sA)*(-uy))",
+     "0.5*(FAy) + 0.17*(uy) + 0.17*(-sign(sA)*ux)",
+     0.01
+    ],
+    [
+     "0.5*(FAx) + 0.17*(-sign(sA)*(-uy))",
+     "0.5*(FAy) + 0.17*(-sign(sA)*ux)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "perp == 1 && dA > 0.05 && dA > 0.4"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(Ax) + 0.5*(FAx))/2 + 0.0*(-uy) - 0.14*(ux)",
+     "(0.5*(Ay) + 0.5*(FAy))/2 + 0.0*(ux) + 0.14*(-uy)",
+     0.01
+    ],
+    [
+     "(0.5*(Ax) + 0.5*(FAx))/2 + 0.0*(-uy) + 0.14*(ux)",
+     "(0.5*(Ay) + 0.5*(FAy))/2 + 0.0*(ux) - 0.14*(-uy)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "perp == 1 && dA > 0.05 && dA > 0.6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(A1x) + 0.5*(FAx))/2 + 0.0*(-uy) - 0.14*(ux)",
+     "(0.5*(A1y) + 0.5*(FAy))/2 + 0.0*(ux) + 0.14*(-uy)",
+     0.01
+    ],
+    [
+     "(0.5*(A1x) + 0.5*(FAx))/2 + 0.0*(-uy) + 0.14*(ux)",
+     "(0.5*(A1y) + 0.5*(FAy))/2 + 0.0*(ux) - 0.14*(-uy)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "perp == 1 && dA > 0.05 && dA > 0.6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "0.5*(Ax)",
+    "0.5*(Ay)",
+    0.02
+   ],
+   "color": "#E8E2D4"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "0.5*(A1x)",
+    "0.5*(A1y)",
+    0.02
+   ],
+   "color": "#5CC48A"
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    "0.5*(Ax) + 0.42*(Ax - Gx)/max(hypot(Ax - Gx, Ay - Gy), 0.01)",
+    "0.5*(Ay) + 0.42*(Ay - Gy)/max(hypot(Ax - Gx, Ay - Gy), 0.01)",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#E8E2D4"
+  },
+  {
+   "type": "text",
+   "text": "$أ_{١}$",
+   "position": [
+    "0.5*(A1x) + 0.42*(A1x - G1x)/max(hypot(A1x - G1x, A1y - G1y), 0.01)",
+    "0.5*(A1y) + 0.42*(A1y - G1y)/max(hypot(A1x - G1x, A1y - G1y), 0.01)",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#5CC48A",
+   "visible": "dA > 0.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Bx)",
+     "0.5*(By)",
+     0.0
+    ],
+    [
+     "0.5*(B1x)",
+     "0.5*(B1y)",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "dashed": true,
+   "visible": "perp == 1 && shw >= 1 && dB > 0.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(FBx) + 0.17*(ux)",
+     "0.5*(FBy) + 0.17*(uy)",
+     0.01
+    ],
+    [
+     "0.5*(FBx) + 0.17*(ux) + 0.17*(-sign(sB)*(-uy))",
+     "0.5*(FBy) + 0.17*(uy) + 0.17*(-sign(sB)*ux)",
+     0.01
+    ],
+    [
+     "0.5*(FBx) + 0.17*(-sign(sB)*(-uy))",
+     "0.5*(FBy) + 0.17*(-sign(sB)*ux)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "perp == 1 && shw >= 1 && dB > 0.05 && dB > 0.4"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(Bx) + 0.5*(FBx))/2 + 0.0*(-uy) - 0.14*(ux)",
+     "(0.5*(By) + 0.5*(FBy))/2 + 0.0*(ux) + 0.14*(-uy)",
+     0.01
+    ],
+    [
+     "(0.5*(Bx) + 0.5*(FBx))/2 + 0.0*(-uy) + 0.14*(ux)",
+     "(0.5*(By) + 0.5*(FBy))/2 + 0.0*(ux) - 0.14*(-uy)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "perp == 1 && shw >= 1 && dB > 0.05 && dB > 0.6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(B1x) + 0.5*(FBx))/2 + 0.0*(-uy) - 0.14*(ux)",
+     "(0.5*(B1y) + 0.5*(FBy))/2 + 0.0*(ux) + 0.14*(-uy)",
+     0.01
+    ],
+    [
+     "(0.5*(B1x) + 0.5*(FBx))/2 + 0.0*(-uy) + 0.14*(ux)",
+     "(0.5*(B1y) + 0.5*(FBy))/2 + 0.0*(ux) - 0.14*(-uy)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "perp == 1 && shw >= 1 && dB > 0.05 && dB > 0.6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "0.5*(Bx)",
+    "0.5*(By)",
+    0.02
+   ],
+   "color": "#E8E2D4",
+   "visible": "shw >= 1"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "0.5*(B1x)",
+    "0.5*(B1y)",
+    0.02
+   ],
+   "color": "#5CC48A",
+   "visible": "shw >= 1"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "0.5*(Bx) + 0.42*(Bx - Gx)/max(hypot(Bx - Gx, By - Gy), 0.01)",
+    "0.5*(By) + 0.42*(By - Gy)/max(hypot(Bx - Gx, By - Gy), 0.01)",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#E8E2D4",
+   "visible": "shw >= 1"
+  },
+  {
+   "type": "text",
+   "text": "$ب_{١}$",
+   "position": [
+    "0.5*(B1x) + 0.42*(B1x - G1x)/max(hypot(B1x - G1x, B1y - G1y), 0.01)",
+    "0.5*(B1y) + 0.42*(B1y - G1y)/max(hypot(B1x - G1x, B1y - G1y), 0.01)",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#5CC48A",
+   "visible": "shw >= 1 && dB > 0.05 && !(sym == 1 && am == 0 && shw == 2)"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(Cx)",
+     "0.5*(Cy)",
+     0.0
+    ],
+    [
+     "0.5*(C1x)",
+     "0.5*(C1y)",
+     0.0
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "dashed": true,
+   "visible": "perp == 1 && shw == 2 && dC > 0.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "0.5*(FCx) + 0.17*(ux)",
+     "0.5*(FCy) + 0.17*(uy)",
+     0.01
+    ],
+    [
+     "0.5*(FCx) + 0.17*(ux) + 0.17*(-sign(sC)*(-uy))",
+     "0.5*(FCy) + 0.17*(uy) + 0.17*(-sign(sC)*ux)",
+     0.01
+    ],
+    [
+     "0.5*(FCx) + 0.17*(-sign(sC)*(-uy))",
+     "0.5*(FCy) + 0.17*(-sign(sC)*ux)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 1.8,
+   "visible": "perp == 1 && shw == 2 && dC > 0.05 && dC > 0.4"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(Cx) + 0.5*(FCx))/2 + 0.0*(-uy) - 0.14*(ux)",
+     "(0.5*(Cy) + 0.5*(FCy))/2 + 0.0*(ux) + 0.14*(-uy)",
+     0.01
+    ],
+    [
+     "(0.5*(Cx) + 0.5*(FCx))/2 + 0.0*(-uy) + 0.14*(ux)",
+     "(0.5*(Cy) + 0.5*(FCy))/2 + 0.0*(ux) - 0.14*(-uy)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "perp == 1 && shw == 2 && dC > 0.05 && dC > 0.6"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "(0.5*(C1x) + 0.5*(FCx))/2 + 0.0*(-uy) - 0.14*(ux)",
+     "(0.5*(C1y) + 0.5*(FCy))/2 + 0.0*(ux) + 0.14*(-uy)",
+     0.01
+    ],
+    [
+     "(0.5*(C1x) + 0.5*(FCx))/2 + 0.0*(-uy) + 0.14*(ux)",
+     "(0.5*(C1y) + 0.5*(FCy))/2 + 0.0*(ux) - 0.14*(-uy)",
+     0.01
+    ]
+   ],
+   "color": "#2FA39A",
+   "width": 2,
+   "visible": "perp == 1 && shw == 2 && dC > 0.05 && dC > 0.6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "0.5*(Cx)",
+    "0.5*(Cy)",
+    0.02
+   ],
+   "color": "#E8E2D4",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.09,
+   "position": [
+    "0.5*(C1x)",
+    "0.5*(C1y)",
+    0.02
+   ],
+   "color": "#5CC48A",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "text",
+   "text": "جـ",
+   "position": [
+    "0.5*(Cx) + 0.42*(Cx - Gx)/max(hypot(Cx - Gx, Cy - Gy), 0.01)",
+    "0.5*(Cy) + 0.42*(Cy - Gy)/max(hypot(Cx - Gx, Cy - Gy), 0.01)",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#E8E2D4",
+   "visible": "shw == 2"
+  },
+  {
+   "type": "text",
+   "text": "$جـ_{١}$",
+   "position": [
+    "0.5*(C1x) + 0.42*(C1x - G1x)/max(hypot(C1x - G1x, C1y - G1y), 0.01)",
+    "0.5*(C1y) + 0.42*(C1y - G1y)/max(hypot(C1x - G1x, C1y - G1y), 0.01)",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#5CC48A",
+   "visible": "shw == 2 && dC > 0.05 && !(sym == 1 && am == 0)"
+  },
+  {
+   "type": "text",
+   "text": "أ على المحور: صورتها هي النقطة نفسها",
+   "position": [
+    "0.5*(0)",
+    "0.5*(-7.2)",
+    0.05
+   ],
+   "size": 0.82,
+   "color": "#2FA39A",
+   "background": "#1A2A45",
+   "visible": "dA < 0.05"
+  },
+  {
+   "type": "text",
+   "text": "صورة ب هي جـ ، وصورة جـ هي ب",
+   "position": [
+    0,
+    -1.3,
+    0.05
+   ],
+   "size": 0.8,
+   "color": "#5CC48A",
+   "background": "#1A2A45",
+   "visible": "sym == 1 && am == 0 && shw == 2"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "س(أ١)",
+   "expr": "abs(A1x) < 0.0005 ? 0 : A1x",
+   "unit": "",
+   "digits": 2
+  },
+  {
+   "label": "ص(أ١)",
+   "expr": "abs(A1y) < 0.0005 ? 0 : A1y",
+   "unit": "",
+   "digits": 2
+  },
+  {
+   "label": "س(ب١)",
+   "expr": "abs(B1x) < 0.0005 ? 0 : B1x",
+   "unit": "",
+   "digits": 2,
+   "visible": "shw >= 1"
+  },
+  {
+   "label": "ص(ب١)",
+   "expr": "abs(B1y) < 0.0005 ? 0 : B1y",
+   "unit": "",
+   "digits": 2,
+   "visible": "shw >= 1"
+  },
+  {
+   "label": "س(جـ١)",
+   "expr": "abs(C1x) < 0.0005 ? 0 : C1x",
+   "unit": "",
+   "digits": 2,
+   "visible": "shw == 2"
+  },
+  {
+   "label": "ص(جـ١)",
+   "expr": "abs(C1y) < 0.0005 ? 0 : C1y",
+   "unit": "",
+   "digits": 2,
+   "visible": "shw == 2"
+  },
+  {
+   "label": "|أ ب|",
+   "expr": "hypot(Bx - Ax, By - Ay)",
+   "unit": "",
+   "digits": 2,
+   "visible": "shw >= 1"
+  },
+  {
+   "label": "|أ١ ب١|",
+   "expr": "hypot(B1x - A1x, B1y - A1y)",
+   "unit": "",
+   "digits": 2,
+   "visible": "shw >= 1"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E8E2D4",
+   "label": "الأصل"
+  },
+  {
+   "color": "#5CC48A",
+   "label": "الصورة"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "محور الانعكاس والأعمدة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "تعريف الانعكاس",
+   "text": "صورة النقطة أ(٣ ، ٥) بالانعكاس في محور الصادات هي أ١(−٣ ، ٥). لاحظ: المحور ==عمودي على أ أ١ وينصفها== (علامتا التساوي).",
+   "params": {
+    "am": 0,
+    "shw": 0,
+    "perp": 1,
+    "sym": 0,
+    "ax": 3,
+    "ay": 5,
+    "bx": 6,
+    "by": 2,
+    "cx": 2,
+    "cy": 1
+   }
+  },
+  {
+   "title": "نقطة على المحور",
+   "text": "اجعل س أ = ٠ فتقع أ على محور الانعكاس: ==صورة النقطة الواقعة على محور الانعكاس هي النقطة نفسها==.",
+   "params": {
+    "am": 0,
+    "shw": 0,
+    "ax": 0,
+    "ay": 5
+   }
+  },
+  {
+   "title": "الخواص",
+   "text": "صورة المثلث أ ب جـ في المستقيم ل. قارن |أ ب| و |أ١ ب١|: ==الانعكاس يحفظ الأطوال وقياس الزوايا== فالمثلثان متطابقان. جرّب «مستقيم آخر» وغيّر ميله.",
+   "params": {
+    "am": 2,
+    "th": 45,
+    "q": 0,
+    "shw": 2,
+    "ax": 3,
+    "ay": 5,
+    "bx": 6,
+    "by": 2,
+    "cx": 2,
+    "cy": 1
+   },
+   "highlight": [
+    "T1"
+   ]
+  },
+  {
+   "title": "مثال (٣) من الكتاب",
+   "text": "أ(٣ ، ٧) و ب(٧ ، ٣) ومحور الانعكاس محور الصادات: $أ_{١}(-٣ ، ٧)$ و $ب_{١}(-٧ ، ٣)$، والشكل أ ب ب١ أ١ ==متناظر حول محور الصادات==.",
+   "params": {
+    "am": 0,
+    "shw": 1,
+    "sym": 0,
+    "ax": 3,
+    "ay": 7,
+    "bx": 7,
+    "by": 3
+   },
+   "camera": {
+    "position": [
+     0,
+     2.0,
+     21.5
+    ],
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "fov": 45
+   }
+  },
+  {
+   "title": "محور التناظر",
+   "text": "مثلث متساوي الساقين رأسه على محور الصادات: صورته بالانعكاس في محور الصادات ==تقع عليه نفسه==، فمحور الصادات ==محور تناظر== له. جرّب محور السينات: لا تنطبق الصورة.",
+   "params": {
+    "am": 0,
+    "shw": 2,
+    "sym": 1
+   },
+   "camera": {
+    "position": [
+     0,
+     0.3,
+     20
+    ],
+    "target": [
+     0,
+     0.3,
+     0
+    ],
+    "fov": 45
+   }
+  }
+ ]
+}

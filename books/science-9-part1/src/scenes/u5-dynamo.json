@@ -1,0 +1,1146 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الدينامو البسيط والتيار المتردد",
+ "description": "يدور ملف (أ ب جـ د) بين قطبي مغناطيس، فيقطع ضلعاه خطوط المجال ويتولد فيهما ==تيار تأثيري== يخرج عن طريق الحلقتين (س، ص) والفرشتين (ف١، ف٢) إلى الدائرة الخارجية. يتغير اتجاه التيار كل نصف دورة فهو ==تيار متردد==. الدينامو يحول ==الطاقة الحركية إلى طاقة كهربائية==. (رسم تخطيطي.)",
+ "camera": {
+  "position": [
+   2.6,
+   9.6,
+   14.6
+  ],
+  "target": [
+   0.0,
+   0.6,
+   0.6
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false,
+  "light": "soft"
+ },
+ "params": [
+  {
+   "id": "w",
+   "label": "سرعة إدارة الملف",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "value": 0.25,
+   "unit": "دورة/ث"
+  },
+  {
+   "id": "N",
+   "label": "عدد لفات الملف",
+   "min": 10,
+   "max": 100,
+   "step": 10,
+   "value": 50
+  },
+  {
+   "id": "rule",
+   "label": "قاعدة اليد اليمنى",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "comm",
+   "label": "استخدم المبدِّل",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "R0": "1.0",
+  "phi": "tau*w*t",
+  "amp": "(N/50)*(w/1)*0.5",
+  "win": "clamp(2/(w + 0.001), 2, 20)",
+  "Inow": "comm == 1 ? amp*abs(sin(phi)) : amp*sin(phi)",
+  "Icoil": "amp*sin(phi)",
+  "kk": "clamp(Inow/1.0, -1, 1)",
+  "ka": "abs(Icoil) > 0.003 ? sign(Icoil)*(0.35 + 0.65*clamp(abs(Icoil)/(amp + 0.0001), 0, 1)) : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 40,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    1.1,
+    2.6,
+    2.8
+   ],
+   "position": [
+    -2.45,
+    0,
+    0
+   ],
+   "color": "#C0453F",
+   "info": "**القطب الجنوبي (ج)** للمغناطيس."
+  },
+  {
+   "type": "box",
+   "size": [
+    1.1,
+    2.6,
+    2.8
+   ],
+   "position": [
+    2.45,
+    0,
+    0
+   ],
+   "color": "#4C7BD9",
+   "info": "**القطب الشمالي (ش)** للمغناطيس."
+  },
+  {
+   "type": "text",
+   "text": "ج",
+   "position": [
+    -2.45,
+    1.75,
+    0
+   ],
+   "size": 1.2,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "ش",
+   "position": [
+    2.45,
+    1.75,
+    0
+   ],
+   "size": 1.2,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "group",
+   "id": "field",
+   "children": [
+    {
+     "type": "line",
+     "points": [
+      [
+       1.85,
+       -0.95,
+       -0.8
+      ],
+      [
+       -1.85,
+       -0.95,
+       -0.8
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 1.2,
+     "dashed": true,
+     "opacity": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.18,
+     "position": [
+      -1.55,
+      -0.95,
+      -0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "color": "#8FB0FF"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.85,
+       -0.95,
+       0.8
+      ],
+      [
+       -1.85,
+       -0.95,
+       0.8
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 1.2,
+     "dashed": true,
+     "opacity": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.18,
+     "position": [
+      -1.55,
+      -0.95,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "color": "#8FB0FF"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.85,
+       0,
+       -0.8
+      ],
+      [
+       -1.85,
+       0,
+       -0.8
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 1.2,
+     "dashed": true,
+     "opacity": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.18,
+     "position": [
+      -1.55,
+      0,
+      -0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "color": "#8FB0FF"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.85,
+       0,
+       0.8
+      ],
+      [
+       -1.85,
+       0,
+       0.8
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 1.2,
+     "dashed": true,
+     "opacity": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.18,
+     "position": [
+      -1.55,
+      0,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "color": "#8FB0FF"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.85,
+       0.95,
+       -0.8
+      ],
+      [
+       -1.85,
+       0.95,
+       -0.8
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 1.2,
+     "dashed": true,
+     "opacity": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.18,
+     "position": [
+      -1.55,
+      0.95,
+      -0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "color": "#8FB0FF"
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       1.85,
+       0.95,
+       0.8
+      ],
+      [
+       -1.85,
+       0.95,
+       0.8
+      ]
+     ],
+     "color": "#8FB0FF",
+     "width": 1.2,
+     "dashed": true,
+     "opacity": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.18,
+     "position": [
+      -1.55,
+      0.95,
+      0.8
+     ],
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "color": "#8FB0FF"
+    }
+   ],
+   "info": "**خطوط المجال المغناطيسي** من القطب الشمالي (ش) إلى القطب الجنوبي (ج)."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.08,
+   "height": 3.4,
+   "axis": "z",
+   "position": [
+    0,
+    0,
+    0.9
+   ],
+   "color": "#9AA5B1"
+  },
+  {
+   "type": "group",
+   "id": "coil",
+   "rotation": [
+    0,
+    0,
+    "phi"
+   ],
+   "children": [
+    {
+     "type": "rod",
+     "id": "sideAB",
+     "from": [
+      0,
+      -1.0,
+      1.1
+     ],
+     "to": [
+      0,
+      -1.0,
+      -1.1
+     ],
+     "radius": 0.07,
+     "color": "#D9822B",
+     "info": "**الضلع (أ ب)** من الملف."
+    },
+    {
+     "type": "rod",
+     "id": "sideCD",
+     "from": [
+      0,
+      1.0,
+      -1.1
+     ],
+     "to": [
+      0,
+      1.0,
+      1.1
+     ],
+     "radius": 0.07,
+     "color": "#D9822B",
+     "info": "**الضلع (جـ د)** من الملف."
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      -1.0,
+      -1.1
+     ],
+     "to": [
+      0,
+      1.0,
+      -1.1
+     ],
+     "radius": 0.07,
+     "color": "#D9822B"
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      -1.0,
+      1.1
+     ],
+     "to": [
+      0,
+      -0.3,
+      1.1
+     ],
+     "radius": 0.07,
+     "color": "#D9822B"
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      1.0,
+      1.1
+     ],
+     "to": [
+      0,
+      0.3,
+      1.1
+     ],
+     "radius": 0.07,
+     "color": "#D9822B"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.55,
+     "height": 2.0,
+     "axis": "z",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": "#6E7580",
+     "opacity": 0.55,
+     "info": "أسطوانة من الحديد المطاوع تدور مع الملف."
+    },
+    {
+     "type": "text",
+     "text": "أ",
+     "position": [
+      0,
+      -1.25,
+      1.25
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "ب",
+     "position": [
+      0,
+      -1.25,
+      -1.25
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "جـ",
+     "position": [
+      0,
+      1.25,
+      -1.25
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "د",
+     "position": [
+      0,
+      1.25,
+      1.25
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.0,
+      -0.8,
+      "-0.6*ka"
+     ],
+     "to": [
+      0.0,
+      -0.8,
+      "0.6*ka"
+     ],
+     "color": "#F7DC6F",
+     "thickness": 0.06,
+     "headSize": 0.22
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.0,
+      0.8,
+      "0.6*ka"
+     ],
+     "to": [
+      0.0,
+      0.8,
+      "-0.6*ka"
+     ],
+     "color": "#F7DC6F",
+     "thickness": 0.06,
+     "headSize": 0.22
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      -0.3,
+      1.1
+     ],
+     "to": [
+      0,
+      -0.3,
+      1.7
+     ],
+     "radius": 0.04,
+     "color": "#D9822B",
+     "visible": "comm == 0"
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      0.3,
+      1.1
+     ],
+     "to": [
+      0,
+      0.3,
+      2.15
+     ],
+     "radius": 0.04,
+     "color": "#D9822B",
+     "visible": "comm == 0"
+    },
+    {
+     "type": "torus",
+     "id": "ringS",
+     "radius": 0.3,
+     "tube": 0.07,
+     "axis": "z",
+     "position": [
+      0,
+      0,
+      1.7
+     ],
+     "color": "#E0C068",
+     "visible": "comm == 0",
+     "info": "**الحلقة (س)**: متصلة بالطرف (أ) وتدور مع الملف."
+    },
+    {
+     "type": "torus",
+     "id": "ringP",
+     "radius": 0.3,
+     "tube": 0.07,
+     "axis": "z",
+     "position": [
+      0,
+      0,
+      2.15
+     ],
+     "color": "#E0C068",
+     "visible": "comm == 0",
+     "info": "**الحلقة (ص)**: متصلة بالطرف (د) وتدور مع الملف."
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      -0.3,
+      1.1
+     ],
+     "to": [
+      0,
+      -0.3,
+      1.9
+     ],
+     "radius": 0.04,
+     "color": "#D9822B",
+     "visible": "comm == 1"
+    },
+    {
+     "type": "rod",
+     "from": [
+      0,
+      0.3,
+      1.1
+     ],
+     "to": [
+      0,
+      0.3,
+      1.9
+     ],
+     "radius": 0.04,
+     "color": "#D9822B",
+     "visible": "comm == 1"
+    },
+    {
+     "type": "torus",
+     "radius": 0.3,
+     "tube": 0.07,
+     "arc": 2.8,
+     "axis": "z",
+     "position": [
+      0,
+      0,
+      1.9
+     ],
+     "rotation": [
+      0,
+      0,
+      3.3116
+     ],
+     "color": "#E0C068",
+     "visible": "comm == 1",
+     "info": "**المبدِّل**: حلقة مشقوقة نصفين تعكس توصيل طرفي الملف كل نصف دورة."
+    },
+    {
+     "type": "torus",
+     "radius": 0.3,
+     "tube": 0.07,
+     "arc": 2.8,
+     "axis": "z",
+     "position": [
+      0,
+      0,
+      1.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0.17
+     ],
+     "color": "#C9A54A",
+     "visible": "comm == 1"
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "id": "f1",
+   "size": [
+    0.22,
+    0.45,
+    0.18
+   ],
+   "position": [
+    0,
+    -0.6,
+    1.7
+   ],
+   "color": "#2B2B2B",
+   "visible": "comm == 0",
+   "info": "**الفرشاة (ف١)**: ساق من الكربون تلامس الحلقة (س)."
+  },
+  {
+   "type": "box",
+   "id": "f2",
+   "size": [
+    0.22,
+    0.45,
+    0.18
+   ],
+   "position": [
+    0,
+    -0.6,
+    2.15
+   ],
+   "color": "#2B2B2B",
+   "visible": "comm == 0",
+   "info": "**الفرشاة (ف٢)**: تلامس الحلقة (ص)."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.45,
+    0.22,
+    0.18
+   ],
+   "position": [
+    -0.6,
+    0,
+    1.9
+   ],
+   "color": "#2B2B2B",
+   "visible": "comm == 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.45,
+    0.22,
+    0.18
+   ],
+   "position": [
+    0.6,
+    0,
+    1.9
+   ],
+   "color": "#2B2B2B",
+   "visible": "comm == 1"
+  },
+  {
+   "type": "text",
+   "text": "ف١",
+   "position": [
+    -0.45,
+    -0.95,
+    1.7
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2",
+   "visible": "comm == 0"
+  },
+  {
+   "type": "text",
+   "text": "ف٢",
+   "position": [
+    0.45,
+    -0.95,
+    2.15
+   ],
+   "size": 0.85,
+   "color": "#C9D4E2",
+   "visible": "comm == 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     -0.83,
+     1.7
+    ],
+    [
+     0,
+     -1.9,
+     1.7
+    ],
+    [
+     1.38,
+     -1.9,
+     1.7
+    ],
+    [
+     1.38,
+     -1.3,
+     3.1
+    ]
+   ],
+   "color": "#B0B8C0",
+   "width": 2,
+   "visible": "comm == 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     -0.83,
+     2.15
+    ],
+    [
+     0,
+     -1.6,
+     2.15
+    ],
+    [
+     1.62,
+     -1.6,
+     2.15
+    ],
+    [
+     1.62,
+     -1.3,
+     3.1
+    ]
+   ],
+   "color": "#B0B8C0",
+   "width": 2,
+   "visible": "comm == 0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.83,
+     0,
+     1.9
+    ],
+    [
+     -1.2,
+     0,
+     1.9
+    ],
+    [
+     -1.2,
+     -2.2,
+     1.9
+    ],
+    [
+     1.38,
+     -2.2,
+     1.9
+    ],
+    [
+     1.38,
+     -1.3,
+     3.1
+    ]
+   ],
+   "color": "#B0B8C0",
+   "width": 2,
+   "visible": "comm == 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.83,
+     0,
+     1.9
+    ],
+    [
+     1.2,
+     0,
+     1.9
+    ],
+    [
+     1.2,
+     -1.6,
+     1.9
+    ],
+    [
+     1.62,
+     -1.6,
+     1.9
+    ],
+    [
+     1.62,
+     -1.3,
+     3.1
+    ]
+   ],
+   "color": "#B0B8C0",
+   "width": 2,
+   "visible": "comm == 1"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.18,
+   "height": 0.35,
+   "position": [
+    1.5,
+    -1.45,
+    3.1
+   ],
+   "color": "#7F8C8D"
+  },
+  {
+   "type": "sphere",
+   "id": "lamp",
+   "radius": 0.38,
+   "position": [
+    1.5,
+    -1.0,
+    3.1
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.85,
+   "emissive": "#F7DC6F",
+   "emissiveIntensity": "2.2*abs(kk)",
+   "info": "**مصباح صغير** في الدائرة الخارجية: يضيء أكثر كلما زادت شدة التيار."
+  },
+  {
+   "type": "text",
+   "text": "الدائرة الخارجية",
+   "position": [
+    1.7,
+    -1.95,
+    3.1
+   ],
+   "size": 0.8,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "group",
+   "id": "rule",
+   "visible": "rule == 1",
+   "children": [
+    {
+     "type": "arrow",
+     "from": [
+      "R0*sin(phi)",
+      "-R0*cos(phi)",
+      1.45
+     ],
+     "to": [
+      "R0*sin(phi) + 0.8*cos(phi)",
+      "-R0*cos(phi) + 0.8*sin(phi)",
+      1.45
+     ],
+     "color": "#3E9A5E",
+     "thickness": 0.04,
+     "headSize": 0.15
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "R0*sin(phi)",
+      "-R0*cos(phi)",
+      1.45
+     ],
+     "to": [
+      "R0*sin(phi) - 0.8",
+      "-R0*cos(phi)",
+      1.45
+     ],
+     "color": "#8FB0FF",
+     "thickness": 0.04,
+     "headSize": 0.15
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "R0*sin(phi)",
+      "-R0*cos(phi)",
+      1.45
+     ],
+     "to": [
+      "R0*sin(phi)",
+      "-R0*cos(phi)",
+      "1.45 + 0.8*sign(sin(phi))"
+     ],
+     "color": "#E0704F",
+     "thickness": 0.04,
+     "headSize": 0.15,
+     "visible": "abs(sin(phi)) > 0.08"
+    },
+    {
+     "type": "text",
+     "text": "الحركة",
+     "position": [
+      "R0*sin(phi) + 1.15*cos(phi)",
+      "-R0*cos(phi) + 1.15*sin(phi)",
+      1.45
+     ],
+     "size": 0.75,
+     "color": "#3E9A5E",
+     "background": "#0E1626"
+    },
+    {
+     "type": "text",
+     "text": "المجال",
+     "position": [
+      "R0*sin(phi) - 1.15",
+      "-R0*cos(phi)",
+      1.45
+     ],
+     "size": 0.75,
+     "color": "#8FB0FF",
+     "background": "#0E1626"
+    },
+    {
+     "type": "text",
+     "text": "التيار",
+     "position": [
+      "R0*sin(phi)",
+      "-R0*cos(phi) + 0.25",
+      "1.45 + 1.0*sign(sin(phi))"
+     ],
+     "size": 0.75,
+     "color": "#E0704F",
+     "background": "#0E1626",
+     "visible": "abs(sin(phi)) > 0.08"
+    }
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "graph",
+   "position": [
+    0,
+    2.1,
+    -2.4
+   ],
+   "rotation": [
+    -0.5,
+    0,
+    0
+   ],
+   "size": [
+    4.4,
+    1.5
+   ],
+   "x": [
+    "t - win",
+    "t"
+   ],
+   "y": [
+    "-1.25*amp - 0.001",
+    "1.25*amp + 0.001"
+   ],
+   "functions": [
+    {
+     "expr": "comm == 1 ? amp*abs(sin(tau*w*x)) : amp*sin(tau*w*x)",
+     "color": "#F7DC6F"
+    }
+   ],
+   "marker": {
+    "x": "t"
+   },
+   "grid": true,
+   "xLabel": "الزمن",
+   "yLabel": "شدة التيار"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "شدة التيار (موجب: من ف١ إلى ف٢)",
+   "expr": "abs(Inow) < 0.005 ? 0 : Inow",
+   "unit": "أمبير",
+   "digits": 2
+  },
+  {
+   "label": "زاوية دوران الملف",
+   "expr": "round(phi/deg) % 360",
+   "unit": "°",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#F7DC6F",
+   "label": "اتجاه التيار التأثيري"
+  },
+  {
+   "color": "#8FB0FF",
+   "label": "خطوط المجال"
+  },
+  {
+   "color": "#D9822B",
+   "label": "الملف"
+  }
+ ],
+ "steps": [
+  {
+   "title": "تركيب الدينامو (الشكل ٣)",
+   "text": "مغناطيس قوي (ج، ش)، وملف (أ ب جـ د) يدور بين قطبيه حول محور، يتصل طرفاه بحلقتين معدنيتين (س، ص) تلامسهما ==فرشتان من الكربون (ف١، ف٢)== موصولتان بالدائرة الخارجية وفيها مصباح.",
+   "params": {
+    "w": 0.1,
+    "N": 50,
+    "rule": 0,
+    "comm": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "coil"
+   ]
+  },
+  {
+   "title": "النصف الأول من الدورة",
+   "text": "أدِر الملف ببطء: يصعد الضلع (أ ب) ويهبط الضلع (جـ د)، فيتولد فيهما تياران متعاكسان بالنسبة للصفحة لكنهما ==في اتجاه واحد حول الملف==. طبّق قاعدة اليد اليمنى: الإبهام للحركة والسبابة للمجال فتشير الوسطى إلى التيار. التيار من ف١ إلى ف٢: ==ف١ قطب موجب==.",
+   "params": {
+    "w": 0.1,
+    "rule": 1,
+    "comm": 0
+   },
+   "time": 1.2,
+   "playing": true,
+   "highlight": [
+    "sideAB"
+   ]
+  },
+  {
+   "title": "النصف الثاني: ينعكس التيار",
+   "text": "بعد نصف دورة يتبادل الضلعان موضعيهما فيهبط (أ ب) ويصعد (جـ د) ==فينعكس اتجاه التيار== وتصبح ف١ قطباً سالباً. لاحظ المنحنى: يرتفع فوق المحور ثم ينخفض تحته — هذا ==التيار المتردد== (الشكل ٧).",
+   "params": {
+    "w": 0.25,
+    "rule": 0,
+    "comm": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "graph"
+   ]
+  },
+  {
+   "title": "أسرع: تيار أشد",
+   "text": "زد ==سرعة إدارة الملف==: يقطع الملف خطوط المجال أسرع فتزداد شدة التيار التأثيري ويضيء المصباح أكثر. وزيادة عدد اللفات تزيد شدة التيار أيضاً.",
+   "params": {
+    "w": 1,
+    "N": 50,
+    "rule": 0,
+    "comm": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "lamp"
+   ]
+  },
+  {
+   "title": "المبدِّل",
+   "text": "إذا استبدلنا الحلقتين بحلقة واحدة مشقوقة نصفين (==المبدِّل==) يُعكس توصيل طرفي الملف كل نصف دورة، فيخرج التيار من الدينامو ==في اتجاه واحد== دائماً.",
+   "params": {
+    "w": 0.25,
+    "comm": 1,
+    "rule": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "graph"
+   ]
+  }
+ ]
+}

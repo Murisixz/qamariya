@@ -1,0 +1,62 @@
+{
+  "format": "qbook",
+  "formatVersion": "1.0",
+  "id": "ye.moe.biology.g12",
+  "version": "1.0.0",
+  "language": "ar",
+  "direction": "rtl",
+  "title": "الأحياء",
+  "subtitle": "للصف الثالث الثانوي",
+  "subject": "biology",
+  "grade": {
+    "level": 12,
+    "name": "الصف الثالث الثانوي",
+    "stage": "secondary"
+  },
+  "country": "YE",
+  "publisher": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+  "source": {
+    "name": "وزارة التربية والتعليم — الجمهورية اليمنية، قطاع المناهج والتوجيه",
+    "evidence": "مطبوع على غلاف الكتاب الأصلي: «الجمهورية اليمنية – وزارة التربية والتعليم – قطاع المناهج والتوجيه»، و«حقوق الطبع محفوظة لوزارة التربية والتعليم».",
+    "pdfEvidence": "لا يحمل ملف PDF ولا اسمه أي إشارة إلى الموقع أو الجهة التي نُشر منها الملف."
+  },
+  "cover": "images/cover.webp",
+  "accentColor": "#2E7D4F",
+  "original": {
+    "type": "pdf",
+    "file": "original/biology-12.pdf",
+    "pageCount": 221,
+    "pageLabels": {
+      "firstNumberedPage": 2,
+      "firstNumber": 6
+    }
+  },
+  "units": [
+    {
+      "include": "content/u1/unit.json"
+    },
+    {
+      "include": "content/u2/unit.json"
+    },
+    {
+      "include": "content/u3/unit.json"
+    },
+    {
+      "include": "content/u4/unit.json"
+    },
+    {
+      "include": "content/u5/unit.json"
+    },
+    {
+      "include": "content/u6/unit.json"
+    },
+    {
+      "include": "content/u7/unit.json"
+    },
+    {
+      "include": "content/u8/unit.json"
+    }
+  ],
+  "glossary": "content/glossary.json",
+  "tests": []
+}

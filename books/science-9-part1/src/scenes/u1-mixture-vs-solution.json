@@ -1,0 +1,776 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "مخلوط غير متجانس أم محلول؟",
+ "description": "كأسان فيهما ماء: في الأولى **رمل** وفي الثانية **سكر** (النشاطان ١ و٢). يُحرَّك الخليطان ثم يُتركان ليسكنا: تهبط حبيبات الرمل وتتجمع في القاع، أما السكر فيذوب وتتوزع دقائقه بالتساوي في الماء كله. اختر الثقب (أ) أو (ب) أو (جـ) لترى كم من حبيبات المادة في العينة المأخوذة من ذلك الجزء من الكأس. النقاط البيضاء الصغيرة **نموذج مكبَّر** لدقائق السكر الذائبة؛ فهي في الواقع لا تُرى، والرسم ليس بمقياس رسم.",
+ "camera": {
+  "position": [
+   0,
+   3.2,
+   13.2
+  ],
+  "target": [
+   0,
+   1.55,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "stir",
+   "label": "تحريك الخليط باستمرار",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "amount",
+   "label": "عدد الملاعق",
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "value": 2,
+   "unit": "ملعقة"
+  },
+  {
+   "id": "probe",
+   "label": "الثقب",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "(أ) قرب السطح",
+     "value": 0
+    },
+    {
+     "label": "(ب) المنتصف",
+     "value": 1
+    },
+    {
+     "label": "(جـ) قرب القاع",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "dots",
+   "label": "إظهار دقائق السكر الذائبة (نموذج)",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "stirring": "(stir == 1 || t < 3) ? 1 : 0",
+  "tq": "stir == 1 ? 0 : max(0, t - 3)",
+  "ang": "stirring ? 4.18879*t : 4.18879*3 + 4.18879*1.2*(1 - exp(-tq/1.2))",
+  "N": "60*amount",
+  "hp": "0.05 + 0.05*amount",
+  "fb": "0.07 + hp/2",
+  "lo": "probe == 0 ? 2.1 : (probe == 1 ? 1.1 : 0.05)",
+  "hi": "lo + 0.65",
+  "hy": "lo + 0.325",
+  "fr0": "max(0, min(hi, 2.72 - 0.25*tq) - max(lo, max(0.3 - 0.25*tq, fb)))/2.42",
+  "ld0": "clamp((fb - (0.3 - 0.25*tq))/2.42, 0, 1)",
+  "fr1": "max(0, min(hi, 2.72 - 0.4*tq) - max(lo, max(0.3 - 0.4*tq, fb)))/2.42",
+  "ld1": "clamp((fb - (0.3 - 0.4*tq))/2.42, 0, 1)",
+  "fr2": "max(0, min(hi, 2.72 - 0.55*tq) - max(lo, max(0.3 - 0.55*tq, fb)))/2.42",
+  "ld2": "clamp((fb - (0.3 - 0.55*tq))/2.42, 0, 1)",
+  "fr3": "max(0, min(hi, 2.72 - 0.7*tq) - max(lo, max(0.3 - 0.7*tq, fb)))/2.42",
+  "ld3": "clamp((fb - (0.3 - 0.7*tq))/2.42, 0, 1)",
+  "sandS": "N/4*(fr0 + fr1 + fr2 + fr3 + (probe == 2 ? 1 : 0)*(ld0 + ld1 + ld2 + ld3))",
+  "landed": "N/4*(ld0 + ld1 + ld2 + ld3)",
+  "fd": "stir == 1 ? 1 : smoothstep(0.3, 2.6, t)",
+  "sugS": "N*fd*0.65/2.7",
+  "turb": "stirring ? 1 : exp(-tq/2.2)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "stir == 1 ? 3 : 0",
+  "max": 16
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "id": "beakerSand",
+   "radius": 0.9,
+   "height": 3.1,
+   "position": [
+    -1.2,
+    1.55,
+    0
+   ],
+   "open": true,
+   "doubleSided": true,
+   "color": "#DCEBFA",
+   "opacity": 0.14,
+   "info": "كأس فيها ماء ورمل."
+  },
+  {
+   "type": "disc",
+   "radius": 0.9,
+   "axis": "y",
+   "position": [
+    -1.2,
+    0.005,
+    0
+   ],
+   "color": "#DCEBFA",
+   "opacity": 0.25
+  },
+  {
+   "type": "torus",
+   "radius": 0.9,
+   "tube": 0.02,
+   "axis": "y",
+   "position": [
+    -1.2,
+    3.1,
+    0
+   ],
+   "color": "#DCEBFA",
+   "opacity": 0.55
+  },
+  {
+   "type": "cylinder",
+   "id": "beakerSugar",
+   "radius": 0.9,
+   "height": 3.1,
+   "position": [
+    1.2,
+    1.55,
+    0
+   ],
+   "open": true,
+   "doubleSided": true,
+   "color": "#DCEBFA",
+   "opacity": 0.14,
+   "info": "كأس فيها ماء وسكر."
+  },
+  {
+   "type": "disc",
+   "radius": 0.9,
+   "axis": "y",
+   "position": [
+    1.2,
+    0.005,
+    0
+   ],
+   "color": "#DCEBFA",
+   "opacity": 0.25
+  },
+  {
+   "type": "torus",
+   "radius": 0.9,
+   "tube": 0.02,
+   "axis": "y",
+   "position": [
+    1.2,
+    3.1,
+    0
+   ],
+   "color": "#DCEBFA",
+   "opacity": 0.55
+  },
+  {
+   "type": "cylinder",
+   "id": "waterSand",
+   "radius": 0.87,
+   "height": 2.75,
+   "position": [
+    -1.2,
+    1.375,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#5DADE2",
+     "#B8976A"
+    ],
+    "t": "0.6*turb"
+   },
+   "opacity": 0.24,
+   "info": "ماء الكأس الأولى: يتعكر بحبيبات الرمل عند التحريك ثم يصفو حين تهبط الحبيبات إلى القاع."
+  },
+  {
+   "type": "cylinder",
+   "id": "waterSugar",
+   "radius": 0.87,
+   "height": 2.75,
+   "position": [
+    1.2,
+    1.375,
+    0
+   ],
+   "color": "#5DADE2",
+   "opacity": 0.22,
+   "info": "محلول السكر: يبقى شفافاً لأن دقائق السكر الذائبة صغيرة جداً لا تُرى."
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.89,
+   "height": 0.65,
+   "position": [
+    -1.2,
+    "hy",
+    0
+   ],
+   "color": "#E0A030",
+   "opacity": 0.16,
+   "info": "العينة التي تندفع من الثقب المختار: نعدّ ما فيها من حبيبات المادة."
+  },
+  {
+   "type": "torus",
+   "radius": 0.895,
+   "tube": 0.012,
+   "axis": "y",
+   "position": [
+    -1.2,
+    "hi",
+    0
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "torus",
+   "radius": 0.895,
+   "tube": 0.012,
+   "axis": "y",
+   "position": [
+    -1.2,
+    "lo",
+    0
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.89,
+   "height": 0.65,
+   "position": [
+    1.2,
+    "hy",
+    0
+   ],
+   "color": "#E0A030",
+   "opacity": 0.16,
+   "info": "العينة التي تندفع من الثقب المختار: نعدّ ما فيها من حبيبات المادة."
+  },
+  {
+   "type": "torus",
+   "radius": 0.895,
+   "tube": 0.012,
+   "axis": "y",
+   "position": [
+    1.2,
+    "hi",
+    0
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "torus",
+   "radius": 0.895,
+   "tube": 0.012,
+   "axis": "y",
+   "position": [
+    1.2,
+    "lo",
+    0
+   ],
+   "color": "#E0A030"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    -2.073,
+    2.425,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#3B4A60",
+     "#E0A030"
+    ],
+    "t": "probe == 0 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "**أ**",
+   "position": [
+    -2.3200000000000003,
+    2.545,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    -2.073,
+    1.425,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#3B4A60",
+     "#E0A030"
+    ],
+    "t": "probe == 1 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "**ب**",
+   "position": [
+    -2.3200000000000003,
+    1.545,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    -2.073,
+    0.375,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#3B4A60",
+     "#E0A030"
+    ],
+    "t": "probe == 2 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "**جـ**",
+   "position": [
+    -2.3200000000000003,
+    0.495,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "curve",
+   "x": "-1.2 + -1*(0.9 + 0.55*u)",
+   "y": "hy - 0.9*u^2",
+   "z": "0",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 24,
+   "color": "#B8976A",
+   "width": 3
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    2.073,
+    2.425,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#3B4A60",
+     "#E0A030"
+    ],
+    "t": "probe == 0 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "**أ**",
+   "position": [
+    2.3200000000000003,
+    2.545,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    2.073,
+    1.425,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#3B4A60",
+     "#E0A030"
+    ],
+    "t": "probe == 1 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "**ب**",
+   "position": [
+    2.3200000000000003,
+    1.545,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.05,
+   "position": [
+    2.073,
+    0.375,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#3B4A60",
+     "#E0A030"
+    ],
+    "t": "probe == 2 ? 1 : 0"
+   }
+  },
+  {
+   "type": "text",
+   "text": "**جـ**",
+   "position": [
+    2.3200000000000003,
+    0.495,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "curve",
+   "x": "1.2 + 1*(0.9 + 0.55*u)",
+   "y": "hy - 0.9*u^2",
+   "z": "0",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 24,
+   "color": "#7FC4EE",
+   "width": 3
+  },
+  {
+   "type": "particles",
+   "id": "sand",
+   "count": 120,
+   "shape": "sphere",
+   "size": 0.062,
+   "color": {
+    "mix": [
+     "#C8A165",
+     "#8E6A3A"
+    ],
+    "t": "rand(i + 5)"
+   },
+   "position": [
+    "-1.2 + 0.8*sqrt(rand(i + 1))*cos(6.2832*rand(i + 2) + ang)",
+    "i < N/2 ? max(0.07 + 0.55*hp*rand(i + 4), 0.3 + 2.42*fract(0.618034*i) + 0.07*sin(4.18879*t + i)*(stirring ? 1 : exp(-2*tq)) - (0.55 + 0.15*mod(i, 2))*tq) : -60",
+    "0.8*sqrt(rand(i + 1))*sin(6.2832*rand(i + 2) + ang)"
+   ],
+   "info": "حبيبات الرمل الكبيرة: لا تذوب في الماء، وتهبط بسرعة فتصل إلى القاع أولاً."
+  },
+  {
+   "type": "particles",
+   "id": "sandFine",
+   "count": 120,
+   "shape": "sphere",
+   "size": 0.04,
+   "color": {
+    "mix": [
+     "#D8B67E",
+     "#A88250"
+    ],
+    "t": "rand(i + 11)"
+   },
+   "position": [
+    "-1.2 + 0.8*sqrt(rand(i + 7))*cos(6.2832*rand(i + 8) + ang)",
+    "i < N/2 ? max(0.07 + hp*(0.45 + 0.55*rand(i + 9)), 0.3 + 2.42*fract(0.618034*i + 0.5) + 0.07*sin(4.18879*t + i + 1)*(stirring ? 1 : exp(-2*tq)) - (0.25 + 0.15*mod(i, 2))*tq) : -60",
+    "0.8*sqrt(rand(i + 7))*sin(6.2832*rand(i + 8) + ang)"
+   ],
+   "info": "حبيبات الرمل الناعمة: لا تذوب في الماء، وتهبط ببطء فتستقر فوق الحبيبات الكبيرة."
+  },
+  {
+   "type": "particles",
+   "id": "sugar",
+   "count": 240,
+   "shape": "sphere",
+   "size": 0.026,
+   "color": "#F4F6F7",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "dots",
+   "position": [
+    "1.2 + 0.8*sqrt(rand(i + 21))*cos(6.2832*rand(i + 22) + ang + 0.25*sin(0.7*t + i))",
+    "(i < N && rand(i + 23) < fd) ? 0.09 + 2.62*fract(0.618034*i + 0.29) + 0.03*sin(1.3*t + 2*i) : -60",
+    "0.8*sqrt(rand(i + 21))*sin(6.2832*rand(i + 22) + ang + 0.25*sin(0.7*t + i))"
+   ],
+   "info": "دقائق السكر الذائبة (نموذج مكبَّر): تتوزع بالتساوي في الماء كله ولا تترسب."
+  },
+  {
+   "type": "particles",
+   "count": 40,
+   "shape": "sphere",
+   "size": "0.075*(1 - smoothstep(0.3, 2.6, t))",
+   "color": "#FFFFFF",
+   "visible": "stir == 0 && t < 2.6",
+   "position": [
+    "1.2 + 0.55*sqrt(rand(i + 31))*cos(6.2832*rand(i + 32) + ang)",
+    "i < 10*amount ? 0.25 + 1.4*rand(i + 33) : -60",
+    "0.55*sqrt(rand(i + 31))*sin(6.2832*rand(i + 32) + ang)"
+   ],
+   "info": "بلورات السكر: تصغر وتختفي في أثناء التحريك لأنها تذوب."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "-1.2 + 0.25*cos(ang)",
+    3.55,
+    "0.25*sin(ang)"
+   ],
+   "to": [
+    "-1.2 + 0.45*cos(ang)",
+    0.55,
+    "0.45*sin(ang)"
+   ],
+   "radius": 0.035,
+   "color": "#C9CED6",
+   "visible": "stirring"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.14,
+   "scale": [
+    1,
+    0.45,
+    1
+   ],
+   "position": [
+    "-1.2 + 0.46*cos(ang)",
+    0.5,
+    "0.46*sin(ang)"
+   ],
+   "color": "#C9CED6",
+   "visible": "stirring"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "1.2 + 0.25*cos(ang)",
+    3.55,
+    "0.25*sin(ang)"
+   ],
+   "to": [
+    "1.2 + 0.45*cos(ang)",
+    0.55,
+    "0.45*sin(ang)"
+   ],
+   "radius": 0.035,
+   "color": "#C9CED6",
+   "visible": "stirring"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.14,
+   "scale": [
+    1,
+    0.45,
+    1
+   ],
+   "position": [
+    "1.2 + 0.46*cos(ang)",
+    0.5,
+    "0.46*sin(ang)"
+   ],
+   "color": "#C9CED6",
+   "visible": "stirring"
+  },
+  {
+   "type": "text",
+   "text": "**رمل + ماء**",
+   "position": [
+    -1.2,
+    3.7,
+    0
+   ],
+   "size": 0.95,
+   "color": "#E3C08A"
+  },
+  {
+   "type": "text",
+   "text": "**سكر + ماء**",
+   "position": [
+    1.2,
+    3.7,
+    0
+   ],
+   "size": 0.95,
+   "color": "#BFE3F7"
+  },
+  {
+   "type": "text",
+   "text": "يُحرَّك الخليطان…",
+   "position": [
+    0,
+    4.25,
+    0
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "stirring"
+  },
+  {
+   "type": "text",
+   "text": "مخلوط **غير متجانس**",
+   "position": [
+    -1.2,
+    -0.35,
+    0
+   ],
+   "size": 0.82,
+   "color": "#E3A33B",
+   "visible": "tq > 7"
+  },
+  {
+   "type": "text",
+   "text": "**محلول** (مخلوط متجانس)",
+   "position": [
+    1.2,
+    -0.35,
+    0
+   ],
+   "size": 0.82,
+   "color": "#2FA39A",
+   "visible": "tq > 7"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "حبيبات الرمل في عينة الثقب",
+   "expr": "sandS",
+   "unit": "حبة",
+   "digits": 0
+  },
+  {
+   "label": "دقائق السكر في عينة الثقب",
+   "expr": "sugS",
+   "unit": "دقيقة",
+   "digits": 0
+  },
+  {
+   "label": "حبيبات الرمل المترسبة في القاع",
+   "expr": "landed",
+   "unit": "حبة",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#C8A165",
+   "label": "حبيبات الرمل (كبيرة وناعمة)"
+  },
+  {
+   "color": "#F4F6F7",
+   "label": "دقائق السكر الذائبة (نموذج)"
+  },
+  {
+   "color": "#E0A030",
+   "label": "عينة الثقب المختار"
+  }
+ ],
+ "steps": [
+  {
+   "title": "نحرّك الكأسين",
+   "text": "في الكأس اليسرى **ملعقتان من الرمل** في الماء، وفي اليمنى **ملعقتان من السكر**. في أثناء التحريك تدور حبيبات الرمل في الماء فتعكّره، أما السكر فلا تظهر حبيباته لأنه ذاب. النقاط البيضاء الصغيرة نموذج مكبَّر لدقائق السكر الذائبة.",
+   "params": {
+    "stir": 1,
+    "amount": 2,
+    "probe": 0,
+    "dots": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "sand",
+    "sandFine",
+    "sugar"
+   ]
+  },
+  {
+   "title": "اترك الخليط يسكن",
+   "text": "يتوقف التحريك بعد ثلاث ثوانٍ. شاهد حبيبات الرمل تهبط وتتجمع في **القاع**: الحبيبات الكبيرة أسرع فتستقر أولاً، ثم تستقر الناعمة فوقها، ويصفو الماء. أما دقائق السكر فتبقى موزعة في الماء كله ولا تترسب أبداً.",
+   "params": {
+    "stir": 0,
+    "amount": 2,
+    "probe": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "sand",
+    "sandFine"
+   ]
+  },
+  {
+   "title": "النشاط (١): أين يكثر الرمل؟",
+   "text": "أوقفنا الحركة بعد ثانيتين من السكون. اختر الثقب **(أ)** ثم **(ب)** ثم **(جـ)** واقرأ «حبيبات الرمل في عينة الثقب»: نحو ٢ ثم ٢٥ ثم ٦٧ حبة. أقل كمية في **الجزء العلوي** وأكبر كمية **قرب القاع**: نسبة الرمل تختلف من موقع إلى آخر، فهو **مخلوط غير متجانس**. شغّل الحركة لترى كل الرمل يستقر في القاع.",
+   "params": {
+    "stir": 0,
+    "amount": 2,
+    "probe": 1
+   },
+   "time": 5,
+   "playing": false,
+   "highlight": [
+    "sand",
+    "sandFine"
+   ]
+  },
+  {
+   "title": "النشاط (٢): نتذوق من الثقوب",
+   "text": "بعد أن يسكن محلول السكر نأخذ عينة من الثقب **(أ)** قرب السطح. اقرأ «دقائق السكر في عينة الثقب»، ثم اختر الثقب **(ب)** ثم **(جـ)**: العدد نفسه (نحو ٢٩ دقيقة) عند الثقوب الثلاثة، لذلك يكون **طعم المحلول واحداً** في كل أجزائه؛ فهو مخلوط متجانس يسمى **محلولاً**.",
+   "params": {
+    "stir": 0,
+    "amount": 2,
+    "probe": 0
+   },
+   "time": 16,
+   "playing": false,
+   "highlight": [
+    "waterSugar"
+   ]
+  },
+  {
+   "title": "كمية أكبر من السكر",
+   "text": "اجعل عدد الملاعق ٤: يزداد عدد دقائق السكر في كل عينة (نحو ٥٨)، ويبقى **متساوياً** عند الثقوب الثلاثة. المحلول متجانس مهما كانت كمية السكر الذائبة فيه.",
+   "params": {
+    "stir": 0,
+    "amount": 4,
+    "probe": 1
+   },
+   "time": 16,
+   "playing": false
+  }
+ ]
+}

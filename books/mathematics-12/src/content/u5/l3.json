@@ -1,0 +1,960 @@
+{
+ "id": "u5l3",
+ "title": "الزاوية الزوجية",
+ "pages": [
+  149,
+  155
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "٥ – ٣ الزاوية الزوجيّة",
+   "level": 2,
+   "page": 149
+  },
+  {
+   "type": "paragraph",
+   "text": "عرفت أن هناك أربعة أوضاع نسبية للمستويين $س_{١}$ ، $س_{٢}$ ؛ ومن هذه الأوضاع أن يكون المستويان متقاطعين في $\\overleftrightarrow{ل}$ [شكل (٥ – ١٩)] . والجـزء مـن الفراغ المحدَّد بنصفي المستويين $س_{١}$ ، $س_{٢}$ والمستقيم $\\overleftrightarrow{ل}$ تسمى **بالزاوية الزوجية (الثنائية)** .",
+   "page": 149
+  },
+  {
+   "type": "image",
+   "src": "fig:p149-4",
+   "caption": "شكل (٥ – ١٩)",
+   "alt": "نصفا المستويين س١ ، س٢ يلتقيان في الحرف ل، ومن النقطتين جـ ، جـ١ على ل رُسمت في الوجهين قطع عمودية على ل تكوّن الزاويتين ب جـ ء ، ب١ جـ١ ء١.",
+   "page": 149
+  },
+  {
+   "type": "definition",
+   "term": "الزاوية الزوجية",
+   "termEn": "Dihedral angle",
+   "text": "تعريف (٥ – ٢): الزاوية الزوجية هي اتحاد نصفي مستويين $س_{١}$ ، $س_{٢}$ بجبهة مشتركة $\\overleftrightarrow{ل}$ ؛ تسمّى الجبهة المشتركة بحرف الزاوية الزوجية ، ويسمّى كلّ من نصفي المستويين $س_{١}$ ، $س_{٢}$ وجهي الزاوية الزوجية .",
+   "page": 149
+  },
+  {
+   "type": "paragraph",
+   "text": "يرمز للزاوية الزوجية بين $س_{١}$ ، $س_{٢}$ بالرمز $\\measuredangle (س_{١} \\overleftrightarrow{ل} س_{٢})$ ، كما يرمز لها بالرمز $\\measuredangle ل$ . وإذا اخترنا النقطة $جـ$ على المستقيم $\\overleftrightarrow{ل}$ ورسمنا منها $\\overline{ب جـ} \\perp \\overleftrightarrow{ل}$ ، بحيث $\\overline{ب جـ} \\subset س_{١}$ ، ثم نرسم $\\overline{ء جـ} \\perp \\overleftrightarrow{ل}$ ، بحيث $\\overline{ء جـ} \\subset س_{٢}$ سنحصل على زاوية مستوية هي $\\measuredangle (ب جـ ء)$ ؛ تسمّى هذه الزاوية بالزاويـة الخطِّية للزاوية الزوجية $(س_{١} \\overleftrightarrow{ل} س_{٢})$ ، ويمكن اختيار النقطة $جـ$ في أي موضع من $\\overleftrightarrow{ل}$ ، فنجد أن : $ق(\\measuredangle ب جـ ء) = ق(\\measuredangle ب_{١} جـ_{١} ء_{١})$ .",
+   "page": 150
+  },
+  {
+   "type": "definition",
+   "term": "الزاوية الخطية",
+   "termEn": "Plane angle of a dihedral angle",
+   "text": "تعريف (٥ – ٣): الزاوية الخطِّية هي زاوية مستوية مرسومة في وجهي الزاوية الزوجية بحيث يكون ضلعاها عموديين على حرف الزاوية الزوجية .\nقياس الزاوية الزوجية هو قياس زاويتها الخطية .",
+   "page": 150
+  },
+  {
+   "type": "scene3d",
+   "scene": "scenes/u5-dihedral-angle.json",
+   "title": "الزاوية الزوجية وزاويتها الخطية",
+   "caption": "افتح وأغلق وجهي الزاوية الزوجية $س_{١}$ ، $س_{٢}$ كصفحتي كتاب، وشغّل الحركة لتتحرك $جـ$ على الحرف $\\overleftrightarrow{ل}$ فترى أن قياس الزاوية الخطية لا يتغير وأن المستويين متعامدان عندما تكون قائمة، ثم فعّل «مثال (٥ – ١٠)» لترى الزاوية الخطية $هـ = ∢ أ ن جـ$ وتتحقق من $ظا هـ = \\sqrt{٣}$ و $هـ = ٦٠°$ .",
+   "page": 150,
+   "origin": "added",
+   "poster": "images/posters/u5-dihedral-angle.webp"
+  },
+  {
+   "type": "image",
+   "src": "crop:150:0.09,0.403,0.389,0.673",
+   "caption": "شكل (٥ – ٢٠)",
+   "alt": "المثلث ب جـ ء القائم في جـ مظلل في مستوٍ، والنقطة أ خارجه بحيث أ جـ عمودي على ب جـ، والزاوية أ جـ ء معلَّمة.",
+   "page": 150
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ٩)",
+   "problem": "$ب جـ ء$ مثلث قائم في $جـ$ ، $أ$ نقطة خارجة عن مستواه ، بحيث $\\overline{أ جـ} \\perp \\overline{ب جـ}$ . أثبت أن $\\measuredangle (أ جـ ء)$ هي الزاوية الخطية للزاوية الزوجية بين المستويين $(ب جـ ء)$ ، $(أ ب جـ)$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $ب جـ ء$ مثلث قائم في $جـ$ ، $\\overline{أ جـ} \\perp \\overline{ب جـ}$ [ شكل (٥ – ٢٠) ] .",
+     "page": 150
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** إثبات أن $\\measuredangle (أ جـ ء)$ هي الزاوية الخطية للزاوية الزوجية بين المستويين $(ب جـ ء)$ ، $(أ ب جـ)$",
+     "page": 150
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 150
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{المستوى} (ب جـ ء) \\cap \\text{المستوى} (أ ب جـ) = \\overline{ب جـ}",
+     "page": 150
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ء جـ} \\perp \\overline{ب جـ} \\quad ، \\because \\overline{أ جـ} \\perp \\overline{ب جـ} \\quad \\text{(معطى)}",
+     "page": 150
+    },
+    {
+     "type": "paragraph",
+     "text": "$\\therefore \\measuredangle (أ جـ ء)$ هي الزاوية الخطية للزاوية الزوجية بين المستويين $(ب جـ ء)$ ، $(أ ب جـ)$ [تعريف (٥ – ٤)] .",
+     "page": 150
+    },
+    {
+     "type": "callout",
+     "variant": "note",
+     "title": "ملاحظة على الإحالة",
+     "text": "المقصود هنا تعريف (٥ – ٣) (الزاوية الخطية)؛ أما تعريف (٥ – ٤) فهو تعريف تعامد مستويين.",
+     "page": 150,
+     "origin": "added"
+    }
+   ],
+   "page": 150
+  },
+  {
+   "type": "image",
+   "src": "crop:150:0.13,0.69,0.4,0.912",
+   "caption": "شكل (٥ – ٢١)",
+   "alt": "المثلث ب جـ ء القائم في جـ وضلعاه ١٠ سم، و أ جـ عمودي على مستواه طوله ٥√٦ سم، و ن منتصف ب ء، والزاوية هـ بين أ ن و جـ ن.",
+   "page": 150
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ١٠)",
+   "problem": "$ب جـ ء$ مثلث قائم في $جـ$ ، $\\lvert ب جـ \\rvert = \\lvert ء جـ \\rvert = ١٠$ سم ، $\\overline{أ جـ} \\perp \\text{المستوى} (ب جـ ء)$ . احسب قياس الزاوية الزوجية بين المستويين $(أ ب ء)$ ، $(جـ ب ء)$ ، إذا علمت أن $\\lvert أ جـ \\rvert = ٥\\sqrt{٦}$ سم .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** $\\triangle ب جـ ء$ قائم في $جـ$ .\n$\\lvert ب جـ \\rvert = \\lvert ء جـ \\rvert = ١٠$ سم ،\n$\\overline{أ جـ} \\perp \\text{المستوى} (ب جـ ء)$\n$\\lvert أ جـ \\rvert = ٥\\sqrt{٦}$ سم [شكل (٥ – ٢١)]",
+     "page": 150
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** حساب قياس الزاوية الزوجية بين المستويين $(أ ب ء)$ ، $(جـ ب ء)$",
+     "page": 151
+    },
+    {
+     "type": "paragraph",
+     "text": "**الحل :** ننصف $\\overline{ب ء}$ في النقطة $ن$",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert ب جـ \\rvert = \\lvert ء جـ \\rvert \\quad \\text{(معطى)}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{جـ ن} \\perp \\overline{ء ب} \\quad \\text{( خواص المثلث المتساوي الساقين )}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{أ جـ} \\perp \\text{المستوى} (ب جـ ء) \\quad \\text{(معطى)}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{جـ ن} \\perp \\overline{ء ب} \\quad \\text{( استنتاجاً )}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{أ ن} \\perp \\overline{ء ب} \\quad \\text{(مبرهنة الأعمدة الثلاثة)}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\text{المستوى} (أ ب ء) \\cap \\text{المستوى} (جـ ب ء) = \\overline{ب ء}",
+     "page": 151
+    },
+    {
+     "type": "paragraph",
+     "text": "$\\therefore \\measuredangle (أ ن جـ)$ هي الزاوية الخطية للزاوية الزوجية بين المستويين $(أ ب ء)$ ، $(جـ ب ء)$",
+     "page": 151
+    },
+    {
+     "type": "paragraph",
+     "text": "لنرمز لها بالرمز $هـ$ .",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\triangle ب جـ ء \\text{ متساوي الساقين وقائم في } جـ \\quad ، \\therefore ق(\\measuredangle ب) = ق(\\measuredangle ء) = ٤٥^{\\circ}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "جا(\\measuredangle ء) = \\frac{\\lvert ن جـ \\rvert}{\\lvert ء جـ \\rvert} \\Rightarrow \\frac{١}{\\sqrt{٢}} = \\frac{\\lvert ن جـ \\rvert}{١٠}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\lvert ن جـ \\rvert = \\frac{١٠}{\\sqrt{٢}} \\Rightarrow \\lvert ن جـ \\rvert = ٥\\sqrt{٢} \\text{ سم}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\lvert أ جـ \\rvert = ٥\\sqrt{٦} \\text{ سم}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ظا هـ = \\frac{\\lvert أ جـ \\rvert}{\\lvert ن جـ \\rvert}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ظا هـ = \\frac{٥\\sqrt{٦}}{٥\\sqrt{٢}}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ظا هـ = \\sqrt{٣}",
+     "page": 151
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore هـ = ٦٠^{\\circ}",
+     "page": 151
+    }
+   ],
+   "page": 150,
+   "answer": "قياس الزاوية الزوجية $هـ = ٦٠^{\\circ}$"
+  },
+  {
+   "type": "definition",
+   "term": "تعامد مستويين",
+   "termEn": "Perpendicular planes",
+   "text": "تعريف (٥ – ٤): يتعامد مستويان إذا كانت زاويتهما الخطية قائمة .",
+   "page": 151
+  },
+  {
+   "type": "image",
+   "src": "fig:p152-1",
+   "caption": "شكل (٥ – ٢٢)",
+   "alt": "المستويان س١ ، س٢ متقاطعان في ل، والزاوية الخطية ب جـ ء قائمة: جـ ب في س١ و جـ ء في س٢ وكلاهما عمودي على ل.",
+   "page": 152
+  },
+  {
+   "type": "paragraph",
+   "text": "تأمل الشكل (٥ – ٢٢)",
+   "page": 152
+  },
+  {
+   "type": "equation",
+   "tex": "ق(\\measuredangle ب جـ ء) = ٩٠^{\\circ}",
+   "page": 152
+  },
+  {
+   "type": "paragraph",
+   "text": "وهي زاوية خطية للزاوية الزوجية $(س_{١} \\overleftrightarrow{ل} س_{٢})$",
+   "page": 152
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore ق[\\measuredangle (س_{١} \\overleftrightarrow{ل} س_{٢})] = ٩٠^{\\circ}",
+   "page": 152
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore س_{١} \\perp س_{٢}",
+   "page": 152
+  },
+  {
+   "type": "definition",
+   "term": "الزاويتان الزوجيتان المتطابقتان",
+   "termEn": "Congruent dihedral angles",
+   "text": "تعريف (٥ – ٥): الزاويتـان الزوجيتان المتطابقتان هما زاويتان قياسا زاويتيهما الخطيتين متساويان .",
+   "page": 152
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "title": "ملاحظة",
+   "text": "١) إذا تقاطع مستويان فإننا نحصل على أربع زوايا زوجية وكل زاويتين متقابلتين بالحرف متساويتان بالقياس وكل زاويتين متجاورتين متكاملتان .\n٢) الزاوية الزوجية بين مستويين غير منطبقين هي الزاوية الأصغر بينهما .",
+   "page": 152
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٨)",
+   "text": "إذا كان $\\overleftrightarrow{ل}$ مستقيما عموديا على مستوى $ے$ ؛ فإن كل مستوى $ك$ ماراً بالمستقيم $\\overleftrightarrow{ل}$ يكون عموديا على $ے$ .",
+   "page": 152
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $\\overleftrightarrow{ل} \\perp ے$ ، $\\overleftrightarrow{ل} \\subset ك$ ، $\\overleftrightarrow{ل} \\cap ے = \\{ب\\}$ .\n$ك \\cap ے = \\overleftrightarrow{ق}$ [شكل (٥ – ٢٣)]",
+   "page": 152
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $ے \\perp ك$ .",
+   "page": 152
+  },
+  {
+   "type": "image",
+   "src": "fig:p152-4",
+   "caption": "شكل (٥ – ٢٣)",
+   "alt": "المستوى ك يمر بالمستقيم ل العمودي على المستوى ے في النقطة ب، ويقطع ے في المستقيم ق، و أ ب في ے عمودي على ق.",
+   "page": 152
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :** نرسم في $ے$ القطعة المستقيمة $\\overline{أ ب} \\perp \\overleftrightarrow{ق}$",
+   "page": 152
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{ل} \\perp ے \\quad ، \\because \\overleftrightarrow{ق} \\subset ے",
+   "page": 152
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق} \\quad [ \\text{عكس حقيقة (٥ – ١)} ]",
+   "page": 152
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overline{أ ب} \\perp \\overleftrightarrow{ق} \\quad \\text{( عملاً )}",
+   "page": 152
+  },
+  {
+   "type": "paragraph",
+   "text": "$\\therefore \\measuredangle (أ ب جـ)$ هي الزاوية الخطية للزاوية الزوجية $(ے \\overleftrightarrow{ق} ك)$ .",
+   "page": 152
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{ل} \\perp \\overline{أ ب} \\quad [ \\text{حقيقة (٥ – ١)} ]",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore ق(\\measuredangle أ ب جـ) = ٩٠^{\\circ}",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore ق[\\measuredangle (ے \\overleftrightarrow{ق} ك)] = ٩٠^{\\circ}",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore ے \\perp ك \\quad \\text{( وهو المطلوب )}",
+   "page": 153
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "title": "ملاحظة على الإحالة",
+   "text": "الخطوة $\\overleftrightarrow{ل} \\perp \\overline{أ ب}$ تستند في الواقع إلى **عكس** حقيقة (٥ – ١) (لأن $\\overleftrightarrow{ل} \\perp ے$ و $\\overline{أ ب} \\subset ے$).",
+   "page": 153,
+   "origin": "added"
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "نتيجة (٧)",
+   "text": "إذا كان $ك$ ، $ے$ مستويين متعامدين ، فإن كل مستقيم عمودي على $ے$ من نقطة $ب \\in ك$ يقع في $ك$ .",
+   "page": 153
+  },
+  {
+   "type": "callout",
+   "variant": "law",
+   "title": "مبرهنة (٥ – ٩)",
+   "text": "إذا تعامد كل من المستويين $س_{١}$ ، $س_{٢}$ مع مستوى ثالث $ص$ ، فإن الفاصل المشترك للمستويين $س_{١}$ ، $س_{٢}$ عمودي على المستوى $ص$ .",
+   "page": 153
+  },
+  {
+   "type": "paragraph",
+   "text": "**المعطيات :** $س_{١} \\perp ص$ ، $س_{٢} \\perp ص$ ،\n$س_{١} \\cap س_{٢} = \\overleftrightarrow{ل}$ [شكل (٥ – ٢٤)]",
+   "page": 153
+  },
+  {
+   "type": "paragraph",
+   "text": "**المطلوب :** إثبات أن $\\overleftrightarrow{ل} \\perp ص$ .",
+   "page": 153
+  },
+  {
+   "type": "image",
+   "src": "crop:153:0.11,0.473,0.47,0.772",
+   "caption": "شكل (٥ – ٢٤)",
+   "alt": "المستويان س١ ، س٢ عموديان على المستوى ص ويتقاطعان في المستقيم ل، ومن النقطة أ على ل رُسم المستقيم أ ب عمودياً على ص.",
+   "page": 153
+  },
+  {
+   "type": "paragraph",
+   "text": "**البرهان :** نفرض أن : $\\overleftrightarrow{ل}$ ليس عمودياً على $ص$",
+   "page": 153
+  },
+  {
+   "type": "paragraph",
+   "text": "لنأخذ نقطة $أ \\in \\overleftrightarrow{ل}$",
+   "page": 153
+  },
+  {
+   "type": "paragraph",
+   "text": "نرسم منها $\\overleftrightarrow{أ ب} \\perp ص$",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\because أ \\in \\overleftrightarrow{ل} \\quad ، \\therefore أ \\in س_{١}",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\because س_{١} \\perp ص",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{أ ب} \\subset س_{١} \\quad [ \\text{نتيجة (٧)} ]",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\text{بالمثل نجد} \\quad \\overleftrightarrow{أ ب} \\subset س_{٢} \\quad [ \\text{نتيجة (٧)} ]",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{أ ب} \\text{ هو الفاصل المشترك للمستويين } س_{١} ، س_{٢}",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\therefore \\overleftrightarrow{أ ب} \\text{ منطبق على } \\overleftrightarrow{ل}",
+   "page": 153
+  },
+  {
+   "type": "equation",
+   "tex": "\\because \\overleftrightarrow{أ ب} \\perp ص \\quad ، \\therefore \\overleftrightarrow{ل} \\perp ص \\quad \\text{(وهو المطلوب)}",
+   "page": 153
+  },
+  {
+   "type": "image",
+   "src": "crop:154:0.1,0.143,0.441,0.395",
+   "caption": "شكل (٥ – ٢٥)",
+   "alt": "دائرة مركزها م في المستوى س قطرها ب جـ و أ نقطة عليها، والنقطة ء خارج المستوى بحيث ء أ عمودي على أ جـ، والوجه ء أ ب مظلل والزاوية ء أ ب معلَّمة.",
+   "page": 154
+  },
+  {
+   "type": "example",
+   "title": "مثال (٥ – ١١)",
+   "problem": "$م$ دائرة في المستوى $س$ ، قطرها $\\overline{ب جـ}$ ، $أ$ نقطة على محيطها ، $ء \\notin س$ ، رسم $\\overline{ء أ} \\perp \\overline{أ جـ}$ [ شكل (٥ – ٢٥) ] .\nالمطلوب: أولاً : حدّد الزاوية الخطية للمستويين $(أ جـ ء)$ ، $س$ .\nثانياً : أثبت أن المستويين $(أ ب ء)$ ، $س$ متعامدان .\nثالثاً : أثبت أن المستويين $(أ ب ء)$ ، $(أ جـ ء)$ متعامدان .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات :** الدائرة $(م)$ واقعة في المستوى $س$ ، $ء \\notin س$\n$\\overline{ء أ} \\perp \\overline{أ جـ}$ ، $\\overline{ب جـ}$ قطر الدائرة $(م)$\n$أ$ نقطة على الدائرة $(م)$ .",
+     "page": 154
+    },
+    {
+     "type": "paragraph",
+     "text": "**المطلوب :** أولاً : حدِّد الزاوية الخطِّية للمستويين $(أ جـ ء)$ ، $س$ .\nثانياً : أثبت أن $(أ ب ء) \\perp س$ .\nثالثاً : أثبت أن $(أ ب ء) \\perp (أ جـ ء)$ .",
+     "page": 154
+    },
+    {
+     "type": "paragraph",
+     "text": "**البرهان :**",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ق(\\measuredangle ب أ جـ) = ٩٠^{\\circ} \\quad \\text{( محيطية في نصف دائرة )}",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{ب أ} \\perp \\overline{أ جـ}",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{ء أ} \\perp \\overline{أ جـ} \\quad \\text{(معطى)}",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\because (أ جـ ء) \\cap س = \\overline{أ جـ}",
+     "page": 154
+    },
+    {
+     "type": "paragraph",
+     "text": "$\\therefore \\measuredangle ء أ ب$ هي الزاوية الخطية للمستويين $(أ جـ ء)$ ، $س$ (وهو المطلوب أولاً) .",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{جـ أ} \\perp \\overline{أ ء} \\quad ، \\because \\overline{جـ أ} \\perp \\overline{أ ب}",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\overline{جـ أ} \\perp \\text{المستوى} (أ ب ء) \\quad [ \\text{مبرهنة (٥ – ١)} ]",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{جـ أ} \\subset س",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore (أ ب ء) \\perp س \\quad [ \\text{مبرهنة (٥ – ٨)} ] \\quad \\text{( وهو المطلوب ثانياً )}",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{جـ أ} \\subset (أ جـ ء)",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\because \\overline{جـ أ} \\perp (أ ب ء) \\quad \\text{(إثباتاً)}",
+     "page": 154
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore (أ جـ ء) \\perp (أ ب ء) \\quad [ \\text{مبرهنة (٥ – ٨)} ] \\quad \\text{( وهو المطلوب ثالثاً )}",
+     "page": 154
+    }
+   ],
+   "page": 154
+  }
+ ],
+ "questions": [
+  {
+   "id": "u5l3-q01",
+   "type": "fill",
+   "stem": "نقول عن زاويتين زوجيتين أنهما متساويتان بالقياس إذا كان ____ .",
+   "accept": [
+    [
+     "قياسا زاويتيهما الخطيتين متساويين",
+     "قياسا زاويتيهما الخطيتين متساويان",
+     "قياس زاويتيهما الخطيتين متساويا",
+     "زاويتاهما الخطيتان متساويتين",
+     "زاويتاهما الخطيتان متساويتان بالقياس",
+     "قياسا الزاويتين الخطيتين متساويين"
+    ]
+   ],
+   "explanation": "قياس الزاوية الزوجية هو قياس زاويتها الخطية (تعريف (٥ – ٣))، فتتساوى الزاويتان الزوجيتان بالقياس إذا كان **قياسا زاويتيهما الخطيتين متساويين** (تعريف (٥ – ٥)).",
+   "difficulty": 1,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ١ (١)"
+   }
+  },
+  {
+   "id": "u5l3-q02",
+   "type": "fill",
+   "stem": "يتعامد مستويان إذا كانت زاويتهما الخطية ____ .",
+   "accept": [
+    [
+     "قائمة",
+     "قائمه",
+     "زاوية قائمة",
+     "٩٠°",
+     "٩٠ درجة",
+     "90"
+    ]
+   ],
+   "explanation": "تعريف (٥ – ٤): يتعامد مستويان إذا كانت زاويتهما الخطية **قائمة**.",
+   "difficulty": 1,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ١ (٢)"
+   }
+  },
+  {
+   "id": "u5l3-q03",
+   "type": "fill",
+   "stem": "يتعامد مستويان إذا كان في أحدهما مستقيم عمودي على ____ .",
+   "accept": [
+    [
+     "المستوى الآخر",
+     "الآخر",
+     "المستوى الاخر",
+     "الاخر"
+    ]
+   ],
+   "explanation": "مبرهنة (٥ – ٨): إذا احتوى مستوى مستقيماً عمودياً على مستوى آخر فإن المستويين متعامدان، أي مستقيم عمودي على **المستوى الآخر**.",
+   "difficulty": 1,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ١ (٣)"
+   }
+  },
+  {
+   "id": "u5l3-q04",
+   "type": "fill",
+   "stem": "إذا تعامد كل من المستويين $ے_{١}$ ، $ے_{٢}$ مع مستوى ثالث $ك$ فإن الفاصل المشترك للمستويين $ے_{١}$ ، $ے_{٢}$ ____ .",
+   "accept": [
+    [
+     "عمودي على ك",
+     "عمودي على المستوى ك",
+     "يكون عمودياً على ك",
+     "عمودياً على ك",
+     "عمودي على المستوى الثالث"
+    ]
+   ],
+   "explanation": "مبرهنة (٥ – ٩): الفاصل المشترك لمستويين عموديين على مستوى ثالث **عمودي على** هذا المستوى $ك$ .",
+   "difficulty": 1,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ١ (٤)"
+   }
+  },
+  {
+   "id": "u5l3-q05",
+   "type": "fill",
+   "stem": "إذا تعامد مستويان ورسم في أحدهما مستقيم عمودي على الفاصل المشترك للمستويين كان هذا المستقيم ____ .",
+   "accept": [
+    [
+     "عمودياً على المستوى الآخر",
+     "عمودي على المستوى الآخر",
+     "عمودياً على الآخر",
+     "عمودي على الآخر",
+     "عمودي على المستوى الاخر"
+    ]
+   ],
+   "explanation": "إذا كان المستويان متعامدين فزاويتهما الخطية قائمة؛ والمستقيم المرسوم في أحدهما عمودياً على الحرف يصنع مع الضلع الآخر للزاوية الخطية (المرسوم في المستوى الثاني عمودياً على الحرف) زاوية قائمة، فهو عمودي على مستقيمين متقاطعين في المستوى الآخر، أي **عمودي على المستوى الآخر** [مبرهنة (٥ – ١)].",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ١ (٥)"
+   }
+  },
+  {
+   "id": "u5l3-q06",
+   "type": "fill",
+   "stem": "إذا كان $\\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}$ ، $\\overleftrightarrow{ل} \\perp ے$ فإن $\\overleftrightarrow{ق}$ ، $ے$ ____ .",
+   "accept": [
+    [
+     "متوازيان",
+     "متوازيين",
+     "يتوازيان"
+    ]
+   ],
+   "explanation": "كما في السؤال ٢ من هذه التمارين: $\\overleftrightarrow{ق}$ يوازي مستقيماً واقعاً في $ے$ ، فيكون $\\overleftrightarrow{ق}$ ، $ے$ **متوازيين** (إلا إذا وقع $\\overleftrightarrow{ق}$ في $ے$ نفسه).",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ١ (٦)"
+   }
+  },
+  {
+   "id": "u5l3-q07",
+   "type": "fill",
+   "stem": "إذا كان $\\overleftrightarrow{ل}$ والمستوى $ك$ عموديين على المستوى $ے$ فإن $\\overleftrightarrow{ل}$ ____ $ك$ أو $\\overleftrightarrow{ل}$ ____ .",
+   "accept": [
+    [
+     "يوازي",
+     "يوازي المستوى",
+     "موازي",
+     "موازٍ",
+     "متوازيان",
+     "//"
+    ],
+    [
+     "يقع في ك",
+     "يقع في المستوى ك",
+     "محتوى في ك",
+     "يقع فيه",
+     "واقع في ك"
+    ]
+   ],
+   "explanation": "نرسم من نقطة في $ك$ عموداً على $ے$ فيقع في $ك$ [نتيجة (٧)]، ويكون موازياً لـ $\\overleftrightarrow{ل}$ [مبرهنة (٥ – ٥)]؛ إذن $\\overleftrightarrow{ل}$ **يوازي** $ك$ أو $\\overleftrightarrow{ل}$ **يقع في** $ك$ .",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ١ (٧)"
+   }
+  },
+  {
+   "id": "u5l3-q08",
+   "type": "open",
+   "stem": "أثبت أنه إذا كان $\\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}$ ، $\\overleftrightarrow{ل} \\perp ے$ ، فإن $\\overleftrightarrow{ق} \\parallel ے$ .",
+   "modelAnswer": "نفرض أن $\\overleftrightarrow{ل}$ يقطع $ے$ في النقطة $ب$ ، وأن $\\overleftrightarrow{ق}$ لا يقع في $ے$ .\nنرسم من $ب$ المستقيم $\\overleftrightarrow{ق}_{١} \\parallel \\overleftrightarrow{ق}$ .\n$\\because \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}$ $\\therefore \\overleftrightarrow{ل} \\perp \\overleftrightarrow{ق}_{١}$ (الزاوية بين مستقيمين تُقاس بموازيين لهما من نقطة واحدة).\n$\\because \\overleftrightarrow{ل} \\perp ے$ ، $ب \\in ے$ ، و $\\overleftrightarrow{ق}_{١}$ يمر بـ $ب$ وعمودي على $\\overleftrightarrow{ل}$ $\\therefore \\overleftrightarrow{ق}_{١} \\subset ے$ [نتيجة (٣)] .\n$\\because \\overleftrightarrow{ق} \\parallel \\overleftrightarrow{ق}_{١}$ ، $\\overleftrightarrow{ق}_{١} \\subset ے$ $\\therefore \\overleftrightarrow{ق} \\parallel ے$ (المستقيم الموازي لمستقيم في مستوى يوازي هذا المستوى أو يقع فيه).",
+   "explanation": "ننقل $\\overleftrightarrow{ق}$ موازياً لنفسه إلى نقطة تقاطع $\\overleftrightarrow{ل}$ مع $ے$ ، فيقع في $ے$ حسب نتيجة (٣)، ومنه التوازي.",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5l3-q09",
+   "type": "open",
+   "stem": "أثبت أنه إذا كان $\\overleftrightarrow{ل} \\perp ے$ ، $ك \\perp ے$ ، فإن $\\overleftrightarrow{ل} \\parallel ك$ .",
+   "modelAnswer": "نأخذ نقطة $أ \\in ك$ ونرسم منها المستقيم $\\overleftrightarrow{م} \\perp ے$ .\n$\\because ك \\perp ے$ ، $أ \\in ك$ $\\therefore \\overleftrightarrow{م} \\subset ك$ [نتيجة (٧)] .\n$\\because \\overleftrightarrow{ل} \\perp ے$ ، $\\overleftrightarrow{م} \\perp ے$ $\\therefore \\overleftrightarrow{ل} \\parallel \\overleftrightarrow{م}$ [مبرهنة (٥ – ٥)] .\n$\\because \\overleftrightarrow{م} \\subset ك$ $\\therefore \\overleftrightarrow{ل} \\parallel ك$ (أو يقع $\\overleftrightarrow{ل}$ في $ك$ ).",
+   "explanation": "نحصل داخل $ك$ على مستقيم عمودي على $ے$ ، فيوازي $\\overleftrightarrow{ل}$ لأن المستقيمين العموديين على مستوى واحد متوازيان.",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5l3-q10",
+   "type": "open",
+   "stem": "إذا كان $\\overleftrightarrow{ل}$ مستقيماً ليس عمودياً على مستوى $ے$ ، فأثبت أنه لا يمكن رسم سوى مستوى واحد فقط مار بالمستقيم $\\overleftrightarrow{ل}$ وعمودي على $ے$ .",
+   "modelAnswer": "**الوجود:** نأخذ نقطة $أ \\in \\overleftrightarrow{ل}$ ونرسم منها المستقيم $\\overleftrightarrow{م} \\perp ے$ [نتيجة (٥)]. $\\because \\overleftrightarrow{ل}$ ليس عمودياً على $ے$ $\\therefore \\overleftrightarrow{م}$ لا ينطبق على $\\overleftrightarrow{ل}$ ، فالمستقيمان $\\overleftrightarrow{ل}$ ، $\\overleftrightarrow{م}$ متقاطعان في $أ$ ويحددان مستوى واحداً $ك$ . $\\because \\overleftrightarrow{م} \\subset ك$ ، $\\overleftrightarrow{م} \\perp ے$ $\\therefore ك \\perp ے$ [مبرهنة (٥ – ٨)] .\n**الوحدانية:** لو وُجد مستوى آخر $ع$ يمر بـ $\\overleftrightarrow{ل}$ وعمودي على $ے$ ، فإن العمود على $ے$ المرسوم من $أ \\in ع$ يقع في $ع$ [نتيجة (٧)]، وهو $\\overleftrightarrow{م}$ نفسه (لأنه لا يُرسم من $أ$ إلا عمود واحد على $ے$ ). إذن $ع$ يحوي المستقيمين المتقاطعين $\\overleftrightarrow{ل}$ ، $\\overleftrightarrow{م}$ فينطبق على $ك$ .\nإذن يوجد مستوى واحد فقط مار بـ $\\overleftrightarrow{ل}$ وعمودي على $ے$ .",
+   "explanation": "المستوى المطلوب هو المستوى الذي يحدده $\\overleftrightarrow{ل}$ والعمود على $ے$ المرسوم من نقطة من $\\overleftrightarrow{ل}$ ، ونتيجة (٧) تضمن أن أي مستوى آخر بهذه الصفة يحوي هذا العمود.",
+   "difficulty": 3,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5l3-q11",
+   "type": "numeric",
+   "stem": "$أ ب جـ$ مثلث فيه $ق(\\measuredangle أ) = ٣٠^{\\circ}$ ، $\\overleftrightarrow{ء ب} \\perp \\text{المستوى} (أ ب جـ)$ ، رسم $\\overline{ب و} \\perp \\overline{أ جـ}$ بحيث كان $\\lvert ب و \\rvert = ٥$ سم :\nأ) أوجد $\\lvert أ ب \\rvert$ .",
+   "value": 10,
+   "unit": "سم",
+   "absTolerance": 0.01,
+   "explanation": "في المثلث $أ و ب$ القائم في $و$: $جا(\\measuredangle أ) = \\frac{\\lvert ب و \\rvert}{\\lvert أ ب \\rvert}$ $\\therefore \\lvert أ ب \\rvert = \\frac{٥}{جا ٣٠^{\\circ}} = \\frac{٥}{\\frac{١}{٢}} = ١٠$ سم (الضلع المقابل للزاوية $٣٠^{\\circ}$ نصف الوتر).",
+   "difficulty": 1,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٥ (أ)"
+   }
+  },
+  {
+   "id": "u5l3-q12",
+   "type": "open",
+   "stem": "في السؤال السابق: ب) برهن أن $\\overline{أ جـ} \\perp \\overline{ء و}$ .",
+   "modelAnswer": "$\\because \\overleftrightarrow{ء ب} \\perp \\text{المستوى} (أ ب جـ)$ ، و $\\overline{ب و} \\perp \\overline{أ جـ}$ حيث $\\overline{أ جـ}$ واقع في المستوى\n$\\therefore \\overline{ء و} \\perp \\overline{أ جـ}$ [مبرهنة الأعمدة الثلاثة (٥ – ٦)] .\n(أو: $\\overline{أ جـ} \\perp \\overline{ب و}$ ، $\\overline{أ جـ} \\perp \\overline{ء ب}$ $\\therefore \\overline{أ جـ} \\perp \\text{المستوى} (ء ب و)$ $\\therefore \\overline{أ جـ} \\perp \\overline{ء و}$ .)",
+   "explanation": "العمود $\\overline{ء ب}$ ومسقط المائل $\\overline{ب و}$ عمودي على $\\overline{أ جـ}$ ، فالمائل $\\overline{ء و}$ عمودي عليه.",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٥ (ب)"
+   }
+  },
+  {
+   "id": "u5l3-q13",
+   "type": "numeric",
+   "stem": "في السؤال نفسه: جـ) أوجد $ق(\\measuredangle ء و ب)$ إذا علمت أن : $\\lvert ء ب \\rvert = ٥\\sqrt{٣}$ سم .",
+   "value": 60,
+   "unit": "°",
+   "absTolerance": 0.5,
+   "explanation": "$\\overline{ء ب} \\perp \\overline{ب و}$ فالمثلث $ء ب و$ قائم في $ب$ : $ظا(\\measuredangle ء و ب) = \\frac{\\lvert ء ب \\rvert}{\\lvert ب و \\rvert} = \\frac{٥\\sqrt{٣}}{٥} = \\sqrt{٣}$ $\\therefore ق(\\measuredangle ء و ب) = ٦٠^{\\circ}$ (وهي الزاوية الخطية للزاوية الزوجية بين المستويين $(ء أ جـ)$ ، $(أ ب جـ)$).",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٥ (جـ)"
+   }
+  },
+  {
+   "id": "u5l3-q14",
+   "type": "open",
+   "stem": "$\\overline{أ ء} \\perp$ مستوى المثلث $أ ب جـ$ القائم الزاوية في $ب$ ، $\\lvert أ جـ \\rvert = ٤$ سم ، $\\lvert أ ء \\rvert = ٢$ سم ، $ق(\\measuredangle ب أ جـ) = ٦٠^{\\circ}$ :\nأ) برهن أن الزاوية الخطية للمستويين $(أ ب جـ)$ ، $(ء ب جـ)$ هي زاوية $أ ب ء$ .",
+   "modelAnswer": "المستويان $(أ ب جـ)$ ، $(ء ب جـ)$ يتقاطعان في $\\overleftrightarrow{ب جـ}$ .\n$\\because \\overline{أ ب} \\perp \\overline{ب جـ}$ (المثلث قائم في $ب$) ، و $\\overline{أ ب} \\subset (أ ب جـ)$\n$\\because \\overline{أ ء} \\perp \\text{المستوى} (أ ب جـ)$ ، $\\overline{أ ب} \\perp \\overline{ب جـ}$ $\\therefore \\overline{ء ب} \\perp \\overline{ب جـ}$ [مبرهنة الأعمدة الثلاثة] ، و $\\overline{ء ب} \\subset (ء ب جـ)$\n$\\therefore \\measuredangle (أ ب ء)$ هي الزاوية الخطية للزاوية الزوجية بين المستويين [تعريف (٥ – ٣)] .",
+   "explanation": "ضلعا الزاوية $أ ب ء$ مرسومان في الوجهين وكلاهما عمودي على الحرف $\\overleftrightarrow{ب جـ}$ .",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٦ (أ)"
+   }
+  },
+  {
+   "id": "u5l3-q15",
+   "type": "numeric",
+   "stem": "في السؤال السابق: أوجد قياس الزاوية الخطية $أ ب ء$ (بالدرجات).",
+   "value": 45,
+   "unit": "°",
+   "absTolerance": 0.5,
+   "explanation": "في $\\triangle أ ب جـ$ القائم في $ب$: $\\lvert أ ب \\rvert = \\lvert أ جـ \\rvert جتا ٦٠^{\\circ} = ٤ \\times \\frac{١}{٢} = ٢$ سم. و $\\overline{أ ء} \\perp \\overline{أ ب}$ ، فالمثلث $ء أ ب$ قائم في $أ$ : $ظا(\\measuredangle أ ب ء) = \\frac{\\lvert أ ء \\rvert}{\\lvert أ ب \\rvert} = \\frac{٢}{٢} = ١$ $\\therefore ق(\\measuredangle أ ب ء) = ٤٥^{\\circ}$ .",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٦ (أ)"
+   }
+  },
+  {
+   "id": "u5l3-q16",
+   "type": "open",
+   "stem": "في السؤال نفسه: ب) برهن أن المستوى $(أ ب ء) \\perp \\text{المستوى} (أ ب جـ)$ .",
+   "modelAnswer": "$\\because \\overline{أ ء} \\perp \\text{المستوى} (أ ب جـ)$ ، و $\\overline{أ ء} \\subset \\text{المستوى} (أ ب ء)$\n$\\therefore (أ ب ء) \\perp (أ ب جـ)$ [مبرهنة (٥ – ٨)] .\n(أو: $\\overline{ب جـ} \\perp \\overline{أ ب}$ ، $\\overline{ب جـ} \\perp \\overline{أ ء}$ $\\therefore \\overline{ب جـ} \\perp (أ ب ء)$ ، و $\\overline{ب جـ} \\subset (أ ب جـ)$ .)",
+   "explanation": "المستوى $(أ ب ء)$ يحوي المستقيم $\\overline{أ ء}$ العمودي على المستوى $(أ ب جـ)$ .",
+   "difficulty": 1,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٦ (ب)"
+   }
+  },
+  {
+   "id": "u5l3-q17",
+   "type": "open",
+   "stem": "في السؤال نفسه: جـ) حدِّد الزاوية الخطية بين المستويين $(ء أ ب)$ ، $(ء أ جـ)$ .",
+   "modelAnswer": "المستويان $(ء أ ب)$ ، $(ء أ جـ)$ يتقاطعان في $\\overleftrightarrow{ء أ}$ .\n$\\because \\overline{أ ء} \\perp \\text{المستوى} (أ ب جـ)$ $\\therefore \\overline{أ ء} \\perp \\overline{أ ب}$ ، $\\overline{أ ء} \\perp \\overline{أ جـ}$\nو $\\overline{أ ب} \\subset (ء أ ب)$ ، $\\overline{أ جـ} \\subset (ء أ جـ)$\n$\\therefore \\measuredangle (ب أ جـ)$ هي الزاوية الخطية بين المستويين $(ء أ ب)$ ، $(ء أ جـ)$ .",
+   "explanation": "الضلعان $\\overline{أ ب}$ ، $\\overline{أ جـ}$ مرسومان من النقطة $أ$ على الحرف $\\overleftrightarrow{ء أ}$ في الوجهين وعموديان عليه.",
+   "difficulty": 2,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٦ (جـ)"
+   }
+  },
+  {
+   "id": "u5l3-q18",
+   "type": "numeric",
+   "stem": "في السؤال نفسه: أوجد قياس الزاوية الخطية بين المستويين $(ء أ ب)$ ، $(ء أ جـ)$ (بالدرجات).",
+   "value": 60,
+   "unit": "°",
+   "absTolerance": 0.5,
+   "explanation": "الزاوية الخطية هي $\\measuredangle ب أ جـ$ وقياسها معطى: $٦٠^{\\circ}$ .",
+   "difficulty": 1,
+   "page": 155,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٥ – ٣) — السؤال ٦ (جـ)"
+   }
+  },
+  {
+   "id": "u5l3-g01",
+   "type": "numeric",
+   "stem": "$ب جـ ء$ مثلث قائم في $جـ$ ، $\\lvert ب جـ \\rvert = \\lvert ء جـ \\rvert = ٦$ سم ، $\\overline{أ جـ} \\perp \\text{المستوى} (ب جـ ء)$ ، $\\lvert أ جـ \\rvert = \\sqrt{٦}$ سم. أوجد قياس الزاوية الزوجية بين المستويين $(أ ب ء)$ ، $(جـ ب ء)$ بالدرجات.",
+   "value": 30,
+   "unit": "°",
+   "absTolerance": 0.5,
+   "explanation": "كما في مثال (٥ – ١٠): $ن$ منتصف $\\overline{ب ء}$ ، $\\lvert جـ ن \\rvert = ٦ جا ٤٥^{\\circ} = ٣\\sqrt{٢}$ سم ، والزاوية الخطية $هـ = \\measuredangle أ ن جـ$ : $ظا هـ = \\frac{\\sqrt{٦}}{٣\\sqrt{٢}} = \\frac{\\sqrt{٣}}{٣} = \\frac{١}{\\sqrt{٣}}$ $\\therefore هـ = ٣٠^{\\circ}$ .",
+   "difficulty": 2,
+   "page": 151,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l3-g02",
+   "type": "mcq",
+   "stem": "الزاوية الخطية للزاوية الزوجية هي زاوية مستوية مرسومة في وجهي الزاوية الزوجية بحيث يكون ضلعاها:",
+   "choices": [
+    "عموديين على حرف الزاوية الزوجية",
+    "موازيين لحرف الزاوية الزوجية",
+    "متعامدين دائماً",
+    "متساويين في الطول"
+   ],
+   "answer": 0,
+   "explanation": "تعريف (٥ – ٣): ضلعا الزاوية الخطية عموديان على حرف الزاوية الزوجية، ولا يُشترط أن يكونا متعامدين (إلا إذا كان المستويان متعامدين).",
+   "difficulty": 1,
+   "page": 150,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l3-g03",
+   "type": "truefalse",
+   "stem": "إذا تقاطع مستويان فإن كل زاويتين زوجيتين متجاورتين من الزوايا الأربع الناتجة متساويتان بالقياس.",
+   "answer": false,
+   "correction": "كل زاويتين زوجيتين متجاورتين **متكاملتان**، وكل زاويتين متقابلتين بالحرف متساويتان.",
+   "explanation": "من الملاحظة (١): الزاويتان المتقابلتان بالحرف متساويتان، أما المتجاورتان فمتكاملتان.",
+   "difficulty": 1,
+   "page": 152,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l3-g04",
+   "type": "numeric",
+   "stem": "تقاطع مستويان فكان قياس إحدى الزوايا الزوجية الناتجة $٧٠^{\\circ}$ . ما قياس الزاوية الزوجية المجاورة لها؟",
+   "value": 110,
+   "unit": "°",
+   "absTolerance": 0.5,
+   "explanation": "الزاويتان الزوجيتان المتجاورتان متكاملتان: $١٨٠^{\\circ} - ٧٠^{\\circ} = ١١٠^{\\circ}$ . (لاحظ أن الزاوية الزوجية **بين** المستويين هي الأصغر: $٧٠^{\\circ}$ .)",
+   "difficulty": 1,
+   "page": 152,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l3-g05",
+   "type": "mcq",
+   "stem": "إذا احتوى المستوى $ك$ مستقيماً عمودياً على المستوى $ے$ فإن:",
+   "choices": [
+    "$ك \\perp ے$",
+    "$ك \\parallel ے$",
+    "$ك$ ، $ے$ لا يتقاطعان",
+    "لا يمكن تحديد وضع $ك$ بالنسبة إلى $ے$"
+   ],
+   "answer": 0,
+   "explanation": "مبرهنة (٥ – ٨): كل مستوى يمر بمستقيم عمودي على مستوى يكون عمودياً عليه.",
+   "difficulty": 1,
+   "page": 152,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l3-g06",
+   "type": "truefalse",
+   "stem": "إذا تعامد كل من المستويين $س_{١}$ ، $س_{٢}$ مع مستوى ثالث $ص$ فإن الفاصل المشترك للمستويين $س_{١}$ ، $س_{٢}$ عمودي على $ص$ .",
+   "answer": true,
+   "explanation": "هذا نص مبرهنة (٥ – ٩).",
+   "difficulty": 1,
+   "page": 153,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l3-g07",
+   "type": "match",
+   "stem": "صل كل مصطلح بما يناسبه:",
+   "pairs": [
+    {
+     "left": "حرف الزاوية الزوجية",
+     "right": "الجبهة المشتركة لنصفي المستويين"
+    },
+    {
+     "left": "وجها الزاوية الزوجية",
+     "right": "نصفا المستويين المكوّنين لها"
+    },
+    {
+     "left": "الزاوية الخطية",
+     "right": "زاوية مستوية في الوجهين ضلعاها عموديان على الحرف"
+    },
+    {
+     "left": "المستويان المتعامدان",
+     "right": "مستويان زاويتهما الخطية قائمة"
+    }
+   ],
+   "explanation": "من تعريفات (٥ – ٢) ، (٥ – ٣) ، (٥ – ٤).",
+   "difficulty": 1,
+   "page": 150,
+   "source": {
+    "kind": "generated"
+   }
+  },
+  {
+   "id": "u5l3-g08",
+   "type": "numeric",
+   "stem": "هرم رباعي منتظم قاعدته مربع طول ضلعه ٦ سم، ورأسه فوق مركز القاعدة على ارتفاع $٣\\sqrt{٣}$ سم. أوجد قياس الزاوية الزوجية بين أحد الأوجه الجانبية ومستوى القاعدة بالدرجات.",
+   "value": 60,
+   "unit": "°",
+   "absTolerance": 0.5,
+   "explanation": "لتكن $م$ مركز القاعدة و $هـ$ منتصف أحد أضلاعها: $\\overline{م هـ} \\perp$ الضلع ، ومن مبرهنة الأعمدة الثلاثة يكون الارتفاع الجانبي عمودياً على الضلع نفسه، فالزاوية الخطية هي الزاوية عند $هـ$ : $ظا = \\frac{٣\\sqrt{٣}}{٣} = \\sqrt{٣}$ $\\therefore$ القياس $٦٠^{\\circ}$ .",
+   "difficulty": 3,
+   "page": 151,
+   "source": {
+    "kind": "generated"
+   }
+  }
+ ]
+}

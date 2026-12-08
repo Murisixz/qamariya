@@ -1,0 +1,2471 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تكوين الحيوانات المنوية وتكوين البويضات",
+ "description": "مقارنة بين **تكوين الحيوانات المنوية** في الخصية (يسار) و**تكوين البويضات** في المبيض (يمين)، والزمن يجري من الأعلى إلى الأسفل عبر المراحل الثلاث: **التضاعف** ثم **النمو** ثم **النضج**. لون الخلية يدل على عدد المجموعات الكروموسومية: **برتقالي = 2n**، **أخضر = n**. وفي داخل كل خلية كروموسوماتها: زوجان متماثلان (طويل وقصير) في الخلية 2n، وكروموسوم واحد من كل زوج في الخلية n؛ فقد اختصر الكتاب عدد الكروموسومات في الإنسان (٤٦) إلى (٤) للتبسيط. اختر المرحلة أو اتركها تلقائية، والمس أي خلية لتقرأ اسمها ووصفها. الرسم ليس بمقياس رسم.",
+ "camera": {
+  "position": [
+   0.0,
+   0.4,
+   23.5
+  ],
+  "target": [
+   0.0,
+   0.8,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "stage",
+   "label": "المرحلة المعروضة",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "تلقائي",
+     "value": 0
+    },
+    {
+     "label": "١ خلايا تناسلية أصلية",
+     "value": 1
+    },
+    {
+     "label": "٢ التضاعف",
+     "value": 2
+    },
+    {
+     "label": "٣ النمو",
+     "value": 3
+    },
+    {
+     "label": "٤ المنصف الأول",
+     "value": 4
+    },
+    {
+     "label": "٥ المنصف الثاني",
+     "value": 5
+    },
+    {
+     "label": "٦ التمايز",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "label": "العدد الحقيقي للكروموسومات في الإنسان",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "split",
+   "label": "انقسام الجسم القطبي الأول",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "lane",
+   "label": "العرض",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "كلاهما",
+     "value": 0
+    },
+    {
+     "label": "الذكر",
+     "value": 1
+    },
+    {
+     "label": "الأنثى",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "names",
+   "label": "أسماء الخلايا الأحدث",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "S": "stage == 0 ? 1 + floor(mod(t, 36)/6) : stage",
+  "g": "smoothstep(0.3, 2.3, mod(t, 6))",
+  "g2": "S > 2 ? 1 : (S == 2 ? g : 0)",
+  "g3": "S > 3 ? 1 : (S == 3 ? g : 0)",
+  "g4": "S > 4 ? 1 : (S == 4 ? g : 0)",
+  "g5": "S > 5 ? 1 : (S == 5 ? g : 0)",
+  "g6": "S > 6 ? 1 : (S == 6 ? g : 0)",
+  "ploidy": "S <= 3 ? 2 : 1",
+  "chrom": "real ? (ploidy == 2 ? 46 : 23) : (ploidy == 2 ? 4 : 2)",
+  "nMale": "S <= 3 ? 1 : (S == 4 ? 2 : 4)",
+  "nPolar": "S < 4 ? 0 : (S == 4 ? 1 : (split ? 3 : 2))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 36,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "maleLane",
+   "visible": "lane != 2",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "m1",
+     "radius": 0.32,
+     "position": [
+      -2.35,
+      4.1,
+      0
+     ],
+     "color": "#E08A2B",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 1",
+     "info": "خلية تناسلية أصلية (2n) في الخصية: تتمايز لتنتج الخلايا المنوية الأم."
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.484,
+      3.972,
+      0
+     ],
+     "to": [
+      -2.484,
+      4.228,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#E3A33B",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.414,
+      3.972,
+      0
+     ],
+     "to": [
+      -2.414,
+      4.228,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#E3A33B",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.286,
+      4.023,
+      0
+     ],
+     "to": [
+      -2.286,
+      4.177,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#2FA39A",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.216,
+      4.023,
+      0
+     ],
+     "to": [
+      -2.216,
+      4.177,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#2FA39A",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "sphere",
+     "id": "m2",
+     "radius": 0.32,
+     "position": [
+      -2.35,
+      "lerp(4.1, 2.68, g2)",
+      0
+     ],
+     "color": "#E08A2B",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 2",
+     "info": "خلية منوية أم Spermatogonium (2n): تتكاثر بالانقسام المتساوي.",
+     "scale": "0.55 + 0.44999999999999996*g2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.484,
+      "lerp(4.1, 2.68, g2) + -0.128",
+      0
+     ],
+     "to": [
+      -2.484,
+      "lerp(4.1, 2.68, g2) + 0.128",
+      0
+     ],
+     "radius": 0.024,
+     "color": "#E3A33B",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.414,
+      "lerp(4.1, 2.68, g2) + -0.128",
+      0
+     ],
+     "to": [
+      -2.414,
+      "lerp(4.1, 2.68, g2) + 0.128",
+      0
+     ],
+     "radius": 0.024,
+     "color": "#E3A33B",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.286,
+      "lerp(4.1, 2.68, g2) + -0.077",
+      0
+     ],
+     "to": [
+      -2.286,
+      "lerp(4.1, 2.68, g2) + 0.077",
+      0
+     ],
+     "radius": 0.024,
+     "color": "#2FA39A",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.216,
+      "lerp(4.1, 2.68, g2) + -0.077",
+      0
+     ],
+     "to": [
+      -2.216,
+      "lerp(4.1, 2.68, g2) + 0.077",
+      0
+     ],
+     "radius": 0.024,
+     "color": "#2FA39A",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "torus",
+     "radius": 0.47,
+     "tube": 0.018,
+     "arc": 4.4,
+     "axis": "z",
+     "position": [
+      -2.35,
+      2.68,
+      0
+     ],
+     "color": "#CFD6E0",
+     "opacity": 0.8,
+     "rotation": [
+      0,
+      0,
+      "-1.6*t"
+     ],
+     "visible": "S >= 2"
+    },
+    {
+     "type": "sphere",
+     "id": "m3",
+     "radius": 0.42,
+     "position": [
+      -2.35,
+      "lerp(2.68, 1.26, g3)",
+      0
+     ],
+     "color": "#E08A2B",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 3",
+     "info": "خلية منوية ابتدائية Primary Spermatocyte (2n): تنقسم انقساماً منصفاً أول.",
+     "scale": "0.55 + 0.44999999999999996*g3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.526,
+      "lerp(2.68, 1.26, g3) + -0.168",
+      0
+     ],
+     "to": [
+      -2.526,
+      "lerp(2.68, 1.26, g3) + 0.168",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E3A33B",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.434,
+      "lerp(2.68, 1.26, g3) + -0.168",
+      0
+     ],
+     "to": [
+      -2.434,
+      "lerp(2.68, 1.26, g3) + 0.168",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#E3A33B",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.266,
+      "lerp(2.68, 1.26, g3) + -0.101",
+      0
+     ],
+     "to": [
+      -2.266,
+      "lerp(2.68, 1.26, g3) + 0.101",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#2FA39A",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.174,
+      "lerp(2.68, 1.26, g3) + -0.101",
+      0
+     ],
+     "to": [
+      -2.174,
+      "lerp(2.68, 1.26, g3) + 0.101",
+      0
+     ],
+     "radius": 0.032,
+     "color": "#2FA39A",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "sphere",
+     "id": "m40",
+     "radius": 0.3,
+     "position": [
+      "lerp(-2.35, -2.85, g4)",
+      "lerp(1.26, -0.16, g4)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 4",
+     "info": "خلية منوية ثانوية Secondary Spermatocyte (n): نصف العدد الأصلي من الكروموسومات.",
+     "scale": "0.55 + 0.44999999999999996*g4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.35, -2.85, g4) + -0.054",
+      "lerp(1.26, -0.16, g4) + -0.12",
+      0
+     ],
+     "to": [
+      "lerp(-2.35, -2.85, g4) + -0.054",
+      "lerp(1.26, -0.16, g4) + 0.12",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.35, -2.85, g4) + 0.054",
+      "lerp(1.26, -0.16, g4) + -0.072",
+      0
+     ],
+     "to": [
+      "lerp(-2.35, -2.85, g4) + 0.054",
+      "lerp(1.26, -0.16, g4) + 0.072",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "sphere",
+     "id": "m41",
+     "radius": 0.3,
+     "position": [
+      "lerp(-2.35, -1.85, g4)",
+      "lerp(1.26, -0.16, g4)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 4",
+     "info": "خلية منوية ثانوية Secondary Spermatocyte (n): نصف العدد الأصلي من الكروموسومات.",
+     "scale": "0.55 + 0.44999999999999996*g4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.35, -1.85, g4) + -0.054",
+      "lerp(1.26, -0.16, g4) + -0.12",
+      0
+     ],
+     "to": [
+      "lerp(-2.35, -1.85, g4) + -0.054",
+      "lerp(1.26, -0.16, g4) + 0.12",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.35, -1.85, g4) + 0.054",
+      "lerp(1.26, -0.16, g4) + -0.072",
+      0
+     ],
+     "to": [
+      "lerp(-2.35, -1.85, g4) + 0.054",
+      "lerp(1.26, -0.16, g4) + 0.072",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "sphere",
+     "id": "m50",
+     "radius": 0.22,
+     "position": [
+      "lerp(-2.85, -3.28, g5)",
+      "lerp(-0.16, -1.58, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5",
+     "info": "طليعة منوية Spermatid (n): تمر بعمليات نمو وتمايز لتتحول إلى حيوان منوي.",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.85, -3.28, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + -0.088",
+      0
+     ],
+     "to": [
+      "lerp(-2.85, -3.28, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + 0.088",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.85, -3.28, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + -0.053",
+      0
+     ],
+     "to": [
+      "lerp(-2.85, -3.28, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + 0.053",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "sphere",
+     "id": "m51",
+     "radius": 0.22,
+     "position": [
+      "lerp(-2.85, -2.66, g5)",
+      "lerp(-0.16, -1.58, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5",
+     "info": "طليعة منوية Spermatid (n): تمر بعمليات نمو وتمايز لتتحول إلى حيوان منوي.",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.85, -2.66, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + -0.088",
+      0
+     ],
+     "to": [
+      "lerp(-2.85, -2.66, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + 0.088",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-2.85, -2.66, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + -0.053",
+      0
+     ],
+     "to": [
+      "lerp(-2.85, -2.66, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + 0.053",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "sphere",
+     "id": "m52",
+     "radius": 0.22,
+     "position": [
+      "lerp(-1.85, -2.04, g5)",
+      "lerp(-0.16, -1.58, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5",
+     "info": "طليعة منوية Spermatid (n): تمر بعمليات نمو وتمايز لتتحول إلى حيوان منوي.",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-1.85, -2.04, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + -0.088",
+      0
+     ],
+     "to": [
+      "lerp(-1.85, -2.04, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + 0.088",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-1.85, -2.04, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + -0.053",
+      0
+     ],
+     "to": [
+      "lerp(-1.85, -2.04, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + 0.053",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "sphere",
+     "id": "m53",
+     "radius": 0.22,
+     "position": [
+      "lerp(-1.85, -1.42, g5)",
+      "lerp(-0.16, -1.58, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5",
+     "info": "طليعة منوية Spermatid (n): تمر بعمليات نمو وتمايز لتتحول إلى حيوان منوي.",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-1.85, -1.42, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + -0.088",
+      0
+     ],
+     "to": [
+      "lerp(-1.85, -1.42, g5) + -0.04",
+      "lerp(-0.16, -1.58, g5) + 0.088",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(-1.85, -1.42, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + -0.053",
+      0
+     ],
+     "to": [
+      "lerp(-1.85, -1.42, g5) + 0.04",
+      "lerp(-0.16, -1.58, g5) + 0.053",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "sphere",
+     "id": "m60",
+     "radius": 0.1,
+     "position": [
+      -3.28,
+      "lerp(-1.58, -2.68, g6)",
+      0
+     ],
+     "scale": [
+      0.72,
+      1.25,
+      0.72
+     ],
+     "rotation": [
+      0,
+      0,
+      -3.142
+     ],
+     "color": "#5FC36D",
+     "segments": 20,
+     "visible": "S >= 6",
+     "info": "الحيوان المنوي: رأس فيه نواة أحادية المجموعة الكروموسومية (n) وفي مقدمته الجسم القمي، وقطعة وسطى فيها الميتوكوندريا، وذيل للحركة."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.055,
+     "position": [
+      -3.28,
+      "lerp(-1.58, -2.68, g6) + -0.11",
+      0
+     ],
+     "color": "#DDF5E0",
+     "segments": 14,
+     "visible": "S >= 6"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -3.28,
+      "lerp(-1.58, -2.68, g6) + 0.12",
+      0
+     ],
+     "to": [
+      -3.28,
+      "lerp(-1.58, -2.68, g6) + 0.27",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#B5651D",
+     "visible": "S >= 6"
+    },
+    {
+     "type": "curve",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 36,
+     "color": "#D6DEE8",
+     "width": 2,
+     "visible": "S >= 6",
+     "x": "-3.28 + -0.0*u + 1.0*0.07*u*sin(11*u - 9*t)",
+     "y": "lerp(-1.58, -2.68, g6) + 0.27 + 0.62*u + 0.0*0.07*u*sin(11*u - 9*t)",
+     "z": 0
+    },
+    {
+     "type": "sphere",
+     "id": "m61",
+     "radius": 0.1,
+     "position": [
+      -2.66,
+      "lerp(-1.58, -2.68, g6)",
+      0
+     ],
+     "scale": [
+      0.72,
+      1.25,
+      0.72
+     ],
+     "rotation": [
+      0,
+      0,
+      -3.142
+     ],
+     "color": "#5FC36D",
+     "segments": 20,
+     "visible": "S >= 6",
+     "info": "الحيوان المنوي: رأس فيه نواة أحادية المجموعة الكروموسومية (n) وفي مقدمته الجسم القمي، وقطعة وسطى فيها الميتوكوندريا، وذيل للحركة."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.055,
+     "position": [
+      -2.66,
+      "lerp(-1.58, -2.68, g6) + -0.11",
+      0
+     ],
+     "color": "#DDF5E0",
+     "segments": 14,
+     "visible": "S >= 6"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.66,
+      "lerp(-1.58, -2.68, g6) + 0.12",
+      0
+     ],
+     "to": [
+      -2.66,
+      "lerp(-1.58, -2.68, g6) + 0.27",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#B5651D",
+     "visible": "S >= 6"
+    },
+    {
+     "type": "curve",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 36,
+     "color": "#D6DEE8",
+     "width": 2,
+     "visible": "S >= 6",
+     "x": "-2.66 + -0.0*u + 1.0*0.07*u*sin(11*u - 9*t)",
+     "y": "lerp(-1.58, -2.68, g6) + 0.27 + 0.62*u + 0.0*0.07*u*sin(11*u - 9*t)",
+     "z": 0
+    },
+    {
+     "type": "sphere",
+     "id": "m62",
+     "radius": 0.1,
+     "position": [
+      -2.04,
+      "lerp(-1.58, -2.68, g6)",
+      0
+     ],
+     "scale": [
+      0.72,
+      1.25,
+      0.72
+     ],
+     "rotation": [
+      0,
+      0,
+      -3.142
+     ],
+     "color": "#5FC36D",
+     "segments": 20,
+     "visible": "S >= 6",
+     "info": "الحيوان المنوي: رأس فيه نواة أحادية المجموعة الكروموسومية (n) وفي مقدمته الجسم القمي، وقطعة وسطى فيها الميتوكوندريا، وذيل للحركة."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.055,
+     "position": [
+      -2.04,
+      "lerp(-1.58, -2.68, g6) + -0.11",
+      0
+     ],
+     "color": "#DDF5E0",
+     "segments": 14,
+     "visible": "S >= 6"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -2.04,
+      "lerp(-1.58, -2.68, g6) + 0.12",
+      0
+     ],
+     "to": [
+      -2.04,
+      "lerp(-1.58, -2.68, g6) + 0.27",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#B5651D",
+     "visible": "S >= 6"
+    },
+    {
+     "type": "curve",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 36,
+     "color": "#D6DEE8",
+     "width": 2,
+     "visible": "S >= 6",
+     "x": "-2.04 + -0.0*u + 1.0*0.07*u*sin(11*u - 9*t)",
+     "y": "lerp(-1.58, -2.68, g6) + 0.27 + 0.62*u + 0.0*0.07*u*sin(11*u - 9*t)",
+     "z": 0
+    },
+    {
+     "type": "sphere",
+     "id": "m63",
+     "radius": 0.1,
+     "position": [
+      -1.42,
+      "lerp(-1.58, -2.68, g6)",
+      0
+     ],
+     "scale": [
+      0.72,
+      1.25,
+      0.72
+     ],
+     "rotation": [
+      0,
+      0,
+      -3.142
+     ],
+     "color": "#5FC36D",
+     "segments": 20,
+     "visible": "S >= 6",
+     "info": "الحيوان المنوي: رأس فيه نواة أحادية المجموعة الكروموسومية (n) وفي مقدمته الجسم القمي، وقطعة وسطى فيها الميتوكوندريا، وذيل للحركة."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.055,
+     "position": [
+      -1.42,
+      "lerp(-1.58, -2.68, g6) + -0.11",
+      0
+     ],
+     "color": "#DDF5E0",
+     "segments": 14,
+     "visible": "S >= 6"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.42,
+      "lerp(-1.58, -2.68, g6) + 0.12",
+      0
+     ],
+     "to": [
+      -1.42,
+      "lerp(-1.58, -2.68, g6) + 0.27",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#B5651D",
+     "visible": "S >= 6"
+    },
+    {
+     "type": "curve",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 36,
+     "color": "#D6DEE8",
+     "width": 2,
+     "visible": "S >= 6",
+     "x": "-1.42 + -0.0*u + 1.0*0.07*u*sin(11*u - 9*t)",
+     "y": "lerp(-1.58, -2.68, g6) + 0.27 + 0.62*u + 0.0*0.07*u*sin(11*u - 9*t)",
+     "z": 0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.35,
+      3.71,
+      0
+     ],
+     "to": [
+      -2.35,
+      3.07,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 2 || (S == 2 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.35,
+      2.29,
+      0
+     ],
+     "to": [
+      -2.35,
+      1.75,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 3 || (S == 3 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.35,
+      0.77,
+      0
+     ],
+     "to": [
+      -2.85,
+      0.21,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 4 || (S == 4 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.35,
+      0.77,
+      0
+     ],
+     "to": [
+      -1.85,
+      0.21,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 4 || (S == 4 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.85,
+      -0.53,
+      0
+     ],
+     "to": [
+      -3.28,
+      -1.29,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 5 || (S == 5 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.85,
+      -0.53,
+      0
+     ],
+     "to": [
+      -2.66,
+      -1.29,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 5 || (S == 5 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -1.85,
+      -0.53,
+      0
+     ],
+     "to": [
+      -2.04,
+      -1.29,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 5 || (S == 5 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -1.85,
+      -0.53,
+      0
+     ],
+     "to": [
+      -1.42,
+      -1.29,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 5 || (S == 5 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -3.28,
+      -1.87,
+      0
+     ],
+     "to": [
+      -3.28,
+      -2.47,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 6 || (S == 6 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.66,
+      -1.87,
+      0
+     ],
+     "to": [
+      -2.66,
+      -2.47,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 6 || (S == 6 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.04,
+      -1.87,
+      0
+     ],
+     "to": [
+      -2.04,
+      -2.47,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 6 || (S == 6 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -1.42,
+      -1.87,
+      0
+     ],
+     "to": [
+      -1.42,
+      -2.47,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 6 || (S == 6 && g > 0.85)"
+    },
+    {
+     "type": "text",
+     "text": "خلية تناسلية أصلية",
+     "position": [
+      -2.35,
+      3.42,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 1"
+    },
+    {
+     "type": "text",
+     "text": "خلية منوية أم",
+     "position": [
+      -2.35,
+      2.0,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 2"
+    },
+    {
+     "type": "text",
+     "text": "خلية منوية ابتدائية",
+     "position": [
+      -2.35,
+      0.48,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 3"
+    },
+    {
+     "type": "text",
+     "text": "خليتان منويتان ثانويتان",
+     "position": [
+      -2.35,
+      -0.82,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 4"
+    },
+    {
+     "type": "text",
+     "text": "أربع طلائع منوية",
+     "position": [
+      -2.35,
+      -2.16,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 5"
+    },
+    {
+     "type": "text",
+     "text": "أربعة حيوانات منوية",
+     "position": [
+      -2.35,
+      -3.68,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 6"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "femaleLane",
+   "visible": "lane != 1",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "f1",
+     "radius": 0.32,
+     "position": [
+      2.35,
+      4.1,
+      0
+     ],
+     "color": "#E08A2B",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 1",
+     "info": "خلية تناسلية أصلية (2n) في المبيض: تنقسم انقسامات متساوية لتنتج الخلايا البيضية الأم."
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.216,
+      3.972,
+      0
+     ],
+     "to": [
+      2.216,
+      4.228,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#E3A33B",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.286,
+      3.972,
+      0
+     ],
+     "to": [
+      2.286,
+      4.228,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#E3A33B",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.414,
+      4.023,
+      0
+     ],
+     "to": [
+      2.414,
+      4.177,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#2FA39A",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.484,
+      4.023,
+      0
+     ],
+     "to": [
+      2.484,
+      4.177,
+      0
+     ],
+     "radius": 0.024,
+     "color": "#2FA39A",
+     "visible": "S >= 1"
+    },
+    {
+     "type": "sphere",
+     "id": "f2",
+     "radius": 0.34,
+     "position": [
+      2.35,
+      "lerp(4.1, 2.68, g2)",
+      0
+     ],
+     "color": "#E08A2B",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 2",
+     "info": "خلية بيضية أم Oogonium (2n).",
+     "scale": "0.55 + 0.44999999999999996*g2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.207,
+      "lerp(4.1, 2.68, g2) + -0.136",
+      0
+     ],
+     "to": [
+      2.207,
+      "lerp(4.1, 2.68, g2) + 0.136",
+      0
+     ],
+     "radius": 0.026,
+     "color": "#E3A33B",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.282,
+      "lerp(4.1, 2.68, g2) + -0.136",
+      0
+     ],
+     "to": [
+      2.282,
+      "lerp(4.1, 2.68, g2) + 0.136",
+      0
+     ],
+     "radius": 0.026,
+     "color": "#E3A33B",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.418,
+      "lerp(4.1, 2.68, g2) + -0.082",
+      0
+     ],
+     "to": [
+      2.418,
+      "lerp(4.1, 2.68, g2) + 0.082",
+      0
+     ],
+     "radius": 0.026,
+     "color": "#2FA39A",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.493,
+      "lerp(4.1, 2.68, g2) + -0.082",
+      0
+     ],
+     "to": [
+      2.493,
+      "lerp(4.1, 2.68, g2) + 0.082",
+      0
+     ],
+     "radius": 0.026,
+     "color": "#2FA39A",
+     "visible": "S >= 2"
+    },
+    {
+     "type": "torus",
+     "radius": 0.49,
+     "tube": 0.018,
+     "arc": 4.4,
+     "axis": "z",
+     "position": [
+      2.35,
+      2.68,
+      0
+     ],
+     "color": "#CFD6E0",
+     "opacity": 0.8,
+     "rotation": [
+      0,
+      0,
+      "-1.6*t"
+     ],
+     "visible": "S >= 2"
+    },
+    {
+     "type": "sphere",
+     "id": "f3",
+     "radius": 0.5,
+     "position": [
+      2.35,
+      "lerp(2.68, 1.26, g3)",
+      0
+     ],
+     "color": "#E08A2B",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 3",
+     "info": "خلية بيضية ابتدائية (أولية) Primary Oocyte (2n): تنمو وتكبر قبل الانقسام المنصف.",
+     "scale": "0.55 + 0.44999999999999996*g3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.14,
+      "lerp(2.68, 1.26, g3) + -0.2",
+      0
+     ],
+     "to": [
+      2.14,
+      "lerp(2.68, 1.26, g3) + 0.2",
+      0
+     ],
+     "radius": 0.037,
+     "color": "#E3A33B",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.25,
+      "lerp(2.68, 1.26, g3) + -0.2",
+      0
+     ],
+     "to": [
+      2.25,
+      "lerp(2.68, 1.26, g3) + 0.2",
+      0
+     ],
+     "radius": 0.037,
+     "color": "#E3A33B",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.45,
+      "lerp(2.68, 1.26, g3) + -0.12",
+      0
+     ],
+     "to": [
+      2.45,
+      "lerp(2.68, 1.26, g3) + 0.12",
+      0
+     ],
+     "radius": 0.037,
+     "color": "#2FA39A",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.56,
+      "lerp(2.68, 1.26, g3) + -0.12",
+      0
+     ],
+     "to": [
+      2.56,
+      "lerp(2.68, 1.26, g3) + 0.12",
+      0
+     ],
+     "radius": 0.037,
+     "color": "#2FA39A",
+     "visible": "S >= 3"
+    },
+    {
+     "type": "sphere",
+     "id": "f4",
+     "radius": 0.56,
+     "position": [
+      "lerp(2.35, 2.23, g4)",
+      "lerp(1.26, -0.16, g4)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 4",
+     "info": "خلية بيضية ثانوية Secondary Oocyte (n): كبيرة الحجم لأنها أخذت معظم السيتوبلازم.",
+     "scale": "0.55 + 0.44999999999999996*g4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(2.35, 2.23, g4) + -0.101",
+      "lerp(1.26, -0.16, g4) + -0.224",
+      0
+     ],
+     "to": [
+      "lerp(2.35, 2.23, g4) + -0.101",
+      "lerp(1.26, -0.16, g4) + 0.224",
+      0
+     ],
+     "radius": 0.042,
+     "color": "#E3A33B",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(2.35, 2.23, g4) + 0.101",
+      "lerp(1.26, -0.16, g4) + -0.134",
+      0
+     ],
+     "to": [
+      "lerp(2.35, 2.23, g4) + 0.101",
+      "lerp(1.26, -0.16, g4) + 0.134",
+      0
+     ],
+     "radius": 0.042,
+     "color": "#2FA39A",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "sphere",
+     "id": "pb1",
+     "radius": 0.15,
+     "position": [
+      "lerp(2.35, 3.13, g4)",
+      "lerp(1.26, 0.04, g4)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 4",
+     "info": "الجسم القطبي الأول (n): خلية صغيرة الحجم، وقد ينقسم إلى جسمين قطبيين.",
+     "scale": "0.55 + 0.44999999999999996*g4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(2.35, 3.13, g4) + -0.027",
+      "lerp(1.26, 0.04, g4) + -0.06",
+      0
+     ],
+     "to": [
+      "lerp(2.35, 3.13, g4) + -0.027",
+      "lerp(1.26, 0.04, g4) + 0.06",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(2.35, 3.13, g4) + 0.027",
+      "lerp(1.26, 0.04, g4) + -0.036",
+      0
+     ],
+     "to": [
+      "lerp(2.35, 3.13, g4) + 0.027",
+      "lerp(1.26, 0.04, g4) + 0.036",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 4"
+    },
+    {
+     "type": "sphere",
+     "id": "f5",
+     "radius": 0.56,
+     "position": [
+      2.23,
+      "lerp(-0.16, -1.58, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5",
+     "info": "البويضة الناضجة Ovum (n): تكتمل عند الإخصاب باختراق الحيوان المنوي لغشاء الخلية البيضية الثانوية.",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.129,
+      "lerp(-0.16, -1.58, g5) + -0.224",
+      0
+     ],
+     "to": [
+      2.129,
+      "lerp(-0.16, -1.58, g5) + 0.224",
+      0
+     ],
+     "radius": 0.042,
+     "color": "#E3A33B",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.331,
+      "lerp(-0.16, -1.58, g5) + -0.134",
+      0
+     ],
+     "to": [
+      2.331,
+      "lerp(-0.16, -1.58, g5) + 0.134",
+      0
+     ],
+     "radius": 0.042,
+     "color": "#2FA39A",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "sphere",
+     "id": "pb2",
+     "radius": 0.12,
+     "position": [
+      "lerp(2.23, 3.09, g5)",
+      "lerp(-0.16, -1.3, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5",
+     "info": "الجسم القطبي الثاني (n).",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(2.23, 3.09, g5) + -0.022",
+      "lerp(-0.16, -1.3, g5) + -0.048",
+      0
+     ],
+     "to": [
+      "lerp(2.23, 3.09, g5) + -0.022",
+      "lerp(-0.16, -1.3, g5) + 0.048",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(2.23, 3.09, g5) + 0.022",
+      "lerp(-0.16, -1.3, g5) + -0.029",
+      0
+     ],
+     "to": [
+      "lerp(2.23, 3.09, g5) + 0.022",
+      "lerp(-0.16, -1.3, g5) + 0.029",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "sphere",
+     "id": "pb10",
+     "radius": 0.11,
+     "position": [
+      "lerp(3.13, 3.17, g5)",
+      "lerp(0.04, -1.88, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5 && split",
+     "info": "انقسم الجسم القطبي الأول إلى جسمين قطبيين.",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(3.13, 3.17, g5) + -0.02",
+      "lerp(0.04, -1.88, g5) + -0.044",
+      0
+     ],
+     "to": [
+      "lerp(3.13, 3.17, g5) + -0.02",
+      "lerp(0.04, -1.88, g5) + 0.044",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 5 && split"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(3.13, 3.17, g5) + 0.02",
+      "lerp(0.04, -1.88, g5) + -0.026",
+      0
+     ],
+     "to": [
+      "lerp(3.13, 3.17, g5) + 0.02",
+      "lerp(0.04, -1.88, g5) + 0.026",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 5 && split"
+    },
+    {
+     "type": "sphere",
+     "id": "pb11",
+     "radius": 0.11,
+     "position": [
+      "lerp(3.13, 3.47, g5)",
+      "lerp(0.04, -1.6, g5)",
+      0
+     ],
+     "color": "#5FC36D",
+     "opacity": 0.55,
+     "emissive": true,
+     "emissiveIntensity": 0.3,
+     "segments": 28,
+     "visible": "S >= 5 && split",
+     "info": "انقسم الجسم القطبي الأول إلى جسمين قطبيين.",
+     "scale": "0.55 + 0.44999999999999996*g5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(3.13, 3.47, g5) + -0.02",
+      "lerp(0.04, -1.6, g5) + -0.044",
+      0
+     ],
+     "to": [
+      "lerp(3.13, 3.47, g5) + -0.02",
+      "lerp(0.04, -1.6, g5) + 0.044",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#E3A33B",
+     "visible": "S >= 5 && split"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(3.13, 3.47, g5) + 0.02",
+      "lerp(0.04, -1.6, g5) + -0.026",
+      0
+     ],
+     "to": [
+      "lerp(3.13, 3.47, g5) + 0.02",
+      "lerp(0.04, -1.6, g5) + 0.026",
+      0
+     ],
+     "radius": 0.022,
+     "color": "#2FA39A",
+     "visible": "S >= 5 && split"
+    },
+    {
+     "type": "sphere",
+     "id": "fs",
+     "radius": 0.1,
+     "position": [
+      "lerp(0.98, 1.45, g5)",
+      "lerp(-0.73, -1.1, g5)",
+      0
+     ],
+     "scale": [
+      0.72,
+      1.25,
+      0.72
+     ],
+     "rotation": [
+      0,
+      0,
+      -2.182
+     ],
+     "color": "#5FC36D",
+     "segments": 20,
+     "visible": "S >= 5",
+     "info": "الحيوان المنوي: رأس فيه نواة أحادية المجموعة الكروموسومية (n) وفي مقدمته الجسم القمي، وقطعة وسطى فيها الميتوكوندريا، وذيل للحركة."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.055,
+     "position": [
+      "lerp(0.98, 1.45, g5) + 0.09",
+      "lerp(-0.73, -1.1, g5) + -0.063",
+      0
+     ],
+     "color": "#DDF5E0",
+     "segments": 14,
+     "visible": "S >= 5"
+    },
+    {
+     "type": "rod",
+     "from": [
+      "lerp(0.98, 1.45, g5) + -0.098",
+      "lerp(-0.73, -1.1, g5) + 0.069",
+      0
+     ],
+     "to": [
+      "lerp(0.98, 1.45, g5) + -0.221",
+      "lerp(-0.73, -1.1, g5) + 0.155",
+      0
+     ],
+     "radius": 0.04,
+     "color": "#B5651D",
+     "visible": "S >= 5"
+    },
+    {
+     "type": "curve",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 36,
+     "color": "#D6DEE8",
+     "width": 2,
+     "visible": "S >= 5",
+     "x": "lerp(0.98, 1.45, g5) + -0.221 + -0.491*u + 0.574*0.07*u*sin(11*u - 9*t)",
+     "y": "lerp(-0.73, -1.1, g5) + 0.155 + 0.344*u + 0.819*0.07*u*sin(11*u - 9*t)",
+     "z": 0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      2.35,
+      3.71,
+      0
+     ],
+     "to": [
+      2.35,
+      3.09,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 2 || (S == 2 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      2.35,
+      2.27,
+      0
+     ],
+     "to": [
+      2.35,
+      1.83,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 3 || (S == 3 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      2.35,
+      0.69,
+      0
+     ],
+     "to": [
+      2.23,
+      0.47,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 4 || (S == 4 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      2.35,
+      0.69,
+      0
+     ],
+     "to": [
+      3.13,
+      0.26,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 4 || (S == 4 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      2.23,
+      -0.79,
+      0
+     ],
+     "to": [
+      2.23,
+      -0.95,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 5 || (S == 5 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      2.23,
+      -0.79,
+      0
+     ],
+     "to": [
+      3.09,
+      -1.11,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "S > 5 || (S == 5 && g > 0.85)"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      3.13,
+      -0.18,
+      0
+     ],
+     "to": [
+      3.17,
+      -1.7,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "(S > 5 || (S == 5 && g > 0.85)) && split"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      3.13,
+      -0.18,
+      0
+     ],
+     "to": [
+      3.47,
+      -1.42,
+      0
+     ],
+     "color": "#CFD6E0",
+     "thickness": 0.022,
+     "headSize": 0.09,
+     "opacity": 0.8,
+     "visible": "(S > 5 || (S == 5 && g > 0.85)) && split"
+    },
+    {
+     "type": "text",
+     "text": "خلية تناسلية أصلية",
+     "position": [
+      2.35,
+      3.42,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 1"
+    },
+    {
+     "type": "text",
+     "text": "خلية بيضية أم",
+     "position": [
+      2.35,
+      1.98,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 2"
+    },
+    {
+     "type": "text",
+     "text": "خلية بيضية ابتدائية",
+     "position": [
+      2.35,
+      0.4,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 3"
+    },
+    {
+     "type": "text",
+     "text": "خلية بيضية ثانوية + جسم قطبي أول",
+     "position": [
+      2.45,
+      -1.08,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 4"
+    },
+    {
+     "type": "text",
+     "text": "بويضة ناضجة + جسم قطبي ثانٍ\n(يكتمل المنصف الثاني عند الإخصاب)",
+     "position": [
+      2.45,
+      -2.66,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#FFF6E6",
+     "background": "#0E1626c8",
+     "visible": "names && S == 5"
+    },
+    {
+     "type": "text",
+     "text": "بويضة ناضجة واحدة فقط",
+     "position": [
+      2.35,
+      -2.9,
+      0.6
+     ],
+     "size": 0.72,
+     "color": "#F2A7BF",
+     "background": "#0E1626c8",
+     "visible": "names && S == 6"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "التضاعف",
+   "position": [
+    0,
+    3.39,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFD166",
+   "background": "#0E1626c8",
+   "visible": "S >= 1"
+  },
+  {
+   "type": "text",
+   "text": "النمو",
+   "position": [
+    0,
+    1.26,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFD166",
+   "background": "#0E1626c8",
+   "visible": "S >= 3"
+  },
+  {
+   "type": "text",
+   "text": "النضج",
+   "position": [
+    0,
+    -0.16,
+    0.6
+   ],
+   "size": 0.95,
+   "color": "#FFD166",
+   "background": "#0E1626c8",
+   "visible": "S >= 4"
+  },
+  {
+   "type": "text",
+   "id": "div3",
+   "text": "↓ انقسام متساوٍ",
+   "position": [
+    0,
+    1.97,
+    0.6
+   ],
+   "size": 0.78,
+   "color": "#CFD6E0",
+   "visible": "S >= 3"
+  },
+  {
+   "type": "text",
+   "id": "div4",
+   "text": "↓ منصف أول",
+   "position": [
+    0,
+    0.55,
+    0.6
+   ],
+   "size": 0.78,
+   "color": "#CFD6E0",
+   "visible": "S >= 4"
+  },
+  {
+   "type": "text",
+   "id": "div5",
+   "text": "↓ منصف ثانٍ",
+   "position": [
+    0,
+    -0.87,
+    0.6
+   ],
+   "size": 0.78,
+   "color": "#CFD6E0",
+   "visible": "S >= 5"
+  },
+  {
+   "type": "text",
+   "id": "div6",
+   "text": "↓ تمايز",
+   "position": [
+    0,
+    -2.29,
+    0.6
+   ],
+   "size": 0.78,
+   "color": "#CFD6E0",
+   "visible": "S >= 6"
+  },
+  {
+   "type": "plane",
+   "size": [
+    9.6,
+    2.63
+   ],
+   "position": [
+    0,
+    3.535,
+    -1.0
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.05
+  },
+  {
+   "type": "plane",
+   "size": [
+    9.6,
+    1.42
+   ],
+   "position": [
+    0,
+    1.51,
+    -1.0
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.09
+  },
+  {
+   "type": "plane",
+   "size": [
+    9.6,
+    4.9
+   ],
+   "position": [
+    0,
+    -1.65,
+    -1.0
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.05
+  },
+  {
+   "type": "text",
+   "text": "تكوين\nالحيوانات المنوية",
+   "position": [
+    -2.35,
+    5.62,
+    0
+   ],
+   "size": 0.85,
+   "color": "#8FB4FF",
+   "visible": "lane != 2"
+  },
+  {
+   "type": "text",
+   "text": "تكوين\nالبويضات",
+   "position": [
+    2.35,
+    5.62,
+    0
+   ],
+   "size": 0.85,
+   "color": "#F2A7BF",
+   "visible": "lane != 1"
+  },
+  {
+   "type": "text",
+   "id": "note46",
+   "text": "للتبسيط: ٤ كروموسومات بدل ٤٦",
+   "position": [
+    0,
+    4.72,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#9FB0C4",
+   "visible": "!real"
+  },
+  {
+   "type": "text",
+   "text": "في الإنسان: 2n = ٤٦ ، n = ٢٣",
+   "position": [
+    0,
+    4.72,
+    0.6
+   ],
+   "size": 0.72,
+   "color": "#FFD166",
+   "visible": "real"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "كروموسومات الخلية",
+   "expr": "chrom",
+   "digits": 0
+  },
+  {
+   "label": "خلايا الذكر",
+   "expr": "nMale",
+   "digits": 0
+  },
+  {
+   "label": "البويضات",
+   "expr": "1",
+   "digits": 0
+  },
+  {
+   "label": "أجسام قطبية",
+   "expr": "nPolar",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E08A2B",
+   "label": "2n"
+  },
+  {
+   "color": "#5FC36D",
+   "label": "n"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الزوج الأول"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "الزوج الثاني"
+  }
+ ],
+ "steps": [
+  {
+   "title": "التضاعف",
+   "text": "تتمايز **الخلايا التناسلية الأصلية** لتنتج **الخلايا المنوية الأم** في الخصية و**الخلايا البيضية الأم** في المبيض، وتتكاثر هذه الخلايا بالانقسام المتساوي (السهم الدائري)، فتبقى كلها **2n** (برتقالية).",
+   "params": {
+    "stage": 2,
+    "lane": 0,
+    "names": 1
+   },
+   "camera": {
+    "position": [
+     0.0,
+     0.4,
+     23.5
+    ],
+    "target": [
+     0.0,
+     0.8,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "m2",
+    "f2"
+   ]
+  },
+  {
+   "title": "النمو",
+   "text": "تنمو الخلية الأم وتنقسم انقساماً متساوياً فتعطي **خلية منوية ابتدائية** أو **خلية بيضية ابتدائية** (أولية)، وكلتاهما 2n. لاحظ أن الخلية البيضية الابتدائية أكبر من الخلية المنوية الابتدائية.",
+   "params": {
+    "stage": 3,
+    "lane": 0,
+    "names": 1
+   },
+   "camera": {
+    "position": [
+     0.0,
+     0.4,
+     23.5
+    ],
+    "target": [
+     0.0,
+     0.8,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "m3",
+    "f3"
+   ]
+  },
+  {
+   "title": "المنصف الأول: نصف العدد",
+   "text": "من الكتاب: اختُصر عدد الكروموسومات في الإنسان (٤٦) إلى (٤) للتبسيط. في الخلية الابتدائية زوجان = ٤ (2n)، وكل خلية ناتجة فيها واحد من كل زوج = ٢ (n). في الأنثى: **خلية بيضية ثانوية** كبيرة و**جسم قطبي أول** صغير. فعّل «العدد الحقيقي» لترى ٤٦ ثم ٢٣.",
+   "params": {
+    "stage": 4,
+    "lane": 0,
+    "real": 0,
+    "names": 1
+   },
+   "camera": {
+    "position": [
+     0.0,
+     0.4,
+     23.5
+    ],
+    "target": [
+     0.0,
+     0.8,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "div4"
+   ]
+  },
+  {
+   "title": "المنصف الثاني",
+   "text": "في الذكر تنتج أربع **طلائع منوية** متساوية. أما في الأنثى فيكتمل المنصف الثاني عند **الإخصاب** باختراق الحيوان المنوي لغشاء الخلية البيضية الثانوية، فتنتج **بويضة ناضجة** و**جسم قطبي ثانٍ**. فعّل «انقسام الجسم القطبي الأول» لترى ثلاثة أجسام قطبية.",
+   "params": {
+    "stage": 5,
+    "lane": 0,
+    "names": 1
+   },
+   "camera": {
+    "position": [
+     0.0,
+     0.4,
+     23.5
+    ],
+    "target": [
+     0.0,
+     0.8,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "f5",
+    "fs"
+   ]
+  },
+  {
+   "title": "التمايز: أربعة مقابل واحدة",
+   "text": "تتمايز الطلائع المنوية إلى **حيوانات منوية** لكل منها رأس وقطعة وسطى وذيل. فمن خلية منوية ابتدائية واحدة: **٤ حيوانات منوية**، ومن خلية بيضية ابتدائية واحدة: **بويضة ناضجة واحدة** فقط.",
+   "params": {
+    "stage": 6,
+    "lane": 0,
+    "names": 1
+   },
+   "camera": {
+    "position": [
+     0.0,
+     0.4,
+     23.5
+    ],
+    "target": [
+     0.0,
+     0.8,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "m60",
+    "m61",
+    "m62",
+    "m63",
+    "f5"
+   ]
+  }
+ ]
+}

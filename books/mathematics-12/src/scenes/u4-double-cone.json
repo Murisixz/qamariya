@@ -1,0 +1,589 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "المخروط المزدوج والمستوى القاطع",
+ "description": "مخروط دائري قائم مزدوج، كل راسم فيه يصنع مع المحور الزاوية α، ويقطعه مستوى يصنع مع المحور الزاوية β ويبعد عن الرأس المسافة d. منحنى التقاطع (الأزرق) **دائرة** إذا كان المستوى عمودياً على المحور، و**قطع ناقص** إذا كانت $β > α$ ، و**قطع مكافئ** إذا كانت $β = α$ (المستوى يوازي راسماً)، و**قطع زائد** يقطع الفرعين إذا كانت $β < α$ ، والمستوى الموازي للمحور حالة خاصة منه. وإذا مر المستوى بالرأس ($d = ٠$) نتج نقطة أو مستقيم أو مستقيمان متقاطعان. التخالف المركزي للمنحنى $ى = \\frac{جتا β}{جتا α}$ . فعّل «الشكل الحقيقي» لترى المنحنى مسطّحاً كما يبدو لمن ينظر عمودياً على المستوى.",
+ "camera": {
+  "position": [
+   -10.2,
+   7.0,
+   13.8
+  ],
+  "target": [
+   0,
+   0.9,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "tilt",
+   "label": "ميل المستوى عن الوضع الأفقي (90° − β)",
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "value": 0,
+   "unit": "°"
+  },
+  {
+   "id": "d",
+   "label": "بُعد المستوى عن الرأس d",
+   "min": -2.5,
+   "max": 2.5,
+   "step": 0.1,
+   "value": 1.5
+  },
+  {
+   "id": "alpha",
+   "label": "زاوية الراسم مع المحور α",
+   "min": 15,
+   "max": 60,
+   "step": 1,
+   "value": 30,
+   "unit": "°"
+  },
+  {
+   "id": "showGen",
+   "label": "إظهار الراسم",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "flat",
+   "label": "الشكل الحقيقي للمنحنى",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "al": "alpha*deg",
+  "ta": "tilt*deg",
+  "tA": "tan(al)",
+  "sT": "sin(ta)",
+  "cT": "cos(ta)",
+  "H": "min(3, 2.6/tA)",
+  "R": "H*tA",
+  "dd": "clamp(d, -0.85*H, 0.85*H)",
+  "ad": "abs(dd)",
+  "den": "max(sT*tA, 1e-9)",
+  "kA": "clamp((cT - ad/H)/den, -1, 1)",
+  "kB": "clamp((cT + ad/H)/den, -1, 1)",
+  "hasA": "(cT - ad/H)/den > -1 ? 1 : 0",
+  "hasB": "(cT + ad/H)/den < 1 ? 1 : 0",
+  "a1": "acos(kA)",
+  "a2": "2*pi - acos(kA)",
+  "b1": "-acos(kB)",
+  "b2": "acos(kB)",
+  "beta": "90 - tilt",
+  "ecc": "sT/cos(al)",
+  "deg0": "ad < 0.02 ? 1 : 0",
+  "tp": "deg0 ? (beta > alpha + 0.5 ? 4 : (abs(beta - alpha) <= 0.5 ? 5 : 6)) : (tilt < 0.5 ? 0 : (beta > alpha + 0.5 ? 1 : (abs(beta - alpha) <= 0.5 ? 2 : 3)))",
+  "kD": "clamp(cT/den, -1, 1)",
+  "thD": "acos(kD)",
+  "S1": "R + 0.35",
+  "S2": "sqrt(H^2 + R^2) + 0.25",
+  "cx": "-dd*sT",
+  "cy": "dd*cT",
+  "kf": "0.8",
+  "oc": "flat ? 0.08 : 0.35"
+ },
+ "objects": [
+  {
+   "type": "surface",
+   "id": "cone",
+   "x": "v*tA*cos(u)",
+   "y": "v",
+   "z": "v*tA*sin(u)",
+   "uRange": [
+    0,
+    "tau"
+   ],
+   "vRange": [
+    "-H",
+    "H"
+   ],
+   "segments": [
+    48,
+    24
+   ],
+   "color": "#CDB8E6",
+   "opacity": "oc",
+   "info": "مخروط دائري قائم مزدوج: فرعان يلتقيان في الرأس، وكل راسم يصنع مع المحور الزاوية α."
+  },
+  {
+   "type": "line",
+   "id": "axis",
+   "points": [
+    [
+     0,
+     "-H - 0.6",
+     0
+    ],
+    [
+     0,
+     "H + 0.6",
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#C9D3E0",
+   "width": 1.6,
+   "visible": "!flat"
+  },
+  {
+   "type": "text",
+   "text": "المحور",
+   "position": [
+    0.0,
+    "H + 0.85",
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D3E0",
+   "visible": "!flat"
+  },
+  {
+   "type": "rod",
+   "id": "gen",
+   "from": [
+    "-H*tA",
+    "-H",
+    0
+   ],
+   "to": [
+    "H*tA",
+    "H",
+    0
+   ],
+   "radius": 0.035,
+   "color": "#E3A33B",
+   "visible": "showGen && !flat",
+   "info": "راسم المخروط: مستقيم يمر بالرأس ويدور حول المحور فيرسم سطح المخروط."
+  },
+  {
+   "type": "text",
+   "text": "راسم",
+   "position": [
+    "H*tA + 0.25",
+    "H + 0.2",
+    0
+   ],
+   "size": 0.85,
+   "color": "#E3A33B",
+   "visible": "showGen && !flat"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.07,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "color": "#FFF6E6",
+   "visible": "!flat"
+  },
+  {
+   "type": "surface",
+   "id": "plane",
+   "x": "cx + v*cT",
+   "y": "cy + v*sT",
+   "z": "u",
+   "uRange": [
+    "-S1",
+    "S1"
+   ],
+   "vRange": [
+    "-S2",
+    "S2"
+   ],
+   "segments": [
+    2,
+    2
+   ],
+   "color": "#F2D16B",
+   "opacity": 0.4,
+   "visible": "!flat",
+   "info": "المستوى القاطع: يميل على المحور بالزاوية β ويبعد عن الرأس المسافة d."
+  },
+  {
+   "type": "curve",
+   "id": "secA",
+   "x": "(dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*tA*cos(lerp(a1, a2, u))",
+   "y": "(dd/(cT - sT*tA*cos(lerp(a1, a2, u))))",
+   "z": "(dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*tA*sin(lerp(a1, a2, u))",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 160,
+   "width": 5,
+   "color": "#1E88E5",
+   "visible": "!deg0 && hasA && !flat"
+  },
+  {
+   "type": "curve",
+   "x": "-1.4 + kf*(((dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*tA*sin(lerp(a1, a2, u)))*0.8042 + ((dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*(tA*cos(lerp(a1, a2, u))*cT + sT))*0.1991)",
+   "y": "1.737 + kf*(((dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*tA*sin(lerp(a1, a2, u)))*0.0 + ((dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*(tA*cos(lerp(a1, a2, u))*cT + sT))*0.9423)",
+   "z": "1.894 + kf*(((dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*tA*sin(lerp(a1, a2, u)))*0.5944 + ((dd/(cT - sT*tA*cos(lerp(a1, a2, u))))*(tA*cos(lerp(a1, a2, u))*cT + sT))*-0.2694)",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 160,
+   "width": 5,
+   "color": "#1E88E5",
+   "visible": "!deg0 && hasA && flat"
+  },
+  {
+   "type": "curve",
+   "id": "secB",
+   "x": "(dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*tA*cos(lerp(b1, b2, u))",
+   "y": "(dd/(cT - sT*tA*cos(lerp(b1, b2, u))))",
+   "z": "(dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*tA*sin(lerp(b1, b2, u))",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 160,
+   "width": 5,
+   "color": "#1E88E5",
+   "visible": "!deg0 && hasB && !flat"
+  },
+  {
+   "type": "curve",
+   "x": "-1.4 + kf*(((dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*tA*sin(lerp(b1, b2, u)))*0.8042 + ((dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*(tA*cos(lerp(b1, b2, u))*cT + sT))*0.1991)",
+   "y": "1.737 + kf*(((dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*tA*sin(lerp(b1, b2, u)))*0.0 + ((dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*(tA*cos(lerp(b1, b2, u))*cT + sT))*0.9423)",
+   "z": "1.894 + kf*(((dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*tA*sin(lerp(b1, b2, u)))*0.5944 + ((dd/(cT - sT*tA*cos(lerp(b1, b2, u))))*(tA*cos(lerp(b1, b2, u))*cT + sT))*-0.2694)",
+   "range": [
+    0,
+    1
+   ],
+   "samples": 160,
+   "width": 5,
+   "color": "#1E88E5",
+   "visible": "!deg0 && hasB && flat"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.13,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "color": "#1E88E5",
+   "visible": "deg0 && tp == 4"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "-H*tA*cos(thD)",
+    "-H",
+    "-(H*tA*sin(thD))"
+   ],
+   "to": [
+    "H*tA*cos(thD)",
+    "H",
+    "H*tA*sin(thD)"
+   ],
+   "radius": 0.05,
+   "color": "#1E88E5",
+   "visible": "deg0 && tp >= 5 && !flat"
+  },
+  {
+   "type": "rod",
+   "from": [
+    "-H*tA*cos(thD)",
+    "-H",
+    "-(-H*tA*sin(thD))"
+   ],
+   "to": [
+    "H*tA*cos(thD)",
+    "H",
+    "-H*tA*sin(thD)"
+   ],
+   "radius": 0.05,
+   "color": "#1E88E5",
+   "visible": "deg0 && tp >= 5 && !flat"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "-1.4 + kf*((-S1)*0.8042 + (0)*0.1991)",
+     "1.737 + kf*((-S1)*0.0 + (0)*0.9423)",
+     "1.894 + kf*((-S1)*0.5944 + (0)*-0.2694)"
+    ],
+    [
+     "-1.4 + kf*((S1)*0.8042 + (0)*0.1991)",
+     "1.737 + kf*((S1)*0.0 + (0)*0.9423)",
+     "1.894 + kf*((S1)*0.5944 + (0)*-0.2694)"
+    ]
+   ],
+   "dashed": true,
+   "color": "#A97FD0",
+   "width": 1.4,
+   "visible": "flat"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "-1.4 + kf*((0)*0.8042 + (-S2)*0.1991)",
+     "1.737 + kf*((0)*0.0 + (-S2)*0.9423)",
+     "1.894 + kf*((0)*0.5944 + (-S2)*-0.2694)"
+    ],
+    [
+     "-1.4 + kf*((0)*0.8042 + (S2)*0.1991)",
+     "1.737 + kf*((0)*0.0 + (S2)*0.9423)",
+     "1.894 + kf*((0)*0.5944 + (S2)*-0.2694)"
+    ]
+   ],
+   "dashed": true,
+   "color": "#A97FD0",
+   "width": 1.4,
+   "visible": "flat"
+  },
+  {
+   "type": "text",
+   "text": "المسقط العمودي للرأس على المستوى",
+   "position": [
+    "-1.4 + kf*((0.15)*0.8042 + (-0.3)*0.1991)",
+    "1.737 + kf*((0.15)*0.0 + (-0.3)*0.9423)",
+    "1.894 + kf*((0.15)*0.5944 + (-0.3)*-0.2694)"
+   ],
+   "size": 0.7,
+   "color": "#C9B3E6",
+   "visible": "flat"
+  },
+  {
+   "type": "text",
+   "text": "الشكل الحقيقي للمقطع داخل المستوى",
+   "position": [
+    "-1.4 + kf*((0)*0.8042 + (-S2 - 0.4)*0.1991)",
+    "1.737 + kf*((0)*0.0 + (-S2 - 0.4)*0.9423)",
+    "1.894 + kf*((0)*0.5944 + (-S2 - 0.4)*-0.2694)"
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "visible": "flat"
+  },
+  {
+   "type": "text",
+   "text": "دائرة",
+   "position": [
+    0,
+    "H + 1.45",
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "tp == 0"
+  },
+  {
+   "type": "text",
+   "text": "قطع ناقص",
+   "position": [
+    0,
+    "H + 1.45",
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "tp == 1"
+  },
+  {
+   "type": "text",
+   "text": "قطع مكافئ",
+   "position": [
+    0,
+    "H + 1.45",
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "tp == 2"
+  },
+  {
+   "type": "text",
+   "text": "قطع زائد",
+   "position": [
+    0,
+    "H + 1.45",
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "tp == 3"
+  },
+  {
+   "type": "text",
+   "text": "نقطة",
+   "position": [
+    0,
+    "H + 1.45",
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "tp == 4"
+  },
+  {
+   "type": "text",
+   "text": "مستقيم",
+   "position": [
+    0,
+    "H + 1.45",
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "tp == 5"
+  },
+  {
+   "type": "text",
+   "text": "مستقيمان متقاطعان",
+   "position": [
+    0,
+    "H + 1.45",
+    0
+   ],
+   "size": 1.25,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "tp == 6"
+  },
+  {
+   "type": "text",
+   "text": "المستوى لا يقطع الجزء المرسوم من المخروط",
+   "position": [
+    0,
+    "H + 2.15",
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D3E0",
+   "visible": "!deg0 && !hasA && !hasB"
+  },
+  {
+   "type": "text",
+   "text": "القطع الناقص هنا أكبر من الجزء المرسوم، فظهر جزء منه فقط",
+   "position": [
+    0,
+    "H + 2.15",
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D3E0",
+   "visible": "!deg0 && tp == 1 && hasA && kA < 0.999"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "β زاوية المستوى مع المحور",
+   "expr": "beta",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "α زاوية الراسم مع المحور",
+   "expr": "alpha",
+   "unit": "°",
+   "digits": 0
+  },
+  {
+   "label": "التخالف المركزي ى",
+   "expr": "deg0 ? 0/0 : ecc",
+   "digits": 2
+  }
+ ],
+ "legend": [
+  {
+   "color": "#1E88E5",
+   "label": "منحنى التقاطع"
+  },
+  {
+   "color": "#F2D16B",
+   "label": "المستوى القاطع"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "راسم"
+  },
+  {
+   "color": "#CDB8E6",
+   "label": "المخروط"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الدائرة: شكل (٤-١) أ",
+   "params": {
+    "tilt": 0,
+    "d": 1.5,
+    "alpha": 30,
+    "showGen": 1,
+    "flat": 0
+   },
+   "highlight": [
+    "plane"
+   ],
+   "text": "المستوى عمودي على المحور ($β = ٩٠°$) فيقطع المخروط في دائرة، والتخالف المركزي $ى = ٠$ . حرّك منزلق الميل ببطء وراقب المنحنى."
+  },
+  {
+   "title": "القطع الناقص: شكل (٤-١) جـ",
+   "params": {
+    "tilt": 25,
+    "d": 1.5,
+    "alpha": 30,
+    "flat": 0
+   },
+   "text": "المستوى مائل على المحور ولا يوازي أي راسم ($β = ٦٥° > α = ٣٠°$): يقطع فرعاً واحداً في منحنى مغلق هو قطع ناقص، و $ى = \\frac{جتا ٦٥°}{جتا ٣٠°} \\approx ٠٫٤٩$ . فعّل «الشكل الحقيقي» لتراه مسطحاً."
+  },
+  {
+   "title": "القطع المكافئ: شكل (٤-١) ب",
+   "params": {
+    "tilt": 60,
+    "d": 1.5,
+    "alpha": 30,
+    "flat": 0
+   },
+   "highlight": [
+    "gen"
+   ],
+   "text": "عندما يوازي المستوى الراسم ($β = α = ٣٠°$) لا ينغلق المنحنى: إنه قطع مكافئ، والقراءة $ى = ١$ ."
+  },
+  {
+   "title": "القطع الزائد: شكل (٤-١) د",
+   "params": {
+    "tilt": 90,
+    "d": 1,
+    "alpha": 30,
+    "flat": 0
+   },
+   "text": "المستوى موازٍ لمحور المخروط ($β = ٠°$) فيقطع الفرعين كليهما في فرعي قطع زائد، و $ى = \\frac{١}{جتا ٣٠°} \\approx ١٫١٥ > ١$ ."
+  },
+  {
+   "title": "تعميم: الملاحظة الإضافية",
+   "params": {
+    "tilt": 75,
+    "d": 0.5,
+    "alpha": 30,
+    "flat": 0
+   },
+   "text": "هنا $β = ١٥° < α$ : المستوى غير موازٍ للمحور لكنه يقطع الفرعين أيضاً فينتج قطع زائد. اجعل $d = ٠$ ليمر المستوى بالرأس فينتج مستقيمان متقاطعان."
+  }
+ ]
+}

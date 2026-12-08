@@ -1,0 +1,607 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تكوّن كلوريد الصوديوم",
+ "description": "ذرة **الصوديوم** (٢، ٨، ١) فيها إلكترون واحد في مستواها الأخير، وذرة **الكلور** (٢، ٨، ٧) ينقص مستواها الأخير إلكتروناً واحداً. عند التفاعل ينتقل الإلكترون من الصوديوم إلى الكلور فيتكون **أيون صوديوم موجب** $Na^{+}$ و**أيون كلوريد سالب** $Cl^{-}$، يكتمل المستوى الأخير لكل منهما بثمانية، ويتجاذبان لاختلاف شحنتيهما: $Cl_{2} + 2Na \\rightarrow 2NaCl$. وفي البلورة تترتب الأيونات بالتناوب بنسبة ١ : ١. نموذج مبسط: المستويات مرسومة دوائر، والأحجام ليست بمقياس رسم.",
+ "camera": {
+  "position": [
+   0,
+   0.65,
+   15.8
+  ],
+  "target": [
+   0,
+   0.05,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "stage",
+   "label": "المرحلة",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "انتقال الإلكترون",
+     "value": 1
+    },
+    {
+     "label": "بلورة الملح",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "transfer",
+   "label": "انقل الإلكترون",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "size",
+   "label": "عدد الأيونات على حرف البلورة",
+   "min": 2,
+   "max": 6,
+   "step": 1,
+   "value": 4
+  }
+ ],
+ "vars": {
+  "gp": "stage == 1 && transfer ? smoothstep(0.6, 2.2, t) : 0",
+  "got": "gp >= 1 ? 1 : 0",
+  "att": "stage == 1 && transfer ? smoothstep(2.4, 3.8, t) : 0",
+  "NAX": "-1.65 + 0.3*att",
+  "CLX": "1.65 - 0.3*att",
+  "w1": "6.2832*t/15",
+  "w2": "-6.2832*t/30",
+  "nn": "size",
+  "n3": "size*size*size",
+  "w": "6.2832*t/25.1327*1",
+  "al": "0.5"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "stage == 1 ? 30 : 25.1327"
+ },
+ "objects": [
+  {
+   "type": "group",
+   "visible": "stage == 1",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "na",
+     "radius": 0.24,
+     "position": [
+      "NAX",
+      0,
+      0
+     ],
+     "color": "#B0BEC5",
+     "info": "النواة."
+    },
+    {
+     "type": "torus",
+     "radius": 0.45,
+     "tube": 0.012,
+     "axis": "z",
+     "position": [
+      "NAX",
+      0,
+      0
+     ],
+     "color": "#5B6B85",
+     "opacity": 0.8
+    },
+    {
+     "type": "torus",
+     "radius": 0.8,
+     "tube": 0.012,
+     "axis": "z",
+     "position": [
+      "NAX",
+      0,
+      0
+     ],
+     "color": "#5B6B85",
+     "opacity": 0.8
+    },
+    {
+     "type": "torus",
+     "radius": 1.15,
+     "tube": 0.02,
+     "axis": "z",
+     "position": [
+      "NAX",
+      0,
+      0
+     ],
+     "color": "#E3A33B",
+     "opacity": 0.8,
+     "visible": "got == 0"
+    },
+    {
+     "type": "particles",
+     "count": 2,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#4C7BD9",
+     "emissive": true,
+     "emissiveIntensity": 0.35,
+     "position": [
+      "NAX + 0.45*cos(6.2832*i/2 + w1)",
+      "0.45*sin(6.2832*i/2 + w1)",
+      "0"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#4C7BD9",
+     "emissive": true,
+     "emissiveIntensity": 0.35,
+     "position": [
+      "NAX + 0.8*cos(6.2832*i/8 + w2)",
+      "0.8*sin(6.2832*i/8 + w2)",
+      "0"
+     ]
+    },
+    {
+     "type": "sphere",
+     "id": "cl",
+     "radius": 0.24,
+     "position": [
+      "CLX",
+      0,
+      0
+     ],
+     "color": "#7CB342",
+     "info": "النواة."
+    },
+    {
+     "type": "torus",
+     "radius": 0.45,
+     "tube": 0.012,
+     "axis": "z",
+     "position": [
+      "CLX",
+      0,
+      0
+     ],
+     "color": "#5B6B85",
+     "opacity": 0.8
+    },
+    {
+     "type": "torus",
+     "radius": 0.8,
+     "tube": 0.012,
+     "axis": "z",
+     "position": [
+      "CLX",
+      0,
+      0
+     ],
+     "color": "#5B6B85",
+     "opacity": 0.8
+    },
+    {
+     "type": "torus",
+     "radius": 1.15,
+     "tube": 0.02,
+     "axis": "z",
+     "position": [
+      "CLX",
+      0,
+      0
+     ],
+     "color": "#E3A33B",
+     "opacity": 0.8
+    },
+    {
+     "type": "particles",
+     "count": 2,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#4C7BD9",
+     "emissive": true,
+     "emissiveIntensity": 0.35,
+     "position": [
+      "CLX + 0.45*cos(6.2832*i/2 + w1)",
+      "0.45*sin(6.2832*i/2 + w1)",
+      "0"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.075,
+     "color": "#4C7BD9",
+     "emissive": true,
+     "emissiveIntensity": 0.35,
+     "position": [
+      "CLX + 0.8*cos(6.2832*i/8 + w2)",
+      "0.8*sin(6.2832*i/8 + w2)",
+      "0"
+     ]
+    },
+    {
+     "type": "particles",
+     "id": "clout",
+     "count": 7,
+     "shape": "sphere",
+     "size": 0.08,
+     "color": "#E3A33B",
+     "emissive": true,
+     "emissiveIntensity": 0.35,
+     "position": [
+      "CLX + 1.15*cos(6.2832*(i < 4 ? i : i + 1)/8)",
+      "1.15*sin(6.2832*(i < 4 ? i : i + 1)/8)",
+      "0"
+     ],
+     "info": "إلكترونات المستوى الأخير للكلور: ٧ إلكترونات."
+    },
+    {
+     "type": "torus",
+     "id": "hole",
+     "radius": 0.13,
+     "tube": 0.012,
+     "axis": "z",
+     "position": [
+      "CLX - 1.15",
+      0,
+      0
+     ],
+     "color": "#FFF6E6",
+     "opacity": 0.85,
+     "visible": "got == 0",
+     "info": "مكان فارغ في المستوى الأخير للكلور."
+    },
+    {
+     "type": "sphere",
+     "id": "nae",
+     "radius": 0.085,
+     "color": "#2FA39A",
+     "emissive": true,
+     "emissiveIntensity": 0.6,
+     "position": [
+      "lerp(NAX + 1.15, CLX - 1.15, gp)",
+      "0.9*sin(3.1416*gp)",
+      0
+     ],
+     "info": "إلكترون الصوديوم الوحيد في مستواه الأخير."
+    },
+    {
+     "type": "trail",
+     "target": "nae",
+     "length": 50,
+     "color": "#2FA39A",
+     "width": 2,
+     "visible": "transfer && gp > 0 && gp < 1"
+    },
+    {
+     "type": "text",
+     "text": "**$Na$**",
+     "position": [
+      "NAX",
+      0.02,
+      0.3
+     ],
+     "size": 0.95,
+     "color": "#1B2433",
+     "visible": "got == 0"
+    },
+    {
+     "type": "text",
+     "text": "**$Na^{+}$**",
+     "position": [
+      "NAX",
+      0.02,
+      0.3
+     ],
+     "size": 0.95,
+     "color": "#1B2433",
+     "visible": "got == 1"
+    },
+    {
+     "type": "text",
+     "text": "**$Cl$**",
+     "position": [
+      "CLX",
+      0.02,
+      0.3
+     ],
+     "size": 0.95,
+     "color": "#FFF6E6",
+     "visible": "got == 0"
+    },
+    {
+     "type": "text",
+     "text": "**$Cl^{-}$**",
+     "position": [
+      "CLX",
+      0.02,
+      0.3
+     ],
+     "size": 0.95,
+     "color": "#FFF6E6",
+     "visible": "got == 1"
+    },
+    {
+     "type": "text",
+     "text": "ذرة صوديوم: ٢، ٨، ١",
+     "position": [
+      "NAX",
+      -1.55,
+      0
+     ],
+     "size": 0.78,
+     "color": "#CFD8DC",
+     "visible": "got == 0"
+    },
+    {
+     "type": "text",
+     "text": "أيون صوديوم: ٢، ٨",
+     "position": [
+      "NAX",
+      -1.55,
+      0
+     ],
+     "size": 0.78,
+     "color": "#CFD8DC",
+     "visible": "got == 1"
+    },
+    {
+     "type": "text",
+     "text": "ذرة كلور: ٢، ٨، ٧",
+     "position": [
+      "CLX",
+      -1.55,
+      0
+     ],
+     "size": 0.78,
+     "color": "#AED581",
+     "visible": "got == 0"
+    },
+    {
+     "type": "text",
+     "text": "أيون كلوريد: ٢، ٨، ٨",
+     "position": [
+      "CLX",
+      -1.55,
+      0
+     ],
+     "size": 0.78,
+     "color": "#AED581",
+     "visible": "got == 1"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "NAX + 0.35",
+      -2.15,
+      0
+     ],
+     "to": [
+      -0.15,
+      -2.15,
+      0
+     ],
+     "color": "#E57373",
+     "thickness": 0.03,
+     "headSize": 0.14,
+     "visible": "att > 0.5"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      "CLX - 0.35",
+      -2.15,
+      0
+     ],
+     "to": [
+      0.15,
+      -2.15,
+      0
+     ],
+     "color": "#E57373",
+     "thickness": 0.03,
+     "headSize": 0.14,
+     "visible": "att > 0.5"
+    },
+    {
+     "type": "text",
+     "text": "تجاذب",
+     "position": [
+      0,
+      -2.45,
+      0
+     ],
+     "size": 0.8,
+     "color": "#E57373",
+     "visible": "att > 0.5"
+    },
+    {
+     "type": "text",
+     "text": "$Cl_{2} + 2Na \\rightarrow 2NaCl$",
+     "position": [
+      0,
+      2.2,
+      0
+     ],
+     "size": 1.0,
+     "color": "#FFF6E6",
+     "id": "eq"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "visible": "stage == 2",
+   "children": [
+    {
+     "type": "particles",
+     "id": "naions",
+     "count": 216,
+     "shape": "sphere",
+     "size": 0.15,
+     "color": "#B0BEC5",
+     "position": [
+      "((mod(i, nn) - (nn - 1)/2)*0.58*cos(w) + (mod(floor(i/nn), nn) - (nn - 1)/2)*0.58*sin(w))",
+      "i < n3 && mod(mod(i, nn) + mod(floor(i/nn), nn) + floor(i/(nn*nn)), 2) == 0 ? (floor(i/(nn*nn)) - (nn - 1)/2)*0.58*cos(al) - (-(mod(i, nn) - (nn - 1)/2)*0.58*sin(w) + (mod(floor(i/nn), nn) - (nn - 1)/2)*0.58*cos(w))*sin(al) - 0.1 : -60",
+      "(floor(i/(nn*nn)) - (nn - 1)/2)*0.58*sin(al) + (-(mod(i, nn) - (nn - 1)/2)*0.58*sin(w) + (mod(floor(i/nn), nn) - (nn - 1)/2)*0.58*cos(w))*cos(al)"
+     ],
+     "info": "أيون صوديوم موجب $Na^{+}$."
+    },
+    {
+     "type": "particles",
+     "id": "clions",
+     "count": 216,
+     "shape": "sphere",
+     "size": 0.25,
+     "color": "#7CB342",
+     "position": [
+      "((mod(i, nn) - (nn - 1)/2)*0.58*cos(w) + (mod(floor(i/nn), nn) - (nn - 1)/2)*0.58*sin(w))",
+      "i < n3 && mod(mod(i, nn) + mod(floor(i/nn), nn) + floor(i/(nn*nn)), 2) == 1 ? (floor(i/(nn*nn)) - (nn - 1)/2)*0.58*cos(al) - (-(mod(i, nn) - (nn - 1)/2)*0.58*sin(w) + (mod(floor(i/nn), nn) - (nn - 1)/2)*0.58*cos(w))*sin(al) - 0.1 : -60",
+      "(floor(i/(nn*nn)) - (nn - 1)/2)*0.58*sin(al) + (-(mod(i, nn) - (nn - 1)/2)*0.58*sin(w) + (mod(floor(i/nn), nn) - (nn - 1)/2)*0.58*cos(w))*cos(al)"
+     ],
+     "info": "أيون كلوريد سالب $Cl^{-}$."
+    },
+    {
+     "type": "text",
+     "text": "بلورة كلوريد الصوديوم (ملح الطعام)",
+     "position": [
+      0,
+      2.55,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "إلكترونات الصوديوم",
+   "expr": "11 - got",
+   "digits": 0,
+   "visible": "stage == 1"
+  },
+  {
+   "label": "شحنة الصوديوم",
+   "expr": "got",
+   "digits": 0,
+   "visible": "stage == 1"
+  },
+  {
+   "label": "إلكترونات الكلور",
+   "expr": "17 + got",
+   "digits": 0,
+   "visible": "stage == 1"
+  },
+  {
+   "label": "شحنة الكلور",
+   "expr": "-got",
+   "digits": 0,
+   "visible": "stage == 1"
+  },
+  {
+   "label": "أيونات الصوديوم",
+   "expr": "ceil(n3/2)",
+   "digits": 0,
+   "visible": "stage == 2"
+  },
+  {
+   "label": "أيونات الكلوريد",
+   "expr": "floor(n3/2)",
+   "digits": 0,
+   "visible": "stage == 2"
+  }
+ ],
+ "legend": [
+  {
+   "color": "#B0BEC5",
+   "label": "صوديوم"
+  },
+  {
+   "color": "#7CB342",
+   "label": "كلور"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "إلكترونات المستوى الأخير للكلور"
+  },
+  {
+   "color": "#2FA39A",
+   "label": "إلكترون الصوديوم المنتقل"
+  }
+ ],
+ "steps": [
+  {
+   "title": "فلز حارق وغاز سام",
+   "text": "الصوديوم فلز يحرق الجلد، والكلور غاز سام. انظر إلى إلكترون الصوديوم **الوحيد** في مستواه الأخير (٢، ٨، ١)، وإلى **المكان الفارغ** في المستوى الأخير للكلور (٢، ٨، ٧).",
+   "params": {
+    "stage": 1,
+    "transfer": 0,
+    "size": 4
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "nae",
+    "hole"
+   ]
+  },
+  {
+   "title": "ينتقل الإلكترون",
+   "text": "يعطي الصوديوم إلكترونه للكلور: يصبح **أيون صوديوم موجباً** $Na^{+}$ فيه ١٠ إلكترونات (٢، ٨)، و**أيون كلوريد سالباً** $Cl^{-}$ فيه ١٨ إلكتروناً (٢، ٨، ٨). اكتمل المستوى الأخير لكل منهما بثمانية، ويتجاذب الأيونان لاختلاف شحنتيهما.",
+   "params": {
+    "stage": 1,
+    "transfer": 1,
+    "size": 4
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "nae"
+   ]
+  },
+  {
+   "title": "المعادلة الموزونة",
+   "text": "جزيء الكلور $Cl_{2}$ فيه ذرتان، وكل ذرة تأخذ إلكتروناً واحداً، لذلك يتفاعل مع **ذرتي صوديوم**: $Cl_{2} + 2Na \\rightarrow 2NaCl$. في كل طرف ذرتا صوديوم وذرتا كلور.",
+   "params": {
+    "stage": 1,
+    "transfer": 1,
+    "size": 4
+   },
+   "time": 5,
+   "playing": true,
+   "highlight": [
+    "eq"
+   ]
+  },
+  {
+   "title": "بلورة ملح الطعام",
+   "text": "تترتب أيونات الصوديوم (الصغيرة) وأيونات الكلوريد (الكبيرة) بالتناوب في **بلورة مكعبة**. في هذه البلورة ٣٢ أيون صوديوم و٣٢ أيون كلوريد؛ وفي حبة الملح الحقيقية ملايين الملايين منها بنسبة **١ : ١**، لذلك صيغته $NaCl$.",
+   "params": {
+    "stage": 2,
+    "transfer": 1,
+    "size": 4
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "naions"
+   ]
+  }
+ ]
+}

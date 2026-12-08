@@ -1,0 +1,42 @@
+{
+ "id": "u5",
+ "number": 5,
+ "title": "الهندسة",
+ "titleEn": "Geometry",
+ "color": "#C77D1A",
+ "pages": [
+  9,
+  66
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u5/l1.json"
+  },
+  {
+   "include": "content/u5/l2.json"
+  },
+  {
+   "include": "content/u5/l3.json"
+  },
+  {
+   "include": "content/u5/l4.json"
+  },
+  {
+   "include": "content/u5/l5.json"
+  },
+  {
+   "include": "content/u5/l6.json"
+  },
+  {
+   "include": "content/u5/l7.json"
+  },
+  {
+   "include": "content/u5/l8.json"
+  },
+  {
+   "include": "content/u5/l9.json"
+  }
+ ],
+ "questions": "content/u5/review.json"
+}

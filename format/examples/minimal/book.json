@@ -1,0 +1,38 @@
+{
+  "format": "qbook",
+  "formatVersion": "1.0",
+  "id": "org.example.minimal-physics",
+  "version": "1.0.0",
+  "language": "ar",
+  "direction": "rtl",
+  "title": "كتاب تجريبي",
+  "subtitle": "مثال صغير على تنسيق قمرية",
+  "subject": "physics",
+  "grade": { "level": 9, "name": "الصف التاسع", "stage": "basic" },
+  "country": "YE",
+  "publisher": "مشروع قمرية",
+  "authors": ["مشروع قمرية"],
+  "description": "حزمة صغيرة توضّح كل أجزاء التنسيق: الكتاب الأصلي، والوحدات والدروس، وكتل المحتوى، والمعادلات، والمشهد ثلاثي الأبعاد، وأنواع الأسئلة الثمانية، والاختبارات، والمصطلحات.",
+  "accentColor": "#2B5BA8",
+  "original": {
+    "type": "pdf",
+    "file": "original/book.pdf",
+    "pageCount": 3,
+    "pageLabels": { "firstNumberedPage": 2, "firstNumber": 1 }
+  },
+  "units": [ { "include": "content/u1/unit.json" } ],
+  "glossary": "content/glossary.json",
+  "tests": [
+    { "id": "t-u1", "title": "اختبار الوحدة الأولى", "description": "أسئلة الدرس كلها بترتيبها",
+      "questionIds": ["l1-q1", "l1-q2", "l1-q3", "l1-q4", "l1-q5", "l1-q6", "l1-q7", "l1-q8"], "shuffle": false },
+    { "id": "t-random", "title": "اختبار عشوائي قصير", "pick": { "count": 4 }, "timeLimitMinutes": 5 }
+  ],
+  "package": {
+    "createdBy": "مشروع قمرية",
+    "createdAt": "2026-12-07",
+    "tool": "كُتب يدوياً",
+    "license": "MIT (هذا المثال)",
+    "rights": "مثال تعليمي، ليس كتاباً حقيقياً",
+    "completeness": { "status": "complete", "notes": ["هذا مثال توضيحي للتنسيق وليس كتاباً مدرسياً حقيقياً."] }
+  }
+}

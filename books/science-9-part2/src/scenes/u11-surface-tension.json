@@ -1,0 +1,1529 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الغشاء المشدود على سطح الماء",
+ "description": "أربع تجارب عن **الشد السطحي (التوتر السطحي)**: (١) إبرة أو شفرة حلاقة توضع أفقياً على سطح الماء فتطفو فوق «غشاء» ينبعج ولا يتمزق، وتغوص إذا لامس الماءَ طرفُها الحاد أو أضعفنا الشد السطحي بالصابون أو الكيروسين؛ (٢) جزيئات الماء ولماذا يتصرف السطح كغشاء مشدود؛ (٣) عروة الخيط في غشاء الصابون (نشاط ٢)؛ (٤) قياس الشد السطحي بالميزان الحساس (شكل ٤): ق = ك × د و ش = ق ÷ ٢ل. الجزيئات واليرقات مكبّرة جداً، وقيم الشد السطحي تقريبية، وانبعاج السطح تحت الإبرة مكبّر.",
+ "camera": {
+  "position": [
+   0,
+   2.3,
+   12.5
+  ],
+  "target": [
+   0,
+   0.05,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "st",
+   "label": "التجربة",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "الإبرة",
+     "value": 1
+    },
+    {
+     "label": "الجزيئات",
+     "value": 2
+    },
+    {
+     "label": "العروة",
+     "value": 3
+    },
+    {
+     "label": "الميزان",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "liquid",
+   "label": "السائل",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "ماء نقي",
+     "value": 0
+    },
+    {
+     "label": "ماء وصابون",
+     "value": 1
+    },
+    {
+     "label": "ماء عليه كيروسين",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "obj",
+   "label": "ما نضعه على الماء",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "إبرة أفقية",
+     "value": 0
+    },
+    {
+     "label": "إبرة بطرفها الحاد",
+     "value": 1
+    },
+    {
+     "label": "شفرة حلاقة",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "prick",
+   "label": "اثقب الغشاء داخل العروة",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "L",
+   "label": "طول السلك ل",
+   "min": 3,
+   "max": 10,
+   "step": 0.5,
+   "value": 6,
+   "unit": "سم"
+  },
+  {
+   "id": "km",
+   "label": "الكتلة المضافة ك",
+   "min": 0,
+   "max": 0.6,
+   "step": 0.05,
+   "value": 0,
+   "unit": "جم"
+  }
+ ],
+ "vars": {
+  "gam": "liquid == 0 ? 0.072 : (liquid == 1 ? 0.0245 : 0.026)",
+  "W": "obj == 2 ? 6.1 : 2.1",
+  "Fmax": "obj == 0 ? 2*gam*35 : (obj == 1 ? gam*3.14 : gam*120)",
+  "fl": "Fmax > W ? 1 : 0",
+  "yObj": "t < 1.2 ? 0.55 + 1.3*(1 - smoothstep(0, 1.2, t)) : (fl ? 0.55 - 0.12*sqrt(min(1, W/Fmax)) : 0.55 - 2.05*smoothstep(1.2, 3.2, t))",
+  "dip": "fl ? 0.12*sqrt(min(1, W/Fmax))*smoothstep(1.0, 1.25, t) : 0.06*(smoothstep(1.0, 1.2, t) - smoothstep(1.2, 1.5, t))",
+  "lsink": "gam < 0.05 ? 1.0*smoothstep(1.5, 4.5, t) : 0",
+  "pk": "prick ? smoothstep(0.75, 1.0, t) : 0",
+  "wL": "0.2*L",
+  "mreq": "2*0.0245*(L/100)/9.8*1000",
+  "ang": "clamp(0.5*(mreq - km), -0.16, 0.16)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 7,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "group",
+   "visible": "st == 1",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.6,
+     "height": 2.3,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      0,
+      -0.5799999999999998,
+      0
+     ],
+     "color": "#CFE8F2",
+     "opacity": 0.16
+    },
+    {
+     "type": "disc",
+     "radius": 1.6,
+     "position": [
+      0,
+      -1.7299999999999998,
+      0
+     ],
+     "color": "#CFE8F2",
+     "opacity": 0.3
+    },
+    {
+     "type": "cylinder",
+     "radius": 1.58,
+     "height": 2.25,
+     "position": [
+      0,
+      -0.585,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#4F9FD6",
+       "#9CC3DA"
+      ],
+      "t": "liquid == 1 ? 1 : 0"
+     },
+     "opacity": 0.3
+    },
+    {
+     "type": "surface",
+     "id": "film",
+     "x": "1.58*u*cos(v)",
+     "z": "1.58*u*sin(v)",
+     "y": "0.55 - dip*(obj == 2 ? exp(-max(0, abs((1.58*u*cos(v))) - 0.55)^2/0.03)*exp(-max(0, abs((1.58*u*sin(v))) - 0.28)^2/0.03) : exp(-(1.58*u*sin(v))^2/0.06)*exp(-max(0, abs((1.58*u*cos(v))) - 0.7)^2/0.03))",
+     "uRange": [
+      0,
+      1
+     ],
+     "vRange": [
+      0,
+      6.2832
+     ],
+     "segments": [
+      22,
+      48
+     ],
+     "color": {
+      "mix": [
+       "#4F9FD6",
+       "#9CC3DA"
+      ],
+      "t": "liquid == 1 ? 1 : 0"
+     },
+     "opacity": 0.6,
+     "info": "سطح الماء يتصرف كغشاء رقيق مشدود ينبعج تحت الإبرة ولا يتمزق."
+    },
+    {
+     "type": "cylinder",
+     "radius": 1.58,
+     "height": 0.05,
+     "position": [
+      0,
+      0.5800000000000001,
+      0
+     ],
+     "color": "#C9A13A",
+     "opacity": 0.55,
+     "visible": "liquid == 2"
+    },
+    {
+     "type": "cylinder",
+     "id": "needle",
+     "radius": 0.04,
+     "height": 1.4,
+     "axis": "x",
+     "position": [
+      0,
+      "yObj + 0.04",
+      0
+     ],
+     "color": "#DDE5EE",
+     "metalness": 0.45,
+     "roughness": 0.35,
+     "visible": "obj == 0",
+     "info": "إبرة حديد صغيرة (طولها نحو ٣٫٥ سم) موضوعة أفقياً."
+    },
+    {
+     "type": "cone",
+     "radius": 0.04,
+     "height": 0.12,
+     "axis": "x",
+     "position": [
+      0.76,
+      "yObj + 0.04",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -1.5708
+     ],
+     "color": "#DDE5EE",
+     "metalness": 0.45,
+     "visible": "obj == 0"
+    },
+    {
+     "type": "group",
+     "position": [
+      0,
+      "yObj",
+      0
+     ],
+     "visible": "obj == 1",
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.03,
+       "height": 1.4,
+       "position": [
+        0,
+        0.82,
+        0
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.8
+      },
+      {
+       "type": "cone",
+       "radius": 0.03,
+       "height": 0.12,
+       "position": [
+        0,
+        0.06,
+        0
+       ],
+       "rotation": [
+        3.1416,
+        0,
+        0
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.8
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "blade",
+     "position": [
+      0,
+      "yObj + 0.01",
+      0
+     ],
+     "visible": "obj == 2",
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        1.15,
+        0.015,
+        0.58
+       ],
+       "color": "#B8C4D0",
+       "metalness": 0.85,
+       "roughness": 0.25
+      },
+      {
+       "type": "box",
+       "size": [
+        0.6,
+        0.02,
+        0.1
+       ],
+       "position": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2B3445"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "larvae",
+     "position": [
+      -1.05,
+      "0.55 - lsink",
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.25
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.012,
+       "height": 0.12,
+       "position": [
+        0,
+        -0.06,
+        0
+       ],
+       "color": "#6E5A3A"
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.035,
+       "height": 0.42,
+       "position": [
+        0,
+        -0.33,
+        0
+       ],
+       "color": "#7A6646"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.06,
+       "position": [
+        0,
+        -0.58,
+        0
+       ],
+       "color": "#5C4A30"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "larva1",
+     "position": [
+      1.1,
+      "0.55 - lsink",
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0.0
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.012,
+       "height": 0.12,
+       "position": [
+        0,
+        -0.06,
+        0
+       ],
+       "color": "#6E5A3A"
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.035,
+       "height": 0.42,
+       "position": [
+        0,
+        -0.33,
+        0
+       ],
+       "color": "#7A6646"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.06,
+       "position": [
+        0,
+        -0.58,
+        0
+       ],
+       "color": "#5C4A30"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "larva2",
+     "position": [
+      -0.65,
+      "0.55 - lsink",
+      -0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0.25
+     ],
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.012,
+       "height": 0.12,
+       "position": [
+        0,
+        -0.06,
+        0
+       ],
+       "color": "#6E5A3A"
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.035,
+       "height": 0.42,
+       "position": [
+        0,
+        -0.33,
+        0
+       ],
+       "color": "#7A6646"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.06,
+       "position": [
+        0,
+        -0.58,
+        0
+       ],
+       "color": "#5C4A30"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "يرقات بعوض (مكبّرة)",
+     "position": [
+      -1.2,
+      -0.7,
+      0.9
+     ],
+     "size": 0.72,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "text",
+     "text": "تطفو",
+     "position": [
+      0,
+      1.1,
+      0
+     ],
+     "size": 0.85,
+     "color": "#5FC48A",
+     "visible": "fl && t > 1.4"
+    },
+    {
+     "type": "text",
+     "text": "تغوص",
+     "position": [
+      0,
+      1.1,
+      0
+     ],
+     "size": 0.85,
+     "color": "#E8837F",
+     "visible": "!fl && t > 1.4"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "molecules",
+   "visible": "st == 2",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      3.4200000000000004,
+      1.84,
+      0.3
+     ],
+     "position": [
+      0,
+      -0.3400000000000001,
+      -0.3
+     ],
+     "color": "#4F9FD6",
+     "opacity": 0.18
+    },
+    {
+     "type": "repeat",
+     "count": 28,
+     "var": "k",
+     "template": {
+      "type": "sphere",
+      "radius": 0.15,
+      "segments": 16,
+      "position": [
+       "(mod(k, 7) - 3.0)*0.46 + 0.025*sin(5*t + 1.7*k)",
+       "0.35 - floor(k/7)*0.46 + 0.025*cos(4*t + 2.3*k)",
+       0
+      ],
+      "color": "#4C7BD9"
+     }
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.17,
+      -0.5700000000000001,
+      0.2
+     ],
+     "to": [
+      0.42,
+      -0.5700000000000001,
+      0.2
+     ],
+     "color": "#FFF6E6",
+     "thickness": 0.03
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -0.17,
+      -0.5700000000000001,
+      0.2
+     ],
+     "to": [
+      -0.42,
+      -0.5700000000000001,
+      0.2
+     ],
+     "color": "#FFF6E6",
+     "thickness": 0.03
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.0,
+      -0.4,
+      0.2
+     ],
+     "to": [
+      0.0,
+      -0.15000000000000008,
+      0.2
+     ],
+     "color": "#FFF6E6",
+     "thickness": 0.03
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0.0,
+      -0.7400000000000001,
+      0.2
+     ],
+     "to": [
+      0.0,
+      -0.99,
+      0.2
+     ],
+     "color": "#FFF6E6",
+     "thickness": 0.03
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -0.75,
+      0.35,
+      0.2
+     ],
+     "to": [
+      -0.5,
+      0.35,
+      0.2
+     ],
+     "color": "#FFF6E6",
+     "thickness": 0.03
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -1.09,
+      0.35,
+      0.2
+     ],
+     "to": [
+      -1.34,
+      0.35,
+      0.2
+     ],
+     "color": "#FFF6E6",
+     "thickness": 0.03
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -0.92,
+      0.17999999999999997,
+      0.2
+     ],
+     "to": [
+      -0.92,
+      -0.07,
+      0.2
+     ],
+     "color": "#FFF6E6",
+     "thickness": 0.03
+    },
+    {
+     "type": "arrow",
+     "id": "netArrow",
+     "from": [
+      -0.8,
+      0.3,
+      0.35
+     ],
+     "to": [
+      -0.8,
+      -0.27,
+      0.35
+     ],
+     "color": "#E3A33B",
+     "thickness": 0.05
+    },
+    {
+     "type": "sphere",
+     "id": "molIn",
+     "radius": 0.17,
+     "position": [
+      0,
+      -0.5700000000000001,
+      0.02
+     ],
+     "color": "#7FB0FF",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    },
+    {
+     "type": "sphere",
+     "id": "molSurf",
+     "radius": 0.17,
+     "position": [
+      -0.92,
+      0.35,
+      0.02
+     ],
+     "color": "#7FB0FF",
+     "emissive": true,
+     "emissiveIntensity": 0.4
+    },
+    {
+     "type": "text",
+     "text": "جزيء على السطح:\nالمحصلة نحو الداخل",
+     "position": [
+      -1.0,
+      1.35,
+      0
+     ],
+     "size": 0.75,
+     "color": "#E3A33B"
+    },
+    {
+     "type": "text",
+     "text": "جزيء داخل السائل:\nالقوى متساوية من كل الجهات",
+     "position": [
+      0.6,
+      -1.65,
+      0
+     ],
+     "size": 0.75,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "هواء",
+     "position": [
+      1.25,
+      0.95,
+      0
+     ],
+     "size": 0.75,
+     "color": "#9AA6B4"
+    }
+   ],
+   "info": "كل جزيء ماء يجذب الجزيئات المحيطة به. الجزيء على السطح ليس فوقه جزيئات سائل، فتكون محصلة قوى الجذب عليه نحو داخل السائل."
+  },
+  {
+   "type": "group",
+   "id": "ringset",
+   "visible": "st == 3",
+   "children": [
+    {
+     "type": "torus",
+     "radius": 1.45,
+     "tube": 0.04,
+     "axis": "z",
+     "position": [
+      0,
+      0.2,
+      0
+     ],
+     "color": "#C9D3DE",
+     "metalness": 0.7
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.035,
+     "height": 1.2,
+     "position": [
+      0,
+      -1.85,
+      0
+     ],
+     "color": "#C9D3DE",
+     "metalness": 0.7
+    },
+    {
+     "type": "disc",
+     "id": "soapfilm",
+     "radius": 1.45,
+     "axis": "z",
+     "position": [
+      0,
+      0.2,
+      -0.01
+     ],
+     "color": "#C9B6F0",
+     "opacity": 0.3,
+     "visible": "pk < 0.5",
+     "info": "غشاء رقيق من محلول الصابون داخل الحلقة المعدنية."
+    },
+    {
+     "type": "ring",
+     "innerRadius": 0.78,
+     "outerRadius": 1.45,
+     "axis": "z",
+     "position": [
+      0,
+      0.2,
+      -0.01
+     ],
+     "color": "#C9B6F0",
+     "opacity": 0.3,
+     "visible": "pk >= 0.5"
+    },
+    {
+     "type": "curve",
+     "id": "loop",
+     "x": "(0.78 - 0.1*(1 - pk) + (1 - pk)*(0.16*sin(2*6.2832*u + 0.6) + 0.1*sin(3*6.2832*u + 2.1) + 0.06*sin(5*6.2832*u)))*cos(6.2832*u)",
+     "y": "0.2 + 0.15*(1 - pk) + (0.78 - 0.1*(1 - pk) + (1 - pk)*(0.16*sin(2*6.2832*u + 0.6) + 0.1*sin(3*6.2832*u + 2.1) + 0.06*sin(5*6.2832*u)))*sin(6.2832*u)",
+     "z": "0.01",
+     "range": [
+      0,
+      1
+     ],
+     "samples": 120,
+     "width": 3,
+     "color": "#FFF6E6",
+     "info": "عروة من خيط قطني رفيع مربوطة داخل الحلقة."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0,
+       1.65,
+       0.01
+      ],
+      [
+       0,
+       1.18,
+       0.01
+      ]
+     ],
+     "color": "#FFF6E6",
+     "width": 2
+    },
+    {
+     "type": "group",
+     "position": [
+      "0.9 - 0.9*smoothstep(0.2, 0.8, t)",
+      0.2,
+      0.3
+     ],
+     "visible": "prick && t < 1.3",
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.02,
+       "height": 0.9,
+       "axis": "x",
+       "position": [
+        0.45,
+        0,
+        0
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.8
+      },
+      {
+       "type": "sphere",
+       "radius": 0.07,
+       "position": [
+        0.92,
+        0,
+        0
+       ],
+       "color": "#C0453F"
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "count": 8,
+     "var": "k",
+     "template": {
+      "type": "arrow",
+      "from": [
+       "0.8300000000000001*cos(k*0.7854)",
+       "0.2 + 0.8300000000000001*sin(k*0.7854)",
+       0.05
+      ],
+      "to": [
+       "1.1800000000000002*cos(k*0.7854)",
+       "0.2 + 1.1800000000000002*sin(k*0.7854)",
+       0.05
+      ],
+      "color": "#E3A33B",
+      "thickness": 0.025,
+      "visible": "pk > 0.9"
+     }
+    },
+    {
+     "type": "text",
+     "text": "قوى متساوية في جميع الاتجاهات",
+     "position": [
+      0,
+      2.05,
+      0.2
+     ],
+     "size": 0.78,
+     "color": "#E3A33B",
+     "visible": "pk > 0.9"
+    },
+    {
+     "type": "text",
+     "text": "العروة رخوة: الغشاء يشدها من الجهتين",
+     "position": [
+      0,
+      2.05,
+      0.2
+     ],
+     "size": 0.78,
+     "color": "#FFF6E6",
+     "visible": "pk <= 0.9"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "balance",
+   "position": [
+    -0.35,
+    0,
+    0
+   ],
+   "visible": "st == 4",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.12,
+      2.9,
+      0.12
+     ],
+     "position": [
+      0,
+      0.30000000000000004,
+      -0.3
+     ],
+     "color": "#8A6545"
+    },
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      0.12,
+      0.7
+     ],
+     "position": [
+      0,
+      -1.75,
+      -0.3
+     ],
+     "color": "#6B4E3A"
+    },
+    {
+     "type": "cone",
+     "radius": 0.12,
+     "height": 0.2,
+     "position": [
+      0,
+      1.87,
+      -0.3
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": "#C9D3DE",
+     "metalness": 0.6
+    },
+    {
+     "type": "group",
+     "id": "beam",
+     "position": [
+      0,
+      1.75,
+      -0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      "-ang"
+     ],
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        3.0,
+        0.07,
+        0.07
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.6
+      },
+      {
+       "type": "box",
+       "size": [
+        0.03,
+        0.45,
+        0.03
+       ],
+       "position": [
+        0,
+        0.25,
+        0
+       ],
+       "color": "#E3A33B"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "panL",
+     "position": [
+      "-1.45*cos(ang)",
+      "1.75 - -1.45*sin(ang)",
+      -0.3
+     ],
+     "children": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         -0.3,
+         -0.75,
+         0
+        ]
+       ],
+       "color": "#9AA6B4",
+       "width": 1.5
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         -0.75,
+         0
+        ]
+       ],
+       "color": "#9AA6B4",
+       "width": 1.5
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.38,
+       "height": 0.04,
+       "position": [
+        0,
+        -0.77,
+        0
+       ],
+       "color": "#9AA6B4",
+       "metalness": 0.5
+      },
+      {
+       "type": "repeat",
+       "count": 20,
+       "var": "q",
+       "template": {
+        "type": "cylinder",
+        "radius": 0.12,
+        "height": 0.028,
+        "position": [
+         0,
+         "-0.74 + 0.03*q",
+         0
+        ],
+        "color": "#E0A030",
+        "metalness": 0.6,
+        "visible": "q < round(km/0.05)"
+       }
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "panR",
+     "position": [
+      "1.45*cos(ang)",
+      "1.75 - 1.45*sin(ang)",
+      -0.3
+     ],
+     "children": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         -0.3,
+         -0.75,
+         0
+        ]
+       ],
+       "color": "#9AA6B4",
+       "width": 1.5
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         -0.75,
+         0
+        ]
+       ],
+       "color": "#9AA6B4",
+       "width": 1.5
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.38,
+       "height": 0.04,
+       "position": [
+        0,
+        -0.77,
+        0
+       ],
+       "color": "#9AA6B4",
+       "metalness": 0.5
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -1.675,
+       0
+      ]
+     ],
+     "position": [
+      "1.45*cos(ang)",
+      "1.75 - 1.45*sin(ang) - 0.8",
+      -0.3
+     ],
+     "color": "#FFF6E6",
+     "width": 1.5
+    },
+    {
+     "type": "group",
+     "id": "frame",
+     "position": [
+      "1.45*cos(ang)",
+      "(1.75 - 1.45*sin(ang) - 2.475)",
+      -0.3
+     ],
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        "wL",
+        0.025,
+        0.025
+       ],
+       "position": [
+        0,
+        0,
+        0
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.7
+      },
+      {
+       "type": "box",
+       "size": [
+        0.025,
+        0.6,
+        0.025
+       ],
+       "position": [
+        "-wL/2",
+        -0.3,
+        0
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.7
+      },
+      {
+       "type": "box",
+       "size": [
+        0.025,
+        0.6,
+        0.025
+       ],
+       "position": [
+        "wL/2",
+        -0.3,
+        0
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.7
+      },
+      {
+       "type": "box",
+       "size": [
+        "wL",
+        0.025,
+        0.025
+       ],
+       "position": [
+        0,
+        -0.6,
+        0
+       ],
+       "color": "#C9D3DE",
+       "metalness": 0.7
+      },
+      {
+       "type": "plane",
+       "size": [
+        "wL",
+        0.58
+       ],
+       "position": [
+        0,
+        -0.3,
+        0
+       ],
+       "color": "#C9B6F0",
+       "opacity": 0.35,
+       "doubleSided": true
+      },
+      {
+       "type": "repeat",
+       "count": 3,
+       "var": "q",
+       "template": {
+        "type": "arrow",
+        "from": [
+         "(q - 1)*wL/3",
+         -0.62,
+         0.05
+        ],
+        "to": [
+         "(q - 1)*wL/3",
+         -0.95,
+         0.05
+        ],
+        "color": "#E3A33B",
+        "thickness": 0.02
+       }
+      }
+     ],
+     "info": "سلك على شكل مستطيل طول ضلعه ل، عليه غشاء صابون من كل وجه (غشاءان)، وضلعه السفلي يلامس المحلول."
+    },
+    {
+     "type": "cylinder",
+     "radius": 1.05,
+     "height": 0.35,
+     "position": [
+      1.45,
+      -1.5,
+      -0.3
+     ],
+     "color": "#C9B6F0",
+     "opacity": 0.35
+    },
+    {
+     "type": "cylinder",
+     "radius": 1.08,
+     "height": 0.45,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      1.45,
+      -1.47,
+      -0.3
+     ],
+     "color": "#CFE8F2",
+     "opacity": 0.22
+    },
+    {
+     "type": "text",
+     "text": "الميزان متزن",
+     "position": [
+      0,
+      2.55,
+      0
+     ],
+     "size": 0.85,
+     "color": "#5FC48A",
+     "visible": "abs(mreq - km) < 0.026"
+    },
+    {
+     "type": "text",
+     "text": "محلول صابون",
+     "position": [
+      1.45,
+      -2.05,
+      0.5
+     ],
+     "size": 0.72,
+     "color": "#D7C6F7"
+    },
+    {
+     "type": "text",
+     "text": "الكتلة\nالمضافة ك",
+     "position": [
+      -1.45,
+      0.45,
+      0.3
+     ],
+     "size": 0.72,
+     "color": "#E0A030"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الشد السطحي للسائل",
+   "expr": "gam",
+   "unit": "نيوتن/م",
+   "digits": 3,
+   "visible": "st == 1"
+  },
+  {
+   "label": "الوزن",
+   "expr": "W",
+   "unit": "ملي نيوتن",
+   "digits": 1,
+   "visible": "st == 1"
+  },
+  {
+   "label": "أقصى قوة يحملها الغشاء",
+   "expr": "Fmax",
+   "unit": "ملي نيوتن",
+   "digits": 1,
+   "visible": "st == 1"
+  },
+  {
+   "label": "ق = ك × د",
+   "expr": "km/1000*9.8",
+   "unit": "نيوتن",
+   "digits": 5,
+   "visible": "st == 4"
+  },
+  {
+   "label": "ش = ق ÷ ٢ل",
+   "expr": "(km/1000*9.8)/(2*L/100)",
+   "unit": "نيوتن/م",
+   "digits": 4,
+   "visible": "st == 4"
+  }
+ ],
+ "steps": [
+  {
+   "title": "نشاط (١): الإبرة تطفو",
+   "text": "نضع إبرة حديد صغيرة **أفقياً** باحتراس على سطح ماء في كأس مملوءة إلى حافتها: **تطفو** رغم أن كثافة الحديد أكبر من كثافة الماء، وينخفض السطح حولها قليلاً كأنه غشاء مطاطي انبعج تحت ثقلها.",
+   "params": {
+    "st": 1,
+    "liquid": 0,
+    "obj": 0,
+    "prick": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     4.2,
+     10.0
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ],
+    "fov": 40
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "needle"
+   ]
+  },
+  {
+   "title": "بطرفها الحاد",
+   "text": "نضع الإبرة بحيث يلامس **طرفها الحاد** سطح الماء: يخترق الطرف الحاد الغشاء ويقطعه فلا يستطيع حملها فتغوص. جرّب أيضاً **شفرة الحلاقة** أفقياً.",
+   "params": {
+    "st": 1,
+    "liquid": 0,
+    "obj": 1,
+    "prick": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     4.2,
+     10.0
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ],
+    "fov": 40
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "لماذا يتصرف السطح كغشاء؟",
+   "text": "الجزيء داخل السائل تجذبه الجزيئات المحيطة به من جميع الجهات بالتساوي، أما الجزيء على السطح فليس فوقه جزيئات سائل، فتكون محصلة قوى الجذب عليه **نحو داخل السائل** (السهم البرتقالي)، فينكمش السطح ويتصرف كغشاء مشدود.",
+   "params": {
+    "st": 2,
+    "liquid": 0,
+    "obj": 0,
+    "prick": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     2.3,
+     12.5
+    ],
+    "target": [
+     0,
+     0.05,
+     0
+    ],
+    "fov": 40
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "netArrow",
+    "molSurf"
+   ]
+  },
+  {
+   "title": "رش الكيروسين على البرك",
+   "text": "نرش قليلاً من الكيروسين على سطح الماء: يقل الشد السطحي من ٠٫٠٧٢ إلى نحو ٠٫٠٢٦ نيوتن/م، فلا يحمل الغشاء الإبرة، و**تغوص يرقات البعوض** المعلقة بالسطح وتموت لعدم وصولها إلى الأكسجين. جرّب الصابون أيضاً.",
+   "params": {
+    "st": 1,
+    "liquid": 2,
+    "obj": 0,
+    "prick": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     4.2,
+     10.0
+    ],
+    "target": [
+     0,
+     -0.25,
+     0
+    ],
+    "fov": 40
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "larvae",
+    "larva1",
+    "larva2"
+   ]
+  },
+  {
+   "title": "نشاط (٢): العروة",
+   "text": "عروة خيط داخل غشاء صابون على حلقة معدنية. نثقب الغشاء **داخل العروة** بالدبوس: يبقى الغشاء بين العروة والحلقة وحده فيشد الخيط نحو محيط الحلقة، فتصبح العروة **دائرة منتظمة**؛ أي أن قوى الشد السطحي متساوية في جميع الاتجاهات.",
+   "params": {
+    "st": 3,
+    "prick": 1
+   },
+   "camera": {
+    "position": [
+     0,
+     2.3,
+     12.5
+    ],
+    "target": [
+     0,
+     0.05,
+     0
+    ],
+    "fov": 40
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "loop"
+   ]
+  },
+  {
+   "title": "نشاط (٣): قياس الشد السطحي",
+   "text": "سلك مستطيل ل = **٦ سم** عليه غشاءان من محلول الصابون يشدانه إلى أسفل فتهبط الكفة اليمنى. أضفنا **ك = ٠٫٣ جم** إلى الكفة اليسرى فاتزن الميزان: ق = ٠٫٠٠٠٣ × ٩٫٨ = **٠٫٠٠٢٩٤ نيوتن**، و ش = ق ÷ ٢ل = ٠٫٠٠٢٩٤ ÷ ٠٫١٢ = **٠٫٠٢٤٥ نيوتن/م**. غيّر ل وابحث عن ك التي تعيد الاتزان.",
+   "params": {
+    "st": 4,
+    "L": 6,
+    "km": 0.3
+   },
+   "camera": {
+    "position": [
+     0,
+     2.2,
+     13.8
+    ],
+    "target": [
+     0,
+     -0.05,
+     0
+    ],
+    "fov": 40
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "frame",
+    "panL"
+   ]
+  }
+ ]
+}

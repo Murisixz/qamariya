@@ -1,0 +1,1640 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تكوين الكيس الجنيني والإخصاب المضاعف",
+ "description": "مقطع في عضو التأنيث: **الميسم** و**القلم** و**المبيض** وفيه **بويضة** لها غلافان وفتحة **النقير**. تابع أولاً تكوين **الكيس الجنيني** من الخلية البوغية الأنثوية الأم كما في **الشكل (١٤)** حتى يحوي ثماني أنوية في سبع خلايا، ثم سقوط **حبة اللقاح** ونمو **أنبوبة اللقاح** وانطلاق **النواتين الذكريتين** كما في **الشكل (١٥)**. الألوان: **أخضر = n**، **برتقالي = 2n**، **بنفسجي = 3n**. غيّر عدد الكروموسومات في المشيج (n) وراقب الأعداد في اللاقحة ونواة الأندوسبيرم، وفي صفوف المجموعات الكروموسومية على اليمين (♀ من الأم، ♂ من حبة اللقاح). الرسم ليس بمقياس رسم.",
+ "camera": {
+  "position": [
+   0.0,
+   0.0,
+   13
+  ],
+  "target": [
+   0.0,
+   -0.1,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "stage",
+   "label": "المرحلة المعروضة",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "تلقائي",
+     "value": 0
+    },
+    {
+     "label": "١ الانقسام المنصف",
+     "value": 1
+    },
+    {
+     "label": "٢ ثمان أنوية",
+     "value": 2
+    },
+    {
+     "label": "٣ أنبوبة اللقاح",
+     "value": 3
+    },
+    {
+     "label": "٤ الإخصاب المضاعف",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "nh",
+   "label": "عدد الكروموسومات في المشيج (n)",
+   "min": 2,
+   "max": 12,
+   "step": 1,
+   "value": 7
+  },
+  {
+   "id": "labels",
+   "label": "الأسماء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "auto": "stage == 0 ? 1 : 0",
+  "a0": "stage == 1 ? 0 : (stage == 2 ? 2 : (stage == 3 ? 5 : 8))",
+  "b0": "stage == 1 ? 2 : (stage == 2 ? 5 : (stage == 3 ? 8 : 10))",
+  "ph": "auto ? min(t/2, 10) : a0 + min(t/2, b0 - a0)",
+  "nuc": "ph < 0.9 ? 1 : (ph < 1.9 ? 4 : (ph < 2.1 ? 1 : (ph < 3.0 ? 2 : (ph < 3.6 ? 4 : (ph < 8.8 ? 8 : (ph < 9.1 ? 7 : 0/0))))))",
+  "Lt": "5.33*clamp((ph - 6.0)/1.8, 0, 1)",
+  "tipx": "0.05*sin(2.2*Lt)",
+  "tipy": "5.95 - Lt",
+  "fz": "smoothstep(8.5, 8.6, ph)",
+  "fe": "smoothstep(8.72, 8.82, ph)",
+  "dg": "smoothstep(9.0, 9.6, ph)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "auto ? 21.5 : 2*(b0 - a0) + 1.2",
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "surface",
+   "id": "ovary",
+   "x": "2.1*sin(u)*cos(v)",
+   "y": "2.1*cos(u)",
+   "z": "2.1*sin(u)*sin(v)",
+   "uRange": [
+    0.11,
+    "pi"
+   ],
+   "vRange": [
+    "pi",
+    "2*pi"
+   ],
+   "segments": [
+    40,
+    24
+   ],
+   "color": "#9CC48A",
+   "opacity": 0.13,
+   "info": "المبيض: الجزء المنتفخ من عضو التأنيث، تتكون فيه البويضات."
+  },
+  {
+   "type": "curve",
+   "x": "2.1*sin(u)",
+   "y": "2.1*cos(u)",
+   "z": "0",
+   "range": [
+    0.11,
+    "2*pi - 0.11"
+   ],
+   "samples": 120,
+   "width": 1.6,
+   "color": "#9CC48A",
+   "opacity": 0.8
+  },
+  {
+   "type": "cylinder",
+   "id": "style",
+   "radius": 0.22,
+   "height": 3.75,
+   "position": [
+    0,
+    3.95,
+    0
+   ],
+   "color": "#B9D98A",
+   "opacity": 0.22,
+   "info": "القلم: أنبوب يصل الميسم بالمبيض، تخترقه أنبوبة اللقاح."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.22,
+     2.08,
+     0
+    ],
+    [
+     -0.22,
+     5.82,
+     0
+    ]
+   ],
+   "width": 1.4,
+   "color": "#B9D98A",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.22,
+     2.08,
+     0
+    ],
+    [
+     0.22,
+     5.82,
+     0
+    ]
+   ],
+   "width": 1.4,
+   "color": "#B9D98A",
+   "opacity": 0.7
+  },
+  {
+   "type": "sphere",
+   "id": "stigma",
+   "radius": 0.48,
+   "scale": [
+    1,
+    0.42,
+    1
+   ],
+   "position": [
+    0,
+    5.9,
+    0
+   ],
+   "color": "#D8D25A",
+   "opacity": 0.75,
+   "info": "الميسم: تسقط عليه حبة اللقاح وتنبت."
+  },
+  {
+   "type": "surface",
+   "id": "integ_outer",
+   "x": "1.05*sin(u)*cos(v)",
+   "y": "-0.15 + 1.35*cos(u)",
+   "z": "1.05*sin(u)*sin(v)",
+   "uRange": [
+    0.2,
+    "pi"
+   ],
+   "vRange": [
+    "pi",
+    "2*pi"
+   ],
+   "segments": [
+    32,
+    20
+   ],
+   "color": "#C9B27A",
+   "opacity": 0.22,
+   "info": "الأغلفة: غلافان يحيطان بالنيوسيلة، ويتركان في القمة فتحة تسمى النقير."
+  },
+  {
+   "type": "curve",
+   "x": "1.05*sin(u)",
+   "y": "-0.15 + 1.35*cos(u)",
+   "z": "0",
+   "range": [
+    0.2,
+    "2*pi - 0.2"
+   ],
+   "samples": 90,
+   "width": 2.0,
+   "color": "#C9B27A"
+  },
+  {
+   "type": "surface",
+   "id": "integ_inner",
+   "x": "0.92*sin(u)*cos(v)",
+   "y": "-0.15 + 1.2*cos(u)",
+   "z": "0.92*sin(u)*sin(v)",
+   "uRange": [
+    0.24,
+    "pi"
+   ],
+   "vRange": [
+    "pi",
+    "2*pi"
+   ],
+   "segments": [
+    32,
+    20
+   ],
+   "color": "#D6C18C",
+   "opacity": 0.2,
+   "info": "الأغلفة: غلافان يحيطان بالنيوسيلة، ويتركان في القمة فتحة تسمى النقير."
+  },
+  {
+   "type": "curve",
+   "x": "0.92*sin(u)",
+   "y": "-0.15 + 1.2*cos(u)",
+   "z": "0",
+   "range": [
+    0.24,
+    "2*pi - 0.24"
+   ],
+   "samples": 90,
+   "width": 2.0,
+   "color": "#D6C18C"
+  },
+  {
+   "type": "sphere",
+   "id": "nucellus",
+   "radius": 1,
+   "scale": [
+    0.8,
+    1.06,
+    0.8
+   ],
+   "position": [
+    0.0,
+    -0.15,
+    0.0
+   ],
+   "color": "#EADFB8",
+   "opacity": 0.1,
+   "info": "النيوسيلة: نسيج البويضة الداخلي، تتميز إحدى خلاياه إلى الخلية البوغية الأنثوية الأم."
+  },
+  {
+   "type": "rod",
+   "from": [
+    0,
+    -1.48,
+    0
+   ],
+   "to": [
+    0,
+    -2.08,
+    0
+   ],
+   "radius": 0.16,
+   "color": "#C9B27A",
+   "opacity": 0.5,
+   "info": "حبل السرة: يصل البويضة بجدار المبيض."
+  },
+  {
+   "type": "sphere",
+   "id": "sac",
+   "radius": 1,
+   "scale": [
+    "0.5*(0.2 + 0.8*smoothstep(1.3, 1.95, ph))",
+    "0.82*(0.2 + 0.8*smoothstep(1.3, 1.95, ph))",
+    "0.5*(0.2 + 0.8*smoothstep(1.3, 1.95, ph))"
+   ],
+   "position": [
+    0,
+    "-0.15 - 0.28*(1 - smoothstep(1.3, 1.95, ph))",
+    0
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.16,
+   "visible": "ph >= 1.3",
+   "info": "الكيس الجنيني: ينشأ من الخلية البوغية الوحيدة الباقية، ويحوي عند نضجه ثماني أنوية في سبع خلايا."
+  },
+  {
+   "type": "curve",
+   "x": "0.5*(0.2 + 0.8*smoothstep(1.3, 1.95, ph))*sin(u)",
+   "y": "-0.15 - 0.28*(1 - smoothstep(1.3, 1.95, ph)) + 0.82*(0.2 + 0.8*smoothstep(1.3, 1.95, ph))*cos(u)",
+   "z": "0.02",
+   "range": [
+    0,
+    "2*pi"
+   ],
+   "samples": 60,
+   "width": 1.6,
+   "color": "#FFF6E6",
+   "opacity": 0.7,
+   "visible": "ph >= 1.3"
+  },
+  {
+   "type": "sphere",
+   "id": "mmc",
+   "radius": 0.3,
+   "position": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "color": "#F3C99A",
+   "opacity": 0.35,
+   "scale": "1 - smoothstep(0.6, 1.0, ph)",
+   "visible": "ph < 1.0",
+   "info": "الخلية البوغية الأنثوية الأم (2n): تتميز من إحدى خلايا النيوسيلة."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.12,
+   "position": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "color": "#E08A2B",
+   "scale": "1 - smoothstep(0.6, 0.9, ph)",
+   "visible": "ph < 0.9",
+   "info": "نواة الخلية البوغية الأنثوية الأم (2n)."
+  },
+  {
+   "type": "repeat",
+   "id": "megaspores",
+   "count": 4,
+   "var": "j",
+   "template": [
+    {
+     "type": "sphere",
+     "radius": 0.15,
+     "position": [
+      0,
+      "-0.15 + 0.25 + (0.37 - 0.3*j)*smoothstep(0.6, 1.05, ph)",
+      0
+     ],
+     "scale": [
+      "1.5*smoothstep(0.6, 0.95, ph)*(j < 3 ? 1 - 0.8*smoothstep(1.3, 1.85, ph) : 1)",
+      "0.95*smoothstep(0.6, 0.95, ph)*(j < 3 ? 1 - 0.8*smoothstep(1.3, 1.85, ph) : 1)",
+      "1.4*smoothstep(0.6, 0.95, ph)*(j < 3 ? 1 - 0.8*smoothstep(1.3, 1.85, ph) : 1)"
+     ],
+     "color": {
+      "mix": [
+       "#B8E0B0",
+       "#6B5B4B"
+      ],
+      "t": "j < 3 ? smoothstep(1.3, 1.7, ph) : 0"
+     },
+     "opacity": 0.45,
+     "visible": "ph >= 0.6 && ph < 1.95",
+     "info": "خلية بوغية (n): من نواتج الانقسام المنصف؛ تضمحل الثلاث القريبة من النقير وتبقى واحدة."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.06,
+     "position": [
+      0,
+      "-0.15 + 0.25 + (0.37 - 0.3*j)*smoothstep(0.6, 1.05, ph)",
+      0.05
+     ],
+     "scale": "smoothstep(0.6, 0.95, ph)*(j < 3 ? 1 - 0.8*smoothstep(1.3, 1.85, ph) : 1)",
+     "color": {
+      "mix": [
+       "#5FC36D",
+       "#5A4A3C"
+      ],
+      "t": "j < 3 ? smoothstep(1.3, 1.7, ph) : 0"
+     },
+     "visible": "ph >= 0.6 && ph < 1.95 && (j < 3 || ph < 1.85)"
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "nE",
+   "radius": 0.065,
+   "position": [
+    "0 + -0.14*smoothstep(2.8, 3.2, ph) + 0.06*smoothstep(3.4, 3.8, ph) + 0.08*smoothstep(4.0, 4.8, ph)",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + 0.55*smoothstep(2.0, 2.6, ph) + -0.1*smoothstep(3.4, 3.8, ph) + -0.05*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": {
+    "mix": [
+     "#5FC36D",
+     "#E08A2B"
+    ],
+    "t": "fz"
+   },
+   "visible": "ph >= 1.85 && ph < 9.05",
+   "info": "نواة خلية البيضة (n)، وبعد اتحادها بنواة ذكرية تصبح نواة اللاقحة (2n).",
+   "scale": "1 + 0.45*fz"
+  },
+  {
+   "type": "sphere",
+   "id": "nS1",
+   "radius": 0.065,
+   "position": [
+    "0 + -0.14*smoothstep(2.8, 3.2, ph) + -0.06*smoothstep(3.4, 3.8, ph) + 0.01*smoothstep(4.0, 4.8, ph)",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + 0.55*smoothstep(2.0, 2.6, ph) + 0.07*smoothstep(3.4, 3.8, ph) + 0.01*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 1.85 && ph < 9.6",
+   "info": "نواة خلية مساعدة (n).",
+   "scale": "1 - dg"
+  },
+  {
+   "type": "sphere",
+   "id": "nS2",
+   "radius": 0.065,
+   "position": [
+    "0 + 0.14*smoothstep(2.8, 3.2, ph) + 0.06*smoothstep(3.4, 3.8, ph) + -0.01*smoothstep(4.0, 4.8, ph)",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + 0.55*smoothstep(2.0, 2.6, ph) + 0.07*smoothstep(3.4, 3.8, ph) + 0.01*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 1.85 && ph < 9.6",
+   "info": "نواة خلية مساعدة (n).",
+   "scale": "1 - dg"
+  },
+  {
+   "type": "sphere",
+   "id": "nP1",
+   "radius": 0.065,
+   "position": [
+    "0 + 0.14*smoothstep(2.8, 3.2, ph) + -0.06*smoothstep(3.4, 3.8, ph) + -0.165*smoothstep(4.0, 4.8, ph) + 0.085*fe",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + 0.55*smoothstep(2.0, 2.6, ph) + -0.1*smoothstep(3.4, 3.8, ph) + -0.4*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": {
+    "mix": [
+     "#5FC36D",
+     "#A57BE0"
+    ],
+    "t": "fe"
+   },
+   "visible": "ph >= 1.85 && ph < 9.05",
+   "info": "نواة قطبية (n)، وبعد اتحاد النواتين القطبيتين بنواة ذكرية تتكون نواة الأندوسبيرم الأولية (3n).",
+   "scale": "1 + 0.65*fe"
+  },
+  {
+   "type": "sphere",
+   "id": "nA1",
+   "radius": 0.065,
+   "position": [
+    "0 + -0.14*smoothstep(2.8, 3.2, ph) + 0.06*smoothstep(3.4, 3.8, ph) + 0.08*smoothstep(4.0, 4.8, ph)",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + -0.55*smoothstep(2.0, 2.6, ph) + 0.08*smoothstep(3.4, 3.8, ph) + -0.19*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 1.85 && ph < 9.6",
+   "info": "نواة خلية سمتية (n): في الطرف البعيد عن النقير.",
+   "scale": "1 - dg"
+  },
+  {
+   "type": "sphere",
+   "id": "nA2",
+   "radius": 0.065,
+   "position": [
+    "0 + -0.14*smoothstep(2.8, 3.2, ph) + -0.06*smoothstep(3.4, 3.8, ph)",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + -0.55*smoothstep(2.0, 2.6, ph) + -0.05*smoothstep(3.4, 3.8, ph) + 0.1*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 1.85 && ph < 9.6",
+   "info": "نواة خلية سمتية (n).",
+   "scale": "1 - dg"
+  },
+  {
+   "type": "sphere",
+   "id": "nA3",
+   "radius": 0.065,
+   "position": [
+    "0 + 0.14*smoothstep(2.8, 3.2, ph) + 0.06*smoothstep(3.4, 3.8, ph)",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + -0.55*smoothstep(2.0, 2.6, ph) + -0.05*smoothstep(3.4, 3.8, ph) + 0.1*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 1.85 && ph < 9.6",
+   "info": "نواة خلية سمتية (n).",
+   "scale": "1 - dg"
+  },
+  {
+   "type": "sphere",
+   "id": "nP2",
+   "radius": 0.065,
+   "position": [
+    "0 + 0.14*smoothstep(2.8, 3.2, ph) + -0.06*smoothstep(3.4, 3.8, ph) + 0.005*smoothstep(4.0, 4.8, ph) - 0.085*fe",
+    "-0.43 + 0.28*smoothstep(1.35, 1.95, ph) + -0.55*smoothstep(2.0, 2.6, ph) + 0.08*smoothstep(3.4, 3.8, ph) + 0.52*smoothstep(4.0, 4.8, ph)",
+    0.06
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 1.85 && ph < 8.8",
+   "info": "نواة قطبية (n): تتحرك من القطب إلى مركز الكيس الجنيني."
+  },
+  {
+   "type": "sphere",
+   "id": "egg",
+   "radius": 0.2,
+   "position": [
+    0.0,
+    0.28,
+    0
+   ],
+   "scale": "max(0.001, smoothstep(4.3, 4.9, ph))",
+   "color": "#F7D7E0",
+   "opacity": 0.28,
+   "visible": "ph >= 4.3",
+   "info": "خلية البيضة (n): المشيج المؤنث، تقع مقابل فتحة النقير."
+  },
+  {
+   "type": "sphere",
+   "id": "syn1",
+   "radius": 0.14,
+   "position": [
+    -0.19,
+    0.48,
+    0
+   ],
+   "scale": "max(0.001, smoothstep(4.3, 4.9, ph)*(1 - dg))",
+   "color": "#E8F0D8",
+   "opacity": 0.28,
+   "visible": "ph >= 4.3 && ph < 9.6",
+   "info": "خلية مساعدة: تحيط مع أختها بخلية البيضة."
+  },
+  {
+   "type": "sphere",
+   "id": "syn2",
+   "radius": 0.14,
+   "position": [
+    0.19,
+    0.48,
+    0
+   ],
+   "scale": "max(0.001, smoothstep(4.3, 4.9, ph)*(1 - dg))",
+   "color": "#E8F0D8",
+   "opacity": 0.28,
+   "visible": "ph >= 4.3 && ph < 9.6",
+   "info": "خلية مساعدة: تحيط مع أختها بخلية البيضة."
+  },
+  {
+   "type": "sphere",
+   "id": "ant1",
+   "radius": 0.13,
+   "position": [
+    0.0,
+    -0.81,
+    0
+   ],
+   "scale": "max(0.001, smoothstep(4.3, 4.9, ph)*(1 - dg))",
+   "color": "#E8E0F0",
+   "opacity": 0.28,
+   "visible": "ph >= 4.3 && ph < 9.6",
+   "info": "خلية سمتية: من ثلاث خلايا في الطرف البعيد عن النقير."
+  },
+  {
+   "type": "sphere",
+   "id": "ant2",
+   "radius": 0.13,
+   "position": [
+    -0.2,
+    -0.65,
+    0
+   ],
+   "scale": "max(0.001, smoothstep(4.3, 4.9, ph)*(1 - dg))",
+   "color": "#E8E0F0",
+   "opacity": 0.28,
+   "visible": "ph >= 4.3 && ph < 9.6",
+   "info": "خلية سمتية."
+  },
+  {
+   "type": "sphere",
+   "id": "ant3",
+   "radius": 0.13,
+   "position": [
+    0.2,
+    -0.65,
+    0
+   ],
+   "scale": "max(0.001, smoothstep(4.3, 4.9, ph)*(1 - dg))",
+   "color": "#E8E0F0",
+   "opacity": 0.28,
+   "visible": "ph >= 4.3 && ph < 9.6",
+   "info": "خلية سمتية."
+  },
+  {
+   "type": "sphere",
+   "id": "pollen",
+   "radius": 0.2,
+   "position": [
+    "0.7*(1 - smoothstep(5.1, 5.55, ph))",
+    "6.12 + 1.5*(1 - smoothstep(5.1, 5.55, ph))",
+    "0"
+   ],
+   "scale": "1 + 0.3*smoothstep(5.6, 6.0, ph)",
+   "color": "#F2C230",
+   "opacity": 0.85,
+   "visible": "ph >= 5.05",
+   "info": "حبة اللقاح: تسقط على الميسم فتنتفخ بامتصاص الماء، وتظهر منها أنبوبة اللقاح."
+  },
+  {
+   "type": "tube",
+   "id": "ptube",
+   "x": "0.05*sin(2.2*u)",
+   "y": "5.95 - u",
+   "z": "0.02",
+   "range": [
+    0,
+    "max(0.01, Lt)"
+   ],
+   "samples": 60,
+   "radius": 0.055,
+   "color": "#F2C230",
+   "opacity": 0.9,
+   "visible": "ph >= 6.0",
+   "info": "أنبوبة اللقاح: تنمو مخترقة الميسم والقلم والمبيض بفعل إنزيمات محللة يفرزها طرفها، وتدخل عبر فتحة النقير."
+  },
+  {
+   "type": "sphere",
+   "id": "tubeN",
+   "radius": 0.06,
+   "position": [
+    "ph < 6.0 ? 0 + 0.06 : 0.05*sin(2.2*max(0, Lt - 0.12))",
+    "ph < 6.0 ? 6.12 + 1.5*(1 - smoothstep(5.1, 5.55, ph)) + 0.03 : 5.95 - max(0, Lt - 0.12)",
+    "0.12"
+   ],
+   "color": "#9AA5B1",
+   "scale": "1 - smoothstep(7.85, 8.1, ph)",
+   "visible": "ph >= 5.05 && ph < 8.1",
+   "info": "النواة الأنبوبية: تتحرك في مقدمة أنبوبة اللقاح أولاً."
+  },
+  {
+   "type": "sphere",
+   "id": "sp1",
+   "radius": 0.06,
+   "position": [
+    "ph < 6.0 ? 0 - 0.06 : ((0.05*sin(2.2*max(0, Lt - 0.38)) + (0.05*sin(2.2*max(0, Lt - 0.38)) - 0.05*sin(2.2*max(0, Lt - 0.38)))*smoothstep(6.75, 7.0, ph)) + (0 - (0.05*sin(2.2*max(0, Lt - 0.38)) + (0.05*sin(2.2*max(0, Lt - 0.38)) - 0.05*sin(2.2*max(0, Lt - 0.38)))*smoothstep(6.75, 7.0, ph)))*smoothstep(8, 8.55, ph))",
+    "ph < 6.0 ? 6.12 + 1.5*(1 - smoothstep(5.1, 5.55, ph)) - 0.03 : ((5.95 - max(0, Lt - 0.38) + (5.95 - max(0, Lt - 0.38) - 5.95 - max(0, Lt - 0.38))*smoothstep(6.75, 7.0, ph)) + (0.25 - (5.95 - max(0, Lt - 0.38) + (5.95 - max(0, Lt - 0.38) - 5.95 - max(0, Lt - 0.38))*smoothstep(6.75, 7.0, ph)))*smoothstep(8, 8.55, ph))",
+    "ph < 6.0 ? 0 + 0.12 : ((0.09 + (0.09 - 0.09)*smoothstep(6.75, 7.0, ph)) + (0.1 - (0.09 + (0.09 - 0.09)*smoothstep(6.75, 7.0, ph)))*smoothstep(8, 8.55, ph))"
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 5.05 && ph < 8.62",
+   "info": "نواة ذكرية (n): تتحد مع نواة خلية البيضة فتتكون اللاقحة (2n)."
+  },
+  {
+   "type": "sphere",
+   "id": "sp2",
+   "radius": 0.06,
+   "position": [
+    "ph < 6.0 ? 0 - 0.06 : ((0.05*sin(2.2*max(0, Lt - 0.38)) + (0.05*sin(2.2*max(0, Lt - 0.56)) - 0.05*sin(2.2*max(0, Lt - 0.38)))*smoothstep(6.75, 7.0, ph)) + (0 - (0.05*sin(2.2*max(0, Lt - 0.38)) + (0.05*sin(2.2*max(0, Lt - 0.56)) - 0.05*sin(2.2*max(0, Lt - 0.38)))*smoothstep(6.75, 7.0, ph)))*smoothstep(8, 8.75, ph))",
+    "ph < 6.0 ? 6.12 + 1.5*(1 - smoothstep(5.1, 5.55, ph)) - 0.03 : ((5.95 - max(0, Lt - 0.38) + (5.95 - max(0, Lt - 0.56) - 5.95 - max(0, Lt - 0.38))*smoothstep(6.75, 7.0, ph)) + (-0.1 - (5.95 - max(0, Lt - 0.38) + (5.95 - max(0, Lt - 0.56) - 5.95 - max(0, Lt - 0.38))*smoothstep(6.75, 7.0, ph)))*smoothstep(8, 8.75, ph))",
+    "ph < 6.0 ? 0 + 0.12 : ((0.09 + (0.09 - 0.09)*smoothstep(6.75, 7.0, ph)) + (0.1 - (0.09 + (0.09 - 0.09)*smoothstep(6.75, 7.0, ph)))*smoothstep(8, 8.75, ph))"
+   ],
+   "color": "#5FC36D",
+   "visible": "ph >= 5.05 && ph < 8.82",
+   "info": "نواة ذكرية (n): تتحد مع النواتين القطبيتين فتتكون نواة الأندوسبيرم الأولية (3n)."
+  },
+  {
+   "type": "particles",
+   "id": "embryo",
+   "count": 8,
+   "shape": "sphere",
+   "size": 0.06,
+   "position": [
+    "0 + (i < pow(2, clamp(floor((ph - 9.0)/0.25), 0, 3)) ? 0.055*(mod(i,2) == 0 ? 1 : -1) : 0.055)*(0.6 + 0.4*dg)",
+    "0.25 + (i < pow(2, clamp(floor((ph - 9.0)/0.25), 0, 3)) ? 0.06*(mod(floor(i/2),2) == 0 ? 1 : -1) : 0.06)*(0.6 + 0.4*dg) - 0.12*dg",
+    "0.06 + (i < pow(2, clamp(floor((ph - 9.0)/0.25), 0, 3)) ? 0.055*(floor(i/4) == 0 ? 1 : -1) : 0.055)*(0.6 + 0.4*dg)"
+   ],
+   "color": "#E08A2B",
+   "visible": "ph >= 9.05",
+   "info": "الجنين (2n): ينتج من انقسام اللاقحة عدة مرات."
+  },
+  {
+   "type": "particles",
+   "id": "endosperm",
+   "count": 32,
+   "shape": "sphere",
+   "size": 0.05,
+   "position": [
+    "0 + (i < pow(2, clamp(floor((ph - 9.0)/0.18), 0, 5)) ? 0.05 + 0.34*sqrt((i + 0.5)/32)*smoothstep(9.0, 9.9, ph)*cos(i*2.39996) : 0.06)",
+    "-0.1 - 0.12*dg + (i < pow(2, clamp(floor((ph - 9.0)/0.18), 0, 5)) ? 1.7*0.05 + 0.34*sqrt((i + 0.5)/32)*smoothstep(9.0, 9.9, ph)*sin(i*2.39996) : 0)",
+    "0.06 + (i < pow(2, clamp(floor((ph - 9.0)/0.18), 0, 5)) ? 0.5*0.05 + 0.34*sqrt((i + 0.5)/32)*smoothstep(9.0, 9.9, ph)*sin(i*1.3) : 0)"
+   ],
+   "color": "#A57BE0",
+   "visible": "ph >= 9.05",
+   "info": "نسيج الأندوسبيرم (3n): ينتج من انقسام نواة الأندوسبيرم انقساماً متساوياً، ويغذي الجنين."
+  },
+  {
+   "type": "text",
+   "text": "اللاقحة",
+   "position": [
+    -1.2200000000000002,
+    -2.42,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#F2B45A",
+   "visible": "ph >= 4.9"
+  },
+  {
+   "type": "particles",
+   "id": "setZm",
+   "count": 12,
+   "shape": "sphere",
+   "size": 0.048,
+   "position": [
+    "(mod(i, 12) < nh ? -1.8 + 0.105*mod(i, 12) : -1.8)",
+    "-2.78 - 0.24*floor(i/12)",
+    "0.3"
+   ],
+   "color": "#E58FA8",
+   "visible": "ph >= 4.9",
+   "info": "مجموعة كروموسومية (n) من البيضة."
+  },
+  {
+   "type": "particles",
+   "id": "setZp",
+   "count": 12,
+   "shape": "sphere",
+   "size": 0.048,
+   "position": [
+    "(mod(i, 12) < nh ? -1.8 + 0.105*mod(i, 12) : -1.8) + 1.6*(1 - smoothstep(8.35, 8.6, ph))",
+    "-3.02 - 0.24*floor(i/12)",
+    "0.3"
+   ],
+   "color": "#7FB2FF",
+   "visible": "ph >= 8.3",
+   "info": "مجموعة كروموسومية (n) من النواة الذكرية الأولى."
+  },
+  {
+   "type": "text",
+   "text": "نواة الأندوسبيرم",
+   "position": [
+    1.13,
+    -2.42,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#C9A8F0",
+   "visible": "ph >= 4.9"
+  },
+  {
+   "type": "particles",
+   "id": "setEm",
+   "count": 24,
+   "shape": "sphere",
+   "size": 0.048,
+   "position": [
+    "(mod(i, 12) < nh ? 0.55 + 0.105*mod(i, 12) : 0.55)",
+    "-2.78 - 0.24*floor(i/12)",
+    "0.3"
+   ],
+   "color": "#E58FA8",
+   "visible": "ph >= 4.9",
+   "info": "مجموعتان كروموسوميتان (n + n) من النواتين القطبيتين."
+  },
+  {
+   "type": "particles",
+   "id": "setEp",
+   "count": 12,
+   "shape": "sphere",
+   "size": 0.048,
+   "position": [
+    "(mod(i, 12) < nh ? 0.55 + 0.105*mod(i, 12) : 0.55) + 1.6*(1 - smoothstep(8.55, 8.8, ph))",
+    "-3.26 - 0.24*floor(i/12)",
+    "0.3"
+   ],
+   "color": "#7FB2FF",
+   "visible": "ph >= 8.5",
+   "info": "مجموعة كروموسومية (n) من النواة الذكرية الثانية."
+  },
+  {
+   "type": "text",
+   "text": "♀",
+   "position": [
+    -2.04,
+    -2.78,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#E58FA8",
+   "visible": "ph >= 4.9"
+  },
+  {
+   "type": "text",
+   "text": "♂",
+   "position": [
+    -2.04,
+    -3.0199999999999996,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#7FB2FF",
+   "visible": "ph >= 8.55"
+  },
+  {
+   "type": "text",
+   "text": "♀",
+   "position": [
+    0.31000000000000005,
+    -2.78,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#E58FA8",
+   "visible": "ph >= 4.9"
+  },
+  {
+   "type": "text",
+   "text": "♀",
+   "position": [
+    0.31000000000000005,
+    -3.0199999999999996,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#E58FA8",
+   "visible": "ph >= 4.9"
+  },
+  {
+   "type": "text",
+   "text": "♂",
+   "position": [
+    0.31000000000000005,
+    -3.26,
+    0.3
+   ],
+   "size": 0.8,
+   "color": "#7FB2FF",
+   "visible": "ph >= 8.75"
+  },
+  {
+   "type": "text",
+   "text": "الخلية البوغية\nالأنثوية الأم (2n)",
+   "position": [
+    -1.55,
+    0.1,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph < 0.75"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     0.1,
+     0.1
+    ],
+    [
+     -0.3,
+     0.1,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph < 0.75"
+  },
+  {
+   "type": "text",
+   "text": "أربع خلايا\nبوغية (n)",
+   "position": [
+    -1.55,
+    0.15,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 0.75 && ph < 1.3"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     0.15,
+     0.1
+    ],
+    [
+     -0.25,
+     0.15,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 0.75 && ph < 1.3"
+  },
+  {
+   "type": "text",
+   "text": "تضمحل الثلاث\nالقريبة من النقير",
+   "position": [
+    -1.55,
+    0.3,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 1.3 && ph < 1.95"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     0.3,
+     0.1
+    ],
+    [
+     -0.25,
+     0.3,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 1.3 && ph < 1.95"
+  },
+  {
+   "type": "text",
+   "text": "الكيس الجنيني",
+   "position": [
+    -1.55,
+    -0.15,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 1.95 && ph < 4.3"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     -0.15,
+     0.1
+    ],
+    [
+     -0.5,
+     -0.15,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 1.95 && ph < 4.3"
+  },
+  {
+   "type": "text",
+   "text": "خلية البيضة",
+   "position": [
+    -1.55,
+    0.25,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 4.3 && ph < 8.55"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     0.25,
+     0.1
+    ],
+    [
+     -0.21,
+     0.25,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 4.3 && ph < 8.55"
+  },
+  {
+   "type": "text",
+   "text": "خليتان\nمساعدتان",
+   "position": [
+    1.5,
+    0.63,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 4.3 && ph < 8.0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.95,
+     0.63,
+     0.1
+    ],
+    [
+     0.3,
+     0.48,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 4.3 && ph < 8.0"
+  },
+  {
+   "type": "text",
+   "text": "نواتان\nقطبيتان",
+   "position": [
+    -1.55,
+    -0.2,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 4.3 && ph < 8.8"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     -0.2,
+     0.1
+    ],
+    [
+     -0.15,
+     -0.1,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 4.3 && ph < 8.8"
+  },
+  {
+   "type": "text",
+   "text": "ثلاث خلايا\nسمتية",
+   "position": [
+    1.5,
+    -0.7,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 4.3 && ph < 9.0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.95,
+     -0.7,
+     0.1
+    ],
+    [
+     0.3,
+     -0.67,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 4.3 && ph < 9.0"
+  },
+  {
+   "type": "text",
+   "text": "اللاقحة (2n)",
+   "position": [
+    -1.55,
+    0.25,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 8.55 && ph < 9.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     0.25,
+     0.1
+    ],
+    [
+     -0.21,
+     0.25,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 8.55 && ph < 9.05"
+  },
+  {
+   "type": "text",
+   "text": "نواة الأندوسبيرم\nالأولية (3n)",
+   "position": [
+    -1.55,
+    -0.2,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 8.8 && ph < 9.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     -0.2,
+     0.1
+    ],
+    [
+     -0.15,
+     -0.1,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 8.8 && ph < 9.05"
+  },
+  {
+   "type": "text",
+   "text": "الجنين (2n)",
+   "position": [
+    -1.55,
+    0.25,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 9.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     0.25,
+     0.1
+    ],
+    [
+     -0.2,
+     0.2,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 9.05"
+  },
+  {
+   "type": "text",
+   "text": "الأندوسبيرم (3n)",
+   "position": [
+    -1.55,
+    -0.25,
+    0.0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 9.05"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     -0.25,
+     0.1
+    ],
+    [
+     -0.3,
+     -0.2,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && ph >= 9.05"
+  },
+  {
+   "type": "text",
+   "text": "فتحة النقير",
+   "position": [
+    0.75,
+    1.55,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0.2,
+     1.55,
+     0.1
+    ],
+    [
+     0.05,
+     1.2,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && 1"
+  },
+  {
+   "type": "text",
+   "text": "الأغلفة",
+   "position": [
+    -1.55,
+    1.5,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && 1"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -1.0,
+     1.5,
+     0.1
+    ],
+    [
+     -0.8,
+     0.8,
+     0.1
+    ]
+   ],
+   "width": 1.2,
+   "color": "#E3A33B",
+   "opacity": 0.8,
+   "visible": "labels && 1"
+  },
+  {
+   "type": "text",
+   "text": "المبيض",
+   "position": [
+    -1.45,
+    -1.85,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && 1"
+  },
+  {
+   "type": "text",
+   "text": "القلم",
+   "position": [
+    0.75,
+    4.4,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && 1"
+  },
+  {
+   "type": "text",
+   "text": "الميسم",
+   "position": [
+    0.95,
+    6.05,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && 1"
+  },
+  {
+   "type": "text",
+   "text": "حبة لقاح",
+   "position": [
+    -0.95,
+    6.45,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 5.1"
+  },
+  {
+   "type": "text",
+   "text": "أنبوبة اللقاح",
+   "position": [
+    0.85,
+    3.2,
+    0
+   ],
+   "size": 0.75,
+   "color": "#E3A33B",
+   "visible": "labels && ph >= 6.6"
+  },
+  {
+   "type": "text",
+   "text": "نواة أنبوبية",
+   "position": [
+    "0.05*sin(2.2*max(0, Lt - 0.12)) - 0.85",
+    "5.95 - max(0, Lt - 0.12)",
+    0
+   ],
+   "size": 0.72,
+   "color": "#C9D3DE",
+   "visible": "labels && ph >= 6.15 && ph < 7.85"
+  },
+  {
+   "type": "text",
+   "text": "نواة مولدة",
+   "position": [
+    "0.05*sin(2.2*max(0, Lt - 0.38)) + 0.8",
+    "5.95 - max(0, Lt - 0.38)",
+    0
+   ],
+   "size": 0.72,
+   "color": "#5FC36D",
+   "visible": "labels && ph >= 6.15 && ph < 6.8"
+  },
+  {
+   "type": "text",
+   "text": "نواتان ذكريتان",
+   "position": [
+    "0.05*sin(2.2*max(0, Lt - 0.38)) + 0.95",
+    "5.95 - max(0, Lt - 0.38) - 0.09",
+    0
+   ],
+   "size": 0.72,
+   "color": "#5FC36D",
+   "visible": "labels && ph >= 6.8 && ph < 8.0"
+  },
+  {
+   "type": "text",
+   "id": "eight",
+   "text": "٨ أنوية في ٧ خلايا",
+   "position": [
+    0,
+    -1.75,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#1F5A5A",
+   "visible": "ph >= 4.85 && ph < 8.0"
+  },
+  {
+   "type": "text",
+   "text": "الإخصاب المضاعف",
+   "position": [
+    0,
+    -1.75,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#5A2A7A",
+   "visible": "ph >= 8.5 && ph < 9.05"
+  },
+  {
+   "type": "text",
+   "text": "تكوّن البذرة: جنين (2n) وأندوسبيرم (3n)",
+   "position": [
+    0,
+    -1.75,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#7A5310",
+   "visible": "ph >= 9.05"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "عدد الأنوية",
+   "expr": "nuc",
+   "digits": 0
+  },
+  {
+   "label": "البيضة ← اللاقحة",
+   "expr": "ph < 4.3 ? 0/0 : (ph < 8.6 ? nh : 2*nh)",
+   "digits": 0
+  },
+  {
+   "label": "القطبيتان ← الأندوسبيرم",
+   "expr": "ph < 4.3 ? 0/0 : (ph < 8.8 ? 2*nh : 3*nh)",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#5FC36D",
+   "label": "n"
+  },
+  {
+   "color": "#E08A2B",
+   "label": "2n"
+  },
+  {
+   "color": "#A57BE0",
+   "label": "3n"
+  },
+  {
+   "color": "#F2C230",
+   "label": "حبة اللقاح وأنبوبتها"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الخلية البوغية الأنثوية الأم (2n)",
+   "camera": {
+    "position": [
+     0.0,
+     0.0,
+     13
+    ],
+    "target": [
+     0.0,
+     -0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "stage": 1,
+    "nh": 7
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "mmc",
+    "integ_outer",
+    "integ_inner"
+   ],
+   "text": "تنشأ البويضة نتوءاً في جدار المبيض يسمى **النيوسيلة**، يحيط به غلافان يتركان في القمة فتحة **النقير**. تتميز إحدى خلايا النيوسيلة لتكون **الخلية البوغية الأنثوية الأم (2n)** (البرتقالية)."
+  },
+  {
+   "title": "انقسام منصف ثم اضمحلال ثلاث خلايا",
+   "camera": {
+    "position": [
+     0.0,
+     0.0,
+     13
+    ],
+    "target": [
+     0.0,
+     -0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "stage": 1
+   },
+   "time": 2.0,
+   "playing": true,
+   "highlight": [
+    "megaspores"
+   ],
+   "text": "تنقسم الخلية البوغية الأم **انقساماً منصفاً** فتنتج **أربع خلايا بوغية (n)** (خضراء) في صف واحد، ثم **تضمحل الثلاث القريبة من النقير** وتبقى البعيدة لتكبر وتصبح **الكيس الجنيني**."
+  },
+  {
+   "title": "ثمان أنوية في سبع خلايا",
+   "camera": {
+    "position": [
+     0.0,
+     0.0,
+     13
+    ],
+    "target": [
+     0.0,
+     -0.1,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "stage": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "egg",
+    "syn1",
+    "syn2",
+    "ant1",
+    "ant2",
+    "ant3",
+    "nP1",
+    "nP2"
+   ],
+   "text": "تنقسم النواة انقساماً متساوياً إلى نواتين تتجه كل منهما إلى قطب، ثم انقسامين متساويين آخرين فتصبح **أربع أنوية في كل قطب** (راقب العدد في الأعلى: ١ ← ٢ ← ٤ ← ٨). تتحرك نواة من كل قطب إلى المركز (**النواتان القطبيتان**)، وتحاط البقية بأغشية: **البيضة** و**خليتان مساعدتان** عند النقير، و**ثلاث خلايا سمتية** في الطرف المقابل: ثماني أنوية في سبع خلايا."
+  },
+  {
+   "title": "أنبوبة اللقاح",
+   "camera": {
+    "position": [
+     0.0,
+     2.3,
+     22.5
+    ],
+    "target": [
+     0.0,
+     2.2,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "stage": 3
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "pollen",
+    "ptube",
+    "tubeN",
+    "sp1",
+    "sp2"
+   ],
+   "text": "تسقط حبة اللقاح على **الميسم** فتنتفخ بامتصاص الماء، وتظهر منها **أنبوبة اللقاح** تنمو مخترقة الميسم والقلم والمبيض حتى تصل إلى الكيس الجنيني عبر **فتحة النقير**. تتحرك **النواة الأنبوبية** في مقدمتها أولاً، ثم تنقسم **النواة المولدة** إلى **نواتين ذكريتين** (n)."
+  },
+  {
+   "title": "الإخصاب المضاعف بالأرقام",
+   "camera": {
+    "position": [
+     0.0,
+     -0.9,
+     13.5
+    ],
+    "target": [
+     0.0,
+     -1.0,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "stage": 4,
+    "nh": 7
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "nE",
+    "nP1",
+    "setZp",
+    "setEp"
+   ],
+   "text": "إذا كان n = ٧: تتحد نواة ذكرية (٧) مع نواة البيضة (٧) فتتكون **اللاقحة (١٤ = 2n)**، وتتحد الأخرى (٧) مع النواتين القطبيتين (٧ + ٧) فتتكون **نواة الأندوسبيرم الأولية (٢١ = 3n)**. هذا هو **الإخصاب المضاعف**، وهو من خواص النباتات مغطاة البذور. غيّر n وتحقق أن اللاقحة 2n والأندوسبيرم 3n دائماً."
+  },
+  {
+   "title": "البذرة: الجنين والأندوسبيرم",
+   "camera": {
+    "position": [
+     0.0,
+     -0.9,
+     13.5
+    ],
+    "target": [
+     0.0,
+     -1.0,
+     0
+    ],
+    "fov": 40
+   },
+   "params": {
+    "stage": 4
+   },
+   "time": 2.2,
+   "playing": true,
+   "highlight": [],
+   "text": "تنقسم اللاقحة عدة مرات فيتشكل **الجنين (2n)**، وتنقسم نواة الأندوسبيرم انقساماً متساوياً فتعطي **نسيج الأندوسبيرم (3n)** المغذي للجنين، وتضمحل الخلايا المساعدة والسمتية. تتحول البويضة الناضجة إلى بذرة والمبيض إلى ثمرة."
+  }
+ ]
+}

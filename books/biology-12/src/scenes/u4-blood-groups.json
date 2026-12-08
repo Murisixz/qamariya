@@ -1,0 +1,5444 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "فصائل الدم والعامل الرايزيسي",
+ "description": "في الأعلى خلية دم حمراء لكل من الأم والأب وطفل محتمل. على غشاء الخلية **مولدات الإلصاق**: A (مخاريط زرقاء) و B (مكعبات صفراء) والعامل الرايزيسي Rh (كرات خضراء)، وتحت الخلية **الأجسام المضادة** في البلازما (على شكل Y): a لمولد الإلصاق A و b لمولد الإلصاق B، وتوجد فقط إذا غاب مولد الإلصاق المقابل (الجدول ٢). اختر التركيب الجيني لكل من الأبوين لترى الأمشاج ومربعي بونيت ونسب الفصائل الثماني في الأبناء: نسبة كل فصيلة مع عاملها = نسبة الفصيلة × نسبة العامل لأن الصفتين تورثان مستقلتين. في عرض «نقل الدم» اختر فصيلتي المتبرع والمستقبل وشاهد التخثر عندما تلتقي الأجسام المضادة بمولد الإلصاق المقابل (اقتصرنا فيه على فصائل ABO). **الرسم ليس بمقياس رسم.**",
+ "camera": {
+  "position": [
+   0.6,
+   2.4,
+   21
+  ],
+  "target": [
+   0.05,
+   1.75,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "view",
+   "label": "العرض",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "الوراثة",
+     "value": 0
+    },
+    {
+     "label": "نقل الدم",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "fA",
+   "label": "فصيلة الأب (ABO)",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "A نقي",
+     "value": 0
+    },
+    {
+     "label": "A هجين",
+     "value": 1
+    },
+    {
+     "label": "B نقي",
+     "value": 2
+    },
+    {
+     "label": "B هجين",
+     "value": 3
+    },
+    {
+     "label": "AB",
+     "value": 4
+    },
+    {
+     "label": "O",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "fD",
+   "label": "العامل الرايزيسي للأب",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "موجب نقي DD",
+     "value": 0
+    },
+    {
+     "label": "موجب هجين Dd",
+     "value": 1
+    },
+    {
+     "label": "سالب dd",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "mA",
+   "label": "فصيلة الأم (ABO)",
+   "type": "choice",
+   "value": 3,
+   "options": [
+    {
+     "label": "A نقي",
+     "value": 0
+    },
+    {
+     "label": "A هجين",
+     "value": 1
+    },
+    {
+     "label": "B نقي",
+     "value": 2
+    },
+    {
+     "label": "B هجين",
+     "value": 3
+    },
+    {
+     "label": "AB",
+     "value": 4
+    },
+    {
+     "label": "O",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "mD",
+   "label": "العامل الرايزيسي للأم",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "موجب نقي DD",
+     "value": 0
+    },
+    {
+     "label": "موجب هجين Dd",
+     "value": 1
+    },
+    {
+     "label": "سالب dd",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "donor",
+   "label": "فصيلة المتبرع",
+   "type": "choice",
+   "value": 2,
+   "options": [
+    {
+     "label": "A",
+     "value": 0
+    },
+    {
+     "label": "B",
+     "value": 1
+    },
+    {
+     "label": "AB",
+     "value": 2
+    },
+    {
+     "label": "O",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "recv",
+   "label": "فصيلة المستقبل",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "A",
+     "value": 0
+    },
+    {
+     "label": "B",
+     "value": 1
+    },
+    {
+     "label": "AB",
+     "value": 2
+    },
+    {
+     "label": "O",
+     "value": 3
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "fa0": "(fA == 0 || fA == 1 || fA == 4) ? 1 : ((fA == 2 || fA == 3) ? 2 : 0)",
+  "fa1": "fA == 0 ? 1 : ((fA == 2 || fA == 4) ? 2 : 0)",
+  "fd0": "fD < 2 ? 1 : 0",
+  "fd1": "fD == 0 ? 1 : 0",
+  "fHA": "fa0 == 1 || fa1 == 1",
+  "fHB": "fa0 == 2 || fa1 == 2",
+  "fRh": "fd0",
+  "ma0": "(mA == 0 || mA == 1 || mA == 4) ? 1 : ((mA == 2 || mA == 3) ? 2 : 0)",
+  "ma1": "mA == 0 ? 1 : ((mA == 2 || mA == 4) ? 2 : 0)",
+  "md0": "mD < 2 ? 1 : 0",
+  "md1": "mD == 0 ? 1 : 0",
+  "mHA": "ma0 == 1 || ma1 == 1",
+  "mHB": "ma0 == 2 || ma1 == 2",
+  "mRh": "md0",
+  "cA00": "ma0 == 1 || fa0 == 1",
+  "cB00": "ma0 == 2 || fa0 == 2",
+  "ck00": "min(ma0, fa0)*3 + max(ma0, fa0)",
+  "rD00": "md0 || fd0",
+  "rk00": "md0 + fd0",
+  "cA01": "ma0 == 1 || fa1 == 1",
+  "cB01": "ma0 == 2 || fa1 == 2",
+  "ck01": "min(ma0, fa1)*3 + max(ma0, fa1)",
+  "rD01": "md0 || fd1",
+  "rk01": "md0 + fd1",
+  "cA10": "ma1 == 1 || fa0 == 1",
+  "cB10": "ma1 == 2 || fa0 == 2",
+  "ck10": "min(ma1, fa0)*3 + max(ma1, fa0)",
+  "rD10": "md1 || fd0",
+  "rk10": "md1 + fd0",
+  "cA11": "ma1 == 1 || fa1 == 1",
+  "cB11": "ma1 == 2 || fa1 == 2",
+  "ck11": "min(ma1, fa1)*3 + max(ma1, fa1)",
+  "rD11": "md1 || fd1",
+  "rk11": "md1 + fd1",
+  "pA": "((cA00 && !cB00) + (cA01 && !cB01) + (cA10 && !cB10) + (cA11 && !cB11))/4",
+  "pB": "((cB00 && !cA00) + (cB01 && !cA01) + (cB10 && !cA10) + (cB11 && !cA11))/4",
+  "pAB": "((cA00 && cB00) + (cA01 && cB01) + (cA10 && cB10) + (cA11 && cB11))/4",
+  "pO": "((!cA00 && !cB00) + (!cA01 && !cB01) + (!cA10 && !cB10) + (!cA11 && !cB11))/4",
+  "pPos": "(rD00 + rD01 + rD10 + rD11)/4",
+  "P0": "pA*pPos",
+  "P1": "pA*(1 - pPos)",
+  "P2": "pB*pPos",
+  "P3": "pB*(1 - pPos)",
+  "P4": "pAB*pPos",
+  "P5": "pAB*(1 - pPos)",
+  "P6": "pO*pPos",
+  "P7": "pO*(1 - pPos)",
+  "kch": "mod(floor(t/1.5), 16)",
+  "ka": "mod(kch, 4)",
+  "kr": "floor(kch/4)",
+  "chx": "floor(ka/2) == 0 ? ma0 : ma1",
+  "chy": "mod(ka, 2) == 0 ? fa0 : fa1",
+  "chA": "chx == 1 || chy == 1",
+  "chB": "chx == 2 || chy == 2",
+  "chRh": "(floor(kr/2) == 0 ? md0 : md1) || (mod(kr, 2) == 0 ? fd0 : fd1)",
+  "chP": "2*((chA && chB) ? 2 : (chA ? 0 : (chB ? 1 : 3))) + (chRh ? 0 : 1)",
+  "cxA": "mod(ka, 2) == 0 ? -2.35 : -1.45",
+  "cyA": "floor(ka/2) == 0 ? 1.75 : 0.85",
+  "cxR": "mod(kr, 2) == 0 ? 2.15 : 3.05",
+  "cyR": "floor(kr/2) == 0 ? 1.75 : 0.85",
+  "dHA": "donor == 0 || donor == 2",
+  "dHB": "donor == 1 || donor == 2",
+  "rAA": "recv == 1 || recv == 3",
+  "rAB": "recv == 0 || recv == 3",
+  "bad": "(dHA && rAA) || (dHB && rAB)",
+  "tt": "mod(t, 8)",
+  "tcx": "donor == 0 ? 1.2 : (donor == 1 ? 0.35 : (donor == 2 ? -0.5 : -1.35))",
+  "tcy": "-0.9 - 0.65*recv"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 24,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "group",
+   "visible": "view == 0",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      2.6,
+      4.85,
+      0
+     ],
+     "rotation": [
+      "68*deg",
+      0,
+      0
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "surface",
+       "x": "0.85*sin(u)*cos(v)",
+       "y": "0.85*0.5*cos(u)*(0.207 + 2.003*sin(u)^2 - 1.123*sin(u)^4)",
+       "z": "0.85*sin(u)*sin(v)",
+       "uRange": [
+        0,
+        "pi"
+       ],
+       "vRange": [
+        0,
+        "2*pi"
+       ],
+       "segments": [
+        30,
+        40
+       ],
+       "color": "#C62828",
+       "roughness": 0.6,
+       "info": "خلية دم حمراء: قرص مقعر الوجهين، وعلى غشائها مولدات الإلصاق التي تحدد فصيلة الدم."
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "fHA",
+       "template": {
+        "type": "cone",
+        "color": "#1E88E5",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 0)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 0)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 0)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق A على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{A}$.",
+        "radius": 0.085,
+        "height": 0.22
+       }
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "fHB",
+       "template": {
+        "type": "box",
+        "color": "#FDD835",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 30)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 30)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 30)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق B على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{B}$.",
+        "size": [
+         0.15,
+         0.15,
+         0.15
+        ]
+       }
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "fRh",
+       "template": {
+        "type": "sphere",
+        "color": "#43A047",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 60)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 60)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 60)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق الرايزيسي (Rh)، يكوّنه الجين السائد D.",
+        "radius": 0.08,
+        "segments": 14
+       }
+      }
+     ],
+     "id": "cell_f"
+    },
+    {
+     "type": "text",
+     "text": "الأب",
+     "position": [
+      2.6,
+      6.35,
+      0
+     ],
+     "size": 0.9,
+     "color": "#8FB4FF"
+    },
+    {
+     "type": "text",
+     "text": "$I^{A}I^{A}$",
+     "position": [
+      2.22,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fA == 0"
+    },
+    {
+     "type": "text",
+     "text": "$I^{A}i$",
+     "position": [
+      2.22,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fA == 1"
+    },
+    {
+     "type": "text",
+     "text": "$I^{B}I^{B}$",
+     "position": [
+      2.22,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fA == 2"
+    },
+    {
+     "type": "text",
+     "text": "$I^{B}i$",
+     "position": [
+      2.22,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fA == 3"
+    },
+    {
+     "type": "text",
+     "text": "$I^{A}I^{B}$",
+     "position": [
+      2.22,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fA == 4"
+    },
+    {
+     "type": "text",
+     "text": "$ii$",
+     "position": [
+      2.22,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fA == 5"
+    },
+    {
+     "type": "text",
+     "text": "$DD$",
+     "position": [
+      3.02,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fD == 0"
+    },
+    {
+     "type": "text",
+     "text": "$Dd$",
+     "position": [
+      3.02,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fD == 1"
+    },
+    {
+     "type": "text",
+     "text": "$dd$",
+     "position": [
+      3.02,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "fD == 2"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.3000000000000003,
+      3.98,
+      0.3
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#1E88E5",
+       "opacity": 0.01,
+       "info": "جسم مضاد a في البلازما: يتفاعل مع مولد الإلصاق A فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#1E88E5"
+      }
+     ],
+     "visible": "!fHA"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.9,
+      3.98,
+      0.3
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#FDD835",
+       "opacity": 0.01,
+       "info": "جسم مضاد b في البلازما: يتفاعل مع مولد الإلصاق B فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FDD835"
+      }
+     ],
+     "visible": "!fHB"
+    },
+    {
+     "type": "text",
+     "text": "$A^{+}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#1E88E5",
+     "visible": "(fHA) && !(fHB) && fRh"
+    },
+    {
+     "type": "text",
+     "text": "$A^{-}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#1E88E5",
+     "visible": "(fHA) && !(fHB) && !fRh"
+    },
+    {
+     "type": "text",
+     "text": "$B^{+}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#FDD835",
+     "visible": "(fHB) && !(fHA) && fRh"
+    },
+    {
+     "type": "text",
+     "text": "$B^{-}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#FDD835",
+     "visible": "(fHB) && !(fHA) && !fRh"
+    },
+    {
+     "type": "text",
+     "text": "$AB^{+}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#2FA39A",
+     "visible": "(fHA) && (fHB) && fRh"
+    },
+    {
+     "type": "text",
+     "text": "$AB^{-}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#2FA39A",
+     "visible": "(fHA) && (fHB) && !fRh"
+    },
+    {
+     "type": "text",
+     "text": "$O^{+}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#9FB3C8",
+     "visible": "!(fHA) && !(fHB) && fRh"
+    },
+    {
+     "type": "text",
+     "text": "$O^{-}$",
+     "position": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#9FB3C8",
+     "visible": "!(fHA) && !(fHB) && !fRh"
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.6,
+      4.85,
+      0
+     ],
+     "rotation": [
+      "68*deg",
+      0,
+      0
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "surface",
+       "x": "0.85*sin(u)*cos(v)",
+       "y": "0.85*0.5*cos(u)*(0.207 + 2.003*sin(u)^2 - 1.123*sin(u)^4)",
+       "z": "0.85*sin(u)*sin(v)",
+       "uRange": [
+        0,
+        "pi"
+       ],
+       "vRange": [
+        0,
+        "2*pi"
+       ],
+       "segments": [
+        30,
+        40
+       ],
+       "color": "#C62828",
+       "roughness": 0.6,
+       "info": "خلية دم حمراء: قرص مقعر الوجهين، وعلى غشائها مولدات الإلصاق التي تحدد فصيلة الدم."
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "mHA",
+       "template": {
+        "type": "cone",
+        "color": "#1E88E5",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 0)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 0)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 0)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق A على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{A}$.",
+        "radius": 0.085,
+        "height": 0.22
+       }
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "mHB",
+       "template": {
+        "type": "box",
+        "color": "#FDD835",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 30)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 30)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 30)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق B على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{B}$.",
+        "size": [
+         0.15,
+         0.15,
+         0.15
+        ]
+       }
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "mRh",
+       "template": {
+        "type": "sphere",
+        "color": "#43A047",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 60)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 60)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 60)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق الرايزيسي (Rh)، يكوّنه الجين السائد D.",
+        "radius": 0.08,
+        "segments": 14
+       }
+      }
+     ],
+     "id": "cell_m"
+    },
+    {
+     "type": "text",
+     "text": "الأم",
+     "position": [
+      -2.6,
+      6.35,
+      0
+     ],
+     "size": 0.9,
+     "color": "#E3A33B"
+    },
+    {
+     "type": "text",
+     "text": "$I^{A}I^{A}$",
+     "position": [
+      -2.98,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mA == 0"
+    },
+    {
+     "type": "text",
+     "text": "$I^{A}i$",
+     "position": [
+      -2.98,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mA == 1"
+    },
+    {
+     "type": "text",
+     "text": "$I^{B}I^{B}$",
+     "position": [
+      -2.98,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mA == 2"
+    },
+    {
+     "type": "text",
+     "text": "$I^{B}i$",
+     "position": [
+      -2.98,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mA == 3"
+    },
+    {
+     "type": "text",
+     "text": "$I^{A}I^{B}$",
+     "position": [
+      -2.98,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mA == 4"
+    },
+    {
+     "type": "text",
+     "text": "$ii$",
+     "position": [
+      -2.98,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mA == 5"
+    },
+    {
+     "type": "text",
+     "text": "$DD$",
+     "position": [
+      -2.18,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mD == 0"
+    },
+    {
+     "type": "text",
+     "text": "$Dd$",
+     "position": [
+      -2.18,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mD == 1"
+    },
+    {
+     "type": "text",
+     "text": "$dd$",
+     "position": [
+      -2.18,
+      5.92,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FFF6E6",
+     "visible": "mD == 2"
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.9,
+      3.98,
+      0.3
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#1E88E5",
+       "opacity": 0.01,
+       "info": "جسم مضاد a في البلازما: يتفاعل مع مولد الإلصاق A فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#1E88E5"
+      }
+     ],
+     "visible": "!mHA"
+    },
+    {
+     "type": "group",
+     "position": [
+      -2.3000000000000003,
+      3.98,
+      0.3
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#FDD835",
+       "opacity": 0.01,
+       "info": "جسم مضاد b في البلازما: يتفاعل مع مولد الإلصاق B فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FDD835"
+      }
+     ],
+     "visible": "!mHB"
+    },
+    {
+     "type": "text",
+     "text": "$A^{+}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#1E88E5",
+     "visible": "(mHA) && !(mHB) && mRh"
+    },
+    {
+     "type": "text",
+     "text": "$A^{-}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#1E88E5",
+     "visible": "(mHA) && !(mHB) && !mRh"
+    },
+    {
+     "type": "text",
+     "text": "$B^{+}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#FDD835",
+     "visible": "(mHB) && !(mHA) && mRh"
+    },
+    {
+     "type": "text",
+     "text": "$B^{-}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#FDD835",
+     "visible": "(mHB) && !(mHA) && !mRh"
+    },
+    {
+     "type": "text",
+     "text": "$AB^{+}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#2FA39A",
+     "visible": "(mHA) && (mHB) && mRh"
+    },
+    {
+     "type": "text",
+     "text": "$AB^{-}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#2FA39A",
+     "visible": "(mHA) && (mHB) && !mRh"
+    },
+    {
+     "type": "text",
+     "text": "$O^{+}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#9FB3C8",
+     "visible": "!(mHA) && !(mHB) && mRh"
+    },
+    {
+     "type": "text",
+     "text": "$O^{-}$",
+     "position": [
+      -2.6,
+      3.4,
+      0
+     ],
+     "size": 1.05,
+     "color": "#9FB3C8",
+     "visible": "!(mHA) && !(mHB) && !mRh"
+    },
+    {
+     "type": "group",
+     "position": [
+      0,
+      4.7,
+      0
+     ],
+     "rotation": [
+      "68*deg",
+      0,
+      0
+     ],
+     "scale": 0.62,
+     "children": [
+      {
+       "type": "surface",
+       "x": "0.85*sin(u)*cos(v)",
+       "y": "0.85*0.5*cos(u)*(0.207 + 2.003*sin(u)^2 - 1.123*sin(u)^4)",
+       "z": "0.85*sin(u)*sin(v)",
+       "uRange": [
+        0,
+        "pi"
+       ],
+       "vRange": [
+        0,
+        "2*pi"
+       ],
+       "segments": [
+        30,
+        40
+       ],
+       "color": "#C62828",
+       "roughness": 0.6,
+       "info": "طفل محتمل من أطفال الأبوين: يأخذ خلية من كل مربع بونيت (المحاطة بإطار). يتغير كل ثانية ونصف."
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "chA",
+       "template": {
+        "type": "cone",
+        "color": "#1E88E5",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 0)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 0)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 0)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق A على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{A}$.",
+        "radius": 0.085,
+        "height": 0.22
+       }
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "chB",
+       "template": {
+        "type": "box",
+        "color": "#FDD835",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 30)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 30)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 30)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق B على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{B}$.",
+        "size": [
+         0.15,
+         0.15,
+         0.15
+        ]
+       }
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "chRh",
+       "template": {
+        "type": "sphere",
+        "color": "#43A047",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 60)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 60)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 60)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق الرايزيسي (Rh)، يكوّنه الجين السائد D.",
+        "radius": 0.08,
+        "segments": 14
+       }
+      }
+     ],
+     "id": "child"
+    },
+    {
+     "type": "text",
+     "text": "طفل محتمل",
+     "position": [
+      0,
+      5.5,
+      0
+     ],
+     "size": 0.8,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "group",
+     "position": [
+      -0.22,
+      4.0,
+      0.3
+     ],
+     "scale": 0.8,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#1E88E5",
+       "opacity": 0.01,
+       "info": "جسم مضاد a في البلازما: يتفاعل مع مولد الإلصاق A فيسبب تخثر الخلايا الحاملة له."
+      }
+     ],
+     "visible": "!chA"
+    },
+    {
+     "type": "group",
+     "position": [
+      0.22,
+      4.0,
+      0.3
+     ],
+     "scale": 0.8,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#FDD835",
+       "opacity": 0.01,
+       "info": "جسم مضاد b في البلازما: يتفاعل مع مولد الإلصاق B فيسبب تخثر الخلايا الحاملة له."
+      }
+     ],
+     "visible": "!chB"
+    },
+    {
+     "type": "text",
+     "text": "$A^{+}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#1E88E5",
+     "visible": "(chA) && !(chB) && chRh"
+    },
+    {
+     "type": "text",
+     "text": "$A^{-}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#1E88E5",
+     "visible": "(chA) && !(chB) && !chRh"
+    },
+    {
+     "type": "text",
+     "text": "$B^{+}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#FDD835",
+     "visible": "(chB) && !(chA) && chRh"
+    },
+    {
+     "type": "text",
+     "text": "$B^{-}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#FDD835",
+     "visible": "(chB) && !(chA) && !chRh"
+    },
+    {
+     "type": "text",
+     "text": "$AB^{+}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#2FA39A",
+     "visible": "(chA) && (chB) && chRh"
+    },
+    {
+     "type": "text",
+     "text": "$AB^{-}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#2FA39A",
+     "visible": "(chA) && (chB) && !chRh"
+    },
+    {
+     "type": "text",
+     "text": "$O^{+}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#9FB3C8",
+     "visible": "!(chA) && !(chB) && chRh"
+    },
+    {
+     "type": "text",
+     "text": "$O^{-}$",
+     "position": [
+      0,
+      3.45,
+      0
+     ],
+     "size": 0.95,
+     "color": "#9FB3C8",
+     "visible": "!(chA) && !(chB) && !chRh"
+    },
+    {
+     "type": "group",
+     "id": "aboGrid",
+     "children": [
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        -2.35,
+        2.62,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        -2.35,
+        2.62,
+        0
+       ],
+       "color": "#8FB4FF"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}$",
+       "position": [
+        -2.35,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fa0 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}$",
+       "position": [
+        -2.35,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fa0 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$i$",
+       "position": [
+        -2.35,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fa0 == 0"
+      },
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        -1.45,
+        2.62,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        -1.45,
+        2.62,
+        0
+       ],
+       "color": "#8FB4FF"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}$",
+       "position": [
+        -1.45,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fa1 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}$",
+       "position": [
+        -1.45,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fa1 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$i$",
+       "position": [
+        -1.45,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fa1 == 0"
+      },
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        -3.3,
+        1.75,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        -3.3,
+        1.75,
+        0
+       ],
+       "color": "#E3A33B"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}$",
+       "position": [
+        -3.3,
+        1.75,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "ma0 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}$",
+       "position": [
+        -3.3,
+        1.75,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "ma0 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$i$",
+       "position": [
+        -3.3,
+        1.75,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "ma0 == 0"
+      },
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        -3.3,
+        0.85,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        -3.3,
+        0.85,
+        0
+       ],
+       "color": "#E3A33B"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}$",
+       "position": [
+        -3.3,
+        0.85,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "ma1 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}$",
+       "position": [
+        -3.3,
+        0.85,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "ma1 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$i$",
+       "position": [
+        -3.3,
+        0.85,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "ma1 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -2.35,
+        1.75,
+        -0.05
+       ],
+       "color": {
+        "mix": [
+         "#1E88E5",
+         "#FDD835"
+        ],
+        "t": "cB00 ? 1 : 0"
+       },
+       "visible": "!(cA00 && cB00)",
+       "opacity": "(cA00 || cB00) ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت: تركيب جيني ناتج عن مشيج من الأم (يسار) ومشيج من الأب (أعلى). لون الخلية: أزرق A، أصفر B، أخضر مزرق AB، رمادي O."
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -2.35,
+        1.75,
+        -0.05
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.5,
+       "visible": "cA00 && cB00",
+       "info": "خلية في مربع بونيت: الفصيلة AB، يظهر فيها أثر الجينين $I^{A}$ و $I^{B}$ معاً (سيادة مشتركة)."
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{A}$",
+       "position": [
+        -2.35,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck00 == 4"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}i$",
+       "position": [
+        -2.35,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck00 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}I^{B}$",
+       "position": [
+        -2.35,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck00 == 8"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}i$",
+       "position": [
+        -2.35,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck00 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{B}$",
+       "position": [
+        -2.35,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck00 == 5"
+      },
+      {
+       "type": "text",
+       "text": "$ii$",
+       "position": [
+        -2.35,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck00 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -1.45,
+        1.75,
+        -0.05
+       ],
+       "color": {
+        "mix": [
+         "#1E88E5",
+         "#FDD835"
+        ],
+        "t": "cB01 ? 1 : 0"
+       },
+       "visible": "!(cA01 && cB01)",
+       "opacity": "(cA01 || cB01) ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت: تركيب جيني ناتج عن مشيج من الأم (يسار) ومشيج من الأب (أعلى). لون الخلية: أزرق A، أصفر B، أخضر مزرق AB، رمادي O."
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -1.45,
+        1.75,
+        -0.05
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.5,
+       "visible": "cA01 && cB01",
+       "info": "خلية في مربع بونيت: الفصيلة AB، يظهر فيها أثر الجينين $I^{A}$ و $I^{B}$ معاً (سيادة مشتركة)."
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{A}$",
+       "position": [
+        -1.45,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck01 == 4"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}i$",
+       "position": [
+        -1.45,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck01 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}I^{B}$",
+       "position": [
+        -1.45,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck01 == 8"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}i$",
+       "position": [
+        -1.45,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck01 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{B}$",
+       "position": [
+        -1.45,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck01 == 5"
+      },
+      {
+       "type": "text",
+       "text": "$ii$",
+       "position": [
+        -1.45,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck01 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -2.35,
+        0.85,
+        -0.05
+       ],
+       "color": {
+        "mix": [
+         "#1E88E5",
+         "#FDD835"
+        ],
+        "t": "cB10 ? 1 : 0"
+       },
+       "visible": "!(cA10 && cB10)",
+       "opacity": "(cA10 || cB10) ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت: تركيب جيني ناتج عن مشيج من الأم (يسار) ومشيج من الأب (أعلى). لون الخلية: أزرق A، أصفر B، أخضر مزرق AB، رمادي O."
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -2.35,
+        0.85,
+        -0.05
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.5,
+       "visible": "cA10 && cB10",
+       "info": "خلية في مربع بونيت: الفصيلة AB، يظهر فيها أثر الجينين $I^{A}$ و $I^{B}$ معاً (سيادة مشتركة)."
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{A}$",
+       "position": [
+        -2.35,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck10 == 4"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}i$",
+       "position": [
+        -2.35,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck10 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}I^{B}$",
+       "position": [
+        -2.35,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck10 == 8"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}i$",
+       "position": [
+        -2.35,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck10 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{B}$",
+       "position": [
+        -2.35,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck10 == 5"
+      },
+      {
+       "type": "text",
+       "text": "$ii$",
+       "position": [
+        -2.35,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck10 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -1.45,
+        0.85,
+        -0.05
+       ],
+       "color": {
+        "mix": [
+         "#1E88E5",
+         "#FDD835"
+        ],
+        "t": "cB11 ? 1 : 0"
+       },
+       "visible": "!(cA11 && cB11)",
+       "opacity": "(cA11 || cB11) ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت: تركيب جيني ناتج عن مشيج من الأم (يسار) ومشيج من الأب (أعلى). لون الخلية: أزرق A، أصفر B، أخضر مزرق AB، رمادي O."
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        -1.45,
+        0.85,
+        -0.05
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.5,
+       "visible": "cA11 && cB11",
+       "info": "خلية في مربع بونيت: الفصيلة AB، يظهر فيها أثر الجينين $I^{A}$ و $I^{B}$ معاً (سيادة مشتركة)."
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{A}$",
+       "position": [
+        -1.45,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck11 == 4"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}i$",
+       "position": [
+        -1.45,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck11 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}I^{B}$",
+       "position": [
+        -1.45,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck11 == 8"
+      },
+      {
+       "type": "text",
+       "text": "$I^{B}i$",
+       "position": [
+        -1.45,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck11 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$I^{A}I^{B}$",
+       "position": [
+        -1.45,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck11 == 5"
+      },
+      {
+       "type": "text",
+       "text": "$ii$",
+       "position": [
+        -1.45,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "ck11 == 0"
+      },
+      {
+       "type": "text",
+       "text": "فصائل الدم ABO",
+       "position": [
+        -1.9,
+        0.2,
+        0
+       ],
+       "size": 0.78,
+       "color": "#C9D4E2"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         "cxA - 0.44",
+         "cyA - 0.44",
+         0.06
+        ],
+        [
+         "cxA + 0.44",
+         "cyA - 0.44",
+         0.06
+        ],
+        [
+         "cxA + 0.44",
+         "cyA + 0.44",
+         0.06
+        ],
+        [
+         "cxA - 0.44",
+         "cyA + 0.44",
+         0.06
+        ]
+       ],
+       "closed": true,
+       "width": 3,
+       "color": "#FFF6E6"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "rhGrid",
+     "children": [
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        2.15,
+        2.62,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        2.15,
+        2.62,
+        0
+       ],
+       "color": "#8FB4FF"
+      },
+      {
+       "type": "text",
+       "text": "D",
+       "position": [
+        2.15,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fd0 == 1"
+      },
+      {
+       "type": "text",
+       "text": "d",
+       "position": [
+        2.15,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fd0 == 0"
+      },
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        3.05,
+        2.62,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        3.05,
+        2.62,
+        0
+       ],
+       "color": "#8FB4FF"
+      },
+      {
+       "type": "text",
+       "text": "D",
+       "position": [
+        3.05,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fd1 == 1"
+      },
+      {
+       "type": "text",
+       "text": "d",
+       "position": [
+        3.05,
+        2.62,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "fd1 == 0"
+      },
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        1.2,
+        1.75,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        1.2,
+        1.75,
+        0
+       ],
+       "color": "#E3A33B"
+      },
+      {
+       "type": "text",
+       "text": "D",
+       "position": [
+        1.2,
+        1.75,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "md0 == 1"
+      },
+      {
+       "type": "text",
+       "text": "d",
+       "position": [
+        1.2,
+        1.75,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "md0 == 0"
+      },
+      {
+       "type": "disc",
+       "radius": 0.29,
+       "axis": "z",
+       "position": [
+        1.2,
+        0.85,
+        -0.02
+       ],
+       "color": "#1A2B47"
+      },
+      {
+       "type": "ring",
+       "innerRadius": 0.27,
+       "outerRadius": 0.32,
+       "axis": "z",
+       "position": [
+        1.2,
+        0.85,
+        0
+       ],
+       "color": "#E3A33B"
+      },
+      {
+       "type": "text",
+       "text": "D",
+       "position": [
+        1.2,
+        0.85,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "md1 == 1"
+      },
+      {
+       "type": "text",
+       "text": "d",
+       "position": [
+        1.2,
+        0.85,
+        0.05
+       ],
+       "size": 0.85,
+       "color": "#FFF6E6",
+       "visible": "md1 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        2.15,
+        1.75,
+        -0.05
+       ],
+       "color": "#43A047",
+       "opacity": "rD00 ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت للعامل الرايزيسي: الخضراء موجبة (فيها D واحد على الأقل) والرمادية سالبة ($dd$)."
+      },
+      {
+       "type": "text",
+       "text": "$DD$",
+       "position": [
+        2.15,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk00 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$Dd$",
+       "position": [
+        2.15,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk00 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$dd$",
+       "position": [
+        2.15,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk00 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        3.05,
+        1.75,
+        -0.05
+       ],
+       "color": "#43A047",
+       "opacity": "rD01 ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت للعامل الرايزيسي: الخضراء موجبة (فيها D واحد على الأقل) والرمادية سالبة ($dd$)."
+      },
+      {
+       "type": "text",
+       "text": "$DD$",
+       "position": [
+        3.05,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk01 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$Dd$",
+       "position": [
+        3.05,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk01 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$dd$",
+       "position": [
+        3.05,
+        1.75,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk01 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        2.15,
+        0.85,
+        -0.05
+       ],
+       "color": "#43A047",
+       "opacity": "rD10 ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت للعامل الرايزيسي: الخضراء موجبة (فيها D واحد على الأقل) والرمادية سالبة ($dd$)."
+      },
+      {
+       "type": "text",
+       "text": "$DD$",
+       "position": [
+        2.15,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk10 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$Dd$",
+       "position": [
+        2.15,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk10 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$dd$",
+       "position": [
+        2.15,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk10 == 0"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.8,
+        0.8,
+        0.04
+       ],
+       "position": [
+        3.05,
+        0.85,
+        -0.05
+       ],
+       "color": "#43A047",
+       "opacity": "rD11 ? 0.5 : 0.14",
+       "info": "خلية في مربع بونيت للعامل الرايزيسي: الخضراء موجبة (فيها D واحد على الأقل) والرمادية سالبة ($dd$)."
+      },
+      {
+       "type": "text",
+       "text": "$DD$",
+       "position": [
+        3.05,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk11 == 2"
+      },
+      {
+       "type": "text",
+       "text": "$Dd$",
+       "position": [
+        3.05,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk11 == 1"
+      },
+      {
+       "type": "text",
+       "text": "$dd$",
+       "position": [
+        3.05,
+        0.85,
+        0.05
+       ],
+       "size": 0.8,
+       "color": "#FFF6E6",
+       "visible": "rk11 == 0"
+      },
+      {
+       "type": "text",
+       "text": "العامل الرايزيسي",
+       "position": [
+        2.5999999999999996,
+        0.2,
+        0
+       ],
+       "size": 0.78,
+       "color": "#C9D4E2"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         "cxR - 0.44",
+         "cyR - 0.44",
+         0.06
+        ],
+        [
+         "cxR + 0.44",
+         "cyR - 0.44",
+         0.06
+        ],
+        [
+         "cxR + 0.44",
+         "cyR + 0.44",
+         0.06
+        ],
+        [
+         "cxR - 0.44",
+         "cyR + 0.44",
+         0.06
+        ]
+       ],
+       "closed": true,
+       "width": 3,
+       "color": "#FFF6E6"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "bars",
+     "children": [
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P0)",
+        1
+       ],
+       "color": "#1E88E5",
+       "opacity": 0.95,
+       "info": "نسبة الأبناء من الفصيلة A الموجبة العامل الرايزيسي = نسبة الفصيلة A × نسبة الموجب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        3.15,
+        "-2.75 + 2.05*P0 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P0 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$A^{+}$",
+       "position": [
+        3.15,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P1)",
+        1
+       ],
+       "color": "#1E88E5",
+       "opacity": 0.5,
+       "info": "نسبة الأبناء من الفصيلة A السالبة العامل الرايزيسي = نسبة الفصيلة A × نسبة السالب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        2.25,
+        "-2.75 + 2.05*P1 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P1 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$A^{-}$",
+       "position": [
+        2.25,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P2)",
+        1
+       ],
+       "color": "#FDD835",
+       "opacity": 0.95,
+       "info": "نسبة الأبناء من الفصيلة B الموجبة العامل الرايزيسي = نسبة الفصيلة B × نسبة الموجب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        1.3499999999999999,
+        "-2.75 + 2.05*P2 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P2 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$B^{+}$",
+       "position": [
+        1.3499999999999999,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#FDD835"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P3)",
+        1
+       ],
+       "color": "#FDD835",
+       "opacity": 0.5,
+       "info": "نسبة الأبناء من الفصيلة B السالبة العامل الرايزيسي = نسبة الفصيلة B × نسبة السالب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        0.44999999999999973,
+        "-2.75 + 2.05*P3 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P3 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$B^{-}$",
+       "position": [
+        0.44999999999999973,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#FDD835"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P4)",
+        1
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.95,
+       "info": "نسبة الأبناء من الفصيلة AB الموجبة العامل الرايزيسي = نسبة الفصيلة AB × نسبة الموجب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        -0.4500000000000002,
+        "-2.75 + 2.05*P4 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P4 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$AB^{+}$",
+       "position": [
+        -0.4500000000000002,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#2FA39A"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P5)",
+        1
+       ],
+       "color": "#2FA39A",
+       "opacity": 0.5,
+       "info": "نسبة الأبناء من الفصيلة AB السالبة العامل الرايزيسي = نسبة الفصيلة AB × نسبة السالب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        -1.35,
+        "-2.75 + 2.05*P5 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P5 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$AB^{-}$",
+       "position": [
+        -1.35,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#2FA39A"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P6)",
+        1
+       ],
+       "color": "#9FB3C8",
+       "opacity": 0.95,
+       "info": "نسبة الأبناء من الفصيلة O الموجبة العامل الرايزيسي = نسبة الفصيلة O × نسبة الموجب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        -2.2500000000000004,
+        "-2.75 + 2.05*P6 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P6 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$O^{+}$",
+       "position": [
+        -2.2500000000000004,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#9FB3C8"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.62,
+        1,
+        0.3
+       ],
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7/2",
+        0
+       ],
+       "scale": [
+        1,
+        "max(0.001, 2.05*P7)",
+        1
+       ],
+       "color": "#9FB3C8",
+       "opacity": 0.5,
+       "info": "نسبة الأبناء من الفصيلة O السالبة العامل الرايزيسي = نسبة الفصيلة O × نسبة السالب."
+      },
+      {
+       "type": "text",
+       "text": "٦٫٢٥٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 6.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٢٫٥٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 12.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٨٫٧٥٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 18.75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٢٥٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٣٧٫٥٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 37.5) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٠٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 50) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٥٦٫٢٥٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 56.25) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "٧٥٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 75) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "١٠٠٪",
+       "position": [
+        -3.15,
+        "-2.75 + 2.05*P7 + 0.2",
+        0.2
+       ],
+       "size": 0.66,
+       "color": "#FFF6E6",
+       "visible": "abs(100*P7 - 100) < 0.01"
+      },
+      {
+       "type": "text",
+       "text": "$O^{-}$",
+       "position": [
+        -3.15,
+        -3.07,
+        0
+       ],
+       "size": 0.85,
+       "color": "#9FB3C8"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         -3.6,
+         -2.75,
+         0.16
+        ],
+        [
+         3.6,
+         -2.75,
+         0.16
+        ]
+       ],
+       "width": 1.5,
+       "color": "#5d6f86"
+      },
+      {
+       "type": "line",
+       "closed": true,
+       "width": 2.5,
+       "color": "#FFF6E6",
+       "points": [
+        [
+         "(3.15 - 0.9*chP) - 0.37",
+         -2.75,
+         0.2
+        ],
+        [
+         "(3.15 - 0.9*chP) + 0.37",
+         -2.75,
+         0.2
+        ],
+        [
+         "(3.15 - 0.9*chP) + 0.37",
+         "-2.75 + 2.05*(chP == 0 ? P0 : (chP == 1 ? P1 : (chP == 2 ? P2 : (chP == 3 ? P3 : (chP == 4 ? P4 : (chP == 5 ? P5 : (chP == 6 ? P6 : (P7)))))))) + 0.04",
+         0.2
+        ],
+        [
+         "(3.15 - 0.9*chP) - 0.37",
+         "-2.75 + 2.05*(chP == 0 ? P0 : (chP == 1 ? P1 : (chP == 2 ? P2 : (chP == 3 ? P3 : (chP == 4 ? P4 : (chP == 5 ? P5 : (chP == 6 ? P6 : (P7)))))))) + 0.04",
+         0.2
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "visible": "view == 1",
+   "children": [
+    {
+     "type": "group",
+     "position": [
+      -2.4,
+      4.75,
+      0
+     ],
+     "rotation": [
+      "68*deg",
+      0,
+      0
+     ],
+     "scale": 1.0,
+     "children": [
+      {
+       "type": "surface",
+       "x": "0.85*sin(u)*cos(v)",
+       "y": "0.85*0.5*cos(u)*(0.207 + 2.003*sin(u)^2 - 1.123*sin(u)^4)",
+       "z": "0.85*sin(u)*sin(v)",
+       "uRange": [
+        0,
+        "pi"
+       ],
+       "vRange": [
+        0,
+        "2*pi"
+       ],
+       "segments": [
+        30,
+        40
+       ],
+       "color": "#C62828",
+       "roughness": 0.6,
+       "info": "خلية دم حمراء من دم المتبرع، وعليها مولدات الإلصاق التي تحددها فصيلته."
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "dHA",
+       "template": {
+        "type": "cone",
+        "color": "#1E88E5",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 0)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 0)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 0)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق A على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{A}$.",
+        "radius": 0.085,
+        "height": 0.22
+       }
+      },
+      {
+       "type": "repeat",
+       "count": 4,
+       "var": "k",
+       "visible": "dHB",
+       "template": {
+        "type": "box",
+        "color": "#FDD835",
+        "position": [
+         "0.9299999999999999*cos((k*90 + 30)*deg)",
+         0,
+         "0.9299999999999999*sin((k*90 + 30)*deg)"
+        ],
+        "rotation": [
+         0,
+         "-(k*90 + 30)*deg",
+         "-90*deg"
+        ],
+        "info": "مولد الإلصاق B على غشاء خلية الدم الحمراء، يكوّنه الجين $I^{B}$.",
+        "size": [
+         0.15,
+         0.15,
+         0.15
+        ]
+       }
+      }
+     ],
+     "id": "donorCell"
+    },
+    {
+     "type": "text",
+     "text": "دم المتبرع",
+     "position": [
+      -2.4,
+      6.3,
+      0
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "بلازما المستقبل",
+     "position": [
+      2.4,
+      6.3,
+      0
+     ],
+     "size": 0.9,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة A",
+     "position": [
+      -2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#1E88E5",
+     "visible": "donor == 0"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة A",
+     "position": [
+      2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#1E88E5",
+     "visible": "recv == 0"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة B",
+     "position": [
+      -2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FDD835",
+     "visible": "donor == 1"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة B",
+     "position": [
+      2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#FDD835",
+     "visible": "recv == 1"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة AB",
+     "position": [
+      -2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#2FA39A",
+     "visible": "donor == 2"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة AB",
+     "position": [
+      2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#2FA39A",
+     "visible": "recv == 2"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة O",
+     "position": [
+      -2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#9FB3C8",
+     "visible": "donor == 3"
+    },
+    {
+     "type": "text",
+     "text": "فصيلة O",
+     "position": [
+      2.4,
+      5.85,
+      0
+     ],
+     "size": 0.85,
+     "color": "#9FB3C8",
+     "visible": "recv == 3"
+    },
+    {
+     "type": "disc",
+     "id": "plasma",
+     "radius": 0.95,
+     "axis": "z",
+     "position": [
+      2.4,
+      4.75,
+      -0.1
+     ],
+     "color": "#F3D98B",
+     "opacity": 0.16,
+     "info": "بلازما دم المستقبل: فيها الأجسام المضادة لمولدات الإلصاق غير الموجودة على خلاياه (الجدول ٢)."
+    },
+    {
+     "type": "group",
+     "position": [
+      2.05,
+      5.05,
+      0.3
+     ],
+     "scale": 1.2,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#1E88E5",
+       "opacity": 0.01,
+       "info": "جسم مضاد a في البلازما: يتفاعل مع مولد الإلصاق A فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#1E88E5"
+      }
+     ],
+     "rotation": [
+      0,
+      0,
+      "-0.105"
+     ],
+     "visible": "rAA"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.6999999999999997,
+      4.45,
+      0.3
+     ],
+     "scale": 1.2,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#1E88E5",
+       "opacity": 0.01,
+       "info": "جسم مضاد a في البلازما: يتفاعل مع مولد الإلصاق A فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "a",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#1E88E5"
+      }
+     ],
+     "rotation": [
+      0,
+      0,
+      "0.09"
+     ],
+     "visible": "rAA"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.75,
+      5.1,
+      0.3
+     ],
+     "scale": 1.2,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#FDD835",
+       "opacity": 0.01,
+       "info": "جسم مضاد b في البلازما: يتفاعل مع مولد الإلصاق B فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FDD835"
+      }
+     ],
+     "rotation": [
+      0,
+      0,
+      "0.105"
+     ],
+     "visible": "rAB"
+    },
+    {
+     "type": "group",
+     "position": [
+      2.1,
+      4.4,
+      0.3
+     ],
+     "scale": 1.2,
+     "children": [
+      {
+       "type": "rod",
+       "from": [
+        0,
+        -0.2,
+        0
+       ],
+       "to": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        -0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "rod",
+       "from": [
+        0,
+        0,
+        0
+       ],
+       "to": [
+        0.13,
+        0.15,
+        0
+       ],
+       "radius": 0.028,
+       "color": "#FDD835"
+      },
+      {
+       "type": "sphere",
+       "radius": 0.09,
+       "position": [
+        0,
+        -0.05,
+        -0.02
+       ],
+       "color": "#FDD835",
+       "opacity": 0.01,
+       "info": "جسم مضاد b في البلازما: يتفاعل مع مولد الإلصاق B فيسبب تخثر الخلايا الحاملة له."
+      },
+      {
+       "type": "text",
+       "text": "b",
+       "position": [
+        0.2,
+        -0.12,
+        0
+       ],
+       "size": 0.75,
+       "color": "#FDD835"
+      }
+     ],
+     "rotation": [
+      0,
+      0,
+      "-0.09"
+     ],
+     "visible": "rAB"
+    },
+    {
+     "type": "text",
+     "text": "لا توجد أجسام مضادة",
+     "position": [
+      2.4,
+      4.75,
+      0.2
+     ],
+     "size": 0.72,
+     "color": "#C9D4E2",
+     "visible": "recv == 2"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -2.4,
+      3.7,
+      0
+     ],
+     "to": [
+      -2.4,
+      2.75,
+      0
+     ],
+     "color": "#C62828",
+     "thickness": 0.05,
+     "headSize": 0.13
+    },
+    {
+     "type": "cylinder",
+     "id": "vessel",
+     "radius": 0.62,
+     "height": 7.6,
+     "axis": "x",
+     "position": [
+      0,
+      2.0,
+      0
+     ],
+     "color": "#E57373",
+     "opacity": 0.13,
+     "open": true,
+     "doubleSided": true,
+     "info": "وعاء دموي في جسم المستقبل: تختلط فيه خلايا الدم المنقولة ببلازما المستقبل وما فيها من أجسام مضادة."
+    },
+    {
+     "type": "text",
+     "text": "وعاء دموي للمستقبل",
+     "position": [
+      2.2,
+      2.85,
+      0
+     ],
+     "size": 0.72,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "particles",
+     "id": "donorFlow",
+     "count": 40,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#E53935",
+     "position": [
+      "((tt - 0.11*i) < 0.5 ? -2.4 : -2.4 + 1.05*((tt - 0.11*i) - 0.5)) + (((-1.35 + 1.15*mod(i, 4)) + (0.11 + 0.09*rand(i + 3))*cos(2.4*i)) - ((tt - 0.11*i) < 0.5 ? -2.4 : -2.4 + 1.05*((tt - 0.11*i) - 0.5)))*(bad*smoothstep(1.1, 2.3, (tt - 0.11*i)))",
+      "(tt >= 0.11*i && (bad || ((tt - 0.11*i) < 0.5 ? -2.4 : -2.4 + 1.05*((tt - 0.11*i) - 0.5)) < 3.7)) ? (((tt - 0.11*i) < 0.5 ? 3.5 - 3*(tt - 0.11*i) : 2.0) + 0.3*sin(1.7*i)*smoothstep(0.45, 1.0, (tt - 0.11*i))) + (((2.0 + 0.12*sin(3*mod(i, 4))) + (0.11 + 0.09*rand(i + 3))*0.85*sin(2.4*i)) - (((tt - 0.11*i) < 0.5 ? 3.5 - 3*(tt - 0.11*i) : 2.0) + 0.3*sin(1.7*i)*smoothstep(0.45, 1.0, (tt - 0.11*i))))*(bad*smoothstep(1.1, 2.3, (tt - 0.11*i))) : -100",
+      "(0.3*cos(2.3*i)*smoothstep(0.45, 1.0, (tt - 0.11*i))) + (((0.11 + 0.09*rand(i + 3))*0.8*sin(1.3*i)) - (0.3*cos(2.3*i)*smoothstep(0.45, 1.0, (tt - 0.11*i))))*(bad*smoothstep(1.1, 2.3, (tt - 0.11*i)))"
+     ],
+     "info": "خلايا الدم الحمراء المنقولة من المتبرع وهي تجري في الوعاء الدموي للمستقبل."
+    },
+    {
+     "type": "repeat",
+     "id": "antibodies",
+     "count": 10,
+     "var": "j",
+     "template": {
+      "type": "group",
+      "visible": "recv != 2",
+      "scale": 0.75,
+      "position": [
+       "(-3.5 + mod(0.55*tt + 0.9*j, 7.0)) + ((-1.35 + 1.15*mod(j, 4) + 0.22*cos(2.2*j)) - (-3.5 + mod(0.55*tt + 0.9*j, 7.0)))*(((((recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))) == 0 && dHA) || (((recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))) == 1 && dHB))*smoothstep(1.4, 2.8, tt))",
+       "(2.0 + 0.35*sin(2.1*j + 0.8*tt)) + ((2.0 + 0.12*sin(3*mod(j, 4)) + 0.22*sin(2.2*j)) - (2.0 + 0.35*sin(2.1*j + 0.8*tt)))*(((((recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))) == 0 && dHA) || (((recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))) == 1 && dHB))*smoothstep(1.4, 2.8, tt))",
+       "(0.25*cos(1.3*j + 0.5*tt)) + (0.25 - (0.25*cos(1.3*j + 0.5*tt)))*(((((recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))) == 0 && dHA) || (((recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))) == 1 && dHB))*smoothstep(1.4, 2.8, tt))"
+      ],
+      "rotation": [
+       0,
+       0,
+       "0.8*sin(tt + 1.7*j)"
+      ],
+      "children": [
+       {
+        "type": "rod",
+        "from": [
+         0,
+         -0.2,
+         0
+        ],
+        "to": [
+         0,
+         0,
+         0
+        ],
+        "radius": 0.03,
+        "color": {
+         "mix": [
+          "#1E88E5",
+          "#FDD835"
+         ],
+         "t": "(recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))"
+        }
+       },
+       {
+        "type": "rod",
+        "from": [
+         0,
+         0,
+         0
+        ],
+        "to": [
+         -0.13,
+         0.15,
+         0
+        ],
+        "radius": 0.03,
+        "color": {
+         "mix": [
+          "#1E88E5",
+          "#FDD835"
+         ],
+         "t": "(recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))"
+        }
+       },
+       {
+        "type": "rod",
+        "from": [
+         0,
+         0,
+         0
+        ],
+        "to": [
+         0.13,
+         0.15,
+         0
+        ],
+        "radius": 0.03,
+        "color": {
+         "mix": [
+          "#1E88E5",
+          "#FDD835"
+         ],
+         "t": "(recv == 3 ? mod(j, 2) : (recv == 0 ? 1 : 0))"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "text": "متوافق: لا يحدث تخثر",
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "size": 0.95,
+     "color": "#5FD08A",
+     "visible": "!bad"
+    },
+    {
+     "type": "text",
+     "text": "غير متوافق: تخثر خلايا الدم المنقولة!",
+     "position": [
+      0,
+      1.0,
+      0
+     ],
+     "size": 0.95,
+     "color": "#FF6B6B",
+     "visible": "bad"
+    },
+    {
+     "type": "text",
+     "text": "لا تحمل بلازما المستقبل جسماً مضاداً لمولدات إلصاق المتبرع",
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "size": 0.72,
+     "color": "#C9D4E2",
+     "visible": "!bad"
+    },
+    {
+     "type": "text",
+     "text": "الأجسام المضادة a تتفاعل مع مولد الإلصاق A",
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "size": 0.72,
+     "color": "#C9D4E2",
+     "visible": "(dHA && rAA) && !(dHB && rAB)"
+    },
+    {
+     "type": "text",
+     "text": "الأجسام المضادة b تتفاعل مع مولد الإلصاق B",
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "size": 0.72,
+     "color": "#C9D4E2",
+     "visible": "(dHB && rAB) && !(dHA && rAA)"
+    },
+    {
+     "type": "text",
+     "text": "الأجسام المضادة a و b تتفاعل مع مولدي الإلصاق A و B",
+     "position": [
+      0,
+      0.55,
+      0
+     ],
+     "size": 0.72,
+     "color": "#C9D4E2",
+     "visible": "(dHA && rAA) && (dHB && rAB)"
+    },
+    {
+     "type": "group",
+     "id": "table",
+     "children": [
+      {
+       "type": "text",
+       "text": "المتبرع",
+       "position": [
+        -0.07500000000000007,
+        0.02,
+        0
+       ],
+       "size": 0.78,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "text",
+       "text": "المستقبل",
+       "position": [
+        2.1,
+        -0.38,
+        0
+       ],
+       "size": 0.78,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        1.2,
+        -0.38,
+        0
+       ],
+       "size": 0.85,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        0.35,
+        -0.38,
+        0
+       ],
+       "size": 0.85,
+       "color": "#FDD835"
+      },
+      {
+       "type": "text",
+       "text": "AB",
+       "position": [
+        -0.5,
+        -0.38,
+        0
+       ],
+       "size": 0.85,
+       "color": "#2FA39A"
+      },
+      {
+       "type": "text",
+       "text": "O",
+       "position": [
+        -1.35,
+        -0.38,
+        0
+       ],
+       "size": 0.85,
+       "color": "#9FB3C8"
+      },
+      {
+       "type": "text",
+       "text": "A",
+       "position": [
+        2.1,
+        -0.9,
+        0
+       ],
+       "size": 0.85,
+       "color": "#1E88E5"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        1.2,
+        -0.9,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته A إلى مستقبل فصيلته A: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        1.2,
+        -0.9,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        0.35,
+        -0.9,
+        -0.05
+       ],
+       "color": "#9E2B2B",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته B إلى مستقبل فصيلته A: يحدث تخثر."
+      },
+      {
+       "type": "text",
+       "text": "تخثر",
+       "position": [
+        0.35,
+        -0.9,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -0.5,
+        -0.9,
+        -0.05
+       ],
+       "color": "#9E2B2B",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته AB إلى مستقبل فصيلته A: يحدث تخثر."
+      },
+      {
+       "type": "text",
+       "text": "تخثر",
+       "position": [
+        -0.5,
+        -0.9,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -1.35,
+        -0.9,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته O إلى مستقبل فصيلته A: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        -1.35,
+        -0.9,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "text",
+       "text": "B",
+       "position": [
+        2.1,
+        -1.55,
+        0
+       ],
+       "size": 0.85,
+       "color": "#FDD835"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        1.2,
+        -1.55,
+        -0.05
+       ],
+       "color": "#9E2B2B",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته A إلى مستقبل فصيلته B: يحدث تخثر."
+      },
+      {
+       "type": "text",
+       "text": "تخثر",
+       "position": [
+        1.2,
+        -1.55,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        0.35,
+        -1.55,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته B إلى مستقبل فصيلته B: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        0.35,
+        -1.55,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -0.5,
+        -1.55,
+        -0.05
+       ],
+       "color": "#9E2B2B",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته AB إلى مستقبل فصيلته B: يحدث تخثر."
+      },
+      {
+       "type": "text",
+       "text": "تخثر",
+       "position": [
+        -0.5,
+        -1.55,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -1.35,
+        -1.55,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته O إلى مستقبل فصيلته B: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        -1.35,
+        -1.55,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "text",
+       "text": "AB",
+       "position": [
+        2.1,
+        -2.2,
+        0
+       ],
+       "size": 0.85,
+       "color": "#2FA39A"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        1.2,
+        -2.2,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته A إلى مستقبل فصيلته AB: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        1.2,
+        -2.2,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        0.35,
+        -2.2,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته B إلى مستقبل فصيلته AB: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        0.35,
+        -2.2,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -0.5,
+        -2.2,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته AB إلى مستقبل فصيلته AB: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        -0.5,
+        -2.2,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -1.35,
+        -2.2,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته O إلى مستقبل فصيلته AB: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        -1.35,
+        -2.2,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "text",
+       "text": "O",
+       "position": [
+        2.1,
+        -2.85,
+        0
+       ],
+       "size": 0.85,
+       "color": "#9FB3C8"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        1.2,
+        -2.85,
+        -0.05
+       ],
+       "color": "#9E2B2B",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته A إلى مستقبل فصيلته O: يحدث تخثر."
+      },
+      {
+       "type": "text",
+       "text": "تخثر",
+       "position": [
+        1.2,
+        -2.85,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        0.35,
+        -2.85,
+        -0.05
+       ],
+       "color": "#9E2B2B",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته B إلى مستقبل فصيلته O: يحدث تخثر."
+      },
+      {
+       "type": "text",
+       "text": "تخثر",
+       "position": [
+        0.35,
+        -2.85,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -0.5,
+        -2.85,
+        -0.05
+       ],
+       "color": "#9E2B2B",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته AB إلى مستقبل فصيلته O: يحدث تخثر."
+      },
+      {
+       "type": "text",
+       "text": "تخثر",
+       "position": [
+        -0.5,
+        -2.85,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "box",
+       "size": [
+        0.78,
+        0.58,
+        0.04
+       ],
+       "position": [
+        -1.35,
+        -2.85,
+        -0.05
+       ],
+       "color": "#2E7D4F",
+       "opacity": 0.85,
+       "info": "من متبرع فصيلته O إلى مستقبل فصيلته O: نقل متوافق."
+      },
+      {
+       "type": "text",
+       "text": "آمن",
+       "position": [
+        -1.35,
+        -2.85,
+        0.05
+       ],
+       "size": 0.64,
+       "color": "#FFF6E6"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         "tcx - 0.42",
+         "tcy - 0.32",
+         0.06
+        ],
+        [
+         "tcx + 0.42",
+         "tcy - 0.32",
+         0.06
+        ],
+        [
+         "tcx + 0.42",
+         "tcy + 0.32",
+         0.06
+        ],
+        [
+         "tcx - 0.42",
+         "tcy + 0.32",
+         0.06
+        ]
+       ],
+       "closed": true,
+       "width": 3.5,
+       "color": "#FFF6E6"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "أبناء الفصيلة A",
+   "expr": "100*pA",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "label": "أبناء الفصيلة B",
+   "expr": "100*pB",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "label": "أبناء الفصيلة AB",
+   "expr": "100*pAB",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "label": "أبناء الفصيلة O",
+   "expr": "100*pO",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#1E88E5",
+   "label": "A ومضاده a"
+  },
+  {
+   "color": "#FDD835",
+   "label": "B ومضاده b"
+  },
+  {
+   "color": "#43A047",
+   "label": "العامل Rh"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مولدات الإلصاق والأجسام المضادة",
+   "text": "على غشاء خلية الدم الحمراء مولدات إلصاق: A (أزرق) و B (أصفر) و Rh (أخضر)، وفي البلازما أجسام مضادة على شكل Y لمولدات الإلصاق **غير الموجودة**: الأب من الفصيلة A وفي بلازماه b، والأم من الفصيلة B وفي بلازماها a (الجدول ٢). المس أي جزء لتقرأ عنه.",
+   "params": {
+    "view": 0,
+    "fA": 1,
+    "mA": 3,
+    "fD": 0,
+    "mD": 1
+   },
+   "highlight": [
+    "cell_f",
+    "cell_m"
+   ]
+  },
+  {
+   "title": "مسألة محلولة (الشكل ١٤)",
+   "text": "أب $I^{A}i$ × أم $I^{B}i$: أمشاج الأب $I^{A}$ و $i$ (أعلى المربع) وأمشاج الأم $I^{B}$ و $i$ (يسار المربع)، فتظهر في الأبناء الفصائل الأربع A و B و AB و O بنسبة ¼ (٢٥٪) لكل منها. في الفصيلة $I^{A}I^{B}$ يظهر مولدا الإلصاق معاً: **سيادة مشتركة**.",
+   "params": {
+    "view": 0,
+    "fA": 1,
+    "mA": 3
+   },
+   "highlight": [
+    "aboGrid"
+   ]
+  },
+  {
+   "title": "النشاط (٩)",
+   "text": "أب $I^{A}I^{A}$ × أم من الفصيلة O ($ii$): كل أمشاج الأب $I^{A}$ وكل أمشاج الأم $i$، فجميع الأبناء $I^{A}i$ من الفصيلة A (١٠٠٪).",
+   "params": {
+    "view": 0,
+    "fA": 0,
+    "mA": 5
+   },
+   "highlight": [
+    "aboGrid"
+   ]
+  },
+  {
+   "title": "مسألة العامل الرايزيسي (الشكل ١٥)",
+   "text": "أب موجب نقي $DD$ × أم موجبة هجينة $Dd$: كل أمشاج الأب D، فجميع الأبناء **موجبو** العامل الرايزيسي: ٥٠٪ منهم $DD$ و٥٠٪ $Dd$. لاحظ أن الفصيلة السالبة لا تظهر إلا في التركيب $dd$.",
+   "params": {
+    "view": 0,
+    "fD": 0,
+    "mD": 1
+   },
+   "highlight": [
+    "rhGrid"
+   ]
+  },
+  {
+   "title": "النشاط (١٠)",
+   "text": "أب A موجب هجين ($I^{A}i\\;Dd$) × أم AB سالبة ($I^{A}I^{B}\\;dd$): الفصيلة A ٥٠٪ و AB ٢٥٪ و B ٢٥٪، والموجب ٥٠٪. فتكون النسب: $A^{+}$ ٢٥٪ و $A^{-}$ ٢٥٪، و $AB^{+}$ و $AB^{-}$ و $B^{+}$ و $B^{-}$ ١٢٫٥٪ لكل منها.",
+   "params": {
+    "view": 0,
+    "fA": 1,
+    "fD": 1,
+    "mA": 4,
+    "mD": 2
+   },
+   "highlight": [
+    "bars"
+   ]
+  },
+  {
+   "title": "نقل الدم: من الأب AB إلى ابنه A",
+   "text": "دم الفصيلة AB عليه مولدا الإلصاق A و B، وفي بلازما الابن من الفصيلة A أجسام مضادة b، فتتفاعل مع مولد الإلصاق B وتتجمع الخلايا المنقولة (تخثر) فتنسد الأوعية الدموية. لهذا لا يجوز للأب AB أن يسعف أبناءه من الفصيلة A أو B (تقويم الوحدة).",
+   "params": {
+    "view": 1,
+    "donor": 2,
+    "recv": 0
+   },
+   "time": 0,
+   "highlight": [
+    "donorFlow"
+   ]
+  },
+  {
+   "title": "جرّب بنفسك",
+   "text": "اختر متبرعاً من الفصيلة O ومستقبلاً من أي فصيلة: لا تحمل خلاياه مولدي الإلصاق A و B فلا يحدث تخثر. استعن بجدول التوافق. وتذكّر العامل الرايزيسي: نقل دم موجب إلى شخص سالب يجعله يكوّن أجساماً مضادة لـ Rh، فإذا تكرر النقل تخثرت الخلايا المنقولة.",
+   "params": {
+    "view": 1,
+    "donor": 3,
+    "recv": 0
+   },
+   "time": 0,
+   "highlight": [
+    "donorCell"
+   ]
+  }
+ ]
+}

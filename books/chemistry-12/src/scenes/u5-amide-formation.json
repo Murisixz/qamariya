@@ -1,0 +1,988 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "تكوين رابطة الأميد",
+ "description": "ينتج الأميد من تفاعل حمض عضوي أو كلوريد حمض مع أمين: تخرج مجموعة $OH$ من الحمض (أو ذرة $Cl$ من كلوريد الحمض) مع ذرة $H$ من نيتروجين الأمين (المحاطة بالهالة الوردية كما في الكتاب) على هيئة $H_{2}O$ (أو $HCl$)، وترتبط ذرة كربون الكربونيل بذرة النيتروجين برابطة جديدة C–N (البرتقالية):\n$RCOOH + R'NH_{2} \\longrightarrow RCONHR' + H_{2}O$\nالأمين الأولي يعطي أميداً أحادي الاستبدال، والثانوي أميداً ثنائي الاستبدال، أما الثالثي فلا يحمل ذرة H على النيتروجين فلا يتكوّن أميد. حرّك منزلق «تقدم التفاعل» أو شغّل الحركة التلقائية. **الرسم ليس بمقياس رسم، والحركة تبيّن النواتج لا آلية التفاعل.**",
+ "camera": {
+  "position": [
+   0.65,
+   2.5,
+   27.5
+  ],
+  "target": [
+   0.3,
+   0.35,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#14161C",
+  "grid": false,
+  "light": "studio"
+ },
+ "params": [
+  {
+   "id": "reagent",
+   "label": "المادة المتفاعلة مع الأمين",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "حمض الأسيتيك",
+     "value": 0
+    },
+    {
+     "label": "كلوريد الأسيتيل",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "amine",
+   "label": "نوع الأمين",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "أولي CH₃NH₂",
+     "value": 0
+    },
+    {
+     "label": "ثانوي (CH₃)₂NH",
+     "value": 1
+    },
+    {
+     "label": "ثالثي (CH₃)₃N",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "p",
+   "label": "تقدم التفاعل",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "value": 0
+  },
+  {
+   "id": "auto",
+   "label": "تشغيل تلقائي",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "pp": "auto ? clamp((t - 0.6)/6, 0, 1) : p",
+  "rx": "amine < 2",
+  "s1": "smoothstep(0, 0.4, pp)",
+  "s2": "rx ? smoothstep(0.42, 0.72, pp) : 0",
+  "s3": "rx ? smoothstep(0.74, 1, pp) : 0",
+  "ax": "(reagent == 1 ? 0.3 : 0) + (amine == 2 ? 0.8 : 0)",
+  "hal": "1",
+  "Mam": "amine == 0 ? 31 : (amine == 1 ? 45 : 59)",
+  "Mac": "reagent == 0 ? 60 : 78.5",
+  "Mpr": "amine == 0 ? 73 : 87",
+  "Msm": "reagent == 0 ? 18 : 36.5"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 9,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "id": "C1",
+   "radius": 0.3,
+   "position": [
+    "-2.400 + 0.800*s1 + 0.930*s2",
+    0.0,
+    0.0
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "info": "ذرة كربون مجموعة الكربونيل $C=O$ في الحمض (أو كلوريد الحمض): ترتبط بالنيتروجين في الأميد."
+  },
+  {
+   "type": "sphere",
+   "id": "O1",
+   "radius": 0.28,
+   "position": [
+    "-3.015 + 0.800*s1 + 0.930*s2",
+    1.065,
+    0.0
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "info": "أكسجين الكربونيل: يبقى في الأميد $-CO-NH-$ ."
+  },
+  {
+   "type": "sphere",
+   "id": "Ca",
+   "radius": 0.3,
+   "position": [
+    "-3.155 + 0.800*s1 + 0.930*s2",
+    -1.308,
+    0.0
+   ],
+   "color": "#3A3A3A",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "O1",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "order": 2
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "Ca",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "Cah0",
+   "radius": 0.18,
+   "position": [
+    "-4.107 + 0.800*s1 + 0.930*s2",
+    -1.177,
+    -0.514
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "Ca",
+   "to": "Cah0",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "Cah1",
+   "radius": 0.18,
+   "position": [
+    "-2.566 + 0.800*s1 + 0.930*s2",
+    -2.067,
+    -0.514
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "Ca",
+   "to": "Cah1",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "Cah2",
+   "radius": 0.18,
+   "position": [
+    "-3.337 + 0.800*s1 + 0.930*s2",
+    -1.622,
+    1.028
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "Ca",
+   "to": "Cah2",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "Xo",
+   "radius": 0.28,
+   "position": [
+    "-1.040 + 0.800*s1 + 0.290*s2",
+    "0.000 + 2.250*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#C0453F",
+   "segments": 24,
+   "visible": "reagent == 0",
+   "info": "مجموعة OH من الحمض العضوي: تخرج مع ذرة H من النيتروجين على هيئة جزيء ماء."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.44000000000000006,
+   "position": [
+    "-1.040 + 0.800*s1 + 0.290*s2",
+    "0.000 + 2.250*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.28,
+   "segments": 20,
+   "visible": "(reagent == 0) && hal && amine < 2"
+  },
+  {
+   "type": "sphere",
+   "id": "Xh",
+   "radius": 0.18,
+   "position": [
+    "-0.756 + 0.800*s1 - 0.753*s2",
+    "0.928 + 0.735*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "reagent == 0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.33999999999999997,
+   "position": [
+    "-0.756 + 0.800*s1 - 0.753*s2",
+    "0.928 + 0.735*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.28,
+   "segments": 20,
+   "visible": "(reagent == 0) && hal && amine < 2"
+  },
+  {
+   "type": "sphere",
+   "id": "Xcl",
+   "radius": 0.32,
+   "position": [
+    "-0.610 + 0.800*s1 - 0.590*s2",
+    "0.000 + 2.300*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#3E9A5E",
+   "segments": 24,
+   "visible": "reagent == 1",
+   "info": "ذرة الكلور في كلوريد الحمض: تخرج مع ذرة H من النيتروجين على هيئة جزيء $HCl$ ."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.48,
+   "position": [
+    "-0.610 + 0.800*s1 - 0.590*s2",
+    "0.000 + 2.300*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.28,
+   "segments": 20,
+   "visible": "(reagent == 1) && hal && amine < 2"
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "Xo",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "reagent == 0 && s2 < 0.12"
+  },
+  {
+   "type": "rod",
+   "from": "Xo",
+   "to": "Xh",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "reagent == 0"
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "Xcl",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "reagent == 1 && s2 < 0.12"
+  },
+  {
+   "type": "sphere",
+   "id": "N",
+   "radius": 0.3,
+   "position": [
+    "2.700 - 0.800*s1 - 1.230*s2 + ax*(1 - s2)",
+    0.0,
+    0.0
+   ],
+   "color": "#4C7BD9",
+   "segments": 24,
+   "info": "ذرة نيتروجين الأمين: تكوّن الرابطة C–N في الأميد إذا كانت تحمل ذرة هيدروجين واحدة على الأقل."
+  },
+  {
+   "type": "sphere",
+   "id": "nA",
+   "radius": 0.3,
+   "position": [
+    "3.187 - 0.800*s1 - 0.987*s2 + ax*(1 - s2)",
+    "1.192 + 0.072*s2",
+    "-0.688 + 0.688*s2"
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "info": "مجموعة ميثيل $CH_{3}$ على نيتروجين الأمين."
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "nA",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "nAh0",
+   "radius": 0.18,
+   "position": [
+    "4.259 - 0.800*s1 - 0.988*s2 + ax*(1 - s2)",
+    "1.100 - 0.035*s2",
+    "-0.860 + 0.860*s2"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "nA",
+   "to": "nAh0",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "nAh1",
+   "radius": 0.18,
+   "position": [
+    "2.673 - 0.800*s1 - 0.737*s2 + ax*(1 - s2)",
+    "1.295 + 0.541*s2",
+    "-1.644 + 0.754*s2"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "nA",
+   "to": "nAh1",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "nAh2",
+   "radius": 0.18,
+   "position": [
+    "2.991 - 0.800*s1 - 1.054*s2 + ax*(1 - s2)",
+    "2.071 - 0.235*s2",
+    "-0.075 + 0.965*s2"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24
+  },
+  {
+   "type": "rod",
+   "from": "nA",
+   "to": "nAh2",
+   "radius": 0.06,
+   "color": "#AEB6C0"
+  },
+  {
+   "type": "sphere",
+   "id": "nBh",
+   "radius": 0.18,
+   "position": [
+    "3.037 - 0.800*s1 - 1.062*s2 + ax*(1 - s2)",
+    "-0.825 - 0.050*s2",
+    "-0.476 + 0.476*s2"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine == 0",
+   "info": "ذرة هيدروجين تبقى على النيتروجين: الناتج أميد أحادي الاستبدال $-CO-NH-$ ."
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "nBh",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine == 0"
+  },
+  {
+   "type": "sphere",
+   "id": "nB",
+   "radius": 0.3,
+   "position": [
+    "3.187 - 0.800*s1 - 0.987*s2 + ax*(1 - s2)",
+    "-1.192 - 0.072*s2",
+    "-0.688 + 0.688*s2"
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "visible": "amine >= 1",
+   "info": "مجموعة ميثيل $CH_{3}$ على نيتروجين الأمين."
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "nB",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine >= 1"
+  },
+  {
+   "type": "sphere",
+   "id": "nBh0",
+   "radius": 0.18,
+   "position": [
+    "2.356 - 0.800*s1 - 0.865*s2 + ax*(1 - s2)",
+    "-1.877 - 0.216*s2",
+    "-0.860 + 0.860*s2"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine >= 1"
+  },
+  {
+   "type": "rod",
+   "from": "nB",
+   "to": "nBh0",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine >= 1"
+  },
+  {
+   "type": "sphere",
+   "id": "nBh1",
+   "radius": 0.18,
+   "position": [
+    "3.625 - 0.800*s1 - 0.798*s2 + ax*(1 - s2)",
+    "-0.906 - 0.416*s2",
+    "-1.644 + 0.754*s2"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine >= 1"
+  },
+  {
+   "type": "rod",
+   "from": "nB",
+   "to": "nBh1",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine >= 1"
+  },
+  {
+   "type": "sphere",
+   "id": "nBh2",
+   "radius": 0.18,
+   "position": [
+    "3.942 - 0.800*s1 - 1.115*s2 + ax*(1 - s2)",
+    "-1.683 + 0.361*s2",
+    "-0.075 + 0.965*s2"
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine >= 1"
+  },
+  {
+   "type": "rod",
+   "from": "nB",
+   "to": "nBh2",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine >= 1"
+  },
+  {
+   "type": "sphere",
+   "id": "nLw",
+   "radius": 0.18,
+   "position": [
+    "1.690 - 0.800*s1 - 0.081*s2 + ax*(1 - s2)",
+    "0.000 + 1.662*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine < 2 && reagent == 0",
+   "info": "ذرة الهيدروجين على النيتروجين: تخرج مع OH من الحمض على هيئة ماء."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.33999999999999997,
+   "position": [
+    "1.690 - 0.800*s1 - 0.081*s2 + ax*(1 - s2)",
+    "0.000 + 1.662*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.28,
+   "segments": 20,
+   "visible": "(amine < 2 && reagent == 0) && hal"
+  },
+  {
+   "type": "sphere",
+   "id": "nLc",
+   "radius": 0.18,
+   "position": [
+    "1.690 - 0.800*s1 - 0.032*s2 + ax*(1 - s2)",
+    "0.000 + 2.123*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine < 2 && reagent == 1",
+   "info": "ذرة الهيدروجين على النيتروجين: تخرج مع الكلور على هيئة $HCl$ ."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.33999999999999997,
+   "position": [
+    "1.690 - 0.800*s1 - 0.032*s2 + ax*(1 - s2)",
+    "0.000 + 2.123*s2 + 0.750*s3",
+    0.0
+   ],
+   "color": "#FF4FD8",
+   "opacity": 0.28,
+   "segments": 20,
+   "visible": "(amine < 2 && reagent == 1) && hal"
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "nLw",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine < 2 && reagent == 0 && s2 < 0.12"
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "nLc",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine < 2 && reagent == 1 && s2 < 0.12"
+  },
+  {
+   "type": "rod",
+   "from": "Xo",
+   "to": "nLw",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine < 2 && reagent == 0 && s2 > 0.7"
+  },
+  {
+   "type": "rod",
+   "from": "Xcl",
+   "to": "nLc",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine < 2 && reagent == 1 && s2 > 0.7"
+  },
+  {
+   "type": "sphere",
+   "id": "nL",
+   "radius": 0.3,
+   "position": [
+    "1.240 - 0.800*s1 - 1.230*s2 + ax*(1 - s2)",
+    0.0,
+    0.0
+   ],
+   "color": "#3A3A3A",
+   "segments": 24,
+   "visible": "amine == 2",
+   "info": "مجموعة ميثيل $CH_{3}$ على نيتروجين الأمين."
+  },
+  {
+   "type": "rod",
+   "from": "N",
+   "to": "nL",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "nLh0",
+   "radius": 0.18,
+   "position": [
+    "0.877 - 0.800*s1 - 1.230*s2 + ax*(1 - s2)",
+    0.514,
+    -0.89
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine == 2"
+  },
+  {
+   "type": "rod",
+   "from": "nL",
+   "to": "nLh0",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "nLh1",
+   "radius": 0.18,
+   "position": [
+    "0.877 - 0.800*s1 - 1.230*s2 + ax*(1 - s2)",
+    -1.028,
+    0.0
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine == 2"
+  },
+  {
+   "type": "rod",
+   "from": "nL",
+   "to": "nLh1",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine == 2"
+  },
+  {
+   "type": "sphere",
+   "id": "nLh2",
+   "radius": 0.18,
+   "position": [
+    "0.877 - 0.800*s1 - 1.230*s2 + ax*(1 - s2)",
+    0.514,
+    0.89
+   ],
+   "color": "#F2F2F2",
+   "segments": 24,
+   "visible": "amine == 2"
+  },
+  {
+   "type": "rod",
+   "from": "nL",
+   "to": "nLh2",
+   "radius": 0.06,
+   "color": "#AEB6C0",
+   "visible": "amine == 2"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.16,
+   "position": [
+    "2.867 - 0.800*s1 - 1.397*s2 + ax*(1 - s2)",
+    0.0,
+    "0.471 - 0.971*s2"
+   ],
+   "color": "#FFD23F",
+   "opacity": "0.45*(1 - s2)",
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "visible": "s2 < 0.98",
+   "segments": 20
+  },
+  {
+   "type": "rod",
+   "from": "C1",
+   "to": "N",
+   "radius": 0.075,
+   "color": "#FFB347",
+   "id": "cn",
+   "visible": "amine < 2 && s2 > 0.55",
+   "info": "الرابطة الجديدة C–N : رابطة الأميد."
+  },
+  {
+   "type": "text",
+   "text": "حمض الأسيتيك $CH_{3}COOH$",
+   "position": [
+    -1.5,
+    -2.15,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "reagent == 0 && s2 < 0.3"
+  },
+  {
+   "type": "text",
+   "text": "كلوريد الأسيتيل $CH_{3}COCl$",
+   "position": [
+    -1.5,
+    -2.15,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "reagent == 1 && s2 < 0.3"
+  },
+  {
+   "type": "text",
+   "text": "ميثيل أمين $CH_{3}NH_{2}$",
+   "position": [
+    1.9,
+    -3.25,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "amine == 0 && s2 < 0.3"
+  },
+  {
+   "type": "text",
+   "text": "ثنائي ميثيل أمين $(CH_{3})_{2}NH$",
+   "position": [
+    1.9,
+    -3.25,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "amine == 1 && s2 < 0.3"
+  },
+  {
+   "type": "text",
+   "text": "ثلاثي ميثيل أمين $(CH_{3})_{3}N$",
+   "position": [
+    1.9,
+    -3.25,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFF6E6",
+   "background": "#14161Cc0",
+   "visible": "amine == 2"
+  },
+  {
+   "type": "text",
+   "text": "ميثيل أسيتيل أميد $CH_{3}-NH-CO-CH_{3}$",
+   "position": [
+    0,
+    -2.15,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "amine == 0 && s3 > 0.3"
+  },
+  {
+   "type": "text",
+   "text": "أميد ثنائي الاستبدال $CH_{3}-CO-N(CH_{3})_{2}$",
+   "position": [
+    0,
+    -2.15,
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFD9A0",
+   "background": "#14161Cc0",
+   "visible": "amine == 1 && s3 > 0.3"
+  },
+  {
+   "type": "text",
+   "text": "$H_{2}O$",
+   "position": [
+    1.3,
+    3.25,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFB8F0",
+   "background": "#14161Cc0",
+   "visible": "amine < 2 && reagent == 0 && s3 > 0.3"
+  },
+  {
+   "type": "text",
+   "text": "$HCl$",
+   "position": [
+    1.55,
+    3.2,
+    0
+   ],
+   "size": 1.0,
+   "color": "#FFB8F0",
+   "background": "#14161Cc0",
+   "visible": "amine < 2 && reagent == 1 && s3 > 0.3"
+  },
+  {
+   "type": "text",
+   "id": "noreact",
+   "text": "لا توجد ذرة H على النيتروجين ، فلا يتكوّن أميد",
+   "position": [
+    0.2,
+    1.9,
+    0
+   ],
+   "size": 0.9,
+   "color": "#F5A3A0",
+   "background": "#14161Cc0",
+   "visible": "amine == 2 && pp > 0.4"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "H على N الأمين",
+   "expr": "2 - amine",
+   "digits": 0
+  },
+  {
+   "label": "كتلة الأميد",
+   "expr": "rx ? Mpr : 0/0",
+   "unit": "جم/مول",
+   "digits": 0
+  },
+  {
+   "label": "كتل المتفاعلات",
+   "expr": "Mam + Mac",
+   "unit": "جم",
+   "digits": 1
+  },
+  {
+   "label": "كتل النواتج",
+   "expr": "rx ? Mpr + Msm : 0/0",
+   "unit": "جم",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#3A3A3A",
+   "label": "C"
+  },
+  {
+   "color": "#F2F2F2",
+   "label": "H"
+  },
+  {
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "color": "#4C7BD9",
+   "label": "N"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "Cl"
+  },
+  {
+   "color": "#FF4FD8",
+   "label": "تخرج"
+  },
+  {
+   "color": "#FFB347",
+   "label": "C–N جديدة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "حمض عضوي + أمين أولي",
+   "text": "يقترب حمض الأسيتيك من ميثيل أمين: تخرج مجموعة $OH$ من الحمض مع ذرة $H$ من النيتروجين (الهالة الوردية) على هيئة جزيء ماء، وترتبط ذرة كربون الكربونيل بالنيتروجين برابطة جديدة C–N فيتكوّن أميد.",
+   "params": {
+    "reagent": 0,
+    "amine": 0,
+    "auto": 1
+   },
+   "camera": {
+    "position": [
+     0.65,
+     2.5,
+     27.5
+    ],
+    "target": [
+     0.3,
+     0.35,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "مثال الكتاب: كلوريد الأسيتيل",
+   "text": "$CH_{3}-NH_{2} + CH_{3}-CO-Cl \\longrightarrow CH_{3}-NH-CO-CH_{3} + HCl$ : يخرج الكلور مع ذرة H من النيتروجين على هيئة $HCl$ ويتكوّن ميثيل أسيتيل أميد. الكتل محفوظة: $٣١ + ٧٨٫٥ = ٧٣ + ٣٦٫٥ = ١٠٩٫٥$ جم.",
+   "params": {
+    "reagent": 1,
+    "amine": 0,
+    "auto": 1
+   },
+   "camera": {
+    "position": [
+     0.65,
+     2.5,
+     27.5
+    ],
+    "target": [
+     0.3,
+     0.35,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "cn"
+   ]
+  },
+  {
+   "title": "أمين ثانوي",
+   "text": "مع ثنائي ميثيل أمين $(CH_{3})_{2}NH$ تبقى على النيتروجين في الناتج مجموعتا ميثيل ولا تبقى عليه ذرة H : أميد ثنائي الاستبدال $CH_{3}-CO-N(CH_{3})_{2}$ (٨٧ جم/مول).",
+   "params": {
+    "reagent": 1,
+    "amine": 1,
+    "auto": 1
+   },
+   "camera": {
+    "position": [
+     0.65,
+     2.5,
+     27.5
+    ],
+    "target": [
+     0.3,
+     0.35,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "لماذا لا يتفاعل الأمين الثالثي؟",
+   "text": "في ثلاثي ميثيل أمين $(CH_{3})_{3}N$ يحمل النيتروجين ثلاث مجموعات ميثيل ولا يحمل ذرة هيدروجين تخرج مع الكلور أو مع $OH$ ، فيفشل التفاعل ولا يتكوّن أميد. هذه إجابة سؤال الكتاب. حرّك منزلق «تقدم التفاعل» يدوياً.",
+   "params": {
+    "reagent": 1,
+    "amine": 2,
+    "auto": 0,
+    "p": 0.6
+   },
+   "camera": {
+    "position": [
+     0.65,
+     2.5,
+     27.5
+    ],
+    "target": [
+     0.3,
+     0.35,
+     0
+    ]
+   },
+   "highlight": [
+    "noreact"
+   ]
+  }
+ ]
+}

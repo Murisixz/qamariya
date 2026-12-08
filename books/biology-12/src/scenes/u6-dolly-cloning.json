@@ -1,0 +1,2152 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "استنساخ النعجة دوللي",
+ "description": "خطوات الشكل (١٢) بالترتيب: (١) خلية جسدية من ضرع نعجة (Dorset) بيضاء الوجه توضع في وسط غذائي فقير، (٢) تنتزع نواة بويضة غير مخصبة من نعجة (Black face) سوداء الوجه، (٣) نبض كهربائي يدمج الخليتين، (٤) بعد حوالي ستة أيام يزرع الجنين في رحم نعجة (Black face) أخرى، (٥) تولد دوللي من فصيلة (Dorset). لون النواة يدل على مصدر **DNA**: الأزرق من النعجة (Dorset) والبنفسجي من النعجة (Black face). عدد خلايا الجنين (تضاعف كل يوم تقريباً) ومدة الحمل (نحو ١٥٠ يوماً) **قيم تقريبية للتوضيح**، والخلايا مكبّرة جداً: **الرسم ليس بمقياس رسم**.",
+ "camera": {
+  "position": [
+   0,
+   2.0,
+   27
+  ],
+  "target": [
+   0,
+   -0.45,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "stg",
+   "label": "الخطوة",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "١ خلية",
+     "value": 1
+    },
+    {
+     "label": "٢ بويضة",
+     "value": 2
+    },
+    {
+     "label": "٣ دمج",
+     "value": 3
+    },
+    {
+     "label": "٤ جنين",
+     "value": 4
+    },
+    {
+     "label": "٥ ولادة",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "day",
+   "label": "عمر الجنين (الخطوة ٤)",
+   "min": 0,
+   "max": 6,
+   "step": 1,
+   "value": 6,
+   "unit": "يوم"
+  },
+  {
+   "id": "dna",
+   "label": "إظهار مصدر DNA",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "cmp",
+   "label": "قارن بالتكاثر الجنسي",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "uu": "clamp(fract(t/5)*1.25, 0, 1)",
+  "d2": "stg == 2 ? smoothstep(0, 0.3, uu) : 0",
+  "s2": "stg == 2 ? smoothstep(0.35, 0.7, uu) : (stg > 2 ? 1 : 0)",
+  "r2": "stg == 2 ? smoothstep(0.75, 1, uu) : 0",
+  "tipY": "0.95 + 0.12 + 1.8*(1 - d2) + 1.8*r2",
+  "m3": "stg == 3 ? smoothstep(0, 0.35, uu) : (stg > 3 ? 1 : 0)",
+  "zap": "stg == 3 && uu > 0.38 && uu < 0.62",
+  "f3": "stg == 3 ? smoothstep(0.62, 0.95, uu) : (stg > 3 ? 1 : 0)",
+  "EX": "lerp(-2.0, -0.9, m3)",
+  "EY": "lerp(0.95, -1.35, m3)",
+  "CX": "lerp(2.05, -0.12, m3) - 0.78*f3",
+  "CY": "lerp(1.12, -1.3, m3) - 0.05*f3",
+  "NC": "2^day",
+  "rc": "0.48*NC^(-1/3)",
+  "Rp": "NC < 1.5 ? 0 : max(rc, 0.5 - rc)",
+  "tr": "stg == 4 && day >= 6 ? smoothstep(0.15, 0.9, uu) : 0",
+  "MX": "(1-tr)^2*(-1.05) + 2*tr*(1-tr)*(-1.2) + tr^2*(-2.15)",
+  "MY": "(1-tr)^2*(-1.35) + 2*tr*(1-tr)*(-2.95) + tr^2*(-3.97)",
+  "MS": "lerp(1, 0.3, tr)",
+  "b5": "stg == 5 ? smoothstep(0.3, 1, uu) : 0",
+  "LX": "(1-b5)^2*(-0.9499999999999997) + 2*b5*(1-b5)*(0.3) + b5^2*(2.45)",
+  "LY": "(1-b5)^2*(-3.95) + 2*b5*(1-b5)*(-3.1) + b5^2*(-4.0)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 5
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "dorset",
+   "position": [
+    2.55,
+    3.2,
+    0
+   ],
+   "scale": 1,
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.6,
+     "scale": [
+      1.45,
+      0.95,
+      0.85
+     ],
+     "color": "#F2EFE6",
+     "info": "نعجة من فصيلة (Dorset) بيضاء الوجه: أخذت منها خلية جسدية من الضرع (udder cell)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.0,
+      0.52,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.24,
+     "scale": [
+      1.35,
+      0.95,
+      0.9
+     ],
+     "position": [
+      0.98,
+      0.4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.45
+     ],
+     "color": "#F5F5F5"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      0.8,
+      0.55,
+      -0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#F5F5F5"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      1.08,
+      0.5,
+      -0.1275
+     ],
+     "color": "#111111"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      0.8,
+      0.55,
+      0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#F5F5F5"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      1.08,
+      0.5,
+      0.1275
+     ],
+     "color": "#111111"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#E3DDD0"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#E3DDD0"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#E3DDD0"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#E3DDD0"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "نعجة من فصيلة\n(Dorset)",
+   "position": [
+    2.55,
+    4.45,
+    0
+   ],
+   "size": 0.72,
+   "color": "#90CAF9"
+  },
+  {
+   "type": "group",
+   "id": "blackface",
+   "position": [
+    -2.45,
+    3.2,
+    0
+   ],
+   "scale": 1,
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.6,
+     "scale": [
+      1.45,
+      0.95,
+      0.85
+     ],
+     "color": "#F2EFE6",
+     "info": "نعجة من فصيلة (Black face) سوداء الوجه: أخذت منها بويضة غير مخصبة (unfertilized egg)."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.0,
+      0.52,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.24,
+     "scale": [
+      1.35,
+      0.95,
+      0.9
+     ],
+     "position": [
+      -0.98,
+      0.4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0.45
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      -0.8,
+      0.55,
+      -0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.5
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      -1.08,
+      0.5,
+      -0.1275
+     ],
+     "color": "#E0E0E0"
+    },
+    {
+     "type": "torus",
+     "radius": 0.1,
+     "tube": 0.035,
+     "axis": "z",
+     "position": [
+      -0.84,
+      0.5,
+      -0.22100000000000003
+     ],
+     "color": "#C8B89A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      -0.8,
+      0.55,
+      0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.5
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      -1.08,
+      0.5,
+      0.1275
+     ],
+     "color": "#E0E0E0"
+    },
+    {
+     "type": "torus",
+     "radius": 0.1,
+     "tube": 0.035,
+     "axis": "z",
+     "position": [
+      -0.84,
+      0.5,
+      0.22100000000000003
+     ],
+     "color": "#C8B89A"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#212121"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "نعجة من فصيلة\n(Black face)",
+   "position": [
+    -2.45,
+    4.45,
+    0
+   ],
+   "size": 0.72,
+   "color": "#CE93D8"
+  },
+  {
+   "type": "group",
+   "id": "surrogate",
+   "position": [
+    -2.3,
+    -3.85,
+    0
+   ],
+   "scale": 1,
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.6,
+     "scale": [
+      1.45,
+      0.95,
+      0.85
+     ],
+     "color": "#F2EFE6",
+     "info": "نعجة أخرى من فصيلة (Black face): الأم الحاملة (surrogate mother) التي يزرع الجنين في رحمها."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.0,
+      0.52,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.24,
+     "scale": [
+      1.35,
+      0.95,
+      0.9
+     ],
+     "position": [
+      0.98,
+      0.4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.45
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      0.8,
+      0.55,
+      -0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      1.08,
+      0.5,
+      -0.1275
+     ],
+     "color": "#E0E0E0"
+    },
+    {
+     "type": "torus",
+     "radius": 0.1,
+     "tube": 0.035,
+     "axis": "z",
+     "position": [
+      0.84,
+      0.5,
+      -0.22100000000000003
+     ],
+     "color": "#C8B89A"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      0.8,
+      0.55,
+      0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      1.08,
+      0.5,
+      0.1275
+     ],
+     "color": "#E0E0E0"
+    },
+    {
+     "type": "torus",
+     "radius": 0.1,
+     "tube": 0.035,
+     "axis": "z",
+     "position": [
+      0.84,
+      0.5,
+      0.22100000000000003
+     ],
+     "color": "#C8B89A"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#212121"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.26,
+     "scale": [
+      1.3,
+      0.85,
+      0.35
+     ],
+     "position": [
+      0.15,
+      -0.12,
+      0.5
+     ],
+     "color": "#F48FB1",
+     "opacity": 0.9,
+     "visible": "(stg == 4 && tr > 0.97) || (stg == 5 && b5 < 0.02)",
+     "info": "رحم الأم الحاملة وفيه الجنين."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.09,
+     "position": [
+      0.15,
+      -0.12,
+      0.6
+     ],
+     "scale": "stg == 5 ? 1.6 : 1",
+     "color": "#E8C39E",
+     "visible": "(stg == 4 && tr > 0.97) || (stg == 5 && b5 < 0.02)"
+    }
+   ],
+   "visible": "stg >= 4"
+  },
+  {
+   "type": "text",
+   "text": "نعجة من فصيلة (Black face)\nالأم الحاملة",
+   "position": [
+    -2.3,
+    -5.05,
+    0
+   ],
+   "size": 0.68,
+   "color": "#CE93D8",
+   "visible": "stg >= 4"
+  },
+  {
+   "type": "group",
+   "id": "dolly",
+   "position": [
+    "LX",
+    "LY",
+    0
+   ],
+   "scale": "lerp(0.25, 0.62, b5)",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.6,
+     "scale": [
+      1.45,
+      0.95,
+      0.85
+     ],
+     "color": "#F2EFE6",
+     "info": "دوللي (Dolly): نعجة من فصيلة (Dorset) تماثل في صفاتها الوراثية النعجة التي أخذت منها الخلية الجسدية."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      -0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.0,
+      0.52,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.146,
+      0.513,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.292,
+      0.493,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.439,
+      0.463,
+      -0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.2,
+     "position": [
+      0.585,
+      0.427,
+      0.18
+     ],
+     "color": "#F2EFE6"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.24,
+     "scale": [
+      1.35,
+      0.95,
+      0.9
+     ],
+     "position": [
+      0.98,
+      0.4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -0.45
+     ],
+     "color": "#F5F5F5"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      0.8,
+      0.55,
+      -0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#F5F5F5"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      1.08,
+      0.5,
+      -0.1275
+     ],
+     "color": "#111111"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      1.6,
+      0.45,
+      0.6
+     ],
+     "position": [
+      0.8,
+      0.55,
+      0.17
+     ],
+     "rotation": [
+      0,
+      0,
+      0.5
+     ],
+     "color": "#F5F5F5"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.03,
+     "position": [
+      1.08,
+      0.5,
+      0.1275
+     ],
+     "color": "#111111"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#E3DDD0"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      -0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#E3DDD0"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      -0.22
+     ],
+     "color": "#E3DDD0"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.075,
+     "height": 0.62,
+     "position": [
+      0.5,
+      -0.72,
+      0.22
+     ],
+     "color": "#E3DDD0"
+    }
+   ],
+   "visible": "stg == 5"
+  },
+  {
+   "type": "text",
+   "text": "نعجة وليدة من فصيلة (Dorset)\nدوللي",
+   "position": [
+    2.45,
+    -4.95,
+    0
+   ],
+   "size": 0.68,
+   "color": "#90CAF9",
+   "visible": "stg == 5 && b5 > 0.9"
+  },
+  {
+   "type": "group",
+   "id": "dish",
+   "position": [
+    2.05,
+    0.95,
+    0
+   ],
+   "rotation": [
+    0.9,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.85,
+     "height": 0.14,
+     "color": "#7FB3E6",
+     "opacity": 0.45,
+     "info": "طبق فيه وسط غذائي فقير جداً بالمواد الغذائية: أدى تجويع الخلية إلى وقف انقساماتها وجيناتها النشطة مع بقاء نواتها سليمة."
+    },
+    {
+     "type": "ring",
+     "innerRadius": 0.8,
+     "outerRadius": 0.87,
+     "position": [
+      0,
+      0.075,
+      0
+     ],
+     "color": "#BBDEFB"
+    }
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "somatic",
+   "radius": 0.3,
+   "position": [
+    "CX",
+    "CY",
+    0.25
+   ],
+   "color": "#E8C39E",
+   "opacity": 0.75,
+   "scale": "stg == 3 ? 1 - f3 : 1",
+   "visible": "stg <= 3 && f3 < 0.99",
+   "info": "خلية جسدية (somatic cell) من ضرع النعجة (Dorset)؛ نواتها تحمل DNA النعجة (Dorset)."
+  },
+  {
+   "type": "sphere",
+   "id": "bnuc",
+   "radius": 0.13,
+   "position": [
+    "CX",
+    "CY",
+    "0.25 + 0.22"
+   ],
+   "color": {
+    "mix": [
+     "#5A5A5A",
+     "#1E88E5"
+    ],
+    "t": "dna"
+   },
+   "visible": "stg <= 3",
+   "info": "نواة الخلية الجسدية وفيها DNA النعجة (Dorset)."
+  },
+  {
+   "type": "text",
+   "text": "خلية جسدية",
+   "position": [
+    3.5999999999999996,
+    1.2999999999999998,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg <= 2"
+  },
+  {
+   "type": "sphere",
+   "id": "egg",
+   "radius": 0.48,
+   "position": [
+    "EX",
+    "EY",
+    0
+   ],
+   "color": "#F0A35E",
+   "opacity": 0.9,
+   "visible": "stg == 2 || stg == 3",
+   "info": "بويضة غير مخصبة من النعجة (Black face)؛ بعد انتزاع نواتها تبقى بويضة فارغة تحوي كل المواد اللازمة لإنتاج جنين."
+  },
+  {
+   "type": "sphere",
+   "id": "pnuc",
+   "radius": 0.15,
+   "position": [
+    -2.0,
+    "lerp(0.95, 0.95 + 0.42, s2) + 1.8*r2",
+    "lerp(0.4, 0.25, s2)"
+   ],
+   "scale": "lerp(1, 0.55, s2)",
+   "color": {
+    "mix": [
+     "#5A5A5A",
+     "#8E24AA"
+    ],
+    "t": "dna"
+   },
+   "visible": "stg == 2",
+   "info": "نواة البويضة وفيها DNA النعجة (Black face)."
+  },
+  {
+   "type": "cylinder",
+   "id": "pipette",
+   "radiusTop": 0.07,
+   "radiusBottom": 0.035,
+   "height": 2.2,
+   "position": [
+    -2.0,
+    "tipY + 1.1",
+    0.25
+   ],
+   "color": "#CFD8DC",
+   "opacity": 0.55,
+   "visible": "stg == 2",
+   "info": "ماصة دقيقة (micropipette) تنتزع نواة البويضة بما فيها DNA."
+  },
+  {
+   "type": "text",
+   "text": "انتزاع نواة البويضة",
+   "position": [
+    -3.25,
+    1.5,
+    0
+   ],
+   "size": 0.66,
+   "color": "#CE93D8",
+   "visible": "stg == 2"
+  },
+  {
+   "type": "text",
+   "text": "بويضة فارغة",
+   "position": [
+    -2.0,
+    0.1499999999999999,
+    0
+   ],
+   "size": 0.66,
+   "color": "#F0A35E",
+   "visible": "stg == 2 && s2 > 0.9"
+  },
+  {
+   "type": "particles",
+   "id": "spark",
+   "count": 30,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#FFEB3B",
+   "emissive": true,
+   "position": [
+    "zap && fract(4*t) < 0.6 ? -0.55 + (0.95 + 0.25*rand(i))*cos(6.283*i/n) : -5000",
+    "-1.35 + (0.75 + 0.25*rand(i + 9))*sin(6.283*i/n)",
+    "0.3"
+   ],
+   "info": "نبض كهربائي (electric pulse) يحاكي النشاط الكيميائي والبيولوجي الطبيعي أثناء الإخصاب."
+  },
+  {
+   "type": "text",
+   "text": "نبض كهربائي",
+   "position": [
+    -0.55,
+    -0.10000000000000009,
+    0
+   ],
+   "size": 0.68,
+   "color": "#FFEB3B",
+   "visible": "zap"
+  },
+  {
+   "type": "text",
+   "text": "خليتان مندمجتان",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#F0A35E",
+   "visible": "stg == 3 && f3 > 0.6"
+  },
+  {
+   "type": "repeat",
+   "id": "embryo",
+   "count": 64,
+   "var": "k",
+   "template": [
+    {
+     "type": "sphere",
+     "radius": 1,
+     "color": "#E8C39E",
+     "opacity": 0.8,
+     "visible": "stg == 4 && k < NC",
+     "position": [
+      "MX + MS*Rp*sqrt(max(0, 1 - (1 - 2*(k + 0.5)/NC)^2))*cos(2.39996*k)",
+      "MY + MS*Rp*(1 - 2*(k + 0.5)/NC)",
+      "0.2 + MS*Rp*sqrt(max(0, 1 - (1 - 2*(k + 0.5)/NC)^2))*sin(2.39996*k)"
+     ],
+     "scale": "MS*rc",
+     "info": "الجنين (embryo): كل خلية فيه تحمل نسخة من DNA النعجة (Dorset)."
+    },
+    {
+     "type": "sphere",
+     "radius": 1,
+     "color": {
+      "mix": [
+       "#5A5A5A",
+       "#1E88E5"
+      ],
+      "t": "dna"
+     },
+     "visible": "stg == 4 && k < NC",
+     "position": [
+      "MX + MS*(Rp + 0.5*rc)*sqrt(max(0, 1 - (1 - 2*(k + 0.5)/NC)^2))*cos(2.39996*k)",
+      "MY + MS*(Rp + 0.5*rc)*(1 - 2*(k + 0.5)/NC)",
+      "0.2 + MS*(Rp + 0.5*rc)*sqrt(max(0, 1 - (1 - 2*(k + 0.5)/NC)^2))*sin(2.39996*k) + MS*0.3*rc"
+     ],
+     "scale": "0.42*MS*rc"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "الجنين: خلية واحدة",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg == 4 && day == 0 && tr < 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجنين: خليتان",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg == 4 && day == 1 && tr < 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجنين: ٤ خلايا",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg == 4 && day == 2 && tr < 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجنين: ٨ خلايا",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg == 4 && day == 3 && tr < 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجنين: ١٦ خلية",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg == 4 && day == 4 && tr < 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجنين: ٣٢ خلية",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg == 4 && day == 5 && tr < 0.05"
+  },
+  {
+   "type": "text",
+   "text": "الجنين: ٦٤ خلية تقريباً",
+   "position": [
+    -0.9,
+    -0.5000000000000001,
+    0
+   ],
+   "size": 0.68,
+   "color": "#E8C39E",
+   "visible": "stg == 4 && day == 6 && tr < 0.05"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    "lerp(CX, -0.9, f3)",
+    "CY",
+    "lerp(0.47, 0.4, f3)"
+   ],
+   "color": {
+    "mix": [
+     "#5A5A5A",
+     "#1E88E5"
+    ],
+    "t": "dna"
+   },
+   "visible": "stg == 3 && f3 > 0.01"
+  },
+  {
+   "type": "tube",
+   "id": "a1",
+   "x": "(1-u)^2*(2.0999999999999996) + 2*u*(1-u)*(1.7499999999999998) + u^2*(2.1999999999999997)",
+   "y": "(1-u)^2*(2.6500000000000004) + 2*u*(1-u)*(2.0) + u^2*(1.5499999999999998)",
+   "z": "0.1",
+   "range": [
+    0,
+    0.93
+   ],
+   "radius": 0.045,
+   "samples": 30,
+   "color": "#D81B60",
+   "visible": "stg >= 1"
+  },
+  {
+   "type": "cone",
+   "radius": 0.13,
+   "height": 0.3,
+   "position": [
+    2.115147186257614,
+    1.6348528137423854,
+    0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    -2.3562
+   ],
+   "color": "#D81B60",
+   "visible": "stg >= 1"
+  },
+  {
+   "type": "tube",
+   "id": "a2",
+   "x": "(1-u)^2*(-2.0) + 2*u*(1-u)*(-1.6500000000000001) + u^2*(-1.85)",
+   "y": "(1-u)^2*(2.6500000000000004) + 2*u*(1-u)*(2.0) + u^2*(1.5699999999999998)",
+   "z": "0.1",
+   "range": [
+    0,
+    0.93
+   ],
+   "radius": 0.045,
+   "samples": 30,
+   "color": "#D81B60",
+   "visible": "stg >= 2"
+  },
+  {
+   "type": "cone",
+   "radius": 0.13,
+   "height": 0.3,
+   "position": [
+    -1.79939231003413,
+    1.6788065334266207,
+    0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    -3.5769
+   ],
+   "color": "#D81B60",
+   "visible": "stg >= 2"
+  },
+  {
+   "type": "tube",
+   "id": "a3",
+   "x": "(1-u)^2*(1.4499999999999997) + 2*u*(1-u)*(0.9) + u^2*(0.35)",
+   "y": "(1-u)^2*(0.35) + 2*u*(1-u)*(-0.6) + u^2*(-1.1)",
+   "z": "0.1",
+   "range": [
+    0,
+    0.93
+   ],
+   "radius": 0.045,
+   "samples": 30,
+   "color": "#D81B60",
+   "visible": "stg >= 3"
+  },
+  {
+   "type": "cone",
+   "radius": 0.13,
+   "height": 0.3,
+   "position": [
+    0.4387928088075132,
+    -1.0192792647204425,
+    0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    -3.9746
+   ],
+   "color": "#D81B60",
+   "visible": "stg >= 3"
+  },
+  {
+   "type": "tube",
+   "id": "a3b",
+   "x": "(1-u)^2*(-2.1) + 2*u*(1-u)*(-2.25) + u^2*(-1.52)",
+   "y": "(1-u)^2*(0.32999999999999996) + 2*u*(1-u)*(-0.6) + u^2*(-1.1)",
+   "z": "0.1",
+   "range": [
+    0,
+    0.93
+   ],
+   "radius": 0.045,
+   "samples": 30,
+   "color": "#D81B60",
+   "visible": "stg >= 3"
+  },
+  {
+   "type": "cone",
+   "radius": 0.13,
+   "height": 0.3,
+   "position": [
+    -1.6190035937990748,
+    -1.0321893193157023,
+    0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    -2.1713
+   ],
+   "color": "#D81B60",
+   "visible": "stg >= 3"
+  },
+  {
+   "type": "tube",
+   "id": "a4",
+   "x": "(1-u)^2*(-1.05) + 2*u*(1-u)*(-1.2) + u^2*(-1.9)",
+   "y": "(1-u)^2*(-1.9700000000000002) + 2*u*(1-u)*(-2.95) + u^2*(-3.42)",
+   "z": "0.1",
+   "range": [
+    0,
+    0.93
+   ],
+   "radius": 0.045,
+   "samples": 30,
+   "color": "#D81B60",
+   "visible": "stg >= 4"
+  },
+  {
+   "type": "cone",
+   "radius": 0.13,
+   "height": 0.3,
+   "position": [
+    -1.8003734642930689,
+    -3.353107897453918,
+    0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    -4.1211
+   ],
+   "color": "#D81B60",
+   "visible": "stg >= 4"
+  },
+  {
+   "type": "tube",
+   "id": "a5",
+   "x": "(1-u)^2*(-0.9499999999999997) + 2*u*(1-u)*(0.3) + u^2*(1.6)",
+   "y": "(1-u)^2*(-3.95) + 2*u*(1-u)*(-3.1) + u^2*(-3.95)",
+   "z": "0.1",
+   "range": [
+    0,
+    0.93
+   ],
+   "radius": 0.045,
+   "samples": 30,
+   "color": "#D81B60",
+   "visible": "stg == 5"
+  },
+  {
+   "type": "cone",
+   "radius": 0.13,
+   "height": 0.3,
+   "position": [
+    1.4995636463231747,
+    -3.8843300764420756,
+    0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    -2.1499
+   ],
+   "color": "#D81B60",
+   "visible": "stg == 5"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.42,
+    0.42,
+    0.05
+   ],
+   "position": [
+    3.0,
+    0.19999999999999996,
+    0.05
+   ],
+   "color": "#2F9FD8",
+   "visible": "stg >= 1"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    3.0,
+    0.19999999999999996,
+    0.12
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "stg >= 1"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.42,
+    0.42,
+    0.05
+   ],
+   "position": [
+    -1.15,
+    0.49999999999999994,
+    0.05
+   ],
+   "color": "#2F9FD8",
+   "visible": "stg >= 2"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -1.15,
+    0.49999999999999994,
+    0.12
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "stg >= 2"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.42,
+    0.42,
+    0.05
+   ],
+   "position": [
+    0.9500000000000001,
+    -1.9000000000000001,
+    0.05
+   ],
+   "color": "#2F9FD8",
+   "visible": "stg >= 3"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    0.9500000000000001,
+    -1.9000000000000001,
+    0.12
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "stg >= 3"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.42,
+    0.42,
+    0.05
+   ],
+   "position": [
+    -1.9,
+    -2.2,
+    0.05
+   ],
+   "color": "#2F9FD8",
+   "visible": "stg >= 4"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -1.9,
+    -2.2,
+    0.12
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "stg >= 4"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.42,
+    0.42,
+    0.05
+   ],
+   "position": [
+    3.45,
+    -3.25,
+    0.05
+   ],
+   "color": "#2F9FD8",
+   "visible": "stg >= 5"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    3.45,
+    -3.25,
+    0.12
+   ],
+   "size": 0.72,
+   "color": "#FFFFFF",
+   "visible": "stg >= 5"
+  },
+  {
+   "type": "group",
+   "id": "compare",
+   "visible": "cmp",
+   "children": [
+    {
+     "type": "plane",
+     "size": [
+      2.75,
+      2.45
+     ],
+     "position": [
+      2.85,
+      -1.9,
+      -0.35
+     ],
+     "color": "#1A2A45",
+     "opacity": 0.92
+    },
+    {
+     "type": "text",
+     "text": "التكاثر الجنسي: أبوان",
+     "position": [
+      2.85,
+      -0.9,
+      0
+     ],
+     "size": 0.68,
+     "color": "#A5D6A7"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.08,
+     "scale": [
+      1.5,
+      1,
+      1
+     ],
+     "position": [
+      1.85,
+      -1.65,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#5A5A5A",
+       "#3E9A5E"
+      ],
+      "t": "dna"
+     },
+     "info": "حيوان منوي يحمل نصف DNA الأب."
+    },
+    {
+     "type": "tube",
+     "x": "1.73 - 0.45*u",
+     "y": "-1.65 + 0.05*sin(18*u - 6*t)",
+     "z": "0",
+     "range": [
+      0,
+      1
+     ],
+     "radius": 0.015,
+     "samples": 30,
+     "color": "#C8E6C9"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.3,
+     "position": [
+      2.45,
+      -1.65,
+      0
+     ],
+     "color": "#F0A35E"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "position": [
+      2.45,
+      -1.65,
+      0.27
+     ],
+     "color": {
+      "mix": [
+       "#5A5A5A",
+       "#8E24AA"
+      ],
+      "t": "dna"
+     },
+     "info": "بويضة تحمل نصف DNA الأم."
+    },
+    {
+     "type": "cone",
+     "radius": 0.09,
+     "height": 0.25,
+     "rotation": [
+      0,
+      0,
+      -1.5707963267948966
+     ],
+     "position": [
+      3.0,
+      -1.65,
+      0
+     ],
+     "color": "#D81B60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.32,
+     "position": [
+      3.6,
+      -1.65,
+      0
+     ],
+     "color": "#F0A35E",
+     "info": "لاقحة (zygote): نصف DNA نواتها من الأب ونصفه من الأم."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.09,
+     "position": [
+      3.5,
+      -1.65,
+      0.29
+     ],
+     "color": {
+      "mix": [
+       "#5A5A5A",
+       "#3E9A5E"
+      ],
+      "t": "dna"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.09,
+     "position": [
+      3.7,
+      -1.65,
+      0.29
+     ],
+     "color": {
+      "mix": [
+       "#5A5A5A",
+       "#8E24AA"
+      ],
+      "t": "dna"
+     }
+    },
+    {
+     "type": "text",
+     "text": "منوي",
+     "position": [
+      1.6500000000000001,
+      -1.3,
+      0
+     ],
+     "size": 0.6,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "text",
+     "text": "بويضة",
+     "position": [
+      2.45,
+      -2.13,
+      0
+     ],
+     "size": 0.6,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "text",
+     "text": "لاقحة",
+     "position": [
+      3.6,
+      -2.13,
+      0
+     ],
+     "size": 0.6,
+     "color": "#C9D4E2"
+    },
+    {
+     "type": "text",
+     "text": "نصف DNA من الأب\nونصفه من الأم",
+     "position": [
+      2.85,
+      -2.75,
+      0
+     ],
+     "size": 0.62,
+     "color": "#A5D6A7"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "DNA النواة: Dorset",
+   "expr": "stg == 1 ? 100 : (stg == 2 ? 0 : (stg == 3 ? (f3 > 0.5 ? 100 : 0) : 100))",
+   "unit": "٪",
+   "digits": 0
+  },
+  {
+   "label": "DNA النواة: Black face",
+   "expr": "stg == 2 && s2 < 0.5 ? 100 : 0",
+   "unit": "٪",
+   "digits": 0
+  },
+  {
+   "label": "أيام بعد الدمج",
+   "expr": "stg == 4 ? day : (stg == 5 ? 150 : 0)",
+   "unit": "يوم",
+   "digits": 0
+  },
+  {
+   "label": "النعاج المشاركة",
+   "expr": "stg < 2 ? 1 : (stg < 4 ? 2 : 3)",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#1E88E5",
+   "label": "DNA من (Dorset)"
+  },
+  {
+   "color": "#8E24AA",
+   "label": "DNA من (Black face)"
+  },
+  {
+   "color": "#F0A35E",
+   "label": "البويضة"
+  }
+ ],
+ "steps": [
+  {
+   "title": "الخلية الجسدية",
+   "text": "تؤخذ خلية من ضرع نعجة (Dorset) بيضاء الوجه وتوضع في وسط غذائي فقير جداً بالمواد الغذائية، فيؤدي تجويعها إلى وقف انقساماتها وجيناتها النشطة مع بقاء نواتها (الزرقاء) سليمة.",
+   "params": {
+    "stg": 1,
+    "day": 6,
+    "dna": 1,
+    "cmp": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "dorset",
+    "somatic",
+    "dish"
+   ]
+  },
+  {
+   "title": "بويضة بلا نواة",
+   "text": "في تلك الأثناء تؤخذ بويضة غير مخصبة من نعجة (Black face) وتنتزع منها النواة (البنفسجية) بما فيها DNA بماصة دقيقة، فتبقى بويضة فارغة تحوي كل المواد اللازمة لإنتاج جنين. لاحظ القراءة: لم يبق في البويضة DNA نووي.",
+   "params": {
+    "stg": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "pipette",
+    "pnuc",
+    "blackface"
+   ]
+  },
+  {
+   "title": "النبض الكهربائي",
+   "text": "توضع الخلية الجسدية بجانب البويضة ثم يطلق نبض كهربائي يحاكي ما يحدث أثناء الإخصاب، فتندمج نواة الخلية الجسدية مكان نواة البويضة المنزوعة كأي بويضة مخصبة (لاقحة).",
+   "params": {
+    "stg": 3
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "somatic",
+    "egg",
+    "spark"
+   ]
+  },
+  {
+   "title": "مثال الكتاب: بعد حوالي ستة أيام",
+   "text": "ينقسم الجنين، وبعد حوالي ستة أيام (يصبح نحو $٢^{٦} = ٦٤$ خلية تقريباً) يزرع في رحم نعجة أخرى من فصيلة (Black face). حرّك منزلق عمر الجنين من ٠ إلى ٦ لترى الانقسام، ولاحظ أن نواة كل خلية زرقاء.",
+   "params": {
+    "stg": 4,
+    "day": 6,
+    "cmp": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "a4"
+   ]
+  },
+  {
+   "title": "ولادة دوللي",
+   "text": "بعد فترة الحمل ولدت النعجة (Black face) نعجة بيضاء الوجه من فصيلة (Dorset) سميت دوللي، تماثل في صفاتها الوراثية النعجة صاحبة الخلية الجسدية. قارن: في التكاثر الجنسي يأتي نصف DNA اللاقحة من الأب ونصفه من الأم.",
+   "params": {
+    "stg": 5,
+    "cmp": 1,
+    "dna": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "dolly",
+    "dorset"
+   ]
+  }
+ ]
+}

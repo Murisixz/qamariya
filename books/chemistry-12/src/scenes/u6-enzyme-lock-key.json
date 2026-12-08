@@ -1,0 +1,76 @@
+{
+  "format": "qscene",
+  "version": 1,
+  "title": "نموذج القفل والمفتاح لعمل الأنزيم",
+  "description": "الأنزيم (الجسم الأخضر) عامل حفاز حيوي فيه **جزء فعال** شكله يناسب شكل جزيء معين فقط، كما يناسب المفتاحُ قفلَه. يدخل الجزيء في الجزء الفعال فيتكوَّن **معقد (متراكب) أنزيم–جزيء**، ثم تتكوَّن **النواتج** ويتحرر الأنزيم دون أن يتغير. مع أنزيم الدم يظهر داخل الجزيء نموذج لجزيء حمض الكربونيك: $H_{2}CO_{3} \\to H_{2}O + CO_{2}$. غيّر درجة الحرارة والرقم الهيدروجيني: في الحرارة المرتفعة أو في وسط غير مناسب يتغير شكل الجزء الفعال فلا يدخله الجزيء. منحنيات النشاط هنا نموذج تقريبي للتوضيح، والرقم ٦٠٠٬٠٠٠ جزيء في الثانية من الكتاب. **الرسم ليس بمقياس رسم**، والحركة مبطَّأة جداً.",
+  "camera": {"position": [1.2, 2.4, 27], "target": [0.3, 1.4, 0], "fov": 40},
+  "environment": {"background": "#0F1A14", "grid": false, "light": "studio"},
+  "params": [
+    {"id": "enz", "label": "الأنزيم", "type": "choice", "value": 0, "options": [{"label": "أنزيم الدم (H₂CO₃)", "value": 0}, {"label": "يعمل في وسط حامضي", "value": 1}, {"label": "يعمل في وسط قاعدي", "value": 2}]},
+    {"id": "T", "label": "درجة الحرارة", "min": 0, "max": 80, "step": 1, "value": 37, "unit": "°س"},
+    {"id": "pH", "label": "الرقم الهيدروجيني pH", "min": 1, "max": 13, "step": 0.1, "value": 7.4}
+  ],
+  "vars": {
+    "opt": "enz == 0 ? 7.4 : (enz == 1 ? 2 : 8.5)",
+    "AT": "T <= 37 ? exp(-((T - 37)/16)^2) : exp(-((T - 37)/9)^2)",
+    "ApH": "exp(-((pH - opt)/1.5)^2)",
+    "A": "AT*ApH",
+    "Ad": "A < 0.0005 ? 0 : A",
+    "D": "max(clamp((T - 45)/15, 0, 1), clamp((abs(pH - opt) - 2)/3, 0, 1))",
+    "fit": "D < 0.5 ? 1 : 0",
+    "al": "30*deg*(1 - 0.7*D)",
+    "rate": "0.08 + 0.27*A",
+    "ph": "fract(t*rate)",
+    "kA": "smoothstep(0, 0.35, ph)",
+    "kB": "fit == 1 ? 1 : smoothstep(0.35, 0.7, ph)",
+    "bound": "fit == 1 && ph >= 0.35 && ph < 0.6 ? 1 : 0",
+    "kS": "fit == 1 ? smoothstep(0.6, 0.95, ph) : 0",
+    "Bx": "-1.6 + 1.3",
+    "By": "-0.5",
+    "Ex": "fit == 1 ? Bx : Bx + 1.8",
+    "Sx": "ph < 0.35 ? lerp(3.3, Ex, kA) : (fit == 1 ? Bx : lerp(Ex, 3.3, kB))",
+    "Sy": "ph < 0.35 ? lerp(1.4, By, kA) + 0.8*sin(pi*kA) : (fit == 1 ? By : lerp(By, 1.4, kB) + 0.8*sin(pi*kB))",
+    "Srot": "ph < 0.35 ? 1.4*(1 - kA) : (fit == 1 ? 0 : 1.4*kB)",
+    "glow": "bound*(0.5 + 0.5*sin(12*t))",
+    "P1x": "Bx + 3.1*kS",
+    "P1y": "By + 2.1*kS",
+    "P2x": "Bx + 2.9*kS",
+    "P2y": "By - 2.1*kS",
+    "mx": "ph < 0.35 ? 2*kA : (fit == 1 ? (ph < 0.6 ? 2 + 3*(ph - 0.35)/0.25 : 5 + 5*kS) : 2 - 2*kB)"
+  },
+  "time": {"autoplay": true, "loop": "3/rate"},
+  "objects": [
+    {"type": "surface", "id": "enzyme", "x": "-1.6 + 1*(2.15 + 0.14*sin(3*(v) + 0.5)*sin(u) + 0.08*cos(5*u))*sin(u)*cos(v)", "y": "-0.5 + 1*(2.15 + 0.14*sin(3*(v) + 0.5)*sin(u) + 0.08*cos(5*u))*sin(u)*sin(v)", "z": "1*(2.15 + 0.14*sin(3*(v) + 0.5)*sin(u) + 0.08*cos(5*u))*cos(u)*0.85", "uRange": [0.02, "pi - 0.02"], "vRange": ["al", "2*pi - al"], "segments": [28, 44], "color": {"mix": ["#3E9A5E", "#8C7A4E"], "t": "D"}, "emissive": "#0c2a18", "emissiveIntensity": 0.6, "info": "الأنزيم: عامل حفاز حيوي (معظمه بروتين). لا يتغير في نهاية التفاعل ويعمل من جديد."},
+    {"type": "surface", "id": "site", "x": "-1.6 + v*(2.15 + 0.14*sin(3*(al) + 0.5)*sin(u) + 0.08*cos(5*u))*sin(u)*cos(al)", "y": "-0.5 + v*(2.15 + 0.14*sin(3*(al) + 0.5)*sin(u) + 0.08*cos(5*u))*sin(u)*sin(al)", "z": "v*(2.15 + 0.14*sin(3*(al) + 0.5)*sin(u) + 0.08*cos(5*u))*cos(u)*0.85", "uRange": [0.02, "pi - 0.02"], "vRange": [0, 1], "segments": [20, 6], "color": {"mix": ["#9BE3A8", "#B9A27A"], "t": "D"}, "info": "الجزء الفعال (الموقع النشط) في الأنزيم: شكله يناسب شكل الجزيء المتفاعل فقط."},
+    {"type": "surface", "id": "site", "x": "-1.6 + v*(2.15 + 0.14*sin(3*(-al) + 0.5)*sin(u) + 0.08*cos(5*u))*sin(u)*cos(-al)", "y": "-0.5 + v*(2.15 + 0.14*sin(3*(-al) + 0.5)*sin(u) + 0.08*cos(5*u))*sin(u)*sin(-al)", "z": "v*(2.15 + 0.14*sin(3*(-al) + 0.5)*sin(u) + 0.08*cos(5*u))*cos(u)*0.85", "uRange": [0.02, "pi - 0.02"], "vRange": [0, 1], "segments": [20, 6], "color": {"mix": ["#9BE3A8", "#B9A27A"], "t": "D"}, "info": "الجزء الفعال (الموقع النشط) في الأنزيم: شكله يناسب شكل الجزيء المتفاعل فقط."},
+    {"type": "group", "id": "substrate", "position": ["Sx", "Sy", 0.15], "rotation": [0, 0, "Srot"], "visible": "kS == 0", "children": [{"type": "cylinder", "radius": 1.3, "height": 0.55, "segments": 3, "axis": "z", "rotation": [0, 0, "-90*deg"], "color": "#E0A030", "opacity": "0.42 + 0.3*glow", "emissive": true, "emissiveIntensity": 0.25, "info": "الجزيء المتفاعل (المادة التي يعمل عليها الأنزيم): شكله يطابق شكل الجزء الفعال."}, {"type": "group", "position": [0, 0, 0.42], "visible": "enz == 0", "children": [{"type": "sphere", "radius": 0.24, "color": "#4A4A4A", "position": [0, 0, 0]}, {"type": "sphere", "radius": 0.24, "color": "#D63B3B", "position": [-0.8, 0, 0]}, {"type": "sphere", "radius": 0.24, "color": "#D63B3B", "position": [0.4, 0.69, 0]}, {"type": "sphere", "radius": 0.24, "color": "#D63B3B", "position": [0.4, -0.69, 0]}, {"type": "sphere", "radius": 0.15, "color": "#F2F2F2", "position": [-1.05, -0.45, 0.3]}, {"type": "sphere", "radius": 0.15, "color": "#F2F2F2", "position": [0.95, 0.75, 0.3]}, {"type": "rod", "from": [0, 0, 0], "to": [-0.8, 0, 0], "radius": 0.06, "color": "#C9D3DE"}, {"type": "rod", "from": [0, 0, 0], "to": [0.4, 0.69, 0], "radius": 0.06, "color": "#C9D3DE"}, {"type": "rod", "from": [0, 0, 0], "to": [0.4, -0.69, 0], "radius": 0.06, "order": 2, "color": "#C9D3DE"}, {"type": "rod", "from": [-0.8, 0, 0], "to": [-1.05, -0.45, 0.3], "radius": 0.05, "color": "#C9D3DE"}, {"type": "rod", "from": [0.4, 0.69, 0], "to": [0.95, 0.75, 0.3], "radius": 0.05, "color": "#C9D3DE"}]}]},
+    {"type": "group", "id": "prod1", "position": ["P1x", "P1y", 0.15], "visible": "kS > 0 && kS < 0.99", "children": [{"type": "cylinder", "radius": 0.95, "height": 0.55, "segments": 3, "axis": "z", "rotation": [0, 0, "-90*deg"], "color": "#E0A030", "opacity": "0.45*(1 - kS)", "emissive": true, "emissiveIntensity": 0.25, "info": "أحد النواتج."}, {"type": "group", "visible": "enz == 0", "children": [{"type": "sphere", "radius": 0.24, "color": "#4A4A4A", "position": [0, 0, 0], "opacity": "1 - kS*kS"}, {"type": "sphere", "radius": 0.24, "color": "#D63B3B", "position": ["lerp(0.4, 0.8, kS)", "lerp(0.69, 0, kS)", 0], "opacity": "1 - kS*kS"}, {"type": "sphere", "radius": 0.24, "color": "#D63B3B", "position": ["lerp(0.4, -0.8, kS)", "lerp(-0.69, 0, kS)", 0], "opacity": "1 - kS*kS"}, {"type": "rod", "from": [0, 0, 0], "to": ["lerp(0.4, 0.8, kS)", "lerp(0.69, 0, kS)", 0], "radius": 0.06, "order": 2, "color": "#C9D3DE", "opacity": "1 - kS*kS"}, {"type": "rod", "from": [0, 0, 0], "to": ["lerp(0.4, -0.8, kS)", "lerp(-0.69, 0, kS)", 0], "radius": 0.06, "order": 2, "color": "#C9D3DE", "opacity": "1 - kS*kS"}, {"type": "text", "text": "$CO_{2}$", "position": [0, 0.75, 0], "size": 0.95, "color": "#FFF6E6"}]}]},
+    {"type": "group", "id": "prod2", "position": ["P2x", "P2y", 0.15], "visible": "kS > 0 && kS < 0.99", "children": [{"type": "cylinder", "radius": 0.95, "height": 0.55, "segments": 3, "axis": "z", "rotation": [0, 0, "90*deg"], "color": "#E0A030", "opacity": "0.45*(1 - kS)", "emissive": true, "emissiveIntensity": 0.25, "info": "أحد النواتج."}, {"type": "group", "visible": "enz == 0", "children": [{"type": "sphere", "radius": 0.24, "color": "#D63B3B", "position": [0, 0, 0], "opacity": "1 - kS*kS"}, {"type": "sphere", "radius": 0.15, "color": "#F2F2F2", "position": [-0.55, 0.42, 0], "opacity": "1 - kS*kS"}, {"type": "sphere", "radius": 0.15, "color": "#F2F2F2", "position": [0.55, 0.42, 0], "opacity": "1 - kS*kS"}, {"type": "rod", "from": [0, 0, 0], "to": [-0.55, 0.42, 0], "radius": 0.05, "color": "#C9D3DE", "opacity": "1 - kS*kS"}, {"type": "rod", "from": [0, 0, 0], "to": [0.55, 0.42, 0], "radius": 0.05, "color": "#C9D3DE", "opacity": "1 - kS*kS"}, {"type": "text", "text": "$H_{2}O$", "position": [0, -0.7, 0], "size": 0.95, "color": "#FFF6E6"}]}]},
+    {"type": "text", "text": "الأنزيم", "position": [-2.2, -3.25, 0], "size": 1.0, "color": "#9BE3A8"},
+    {"type": "text", "text": "الجزء الفعال", "position": [-0.7000000000000001, 2.1, 0.3], "size": 0.9, "color": "#9BE3A8", "visible": "ph < 0.33 || fit == 0"},
+    {"type": "text", "text": "معقد (متراكب) أنزيم – جزيء", "position": [-0.20000000000000018, 1.7000000000000002, 0.3], "size": 0.95, "color": "#FFD37A", "visible": "bound == 1"},
+    {"type": "text", "text": "الجزيء", "position": ["Sx", "Sy + 1.6", 0.3], "size": 0.9, "color": "#FFD37A", "visible": "ph < 0.3 || (fit == 0 && ph < 0.7)"},
+    {"type": "text", "text": "النواتج", "position": ["Bx + 3.9*kS", "By", 0.3], "size": 0.9, "color": "#FFD37A", "visible": "kS > 0.25 && kS < 0.9"},
+    {"type": "text", "text": "لا يناسب الشكل!", "position": ["Bx + 2.0", "By - 1.8", 0.3], "size": 0.95, "color": "#FF8A80", "visible": "fit == 0 && ph > 0.25 && ph < 0.6"},
+    {"type": "plot", "id": "eplot", "position": [0.4, 5.0, 0], "size": [6.2, 2.4], "x": [0, 10], "y": [0, 9], "grid": false, "title": "طاقة التفاعل", "xLabel": "سير التفاعل", "yLabel": "الطاقة", "functions": [{"expr": "2 - 1.2*smoothstep(4, 6, x) + 2.4*exp(-(x - 5)^2/1.3)", "color": "#5FD08A"}, {"expr": "2 - 1.2*smoothstep(4, 6, x) + 6.5*exp(-(x - 5)^2/1.3)", "color": "#8A94A6", "dashed": true}], "marker": {"x": "mx"}, "info": "منحنى الطاقة: بوجود الأنزيم (الأخضر) يحدث التفاعل بطاقة أقل بكثير منه بدون أنزيم (الرمادي المتقطع)."}
+  ],
+  "readouts": [
+    {"label": "النشاط النسبي للأنزيم", "expr": "100*Ad", "unit": "%", "digits": 0},
+    {"label": "H₂CO₃ المتفكك في الثانية", "expr": "enz == 0 ? 600*Ad : sqrt(-1)", "unit": "ألف جزيء", "digits": 0},
+    {"label": "في الدقيقة", "expr": "enz == 0 ? 36*Ad : sqrt(-1)", "unit": "مليون جزيء", "digits": 1}
+  ],
+  "legend": [
+    {"color": "#3E9A5E", "label": "الأنزيم"},
+    {"color": "#9BE3A8", "label": "الجزء الفعال"},
+    {"color": "#E0A030", "label": "الجزيء المتفاعل"},
+    {"color": "#5FD08A", "label": "بوجود الأنزيم"},
+    {"color": "#8A94A6", "label": "بدون أنزيم"}
+  ],
+  "steps": [
+    {"title": "المفتاح والقفل", "text": "في الشكل (٦–٦) مثَّل الكتاب الأنزيم بالمفتاح والجزيء بالقفل: لا يفتح القفلَ إلا مفتاحُه المناسب. وفي هذا النموذج يظهر الأنزيم جسماً كبيراً فيه **الجزء الفعال**، ولا يرتبط به إلا الجزيء الذي يناسب شكله.", "params": {"enz": 0, "T": 37, "pH": 7.4}, "time": 0.2, "playing": true, "highlight": ["site", "substrate"]},
+    {"title": "المعقد ثم النواتج", "text": "يتكوَّن **معقد (متراكب)** أنزيم–جزيء، ثم تتكوَّن النواتج ويتحرر الأنزيم دون أن يتغير ليعمل من جديد. لاحظ النقطة على منحنى الطاقة: بوجود الأنزيم يحدث التفاعل **بطاقة أقل**.", "params": {"enz": 0, "T": 37, "pH": 7.4}, "time": 1.2, "playing": true, "highlight": ["eplot"]},
+    {"title": "مثال الكتاب: أنزيم في الدم", "text": "جزيء واحد من أنزيم في الدم يحفز تفكك **٦٠٠٬٠٠٠** جزيء من حمض الكربونيك في الثانية: $H_{2}CO_{3} \\to H_{2}O + CO_{2}$، أي ٣٦ مليون جزيء في الدقيقة (عند ٣٧°س والرقم الهيدروجيني ٧٫٤).", "params": {"enz": 0, "T": 37, "pH": 7.4}, "time": 2.3, "playing": true, "highlight": ["prod1", "prod2"]},
+    {"title": "أثر درجة الحرارة", "text": "رفعنا الحرارة إلى ٧٥°س: يتشوه الجزء الفعال فلا يدخله الجزيء، ويكاد نشاط الأنزيم ينعدم. جرّب أيضاً ١٠°س: يعمل الأنزيم ببطء شديد.", "params": {"enz": 0, "T": 75, "pH": 7.4}, "time": 0, "playing": true, "highlight": ["site"]},
+    {"title": "أثر الرقم الهيدروجيني", "text": "بعض الأنزيمات لا تعمل إلا في وسط حامضي، وبعضها في وسط قاعدي، وبعضها يتطلب وسطاً متعادلاً. هذا أنزيم يعمل في وسط حامضي عند pH = ٧: حرّك منزلق الرقم الهيدروجيني إلى ٢ ولاحظ عودة نشاطه.", "params": {"enz": 1, "T": 37, "pH": 7}, "time": 0, "playing": true, "highlight": ["site"]}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "u6",
+ "number": 6,
+ "title": "الهندسة الإحداثية والتحويلات",
+ "titleEn": "Coordinate Geometry and Transformations",
+ "color": "#2E7D4F",
+ "pages": [
+  67,
+  112
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u6/l1.json"
+  },
+  {
+   "include": "content/u6/l2.json"
+  },
+  {
+   "include": "content/u6/l3.json"
+  },
+  {
+   "include": "content/u6/l4.json"
+  },
+  {
+   "include": "content/u6/l5.json"
+  },
+  {
+   "include": "content/u6/l6.json"
+  }
+ ],
+ "questions": "content/u6/review.json"
+}

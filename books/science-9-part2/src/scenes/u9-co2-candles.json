@@ -1,0 +1,835 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "سكب ثاني أكسيد الكربون فوق الشموع",
+ "description": "أنبوبة مليئة بالغاز منكَّسة فوق كأس فيها أربع شمعات مشتعلة على درجات (شكل ٣). غاز **ثاني أكسيد الكربون** أثقل من الهواء بنحو مرة ونصف، فيهبط ويملأ الكأس من القاع إلى أعلى (لوّناه بالأزرق الفاتح لنراه، وهو في الحقيقة عديم اللون)، وهو **لا يشتعل ولا يساعد على الاشتعال** فتنطفئ الشموع. غيّر نوع الغاز وحجمه وقارن، وشاهد على جانبي الكأس تجربتي الجدول (١): عود الثقاب المشتعل وورقتي دوار الشمس المبتلتين. مساحة قاعدة الكأس ٥٠ سم² تقريباً، فارتفاع طبقة الغاز (سم) = الحجم (مل) ÷ ٥٠. الأنبوبة والكأس مرسومتان تخطيطياً وليستا بمقياس رسم.",
+ "camera": {
+  "position": [
+   0,
+   0.3,
+   16.5
+  ],
+  "target": [
+   0,
+   -0.25,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "gas",
+   "label": "الغاز في الأنبوبة",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "ثاني أكسيد الكربون",
+     "value": 1
+    },
+    {
+     "label": "هواء",
+     "value": 0
+    },
+    {
+     "label": "أكسجين",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "label": "حجم الغاز",
+   "min": 50,
+   "max": 500,
+   "step": 25,
+   "value": 450,
+   "unit": "مل"
+  }
+ ],
+ "vars": {
+  "pour": "clamp((t - 0.8)/3.5, 0, 1)",
+  "hcm": "gas == 1 ? (V/50)*pour : 0",
+  "hU": "min(hcm/4, 2.7)",
+  "out1": "hcm >= 1.5 ? 1 : 0",
+  "out2": "hcm >= 3.5 ? 1 : 0",
+  "out3": "hcm >= 5.5 ? 1 : 0",
+  "out4": "hcm >= 7.5 ? 1 : 0",
+  "boost": "gas == 2 ? 1 + 0.7*smoothstep(1.2, 3.0, t) : 1",
+  "splintF": "gas == 1 ? 1 - smoothstep(1.8, 2.3, t) : (gas == 2 ? 1 + 0.8*smoothstep(1.8, 2.5, t) : 1)",
+  "YB": "-1.3",
+  "MY": "-0.85"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 8,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "id": "beaker",
+   "radius": 1.25,
+   "height": 2.75,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    0,
+    0.07499999999999996,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.2,
+   "info": "كأس زجاجية مساحة قاعدتها نحو ٥٠ سم²، فيها أربع شمعات على درجات بارتفاعات مختلفة."
+  },
+  {
+   "type": "disc",
+   "radius": 1.25,
+   "position": [
+    0,
+    -1.31,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.35
+  },
+  {
+   "type": "group",
+   "id": "candles",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.3,
+     "position": [
+      -0.78,
+      -1.1500000000000001,
+      0
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.01,
+     "height": 0.05,
+     "position": [
+      -0.78,
+      -0.9750000000000001,
+      0
+     ],
+     "color": "#2B2B2B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.5,
+      0.9
+     ],
+     "position": [
+      -0.26,
+      -1.05,
+      0
+     ],
+     "color": "#8A6A50"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.3,
+     "position": [
+      -0.26,
+      -0.65,
+      0
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.01,
+     "height": 0.05,
+     "position": [
+      -0.26,
+      -0.47500000000000003,
+      0
+     ],
+     "color": "#2B2B2B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      1.0,
+      0.9
+     ],
+     "position": [
+      0.26,
+      -0.8,
+      0
+     ],
+     "color": "#8A6A50"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.3,
+     "position": [
+      0.26,
+      -0.15000000000000005,
+      0
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.01,
+     "height": 0.05,
+     "position": [
+      0.26,
+      0.024999999999999967,
+      0
+     ],
+     "color": "#2B2B2B"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      1.5,
+      0.9
+     ],
+     "position": [
+      0.78,
+      -0.55,
+      0
+     ],
+     "color": "#8A6A50"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.085,
+     "height": 0.3,
+     "position": [
+      0.78,
+      0.35,
+      0
+     ],
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.01,
+     "height": 0.05,
+     "position": [
+      0.78,
+      0.5249999999999999,
+      0
+     ],
+     "color": "#2B2B2B"
+    }
+   ],
+   "info": "أربع شمعات مشتعلة، ارتفاعات لهبها ٢ و٤ و٦ و٨ سم من قاع الكأس."
+  },
+  {
+   "type": "cone",
+   "id": "flame1",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    -0.78,
+    -0.8400000000000001,
+    0
+   ],
+   "color": "#FFB347",
+   "emissive": true,
+   "emissiveIntensity": 1.3,
+   "scale": [
+    "(1 - out1)*boost*(1 + 0.06*sin(21*t + 0))",
+    "(1 - out1)*boost*(1 + 0.12*sin(17*t + 0))",
+    "(1 - out1)*boost"
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    -0.78,
+    -0.8400000000000001,
+    0
+   ],
+   "color": "#FFD27F",
+   "emissive": true,
+   "emissiveIntensity": 1.0,
+   "opacity": 0.25,
+   "scale": "(1 - out1)*(0.6 + 0.4*boost)"
+  },
+  {
+   "type": "particles",
+   "count": 6,
+   "size": 0.05,
+   "color": "#9AA2AC",
+   "opacity": 0.7,
+   "position": [
+    "-0.78 + 0.05*sin(3*t + i)",
+    "out1 ? -0.8800000000000001 + 0.9*fract(0.45*t + i/n) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "cone",
+   "id": "flame2",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    -0.26,
+    -0.3400000000000001,
+    0
+   ],
+   "color": "#FFB347",
+   "emissive": true,
+   "emissiveIntensity": 1.3,
+   "scale": [
+    "(1 - out2)*boost*(1 + 0.06*sin(21*t + 1))",
+    "(1 - out2)*boost*(1 + 0.12*sin(17*t + 2))",
+    "(1 - out2)*boost"
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    -0.26,
+    -0.3400000000000001,
+    0
+   ],
+   "color": "#FFD27F",
+   "emissive": true,
+   "emissiveIntensity": 1.0,
+   "opacity": 0.25,
+   "scale": "(1 - out2)*(0.6 + 0.4*boost)"
+  },
+  {
+   "type": "particles",
+   "count": 6,
+   "size": 0.05,
+   "color": "#9AA2AC",
+   "opacity": 0.7,
+   "position": [
+    "-0.26 + 0.05*sin(3*t + i)",
+    "out2 ? -0.38000000000000006 + 0.9*fract(0.45*t + i/n) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "cone",
+   "id": "flame3",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    0.26,
+    0.15999999999999995,
+    0
+   ],
+   "color": "#FFB347",
+   "emissive": true,
+   "emissiveIntensity": 1.3,
+   "scale": [
+    "(1 - out3)*boost*(1 + 0.06*sin(21*t + 2))",
+    "(1 - out3)*boost*(1 + 0.12*sin(17*t + 4))",
+    "(1 - out3)*boost"
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    0.26,
+    0.15999999999999995,
+    0
+   ],
+   "color": "#FFD27F",
+   "emissive": true,
+   "emissiveIntensity": 1.0,
+   "opacity": 0.25,
+   "scale": "(1 - out3)*(0.6 + 0.4*boost)"
+  },
+  {
+   "type": "particles",
+   "count": 6,
+   "size": 0.05,
+   "color": "#9AA2AC",
+   "opacity": 0.7,
+   "position": [
+    "0.26 + 0.05*sin(3*t + i)",
+    "out3 ? 0.11999999999999994 + 0.9*fract(0.45*t + i/n) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "cone",
+   "id": "flame4",
+   "radius": 0.08,
+   "height": 0.28,
+   "position": [
+    0.78,
+    0.6599999999999999,
+    0
+   ],
+   "color": "#FFB347",
+   "emissive": true,
+   "emissiveIntensity": 1.3,
+   "scale": [
+    "(1 - out4)*boost*(1 + 0.06*sin(21*t + 3))",
+    "(1 - out4)*boost*(1 + 0.12*sin(17*t + 6))",
+    "(1 - out4)*boost"
+   ]
+  },
+  {
+   "type": "sphere",
+   "radius": 0.2,
+   "position": [
+    0.78,
+    0.6599999999999999,
+    0
+   ],
+   "color": "#FFD27F",
+   "emissive": true,
+   "emissiveIntensity": 1.0,
+   "opacity": 0.25,
+   "scale": "(1 - out4)*(0.6 + 0.4*boost)"
+  },
+  {
+   "type": "particles",
+   "count": 6,
+   "size": 0.05,
+   "color": "#9AA2AC",
+   "opacity": 0.7,
+   "position": [
+    "0.78 + 0.05*sin(3*t + i)",
+    "out4 ? 0.6199999999999999 + 0.9*fract(0.45*t + i/n) : -60",
+    "0"
+   ]
+  },
+  {
+   "type": "cylinder",
+   "id": "layer",
+   "radius": 1.22,
+   "height": "max(0.001, hU)",
+   "position": [
+    0,
+    "YB + hU/2",
+    0
+   ],
+   "color": "#9FD3F5",
+   "opacity": 0.2,
+   "visible": "gas == 1 && hU > 0.01",
+   "info": "طبقة غاز ثاني أكسيد الكربون: أثقل من الهواء فتهبط إلى قاع الكأس وترتفع تدريجياً."
+  },
+  {
+   "type": "disc",
+   "radius": 1.22,
+   "position": [
+    0,
+    "YB + hU",
+    0
+   ],
+   "color": "#9FD3F5",
+   "opacity": 0.45,
+   "visible": "gas == 1 && hU > 0.01"
+  },
+  {
+   "type": "cylinder",
+   "id": "gastube",
+   "radius": 0.45,
+   "height": 1.5,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    0.3,
+    2.35,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.3,
+   "info": "أنبوبة مليئة بالغاز منكَّسة فوق الكأس."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.45,
+   "position": [
+    0.3,
+    3.1,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.3
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.42,
+   "height": "max(0.001, 1.5*(1 - pour))",
+   "position": [
+    0.3,
+    "1.6 + 1.5 - 0.75*(1 - pour)",
+    0
+   ],
+   "color": {
+    "mix": [
+     "#9FD3F5",
+     "#FFF6E6"
+    ],
+    "t": "gas == 2 ? 1 : 0"
+   },
+   "opacity": 0.3,
+   "visible": "gas != 0"
+  },
+  {
+   "type": "text",
+   "text": "الغاز",
+   "position": [
+    1.3,
+    2.7,
+    0
+   ],
+   "size": 0.8,
+   "color": "#9FD3F5"
+  },
+  {
+   "type": "particles",
+   "id": "stream",
+   "count": 60,
+   "size": 0.05,
+   "color": {
+    "mix": [
+     "#9FD3F5",
+     "#FFF6E6"
+    ],
+    "t": "gas == 2 ? 1 : 0"
+   },
+   "position": [
+    "0.3 + 0.7*(rand(i*3 + 1) - 0.5)*(1 + 1.6*fract(0.9*t + rand(i*3 + 2)))",
+    "gas != 0 && pour > 0 && pour < 1 ? 1.6 - fract(0.9*t + rand(i*3 + 2))*(1.6 - YB - hU) : -60",
+    "0.7*(rand(i*3 + 3) - 0.5)"
+   ]
+  },
+  {
+   "type": "group",
+   "id": "tests",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.2,
+     "height": 1.1,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      2.3,
+      -0.85,
+      0
+     ],
+     "color": "#CFE8F2",
+     "opacity": 0.25
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.18,
+     "height": 1.0,
+     "position": [
+      2.3,
+      -0.88,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#9FD3F5",
+       "#FFF6E6"
+      ],
+      "t": "gas == 2 ? 1 : 0"
+     },
+     "opacity": 0.18,
+     "visible": "gas != 0"
+    },
+    {
+     "type": "cylinder",
+     "id": "splint",
+     "radius": 0.025,
+     "height": 1.2,
+     "position": [
+      2.3,
+      "MY + 1.05 - 0.75*smoothstep(0.5, 2.5, t)",
+      0
+     ],
+     "color": "#C9A26A"
+    },
+    {
+     "type": "cone",
+     "radius": 0.06,
+     "height": 0.2,
+     "position": [
+      2.3,
+      "MY + 0.52 - 0.75*smoothstep(0.5, 2.5, t)",
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "color": "#FFB347",
+     "emissive": true,
+     "emissiveIntensity": 1.3,
+     "scale": "splintF*(1 + 0.1*sin(19*t))"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.2,
+     "height": 1.1,
+     "open": true,
+     "doubleSided": true,
+     "position": [
+      -2.3,
+      -0.85,
+      0
+     ],
+     "color": "#CFE8F2",
+     "opacity": 0.25
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.18,
+     "height": 1.0,
+     "position": [
+      -2.3,
+      -0.88,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#9FD3F5",
+       "#FFF6E6"
+      ],
+      "t": "gas == 2 ? 1 : 0"
+     },
+     "opacity": 0.18,
+     "visible": "gas != 0"
+    },
+    {
+     "type": "box",
+     "id": "blueLitmus",
+     "size": [
+      0.1,
+      0.7,
+      0.01
+     ],
+     "position": [
+      -2.38,
+      -0.9,
+      0.05
+     ],
+     "color": {
+      "mix": [
+       "#3B6FD8",
+       "#C0453F"
+      ],
+      "t": "gas == 1 ? smoothstep(0.5, 3.5, t) : 0"
+     }
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.7,
+      0.01
+     ],
+     "position": [
+      -2.22,
+      -0.9,
+      0.05
+     ],
+     "color": "#C0453F"
+    }
+   ],
+   "info": "تجربتا الجدول (١): عود ثقاب مشتعل في أنبوبة الغاز، وورقتا دوار الشمس المبتلتان في أنبوبة الغاز."
+  },
+  {
+   "type": "text",
+   "text": "عود ثقاب مشتعل",
+   "position": [
+    2.3,
+    -1.65,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "دوار شمس مبتل",
+   "position": [
+    -2.3,
+    -1.65,
+    0
+   ],
+   "size": 0.75,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "انطفأ",
+   "position": [
+    2.3,
+    0.35,
+    0.2
+   ],
+   "size": 0.72,
+   "color": "#E3A33B",
+   "visible": "gas == 1 && t > 2"
+  },
+  {
+   "type": "text",
+   "text": "يزداد اشتعالاً",
+   "position": [
+    2.3,
+    0.35,
+    0.2
+   ],
+   "size": 0.72,
+   "color": "#E3A33B",
+   "visible": "gas == 2 && t > 2"
+  },
+  {
+   "type": "text",
+   "text": "يبقى مشتعلاً",
+   "position": [
+    2.3,
+    0.35,
+    0.2
+   ],
+   "size": 0.72,
+   "color": "#E3A33B",
+   "visible": "gas == 0 && t > 2"
+  },
+  {
+   "type": "text",
+   "text": "الزرقاء احمرّت",
+   "position": [
+    -2.3,
+    0.35,
+    0.2
+   ],
+   "size": 0.72,
+   "color": "#E3A33B",
+   "visible": "gas == 1 && t > 3"
+  },
+  {
+   "type": "text",
+   "text": "لا تغيّر",
+   "position": [
+    -2.3,
+    0.35,
+    0.2
+   ],
+   "size": 0.72,
+   "color": "#E3A33B",
+   "visible": "gas != 1 && t > 3"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "ارتفاع طبقة الغاز في الكأس",
+   "expr": "hcm",
+   "unit": "سم",
+   "digits": 1
+  },
+  {
+   "label": "الشموع المشتعلة",
+   "expr": "4 - out1 - out2 - out3 - out4",
+   "digits": 0
+  },
+  {
+   "label": "كثافة الغاز ÷ كثافة الهواء",
+   "expr": "gas == 1 ? 1.5 : (gas == 2 ? 1.1 : 1)",
+   "digits": 1
+  }
+ ],
+ "legend": [
+  {
+   "color": "#9FD3F5",
+   "label": "ثاني أكسيد الكربون (ملوّن للتوضيح)"
+  }
+ ],
+ "steps": [
+  {
+   "title": "شكل (٣)",
+   "text": "أربع شمعات مشتعلة على درجات: لهبها على ارتفاع ٢ و٤ و٦ و٨ سم من قاع الكأس. فوقها أنبوبة مليئة بغاز ثاني أكسيد الكربون. اضغط إعادة التشغيل لتكرار السكب.",
+   "params": {
+    "gas": 1,
+    "V": 450
+   },
+   "time": 0,
+   "playing": false,
+   "highlight": [
+    "candles",
+    "gastube"
+   ]
+  },
+  {
+   "title": "الجدول (١): نكّس الأنبوبة",
+   "text": "شغّل الحركة: يهبط الغاز لأنه **أثقل من الهواء** ويملأ الكأس من القاع، فتنطفئ **الشمعة السفلى أولاً** ثم التي تليها حتى تنطفئ الشموع الأربع: الغاز **لا يشتعل ولا يساعد على الاشتعال**.",
+   "params": {
+    "gas": 1,
+    "V": 450
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "layer"
+   ]
+  },
+  {
+   "title": "حجم أقل من الغاز",
+   "text": "اجعل الحجم **٢٥٠ مل**: ترتفع طبقة الغاز ٢٥٠ ÷ ٥٠ = **٥ سم** فقط، فتنطفئ الشمعتان السفليان وتبقى العلويتان مشتعلتين. جرّب حجوماً أخرى وتوقّع عدد الشموع التي تنطفئ.",
+   "params": {
+    "gas": 1,
+    "V": 250
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "layer",
+    "flame3",
+    "flame4"
+   ]
+  },
+  {
+   "title": "هواء وأكسجين",
+   "text": "اختر «هواء»: لا يتغير شيء. ثم اختر «أكسجين»: يزداد اشتعال الشموع لأن الأكسجين يساعد على الاشتعال. أي الغازات يصلح لإطفاء الحرائق؟",
+   "params": {
+    "gas": 2,
+    "V": 450
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "candles"
+   ]
+  },
+  {
+   "title": "عود الثقاب ودوار الشمس",
+   "text": "على جانبي الكأس تجربتا الجدول (١) مع ثاني أكسيد الكربون: **ينطفئ** عود الثقاب المشتعل، وتحمرّ **ورقة دوار الشمس الزرقاء** المبتلة لأن الغاز يذوب في الماء مكوناً حمض الكربونيك الضعيف. لذلك يستخدم الغاز في إطفاء الحرائق.",
+   "params": {
+    "gas": 1,
+    "V": 450
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "splint"
+   ]
+  }
+ ]
+}

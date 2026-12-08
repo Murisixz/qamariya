@@ -1,0 +1,1044 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الصورة القطبية: المقياس والسعة",
+ "description": "النقطة ع في مستوى آرجاند تمثل العدد $ع = س + ت ص$ ، والمتجه من نقطة الأصل و إليها طوله المقياس $ر = \\sqrt{س^{٢} + ص^{٢}}$ ويصنع السعة هـ (القوس الأصفر) مع الاتجاه الموجب للمحور الحقيقي، حيث $جتا هـ = \\frac{س}{ر}$ و $جا هـ = \\frac{ص}{ر}$ ، فيكون $ع = ر (جتا هـ + ت جا هـ) = [ر ، هـ]$ (تعريف ١ – ٦). حرّك منزلقي س و ص، واعرض معه $-ع$ و ع̄ و $\\frac{١}{ع}$ (مثال ١ – ١٧). تعرض القراءات السعة الأساسية بين ٠ و $٢\\pi$ .",
+ "camera": {
+  "position": [
+   0,
+   -1.4,
+   28
+  ],
+  "target": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "الجزء الحقيقي س",
+   "min": -4,
+   "max": 4,
+   "step": 0.01,
+   "value": 3
+  },
+  {
+   "id": "b",
+   "label": "الجزء التخيلي ص",
+   "min": -4,
+   "max": 4,
+   "step": 0.01,
+   "value": 4
+  },
+  {
+   "id": "sh",
+   "label": "اعرض معه",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "لا شيء",
+     "value": 0
+    },
+    {
+     "label": "السالب −ع",
+     "value": 1
+    },
+    {
+     "label": "المرافق ع̄",
+     "value": 2
+    },
+    {
+     "label": "المقلوب ١/ع",
+     "value": 3
+    },
+    {
+     "label": "الثلاثة",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "label": "أضف إلى السعة دورة كاملة ٢π",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "r": "hypot(a, b)",
+  "rs": "max(r, 0.001)",
+  "th0": "atan2(b, a)",
+  "th": "th0 < 0 ? th0 + tau : th0",
+  "thd": "th/deg",
+  "ia": "a/(rs*rs)",
+  "ib": "-b/(rs*rs)",
+  "shN": "(sh == 1 || sh == 4) && r > 0.05",
+  "shC": "(sh == 2 || sh == 4) && r > 0.05",
+  "shI": "(sh == 3 || sh == 4) && r >= 0.25",
+  "p": "turn ? smoothstep(0.4, 3.4, t) : 0",
+  "ga": "th + tau*p"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 5,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 11,
+   "var": "gi",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       -5,
+       "gi - 5",
+       0
+      ],
+      [
+       5,
+       "gi - 5",
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       "gi - 5",
+       -5,
+       0
+      ],
+      [
+       "gi - 5",
+       5,
+       0
+      ]
+     ],
+     "color": "#22324a",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -5.2,
+    0,
+    0
+   ],
+   "to": [
+    5.4,
+    0,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -5.2,
+    0
+   ],
+   "to": [
+    0,
+    5.4,
+    0
+   ],
+   "thickness": 0.022,
+   "headSize": 0.1,
+   "color": "#8C9AAD"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    1,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -0.3,
+    1,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -1,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-١",
+   "position": [
+    -0.3,
+    -1,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    2,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.3,
+    2,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٢",
+   "position": [
+    -2,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٢",
+   "position": [
+    -0.3,
+    -2,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    3,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -0.3,
+    3,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٣",
+   "position": [
+    -3,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٣",
+   "position": [
+    -0.3,
+    -3,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    4,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.3,
+    4,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٤",
+   "position": [
+    -4,
+    -0.32,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "-٤",
+   "position": [
+    -0.3,
+    -4,
+    0
+   ],
+   "size": 0.75,
+   "color": "#7f8ea3"
+  },
+  {
+   "type": "text",
+   "text": "حقيقي",
+   "position": [
+    4.4,
+    0.42,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "تخيلي",
+   "position": [
+    0.62,
+    5.3,
+    0
+   ],
+   "size": 0.8,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "و",
+   "position": [
+    -0.28,
+    -0.3,
+    0
+   ],
+   "size": 0.9,
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.06,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "color": "#AEB8C4"
+  },
+  {
+   "type": "text",
+   "text": "الربع الأول",
+   "position": [
+    3.3,
+    4.6,
+    0
+   ],
+   "size": 0.75,
+   "color": "#56657c"
+  },
+  {
+   "type": "text",
+   "text": "الربع الثاني",
+   "position": [
+    -3.3,
+    4.6,
+    0
+   ],
+   "size": 0.75,
+   "color": "#56657c"
+  },
+  {
+   "type": "text",
+   "text": "الربع الثالث",
+   "position": [
+    -3.3,
+    -4.6,
+    0
+   ],
+   "size": 0.75,
+   "color": "#56657c"
+  },
+  {
+   "type": "text",
+   "text": "الربع الرابع",
+   "position": [
+    3.3,
+    -4.6,
+    0
+   ],
+   "size": 0.75,
+   "color": "#56657c"
+  },
+  {
+   "type": "curve",
+   "id": "circ",
+   "x": "r*cos(u*tau)",
+   "y": "r*sin(u*tau)",
+   "z": 0,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 120,
+   "dashed": true,
+   "color": "#95A5A6",
+   "width": 1.5,
+   "visible": "r > 0.05"
+  },
+  {
+   "type": "curve",
+   "x": "cos(u*tau)",
+   "y": "sin(u*tau)",
+   "z": 0,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 90,
+   "dashed": true,
+   "color": "#9B6BD6",
+   "opacity": 0.7,
+   "width": 1.2,
+   "visible": "shI"
+  },
+  {
+   "type": "text",
+   "text": "دائرة الوحدة",
+   "position": [
+    0.75,
+    -1.25,
+    0
+   ],
+   "size": 0.7,
+   "color": "#9B6BD6",
+   "visible": "shI"
+  },
+  {
+   "type": "line",
+   "id": "projX",
+   "points": [
+    [
+     "a",
+     "b",
+     0
+    ],
+    [
+     "a",
+     0,
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#AEB8C4",
+   "width": 1.6
+  },
+  {
+   "type": "line",
+   "id": "projY",
+   "points": [
+    [
+     "a",
+     "b",
+     0
+    ],
+    [
+     0,
+     "b",
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#AEB8C4",
+   "width": 1.6
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    "a",
+    "b >= 0 ? -0.72 : 0.42",
+    0
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6",
+   "visible": "!shC && !shN"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    "a >= 0 ? -0.75 : 0.45",
+    "b",
+    0
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6",
+   "visible": "!shC && !shN"
+  },
+  {
+   "type": "curve",
+   "id": "arc",
+   "x": "0.7*cos(u*th)",
+   "y": "0.7*sin(u*th)",
+   "z": 0.01,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 60,
+   "color": "#F1C40F",
+   "width": 3.5,
+   "visible": "r > 0.05"
+  },
+  {
+   "type": "text",
+   "id": "argtext",
+   "text": "هـ",
+   "position": [
+    "1.1*cos(th/2)",
+    "1.1*sin(th/2)",
+    0
+   ],
+   "size": 1.1,
+   "color": "#F1C40F",
+   "visible": "r > 0.05"
+  },
+  {
+   "type": "arrow",
+   "id": "vec",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "a",
+    "b",
+    0
+   ],
+   "color": "#4C7BD9",
+   "thickness": 0.055,
+   "headSize": 0.15
+  },
+  {
+   "type": "text",
+   "text": "ر",
+   "position": [
+    "a/2 - 0.38*b/rs",
+    "b/2 + 0.38*a/rs",
+    0
+   ],
+   "size": 1.1,
+   "color": "#8FB0F0",
+   "visible": "r > 0.6"
+  },
+  {
+   "type": "sphere",
+   "id": "zpt",
+   "radius": 0.17,
+   "position": [
+    "a",
+    "b",
+    0.02
+   ],
+   "color": "#4C7BD9",
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "info": "النقطة $(س ، ص)$ تمثل العدد $ع = س + ت ص = ر (جتا هـ + ت جا هـ)$ ؛ حرّك منزلقي الجزء الحقيقي والجزء التخيلي لتحريكها."
+  },
+  {
+   "type": "text",
+   "text": "ع",
+   "position": [
+    "a + 0.5*a/rs",
+    "b + 0.5*b/rs + (r < 0.05 ? 0.5 : 0)",
+    0
+   ],
+   "size": 1.1,
+   "color": "#FFF6E6",
+   "background": "#0A101Ca6"
+  },
+  {
+   "type": "group",
+   "id": "neg",
+   "visible": "shN",
+   "children": [
+    {
+     "type": "line",
+     "points": [
+      [
+       "a",
+       "b",
+       0
+      ],
+      [
+       "-a",
+       "-b",
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#E0574F",
+     "opacity": 0.6,
+     "width": 1.2
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "-a",
+      "-b",
+      0
+     ],
+     "color": "#E0574F",
+     "thickness": 0.045,
+     "headSize": 0.13
+    },
+    {
+     "type": "sphere",
+     "radius": 0.15,
+     "position": [
+      "-a",
+      "-b",
+      0.02
+     ],
+     "color": "#E0574F",
+     "info": "$-ع = [ر ، هـ + \\pi]$ : له مقياس ع نفسه وسعته تزيد بمقدار π ، فهو نظير ع بالنسبة لنقطة الأصل."
+    },
+    {
+     "type": "text",
+     "text": "-ع",
+     "position": [
+      "-a - 0.5*a/rs",
+      "-b - 0.5*b/rs",
+      0
+     ],
+     "size": 1.1,
+     "color": "#F5A3A0",
+     "background": "#0A101Ca6"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "conj",
+   "visible": "shC",
+   "children": [
+    {
+     "type": "line",
+     "points": [
+      [
+       "a",
+       "b",
+       0
+      ],
+      [
+       "a",
+       "-b",
+       0
+      ]
+     ],
+     "dashed": true,
+     "color": "#3E9A5E",
+     "opacity": 0.8,
+     "width": 1.4
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "a",
+      "-b",
+      0
+     ],
+     "color": "#3E9A5E",
+     "thickness": 0.045,
+     "headSize": 0.13
+    },
+    {
+     "type": "curve",
+     "x": "0.95*cos(-u*th)",
+     "y": "0.95*sin(-u*th)",
+     "z": 0.01,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 50,
+     "color": "#3E9A5E",
+     "width": 2,
+     "dashed": true
+    },
+    {
+     "type": "sphere",
+     "radius": 0.15,
+     "position": [
+      "a",
+      "-b",
+      0.02
+     ],
+     "color": "#3E9A5E",
+     "info": "المرافق $ع̄ = س - ت ص = [ر ، -هـ]$ : انعكاس ع في المحور الحقيقي، له المقياس نفسه وسعته بإشارة مخالفة."
+    },
+    {
+     "type": "text",
+     "text": "ع̄",
+     "position": [
+      "a + 0.5*a/rs",
+      "-b - 0.5*b/rs",
+      0
+     ],
+     "size": 1.1,
+     "color": "#8FD6A6",
+     "background": "#0A101Ca6"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "inv",
+   "visible": "shI",
+   "children": [
+    {
+     "type": "arrow",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "ia",
+      "ib",
+      0
+     ],
+     "color": "#9B6BD6",
+     "thickness": 0.04,
+     "headSize": 0.12
+    },
+    {
+     "type": "sphere",
+     "radius": 0.14,
+     "position": [
+      "ia",
+      "ib",
+      0.03
+     ],
+     "color": "#9B6BD6",
+     "info": "المقلوب $\\frac{١}{ع} = \\frac{ع̄}{ر^{٢}} = [\\frac{١}{ر} ، -هـ]$ : في اتجاه المرافق، وطوله مقلوب ر."
+    },
+    {
+     "type": "text",
+     "text": "١/ع",
+     "position": [
+      "ia + 0.6*a/rs",
+      "ib - 0.6*b/rs",
+      0
+     ],
+     "size": 1.05,
+     "color": "#D2B8F5",
+     "background": "#0A101Ca6"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "turnG",
+   "visible": "turn && r > 0.05",
+   "children": [
+    {
+     "type": "curve",
+     "id": "spiral",
+     "x": "(1.25 + 0.45*u)*cos(u*ga)",
+     "y": "(1.25 + 0.45*u)*sin(u*ga)",
+     "z": 0.01,
+     "range": [
+      0,
+      1
+     ],
+     "samples": 140,
+     "color": "#FFD966",
+     "width": 2.5,
+     "visible": "p > 0.01"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      "r*cos(ga)",
+      "r*sin(ga)",
+      0.015
+     ],
+     "color": "#8FB0F0",
+     "opacity": 0.55,
+     "thickness": 0.05,
+     "headSize": 0.14,
+     "visible": "p > 0.01 && p < 0.995"
+    },
+    {
+     "type": "text",
+     "text": "$هـ + ٢\\pi$",
+     "position": [
+      "2.15*cos(th + 0.35)",
+      "2.15*sin(th + 0.35)",
+      0
+     ],
+     "size": 1.0,
+     "color": "#FFD966",
+     "visible": "p > 0.97",
+     "background": "#0E1626cc"
+    }
+   ]
+  }
+ ],
+ "readouts": [
+  {
+   "label": "المقياس ر",
+   "expr": "r",
+   "digits": 2
+  },
+  {
+   "label": "السعة هـ",
+   "expr": "r > 0 ? thd : 0/0",
+   "unit": "°",
+   "digits": 1
+  },
+  {
+   "label": "جتا هـ",
+   "expr": "a/r",
+   "digits": 3
+  },
+  {
+   "label": "جا هـ",
+   "expr": "b/r",
+   "digits": 3
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "ع"
+  },
+  {
+   "color": "#E0574F",
+   "label": "−ع"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "ع̄"
+  },
+  {
+   "color": "#9B6BD6",
+   "label": "١/ع"
+  },
+  {
+   "color": "#F1C40F",
+   "label": "السعة هـ"
+  }
+ ],
+ "steps": [
+  {
+   "title": "العدد نقطة ومتجه",
+   "text": "العدد $ع = ٣ + ٤ ت$ تمثله النقطة $(٣ ، ٤)$ في مستوى آرجاند، ويمثله المتجه من نقطة الأصل و إليها. طول المتجه هو المقياس $ر = \\sqrt{س^{٢} + ص^{٢}} = \\sqrt{٩ + ١٦} = ٥$ (مبرهنة فيثاغورث في المثلث القائم ذي الضلعين المتقطعين). حرّك منزلقي س و ص ولاحظ الدائرة المتقطعة التي نصف قطرها ر.",
+   "params": {
+    "a": 3,
+    "b": 4,
+    "sh": 0,
+    "turn": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.4,
+     28
+    ],
+    "target": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "highlight": [
+    "vec",
+    "projX",
+    "projY"
+   ]
+  },
+  {
+   "title": "السعة هـ",
+   "text": "السعة هـ هي الزاوية (القوس الأصفر) التي يصنعها المتجه مع الاتجاه الموجب للمحور الحقيقي، و $جتا هـ = \\frac{س}{ر}$ ، $جا هـ = \\frac{ص}{ر}$ . هنا ع في الربع الثالث فكلتاهما سالبة والسعة أكبر من ١٨٠°. حرّك ع إلى الأرباع الأربعة وراقب إشارتي جتا هـ و جا هـ في القراءات.",
+   "params": {
+    "a": -3,
+    "b": -2,
+    "sh": 0,
+    "turn": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     -1.4,
+     28
+    ],
+    "target": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "highlight": [
+    "arc",
+    "argtext"
+   ]
+  },
+  {
+   "title": "مثال (١ – ١٤) من الكتاب",
+   "text": "العدد $-١ + \\sqrt{٣} ت$ : $س = -١$ ، $ص = \\sqrt{٣}$ ، فيكون $ر = \\sqrt{١ + ٣} = ٢$ ، و $جتا هـ = -\\frac{١}{٢}$ ، $جا هـ = \\frac{\\sqrt{٣}}{٢}$ . جتا سالبة وجا موجبة، فالسعة في الربع الثاني: $هـ = \\pi - \\frac{\\pi}{٣} = \\frac{٢\\pi}{٣}$ أي ١٢٠°. قارن بالقراءات.",
+   "params": {
+    "a": -1,
+    "b": 1.7320508,
+    "sh": 0,
+    "turn": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     -0.9,
+     17
+    ],
+    "target": [
+     0,
+     0.35,
+     0
+    ]
+   },
+   "highlight": [
+    "zpt",
+    "arc"
+   ]
+  },
+  {
+   "title": "السالب والمرافق والمقلوب (مثال ١ – ١٧)",
+   "text": "$-ع = [ر ، هـ + \\pi]$ (الأحمر) نظير ع بالنسبة لنقطة الأصل، و $ع̄ = [ر ، -هـ]$ (الأخضر) انعكاس ع في المحور الحقيقي، و $\\frac{١}{ع} = [\\frac{١}{ر} ، -هـ]$ (البنفسجي) في اتجاه المرافق وطوله مقلوب ر، فيقع داخل دائرة الوحدة عندما $ر > ١$ . جرّب كلاً منها وحده من «اعرض معه».",
+   "params": {
+    "a": 1.8,
+    "b": 1.2,
+    "sh": 4,
+    "turn": 0
+   },
+   "camera": {
+    "position": [
+     0,
+     -0.9,
+     17
+    ],
+    "target": [
+     0,
+     0.35,
+     0
+    ]
+   },
+   "highlight": [
+    "neg",
+    "conj",
+    "inv"
+   ]
+  },
+  {
+   "title": "السعة ليست وحيدة",
+   "text": "شاهد المتجه الباهت يدور دورة كاملة $٢\\pi$ ثم يعود إلى موضع ع نفسه: $[ر ، هـ] = [ر ، هـ + ٢ ك \\pi]$ لأي عدد صحيح ك . لذلك نختار عادة السعة بين ٠ و $٢\\pi$ ، وهي التي تعرضها القراءات.",
+   "params": {
+    "a": -1,
+    "b": 1.7320508,
+    "sh": 0,
+    "turn": 1
+   },
+   "camera": {
+    "position": [
+     0,
+     -0.9,
+     17
+    ],
+    "target": [
+     0,
+     0.35,
+     0
+    ]
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "turnG"
+   ]
+  }
+ ]
+}

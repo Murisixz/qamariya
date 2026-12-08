@@ -1,0 +1,1915 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qamariya.github.io/format/schema/qbook.schema.json",
+  "title": "QBook book.json (Qamariya book package manifest)",
+  "description": "See format/SPEC.md. Lesson and unit files can be validated with #/$defs/lessonFile and #/$defs/unitFile.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "id",
+    "version",
+    "language",
+    "title",
+    "units"
+  ],
+  "properties": {
+    "format": {
+      "const": "qbook"
+    },
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]{3,100}$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "rtl",
+        "ltr"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+    },
+    "country": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "primary",
+            "basic",
+            "secondary",
+            "university",
+            "other"
+          ]
+        }
+      }
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cover": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+      "description": "Path inside the package, relative to its root."
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "original": {
+      "$ref": "#/$defs/original"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unit"
+      },
+      "minItems": 1
+    },
+    "glossary": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "definition": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "lesson": {
+                "type": "string"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Original page INDEX (1-based position in the PDF / image list)."
+              }
+            },
+            "required": [
+              "term"
+            ]
+          }
+        },
+        {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        }
+      ]
+    },
+    "questions": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        }
+      ]
+    },
+    "tests": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "questionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "shuffle": {
+                "type": "boolean"
+              },
+              "timeLimitMinutes": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "pick": {
+                "type": "object",
+                "properties": {
+                  "units": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "lessons": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "types": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "mcq",
+                        "multi",
+                        "truefalse",
+                        "fill",
+                        "numeric",
+                        "order",
+                        "match",
+                        "open"
+                      ]
+                    }
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "book",
+                        "author",
+                        "generated"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ]
+          }
+        },
+        {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "pdf": {
+          "type": "string"
+        },
+        "pdfUrl": {
+          "type": "string"
+        },
+        "pdfEvidence": {
+          "type": "string"
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "rights": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string"
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "complete",
+                "partial",
+                "draft"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "original": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "pdf",
+            "images"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+            "description": "Path inside the package, relative to its root."
+          },
+          "minItems": 1
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pageImages": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+            "description": "Path inside the package, relative to its root."
+          }
+        },
+        "pageLabels": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "firstNumberedPage": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Original page INDEX (1-based position in the PDF / image list)."
+                },
+                "firstNumber": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "firstNumberedPage",
+                "firstNumber"
+              ]
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "pdf"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "file"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "images"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pages"
+            ]
+          }
+        }
+      ]
+    },
+    "unit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "unit",
+            "front",
+            "back"
+          ],
+          "description": "front/back = unnumbered matter (preface, appendix)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "titleEn": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Original page INDEX (1-based position in the PDF / image list)."
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[first, last] original page indexes."
+        },
+        "intro": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+          }
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lesson"
+          }
+        },
+        "questions": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/question"
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+              "description": "Path inside the package, relative to its root."
+            }
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "include": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        }
+      },
+      "if": {
+        "required": [
+          "include"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "id",
+          "title",
+          "lessons"
+        ]
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "titleEn": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Original page INDEX (1-based position in the PDF / image list)."
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[first, last] original page indexes."
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+          }
+        },
+        "keyTerms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kind": {
+          "enum": [
+            "lesson",
+            "review",
+            "reading",
+            "lab"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "questions": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/question"
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+              "description": "Path inside the package, relative to its root."
+            }
+          ]
+        },
+        "include": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        }
+      },
+      "if": {
+        "required": [
+          "include"
+        ]
+      },
+      "then": {},
+      "else": {
+        "required": [
+          "id",
+          "title",
+          "blocks"
+        ]
+      }
+    },
+    "unitFile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "unit",
+            "front",
+            "back"
+          ],
+          "description": "front/back = unnumbered matter (preface, appendix)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "titleEn": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Original page INDEX (1-based position in the PDF / image list)."
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[first, last] original page indexes."
+        },
+        "intro": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+          }
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lesson"
+          }
+        },
+        "questions": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/question"
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+              "description": "Path inside the package, relative to its root."
+            }
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "description": "A unit file loaded through `include` (fields may also come from the including object)."
+    },
+    "lessonFile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "titleEn": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Original page INDEX (1-based position in the PDF / image list)."
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[first, last] original page indexes."
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+          }
+        },
+        "keyTerms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kind": {
+          "enum": [
+            "lesson",
+            "review",
+            "reading",
+            "lab"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "questions": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/question"
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+              "description": "Path inside the package, relative to its root."
+            }
+          ]
+        }
+      },
+      "description": "A lesson file loaded through `include`."
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Original page INDEX (1-based position in the PDF / image list)."
+        },
+        "origin": {
+          "enum": [
+            "book",
+            "added"
+          ]
+        },
+        "fallback": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "heading"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "heading"
+              },
+              "text": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "level": {
+                "enum": [
+                  2,
+                  3
+                ]
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "paragraph"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "paragraph"
+              },
+              "text": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "list"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "list"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                }
+              },
+              "style": {
+                "enum": [
+                  "bullet",
+                  "number",
+                  "abjad"
+                ]
+              }
+            },
+            "required": [
+              "items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "image"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "image"
+              },
+              "src": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+                "description": "Path inside the package, relative to its root."
+              },
+              "caption": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "alt": {
+                "type": "string"
+              },
+              "credit": {
+                "type": "string"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "src"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "gallery"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "gallery"
+              },
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+                      "description": "Path inside the package, relative to its root."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                    },
+                    "alt": {
+                      "type": "string"
+                    },
+                    "credit": {
+                      "type": "string"
+                    },
+                    "width": {
+                      "type": "number",
+                      "minimum": 0.2,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "src"
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "images"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "equation"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "equation"
+              },
+              "tex": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "dir": {
+                "enum": [
+                  "rtl",
+                  "ltr",
+                  "auto"
+                ]
+              }
+            },
+            "required": [
+              "tex"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "callout"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "callout"
+              },
+              "variant": {
+                "enum": [
+                  "note",
+                  "tip",
+                  "important",
+                  "warning",
+                  "definition",
+                  "law",
+                  "fact",
+                  "think",
+                  "history",
+                  "remember",
+                  "summary"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "text": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/block"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "definition"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "definition"
+              },
+              "term": {
+                "type": "string"
+              },
+              "termEn": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              }
+            },
+            "required": [
+              "term",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "example"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "example"
+              },
+              "title": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "problem": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "given": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                }
+              },
+              "solution": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/block"
+                }
+              },
+              "answer": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              }
+            },
+            "required": [
+              "problem",
+              "solution"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "activity"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "activity"
+              },
+              "title": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "goal": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                }
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                }
+              },
+              "observation": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "conclusion": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "table"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "table"
+              },
+              "header": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                  }
+                }
+              },
+              "caption": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              }
+            },
+            "required": [
+              "rows"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "scene3d"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "scene3d"
+              },
+              "scene": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+                    "description": "Path inside the package, relative to its root."
+                  },
+                  {
+                    "$ref": "qscene.schema.json"
+                  }
+                ]
+              },
+              "title": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "caption": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "poster": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+                "description": "Path inside the package, relative to its root."
+              },
+              "height": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "scene"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "model3d"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "model3d"
+              },
+              "src": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+                "description": "Path inside the package, relative to its root."
+              },
+              "title": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "caption": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "autoRotate": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "src"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "check"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "check"
+              },
+              "question": {
+                "$ref": "#/$defs/question"
+              },
+              "questionId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "divider"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "divider"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "stem"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        },
+        "type": {
+          "enum": [
+            "mcq",
+            "multi",
+            "truefalse",
+            "fill",
+            "numeric",
+            "order",
+            "match",
+            "open"
+          ]
+        },
+        "stem": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        },
+        "scene": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+          "description": "Path inside the package, relative to its root."
+        },
+        "explanation": {
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              }
+            }
+          ]
+        },
+        "hint": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "difficulty": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "points": {
+          "type": "number",
+          "minimum": 0
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Original page INDEX (1-based position in the PDF / image list)."
+        },
+        "lesson": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "book",
+                "author",
+                "generated"
+              ]
+            },
+            "ref": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Original page INDEX (1-based position in the PDF / image list)."
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "mcq"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "mcq"
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                },
+                "minItems": 2,
+                "maxItems": 8
+              },
+              "answer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "shuffle": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "choices",
+              "answer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "multi"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "multi"
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                },
+                "minItems": 2,
+                "maxItems": 8
+              },
+              "answer": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1
+              },
+              "shuffle": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "choices",
+              "answer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "truefalse"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "truefalse"
+              },
+              "answer": {
+                "type": "boolean"
+              },
+              "correction": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fill"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "fill"
+              },
+              "stem": {
+                "type": "string",
+                "pattern": "_{4,}"
+              },
+              "accept": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "accept"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "numeric"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "numeric"
+              },
+              "value": {
+                "type": "number"
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "absTolerance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unit": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "order"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "order"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                },
+                "minItems": 2
+              }
+            },
+            "required": [
+              "items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "match"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "match"
+              },
+              "pairs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "left": {
+                      "type": "string",
+                      "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                    },
+                    "right": {
+                      "type": "string",
+                      "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                    }
+                  },
+                  "required": [
+                    "left",
+                    "right"
+                  ]
+                },
+                "minItems": 2
+              }
+            },
+            "required": [
+              "pairs"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "open"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "open"
+              },
+              "modelAnswer": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/block"
+                    }
+                  }
+                ]
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "modelAnswer"
+            ]
+          }
+        }
+      ]
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "questionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shuffle": {
+          "type": "boolean"
+        },
+        "timeLimitMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pick": {
+          "type": "object",
+          "properties": {
+            "units": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "lessons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "mcq",
+                  "multi",
+                  "truefalse",
+                  "fill",
+                  "numeric",
+                  "order",
+                  "match",
+                  "open"
+                ]
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "book",
+                  "author",
+                  "generated"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ]
+    },
+    "glossaryEntry": {
+      "type": "object",
+      "properties": {
+        "term": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "lesson": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Original page INDEX (1-based position in the PDF / image list)."
+        }
+      },
+      "required": [
+        "term"
+      ]
+    }
+  }
+}

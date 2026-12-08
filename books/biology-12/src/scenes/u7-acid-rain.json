@@ -1,0 +1,1024 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "رحلة المطر الحمضي",
+ "description": "عند احتراق الوقود المحتوي على الكبريت ينطلق غاز $SO_{2}$ (رمادي)، فيتحول في الجو بوجود **الأشعة الشمسية** إلى $SO_{3}$ (أصفر) ثم إلى قطيرات دقيقة من حمض $H_{2}SO_{4}$ (أزرق فاتح) تختلط بماء المطر، وتحملها الرياح بعيداً عن مصدرها لتسقط **مطراً حمضياً** يتلف الغابات ويضر بالآثار ويهدد الأحياء المائية. حصص المصادر من جدول الكتاب؛ أما الرقم الهيدروجيني والمسافات فقيم تقريبية للتوضيح (المطر الطبيعي نحو ٥٫٦)، و**الرسم ليس بمقياس رسم**.",
+ "camera": {
+  "position": [
+   21,
+   16,
+   22
+  ],
+  "target": [
+   0.4,
+   1.8,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "E",
+   "label": "كمية الوقود المحترق (نسبية)",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "value": 80
+  },
+  {
+   "id": "src",
+   "label": "مصدر الانبعاث",
+   "type": "choice",
+   "value": 71,
+   "options": [
+    {
+     "label": "محطة طاقة",
+     "value": 71
+    },
+    {
+     "label": "مصانع",
+     "value": 19
+    },
+    {
+     "label": "منازل",
+     "value": 5
+    },
+    {
+     "label": "سيارات",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "wind",
+   "label": "سرعة الرياح",
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "value": 8,
+   "unit": "م/ث"
+  },
+  {
+   "id": "sun",
+   "label": "أشعة الشمس",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "xs": "src == 71 ? -4.6 : (src == 19 ? -3.0 : (src == 5 ? -3.47 : -4.0))",
+  "ys": "src == 71 ? 2.45 : (src == 19 ? 1.65 : (src == 5 ? 0.9 : 0.2))",
+  "zs": "src == 71 ? 0.2 : (src == 19 ? -1.7 : (src == 5 ? 1.0 : 2.0))",
+  "xR": "clamp(-0.8 + 0.4*wind, -1.6, 5.0)",
+  "Eeff": "E*src/71",
+  "nE": "round(130*clamp(Eeff/100, 0, 1)) + (Eeff > 0.5 ? 6 : 0)",
+  "conv": "sun ? 1 : 0.3",
+  "p1": "sun ? 0.3 : 0.6",
+  "p2": "sun ? 0.6 : 0.93",
+  "pH": "clamp(5.6 - 2.2*Eeff*conv/100, 3.2, 5.6)",
+  "damage": "clamp((5.6 - pH)/2.4, 0, 1)",
+  "dLake": "damage*exp(-((4.9 - xR)/2.2)^2)",
+  "dStat": "damage*exp(-((2.6 - xR)/2.2)^2)",
+  "fishOK": "!(pH < 4.5 && exp(-((4.9 - xR)/2.2)^2) > 0.35)",
+  "dist": "(xR - xs)*100"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 23.5,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "plane",
+   "size": [
+    13.5,
+    7
+   ],
+   "axis": "y",
+   "position": [
+    0.3,
+    0,
+    0
+   ],
+   "color": "#5E7D3A",
+   "info": "سطح الأرض."
+  },
+  {
+   "type": "group",
+   "id": "station",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      1.3,
+      0.9,
+      1.1
+     ],
+     "position": [
+      -5.0,
+      0.45,
+      -0.4
+     ],
+     "color": "#8C939C"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.16,
+     "height": 2.4,
+     "position": [
+      -4.6,
+      1.2,
+      0.2
+     ],
+     "color": "#B0B6BE"
+    },
+    {
+     "type": "cylinder",
+     "radiusTop": 0.32,
+     "radiusBottom": 0.48,
+     "height": 1.1,
+     "position": [
+      -5.6,
+      0.55,
+      0.75
+     ],
+     "color": "#C9CED4"
+    },
+    {
+     "type": "cylinder",
+     "radiusTop": 0.32,
+     "radiusBottom": 0.48,
+     "height": 1.1,
+     "position": [
+      -5.6,
+      0.55,
+      -1.35
+     ],
+     "color": "#C9CED4"
+    }
+   ],
+   "info": "محطة طاقة تحرق الوقود (الفحم أو مشتقات النفط): مسؤولة عن ٧١٪ من انبعاث $SO_{2}$ (جدول الكتاب)."
+  },
+  {
+   "type": "group",
+   "id": "factory",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      1.2,
+      0.7,
+      0.8
+     ],
+     "position": [
+      -3.4,
+      0.35,
+      -1.9
+     ],
+     "color": "#9B7E66"
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.11,
+     "height": 1.3,
+     "position": [
+      -3.0,
+      0.95,
+      -1.7
+     ],
+     "color": "#B39A86"
+    }
+   ],
+   "info": "مصنع: الصناعة مسؤولة عن ١٩٪ من انبعاث $SO_{2}$."
+  },
+  {
+   "type": "group",
+   "id": "house0",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.55,
+      0.45,
+      0.5
+     ],
+     "position": [
+      -3.6,
+      0.22,
+      1.0
+     ],
+     "color": "#D9C7A0"
+    },
+    {
+     "type": "cone",
+     "radius": 0.42,
+     "height": 0.3,
+     "position": [
+      -3.6,
+      0.6,
+      1.0
+     ],
+     "color": "#A0522D"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.08,
+      0.25,
+      0.08
+     ],
+     "position": [
+      -3.47,
+      0.72,
+      1.0
+     ],
+     "color": "#6D4C41"
+    }
+   ],
+   "info": "المنازل: مسؤولة عن ٥٪ من انبعاث $SO_{2}$."
+  },
+  {
+   "type": "group",
+   "id": "house1",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.55,
+      0.45,
+      0.5
+     ],
+     "position": [
+      -2.9,
+      0.22,
+      1.0
+     ],
+     "color": "#D9C7A0"
+    },
+    {
+     "type": "cone",
+     "radius": 0.42,
+     "height": 0.3,
+     "position": [
+      -2.9,
+      0.6,
+      1.0
+     ],
+     "color": "#A0522D"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.08,
+      0.25,
+      0.08
+     ],
+     "position": [
+      -2.77,
+      0.72,
+      1.0
+     ],
+     "color": "#6D4C41"
+    }
+   ],
+   "info": "المنازل: مسؤولة عن ٥٪ من انبعاث $SO_{2}$."
+  },
+  {
+   "type": "box",
+   "size": [
+    5.0,
+    0.02,
+    0.5
+   ],
+   "position": [
+    -3.6,
+    0.01,
+    2.0
+   ],
+   "color": "#3A3F47"
+  },
+  {
+   "type": "box",
+   "id": "car0",
+   "size": [
+    0.4,
+    0.2,
+    0.22
+   ],
+   "position": [
+    "-6 + 4.6*fract(0.08*t + 0/3)",
+    0.12,
+    2.0
+   ],
+   "color": "#C0453F",
+   "info": "محركات المركبات: مسؤولة عن ١٪ فقط من انبعاث $SO_{2}$، لكنها أكبر مصدر لأكاسيد النيتروجين (٤٥٪)."
+  },
+  {
+   "type": "box",
+   "id": "car1",
+   "size": [
+    0.4,
+    0.2,
+    0.22
+   ],
+   "position": [
+    "-6 + 4.6*fract(0.08*t + 1/3)",
+    0.12,
+    2.1
+   ],
+   "color": "#4C7BD9",
+   "info": "محركات المركبات: مسؤولة عن ١٪ فقط من انبعاث $SO_{2}$، لكنها أكبر مصدر لأكاسيد النيتروجين (٤٥٪)."
+  },
+  {
+   "type": "box",
+   "id": "car2",
+   "size": [
+    0.4,
+    0.2,
+    0.22
+   ],
+   "position": [
+    "-6 + 4.6*fract(0.08*t + 2/3)",
+    0.12,
+    2.0
+   ],
+   "color": "#F2F2F2",
+   "info": "محركات المركبات: مسؤولة عن ١٪ فقط من انبعاث $SO_{2}$، لكنها أكبر مصدر لأكاسيد النيتروجين (٤٥٪)."
+  },
+  {
+   "type": "sphere",
+   "id": "sun",
+   "radius": 0.45,
+   "position": [
+    -5.6,
+    4.3,
+    -2.6
+   ],
+   "color": "#FFD54F",
+   "emissive": true,
+   "emissiveIntensity": 1.0,
+   "visible": "sun",
+   "info": "أشعة الشمس: يتحول $SO_{2}$ في وجودها إلى $SO_{3}$."
+  },
+  {
+   "type": "repeat",
+   "id": "forest",
+   "count": 18,
+   "var": "k",
+   "template": {
+    "type": "group",
+    "position": [
+     "1.0 + 0.62*mod(k, 6) + 0.12*sin(3*k)",
+     0,
+     "-1.7 + 0.6*floor(k/6) + 0.1*cos(5*k)"
+    ],
+    "children": [
+     {
+      "type": "cylinder",
+      "radius": 0.05,
+      "height": 0.35,
+      "position": [
+       0,
+       0.17,
+       0
+      ],
+      "color": "#6D4C41"
+     },
+     {
+      "type": "cone",
+      "radius": 0.26,
+      "height": 0.8,
+      "position": [
+       0,
+       0.72,
+       0
+      ],
+      "color": {
+       "mix": [
+        "#2E7D32",
+        "#B8A890"
+       ],
+       "t": "damage*exp(-((1.0 + 0.62*mod(k, 6) - xR)/2.2)^2)"
+      }
+     }
+    ],
+    "info": "الغابة: يتلف المطر الحمضي الأشجار والنباتات (الشكل ٤)."
+   }
+  },
+  {
+   "type": "disc",
+   "id": "lake",
+   "radius": 1.05,
+   "axis": "y",
+   "position": [
+    4.9,
+    0.02,
+    1.05
+   ],
+   "color": {
+    "mix": [
+     "#2F7FC1",
+     "#7A8F5A"
+    ],
+    "t": "dLake"
+   },
+   "info": "البحيرة: يهدد المطر الحمضي حياة الأحياء المائية في الأنهار والبحيرات."
+  },
+  {
+   "type": "group",
+   "id": "fish0",
+   "position": [
+    "4.6 + 0.25*sin(0.8*t + 0)",
+    0.08,
+    1.2
+   ],
+   "visible": "fishOK",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "scale": [
+      1.6,
+      0.8,
+      0.7
+     ],
+     "color": "#F08A24"
+    },
+    {
+     "type": "cone",
+     "radius": 0.08,
+     "height": 0.16,
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "position": [
+      -0.22,
+      0,
+      0
+     ],
+     "color": "#F08A24"
+    }
+   ],
+   "info": "أسماك البحيرة: تموت إذا اشتدت حموضة الماء."
+  },
+  {
+   "type": "group",
+   "id": "fish1",
+   "position": [
+    "5.2 + 0.25*sin(0.8*t + 1)",
+    0.08,
+    0.8
+   ],
+   "visible": "fishOK",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.11,
+     "scale": [
+      1.6,
+      0.8,
+      0.7
+     ],
+     "color": "#F08A24"
+    },
+    {
+     "type": "cone",
+     "radius": 0.08,
+     "height": 0.16,
+     "rotation": [
+      0,
+      0,
+      1.5708
+     ],
+     "position": [
+      -0.22,
+      0,
+      0
+     ],
+     "color": "#F08A24"
+    }
+   ],
+   "info": "أسماك البحيرة: تموت إذا اشتدت حموضة الماء."
+  },
+  {
+   "type": "group",
+   "id": "statue",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.3,
+      0.45
+     ],
+     "position": [
+      2.6,
+      0.15,
+      1.5
+     ],
+     "color": {
+      "mix": [
+       "#D8CDB8",
+       "#5A5248"
+      ],
+      "t": "dStat"
+     }
+    },
+    {
+     "type": "box",
+     "size": [
+      0.22,
+      0.55,
+      0.2
+     ],
+     "position": [
+      2.6,
+      0.57,
+      1.5
+     ],
+     "color": {
+      "mix": [
+       "#D8CDB8",
+       "#5A5248"
+      ],
+      "t": "dStat"
+     }
+    },
+    {
+     "type": "sphere",
+     "radius": 0.13,
+     "position": [
+      2.6,
+      0.97,
+      1.5
+     ],
+     "color": {
+      "mix": [
+       "#D8CDB8",
+       "#5A5248"
+      ],
+      "t": "dStat"
+     }
+    }
+   ],
+   "info": "الآثار ومواد البناء والهياكل المعدنية: يضر بها المطر الحمضي."
+  },
+  {
+   "type": "group",
+   "id": "cloud",
+   "position": [
+    "xR",
+    3.85,
+    -0.3
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.55,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#D8DEE6",
+       "#9A9886"
+      ],
+      "t": "damage"
+     },
+     "opacity": 0.85
+    },
+    {
+     "type": "sphere",
+     "radius": 0.45,
+     "position": [
+      -0.6,
+      -0.1,
+      0.1
+     ],
+     "color": {
+      "mix": [
+       "#D8DEE6",
+       "#9A9886"
+      ],
+      "t": "damage"
+     },
+     "opacity": 0.85
+    },
+    {
+     "type": "sphere",
+     "radius": 0.45,
+     "position": [
+      0.6,
+      -0.05,
+      -0.1
+     ],
+     "color": {
+      "mix": [
+       "#D8DEE6",
+       "#9A9886"
+      ],
+      "t": "damage"
+     },
+     "opacity": 0.85
+    },
+    {
+     "type": "sphere",
+     "radius": 0.38,
+     "position": [
+      1.05,
+      -0.15,
+      0.2
+     ],
+     "color": {
+      "mix": [
+       "#D8DEE6",
+       "#9A9886"
+      ],
+      "t": "damage"
+     },
+     "opacity": 0.85
+    },
+    {
+     "type": "sphere",
+     "radius": 0.38,
+     "position": [
+      -1.05,
+      -0.15,
+      -0.1
+     ],
+     "color": {
+      "mix": [
+       "#D8DEE6",
+       "#9A9886"
+      ],
+      "t": "damage"
+     },
+     "opacity": 0.85
+    }
+   ],
+   "info": "سحابة يختلط فيها حمض $H_{2}SO_{4}$ مع ماء المطر."
+  },
+  {
+   "type": "particles",
+   "id": "rain",
+   "count": 150,
+   "size": 0.05,
+   "color": {
+    "mix": [
+     "#9FD3F5",
+     "#D6E86A"
+    ],
+    "t": "damage"
+   },
+   "position": [
+    "xR + 2.6*(rand(i) - 0.5)",
+    "3.4 - mod(2.4*t + 3.4*rand(i + 7), 3.4)",
+    "-0.3 + 2.0*(rand(i + 3) - 0.5)"
+   ],
+   "info": "المطر: يصبح حمضياً عندما يختلط به حمض الكبريتيك."
+  },
+  {
+   "type": "particles",
+   "id": "so2",
+   "count": 130,
+   "shape": "sphere",
+   "size": 0.075,
+   "color": "#9A9A9A",
+   "position": [
+    "(xs + fract(0.085*t + fract(0.6180339*i))*(xR - xs))",
+    "i < nE && fract(0.085*t + fract(0.6180339*i)) < p1 ? (ys + (3.75 - ys)*smoothstep(0, 0.35, fract(0.085*t + fract(0.6180339*i))) + 0.22*sin(3*i)*smoothstep(0, 0.3, fract(0.085*t + fract(0.6180339*i)))) : -100",
+    "(zs + (-0.3 - zs)*smoothstep(0.1, 0.9, fract(0.085*t + fract(0.6180339*i))) + 0.55*sin(1.7*i)*smoothstep(0, 0.4, fract(0.085*t + fract(0.6180339*i))))"
+   ],
+   "info": "غاز ثاني أكسيد الكبريت $SO_{2}$ ينطلق من احتراق الوقود."
+  },
+  {
+   "type": "particles",
+   "id": "so3",
+   "count": 130,
+   "shape": "sphere",
+   "size": 0.075,
+   "color": "#E3C341",
+   "position": [
+    "(xs + fract(0.085*t + fract(0.6180339*i))*(xR - xs))",
+    "i < nE && fract(0.085*t + fract(0.6180339*i)) >= p1 && fract(0.085*t + fract(0.6180339*i)) < p2 ? (ys + (3.75 - ys)*smoothstep(0, 0.35, fract(0.085*t + fract(0.6180339*i))) + 0.22*sin(3*i)*smoothstep(0, 0.3, fract(0.085*t + fract(0.6180339*i)))) : -100",
+    "(zs + (-0.3 - zs)*smoothstep(0.1, 0.9, fract(0.085*t + fract(0.6180339*i))) + 0.55*sin(1.7*i)*smoothstep(0, 0.4, fract(0.085*t + fract(0.6180339*i))))"
+   ],
+   "info": "$SO_{3}$: يتكون من $SO_{2}$ في وجود الأشعة الشمسية."
+  },
+  {
+   "type": "particles",
+   "id": "h2so4",
+   "count": 130,
+   "shape": "sphere",
+   "size": 0.06,
+   "color": "#9FD3F5",
+   "position": [
+    "(xs + fract(0.085*t + fract(0.6180339*i))*(xR - xs))",
+    "i < nE && fract(0.085*t + fract(0.6180339*i)) >= p2 ? (ys + (3.75 - ys)*smoothstep(0, 0.35, fract(0.085*t + fract(0.6180339*i))) + 0.22*sin(3*i)*smoothstep(0, 0.3, fract(0.085*t + fract(0.6180339*i)))) : -100",
+    "(zs + (-0.3 - zs)*smoothstep(0.1, 0.9, fract(0.085*t + fract(0.6180339*i))) + 0.55*sin(1.7*i)*smoothstep(0, 0.4, fract(0.085*t + fract(0.6180339*i))))"
+   ],
+   "info": "قطيرات سائلة دقيقة من حمض $H_{2}SO_{4}$ تختلط بماء المطر."
+  },
+  {
+   "type": "text",
+   "text": "$SO_{2}$",
+   "position": [
+    "xs - 0.45",
+    "ys + 1.0",
+    "zs"
+   ],
+   "size": 0.72,
+   "color": "#D0D0D0",
+   "visible": "nE > 0"
+  },
+  {
+   "type": "text",
+   "text": "$SO_{3}$ (بوجود أشعة الشمس)",
+   "position": [
+    "xs + (p1 + p2)/2*(xR - xs)",
+    3.0,
+    -0.3
+   ],
+   "size": 0.72,
+   "color": "#E3C341",
+   "visible": "nE > 0 && sun"
+  },
+  {
+   "type": "text",
+   "text": "$SO_{3}$ (ببطء دون شمس)",
+   "position": [
+    "xs + (p1 + p2)/2*(xR - xs)",
+    3.0,
+    -0.3
+   ],
+   "size": 0.72,
+   "color": "#E3C341",
+   "visible": "nE > 0 && !sun"
+  },
+  {
+   "type": "text",
+   "text": "قطيرات $H_{2}SO_{4}$",
+   "position": [
+    "xs + (p2 + 1)/2*(xR - xs)",
+    4.7,
+    -0.3
+   ],
+   "size": 0.72,
+   "color": "#9FD3F5",
+   "visible": "nE > 0"
+  },
+  {
+   "type": "text",
+   "text": "مطر حمضي",
+   "position": [
+    "xR",
+    2.6,
+    1.5
+   ],
+   "size": 0.78,
+   "color": "#D6E86A",
+   "visible": "pH < 5.0"
+  },
+  {
+   "type": "text",
+   "text": "مطر طبيعي",
+   "position": [
+    "xR",
+    2.6,
+    1.5
+   ],
+   "size": 0.78,
+   "color": "#9FD3F5",
+   "visible": "pH >= 5.0"
+  },
+  {
+   "type": "text",
+   "text": "محطة طاقة",
+   "position": [
+    -5.0,
+    1.25,
+    -0.4
+   ],
+   "size": 0.68,
+   "color": "#C9D4E2",
+   "visible": "1"
+  },
+  {
+   "type": "text",
+   "text": "مصنع",
+   "position": [
+    -3.4,
+    1.0,
+    -1.9
+   ],
+   "size": 0.68,
+   "color": "#C9D4E2",
+   "visible": "1"
+  },
+  {
+   "type": "text",
+   "text": "منازل",
+   "position": [
+    -3.25,
+    1.05,
+    1.0
+   ],
+   "size": 0.68,
+   "color": "#C9D4E2",
+   "visible": "1"
+  },
+  {
+   "type": "text",
+   "text": "سيارات",
+   "position": [
+    -4.6,
+    0.45,
+    2.4
+   ],
+   "size": 0.68,
+   "color": "#C9D4E2",
+   "visible": "1"
+  },
+  {
+   "type": "text",
+   "text": "الغابة",
+   "position": [
+    2.6,
+    1.55,
+    -1.7
+   ],
+   "size": 0.68,
+   "color": "#C9D4E2",
+   "visible": "1"
+  },
+  {
+   "type": "text",
+   "text": "البحيرة",
+   "position": [
+    5.0,
+    0.45,
+    1.9
+   ],
+   "size": 0.68,
+   "color": "#C9D4E2",
+   "visible": "1"
+  },
+  {
+   "type": "text",
+   "text": "الآثار",
+   "position": [
+    2.6,
+    1.35,
+    1.5
+   ],
+   "size": 0.68,
+   "color": "#C9D4E2",
+   "visible": "1"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    1.2,
+    6.1,
+    -0.3
+   ],
+   "to": [
+    2.8,
+    6.1,
+    -0.3
+   ],
+   "color": "#B8C6DA",
+   "thickness": 0.04,
+   "headSize": 0.18,
+   "visible": "wind > 0"
+  },
+  {
+   "type": "text",
+   "text": "الرياح",
+   "position": [
+    2.0,
+    6.55,
+    -0.3
+   ],
+   "size": 0.7,
+   "color": "#B8C6DA",
+   "visible": "wind > 0"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "حصة المصدر من انبعاث SO₂",
+   "expr": "src",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "label": "الرقم الهيدروجيني للمطر",
+   "expr": "pH",
+   "digits": 1
+  },
+  {
+   "label": "المسافة إلى مكان سقوط المطر",
+   "expr": "dist",
+   "unit": "كم",
+   "digits": 0
+  },
+  {
+   "label": "تلف الغابة",
+   "expr": "100*damage",
+   "unit": "%",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#9A9A9A",
+   "label": "SO₂"
+  },
+  {
+   "color": "#E3C341",
+   "label": "SO₃"
+  },
+  {
+   "color": "#9FD3F5",
+   "label": "H₂SO₄"
+  }
+ ],
+ "steps": [
+  {
+   "title": "من المدخنة",
+   "text": "يحتوي الوقود على الكبريت، وعند احتراقه في المصانع ومحطات الطاقة ينطلق غاز $SO_{2}$ (النقاط الرمادية).",
+   "params": {
+    "E": 80,
+    "src": 71,
+    "wind": 8,
+    "sun": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "station"
+   ]
+  },
+  {
+   "title": "دور أشعة الشمس",
+   "text": "في وجود الأشعة الشمسية يتحول $SO_{2}$ إلى $SO_{3}$ (أصفر) ثم إلى قطيرات دقيقة من حمض $H_{2}SO_{4}$. أطفئ الشمس ولاحظ تباطؤ التحول وارتفاع الرقم الهيدروجيني للمطر.",
+   "params": {
+    "E": 80,
+    "src": 71,
+    "wind": 8,
+    "sun": 1
+   },
+   "time": 6,
+   "playing": true,
+   "highlight": [
+    "sun"
+   ]
+  },
+  {
+   "title": "بعيداً عن المصدر",
+   "text": "تأتي خطورة المطر الحمضي عندما **ينتقل في الهواء بعيداً عن مصدره** ليسقط في مناطق أخرى. زد سرعة الرياح ولاحظ أين يسقط المطر.",
+   "params": {
+    "sun": 1,
+    "wind": 18
+   },
+   "time": 6,
+   "playing": true,
+   "highlight": [
+    "cloud",
+    "rain"
+   ]
+  },
+  {
+   "title": "جدول الكتاب",
+   "text": "محطات الطاقة مسؤولة عن **٧١٪** من انبعاث $SO_{2}$، أما محركات المركبات فعن **١٪** فقط. اختر «سيارات» وقارن الرقم الهيدروجيني للمطر في الحالتين.",
+   "params": {
+    "src": 71,
+    "E": 80,
+    "wind": 8
+   },
+   "time": 6,
+   "playing": true
+  },
+  {
+   "title": "الأضرار",
+   "text": "يتلف المطر الحمضي **الغابات والنباتات**، ويضر **بمواد البناء والآثار**، ويهدد حياة **الأحياء المائية** في الأنهار والبحيرات. جرّب رياحاً سرعتها ١٢ م/ث لتسقط الأمطار على البحيرة.",
+   "params": {
+    "src": 71,
+    "E": 100,
+    "wind": 8,
+    "sun": 1
+   },
+   "time": 8,
+   "playing": true
+  }
+ ]
+}

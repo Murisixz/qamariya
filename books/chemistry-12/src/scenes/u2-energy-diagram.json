@@ -1,0 +1,1588 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "مخطط المحتوى الحراري: طارد أم ماص؟",
+ "description": "حرارة التفاعل هي الفرق بين المحتوى الحراري للنواتج والمتفاعلات: $(\\Delta H) = \\sum H_{\\text{للنواتج}} - \\sum H_{\\text{للمتفاعلات}}$. إذا كان مستوى النواتج **أدنى** من مستوى المتفاعلات تنطلق الحرارة إلى الوسط المحيط (برتقالي) ويكون التفاعل **طارداً** و$\\Delta H$ سالبة؛ وإذا كان **أعلى** تُمتص الحرارة من الوسط المحيط (أزرق) ويكون **ماصاً** و$\\Delta H$ موجبة. عكس التفاعل يعكس إشارة $\\Delta H$، وضرب المعادلة في معامل n يضرب $\\Delta H$ فيه. القيم من الكتاب: تكوين بخار الماء −٢٤١٫٨، ويوديد الهيدروجين +٢٥٫٩ (كما طُبعت)، واحتراق أكسيد النيتريك −٥٦٫٥ (سؤال ٥ في تقويم الوحدة)، والتعادل −٥٧٫٧ كيلوجول. تُرسم الجزيئات بنسبها في المعادلة بأعداد صحيحة (مثلاً $2H_{2} + O_{2}$)، والمقياس الرأسي يختلف من تفاعل إلى آخر (انظر قيمة التدريجة). **الرسم ليس بمقياس رسم.**",
+ "camera": {
+  "position": [
+   0,
+   4.6,
+   21.5
+  ],
+  "target": [
+   0,
+   0.55,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "R",
+   "label": "التفاعل",
+   "type": "choice",
+   "value": 0,
+   "options": [
+    {
+     "label": "تكوين بخار الماء",
+     "value": 0
+    },
+    {
+     "label": "تكوين يوديد الهيدروجين",
+     "value": 1
+    },
+    {
+     "label": "احتراق أكسيد النيتريك",
+     "value": 2
+    },
+    {
+     "label": "التعادل",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "rev",
+   "label": "اعكس التفاعل",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "n",
+   "label": "معامل الضرب n",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5,
+   "value": 1
+  }
+ ],
+ "vars": {
+  "dH1": "(R == 0 ? -241.8 : (R == 1 ? 25.9 : (R == 2 ? -56.5 : -57.7)))",
+  "dH": "n*dH1*(rev == 1 ? -1 : 1)",
+  "exo": "dH < 0 ? 1 : 0",
+  "sgn": "dH < 0 ? -1 : 1",
+  "sc": "1.3/abs(dH1)",
+  "L": "abs(dH)*sc",
+  "tk": "(R == 0 ? 100 : (R == 1 ? 10 : (R == 2 ? 20 : 20)))",
+  "yS": "0.3 - sgn*L/2",
+  "yE": "0.3 + sgn*L/2",
+  "s": "smoothstep(1.6, 4.4, t)",
+  "cx": "-1.85 + 3.7*s",
+  "cy": "yS + (yE - yS)*smoothstep(0.3, 0.7, s)",
+  "brk": "smoothstep(0.9, 1.6, t)",
+  "frm": "smoothstep(4.4, 5.1, t)",
+  "bA": "rev ? frm : 1 - brk",
+  "bB": "rev ? 1 - brk : frm",
+  "hp": "smoothstep(1.8, 5.2, t)",
+  "thL": "2.1 - sgn*0.42*n*hp"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 7.5,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "arrow",
+   "from": [
+    -3.75,
+    -2.4,
+    0
+   ],
+   "to": [
+    -3.75,
+    3.45,
+    0
+   ],
+   "color": "#C9D4E2",
+   "thickness": 0.03,
+   "headSize": 0.12
+  },
+  {
+   "type": "text",
+   "text": "$H$",
+   "position": [
+    -3.75,
+    3.85,
+    0
+   ],
+   "size": 1.0,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "التدريجة = ١٠٠ كيلوجول",
+   "position": [
+    -2.55,
+    -2.85,
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D4E2",
+   "visible": "R == 0"
+  },
+  {
+   "type": "text",
+   "text": "التدريجة = ١٠ كيلوجول",
+   "position": [
+    -2.55,
+    -2.85,
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D4E2",
+   "visible": "R == 1"
+  },
+  {
+   "type": "text",
+   "text": "التدريجة = ٢٠ كيلوجول",
+   "position": [
+    -2.55,
+    -2.85,
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D4E2",
+   "visible": "R == 2"
+  },
+  {
+   "type": "text",
+   "text": "التدريجة = ٢٠ كيلوجول",
+   "position": [
+    -2.55,
+    -2.85,
+    0
+   ],
+   "size": 0.75,
+   "color": "#C9D4E2",
+   "visible": "R == 3"
+  },
+  {
+   "type": "repeat",
+   "count": 8,
+   "var": "j",
+   "template": {
+    "type": "box",
+    "size": [
+     0.28,
+     0.035,
+     0.035
+    ],
+    "color": "#C9D4E2",
+    "position": [
+     -3.75,
+     "yS + sgn*j*tk*sc",
+     0
+    ],
+    "visible": "j*tk*sc <= L + 0.02"
+   }
+  },
+  {
+   "type": "box",
+   "id": "slabS",
+   "size": [
+    2.9,
+    0.08,
+    1.5
+   ],
+   "position": [
+    -1.85,
+    "yS",
+    0
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.85,
+   "info": "مستوى المحتوى الحراري للمواد المتفاعلة (مجموع H للمتفاعلات)."
+  },
+  {
+   "type": "text",
+   "text": "**المتفاعلات**",
+   "position": [
+    -1.85,
+    "yS - 0.38",
+    0.6
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "id": "slabE",
+   "size": [
+    2.9,
+    0.08,
+    1.5
+   ],
+   "position": [
+    1.85,
+    "yE",
+    0
+   ],
+   "color": "#FFF6E6",
+   "opacity": 0.85,
+   "info": "مستوى المحتوى الحراري للمواد الناتجة (مجموع H للنواتج)."
+  },
+  {
+   "type": "text",
+   "text": "**النواتج**",
+   "position": [
+    1.85,
+    "yE - 0.38",
+    0.6
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "curve",
+   "x": "u",
+   "y": "yS + (yE - yS)*smoothstep(-0.4, 0.4, u)",
+   "z": "0",
+   "range": [
+    -0.4,
+    0.4
+   ],
+   "samples": 40,
+   "color": "#FFF6E6",
+   "width": 2.5,
+   "opacity": 0.8
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -0.4,
+     "yS",
+     0
+    ],
+    [
+     3.95,
+     "yS",
+     0
+    ]
+   ],
+   "dashed": true,
+   "color": "#9FB3C8",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "text": "سير التفاعل",
+   "position": [
+    1.0,
+    -2.85,
+    0
+   ],
+   "size": 0.8,
+   "color": "#9FB3C8"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    1.95,
+    -2.85,
+    0
+   ],
+   "to": [
+    2.8,
+    -2.85,
+    0
+   ],
+   "color": "#9FB3C8",
+   "thickness": 0.02,
+   "headSize": 0.08
+  },
+  {
+   "type": "arrow",
+   "id": "dHarrow",
+   "from": [
+    3.7,
+    "yS",
+    0
+   ],
+   "to": [
+    3.7,
+    "yE",
+    0
+   ],
+   "color": {
+    "mix": [
+     "#2D6CDF",
+     "#E8562A"
+    ],
+    "t": "exo"
+   },
+   "thickness": 0.07,
+   "headSize": 0.2,
+   "emissive": true,
+   "emissiveIntensity": 0.4,
+   "info": "سهم $\\Delta H$ يبدأ من مستوى المتفاعلات وينتهي عند مستوى النواتج: إلى أسفل في التفاعل الطارد (إشارة سالبة)، وإلى أعلى في التفاعل الماص (إشارة موجبة)."
+  },
+  {
+   "type": "text",
+   "text": "$\\Delta H$",
+   "position": [
+    4.1,
+    "(yS + yE)/2",
+    0
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{1}{2}H_{2(g)} + \\frac{1}{4}O_{2(g)} \\to \\frac{1}{2}H_{2}O_{(g)} \\quad \\Delta H = -120.9 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 0 && abs(n - 0.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{1}{2}H_{2}O_{(g)} \\to \\frac{1}{2}H_{2(g)} + \\frac{1}{4}O_{2(g)} \\quad \\Delta H = +120.9 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 0 && abs(n - 0.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$H_{2(g)} + \\frac{1}{2}O_{2(g)} \\to H_{2}O_{(g)} \\quad \\Delta H = -241.8 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 0 && abs(n - 1) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$H_{2}O_{(g)} \\to H_{2(g)} + \\frac{1}{2}O_{2(g)} \\quad \\Delta H = +241.8 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 0 && abs(n - 1) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{3}{2}H_{2(g)} + \\frac{3}{4}O_{2(g)} \\to \\frac{3}{2}H_{2}O_{(g)} \\quad \\Delta H = -362.7 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 0 && abs(n - 1.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{3}{2}H_{2}O_{(g)} \\to \\frac{3}{2}H_{2(g)} + \\frac{3}{4}O_{2(g)} \\quad \\Delta H = +362.7 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 0 && abs(n - 1.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$2H_{2(g)} + O_{2(g)} \\to 2H_{2}O_{(g)} \\quad \\Delta H = -483.6 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 0 && abs(n - 2) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$2H_{2}O_{(g)} \\to 2H_{2(g)} + O_{2(g)} \\quad \\Delta H = +483.6 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 0 && abs(n - 2) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{5}{2}H_{2(g)} + \\frac{5}{4}O_{2(g)} \\to \\frac{5}{2}H_{2}O_{(g)} \\quad \\Delta H = -604.5 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 0 && abs(n - 2.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{5}{2}H_{2}O_{(g)} \\to \\frac{5}{2}H_{2(g)} + \\frac{5}{4}O_{2(g)} \\quad \\Delta H = +604.5 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 0 && abs(n - 2.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$3H_{2(g)} + \\frac{3}{2}O_{2(g)} \\to 3H_{2}O_{(g)} \\quad \\Delta H = -725.4 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 0 && abs(n - 3) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$3H_{2}O_{(g)} \\to 3H_{2(g)} + \\frac{3}{2}O_{2(g)} \\quad \\Delta H = +725.4 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 0 && abs(n - 3) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{1}{4}H_{2(g)} + \\frac{1}{4}I_{2(g)} \\to \\frac{1}{2}HI_{(g)} \\quad \\Delta H = +12.95 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 1 && abs(n - 0.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{1}{2}HI_{(g)} \\to \\frac{1}{4}H_{2(g)} + \\frac{1}{4}I_{2(g)} \\quad \\Delta H = -12.95 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 1 && abs(n - 0.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{1}{2}H_{2(g)} + \\frac{1}{2}I_{2(g)} \\to HI_{(g)} \\quad \\Delta H = +25.9 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 1 && abs(n - 1) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$HI_{(g)} \\to \\frac{1}{2}H_{2(g)} + \\frac{1}{2}I_{2(g)} \\quad \\Delta H = -25.9 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 1 && abs(n - 1) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{3}{4}H_{2(g)} + \\frac{3}{4}I_{2(g)} \\to \\frac{3}{2}HI_{(g)} \\quad \\Delta H = +38.85 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 1 && abs(n - 1.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{3}{2}HI_{(g)} \\to \\frac{3}{4}H_{2(g)} + \\frac{3}{4}I_{2(g)} \\quad \\Delta H = -38.85 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 1 && abs(n - 1.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$H_{2(g)} + I_{2(g)} \\to 2HI_{(g)} \\quad \\Delta H = +51.8 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 1 && abs(n - 2) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$2HI_{(g)} \\to H_{2(g)} + I_{2(g)} \\quad \\Delta H = -51.8 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 1 && abs(n - 2) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{5}{4}H_{2(g)} + \\frac{5}{4}I_{2(g)} \\to \\frac{5}{2}HI_{(g)} \\quad \\Delta H = +64.75 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 1 && abs(n - 2.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{5}{2}HI_{(g)} \\to \\frac{5}{4}H_{2(g)} + \\frac{5}{4}I_{2(g)} \\quad \\Delta H = -64.75 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 1 && abs(n - 2.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{3}{2}H_{2(g)} + \\frac{3}{2}I_{2(g)} \\to 3HI_{(g)} \\quad \\Delta H = +77.7 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 1 && abs(n - 3) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$3HI_{(g)} \\to \\frac{3}{2}H_{2(g)} + \\frac{3}{2}I_{2(g)} \\quad \\Delta H = -77.7 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 1 && abs(n - 3) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{1}{2}NO_{(g)} + \\frac{1}{4}O_{2(g)} \\to \\frac{1}{2}NO_{2(g)} \\quad \\Delta H = -28.25 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 2 && abs(n - 0.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{1}{2}NO_{2(g)} \\to \\frac{1}{2}NO_{(g)} + \\frac{1}{4}O_{2(g)} \\quad \\Delta H = +28.25 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 2 && abs(n - 0.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$NO_{(g)} + \\frac{1}{2}O_{2(g)} \\to NO_{2(g)} \\quad \\Delta H = -56.5 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 2 && abs(n - 1) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$NO_{2(g)} \\to NO_{(g)} + \\frac{1}{2}O_{2(g)} \\quad \\Delta H = +56.5 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 2 && abs(n - 1) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{3}{2}NO_{(g)} + \\frac{3}{4}O_{2(g)} \\to \\frac{3}{2}NO_{2(g)} \\quad \\Delta H = -84.75 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 2 && abs(n - 1.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{3}{2}NO_{2(g)} \\to \\frac{3}{2}NO_{(g)} + \\frac{3}{4}O_{2(g)} \\quad \\Delta H = +84.75 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 2 && abs(n - 1.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$2NO_{(g)} + O_{2(g)} \\to 2NO_{2(g)} \\quad \\Delta H = -113.0 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 2 && abs(n - 2) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$2NO_{2(g)} \\to 2NO_{(g)} + O_{2(g)} \\quad \\Delta H = +113.0 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 2 && abs(n - 2) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{5}{2}NO_{(g)} + \\frac{5}{4}O_{2(g)} \\to \\frac{5}{2}NO_{2(g)} \\quad \\Delta H = -141.25 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 2 && abs(n - 2.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{5}{2}NO_{2(g)} \\to \\frac{5}{2}NO_{(g)} + \\frac{5}{4}O_{2(g)} \\quad \\Delta H = +141.25 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 2 && abs(n - 2.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$3NO_{(g)} + \\frac{3}{2}O_{2(g)} \\to 3NO_{2(g)} \\quad \\Delta H = -169.5 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 2 && abs(n - 3) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$3NO_{2(g)} \\to 3NO_{(g)} + \\frac{3}{2}O_{2(g)} \\quad \\Delta H = +169.5 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 2 && abs(n - 3) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{1}{2}H^{+}_{(aq)} + \\frac{1}{2}OH^{-}_{(aq)} \\to \\frac{1}{2}H_{2}O_{(l)} \\quad \\Delta H = -28.85 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 3 && abs(n - 0.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{1}{2}H_{2}O_{(l)} \\to \\frac{1}{2}H^{+}_{(aq)} + \\frac{1}{2}OH^{-}_{(aq)} \\quad \\Delta H = +28.85 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 3 && abs(n - 0.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$H^{+}_{(aq)} + OH^{-}_{(aq)} \\to H_{2}O_{(l)} \\quad \\Delta H = -57.7 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 3 && abs(n - 1) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$H_{2}O_{(l)} \\to H^{+}_{(aq)} + OH^{-}_{(aq)} \\quad \\Delta H = +57.7 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 3 && abs(n - 1) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{3}{2}H^{+}_{(aq)} + \\frac{3}{2}OH^{-}_{(aq)} \\to \\frac{3}{2}H_{2}O_{(l)} \\quad \\Delta H = -86.55 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 3 && abs(n - 1.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{3}{2}H_{2}O_{(l)} \\to \\frac{3}{2}H^{+}_{(aq)} + \\frac{3}{2}OH^{-}_{(aq)} \\quad \\Delta H = +86.55 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 3 && abs(n - 1.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$2H^{+}_{(aq)} + 2OH^{-}_{(aq)} \\to 2H_{2}O_{(l)} \\quad \\Delta H = -115.4 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 3 && abs(n - 2) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$2H_{2}O_{(l)} \\to 2H^{+}_{(aq)} + 2OH^{-}_{(aq)} \\quad \\Delta H = +115.4 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 3 && abs(n - 2) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$\\frac{5}{2}H^{+}_{(aq)} + \\frac{5}{2}OH^{-}_{(aq)} \\to \\frac{5}{2}H_{2}O_{(l)} \\quad \\Delta H = -144.25 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 3 && abs(n - 2.5) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$\\frac{5}{2}H_{2}O_{(l)} \\to \\frac{5}{2}H^{+}_{(aq)} + \\frac{5}{2}OH^{-}_{(aq)} \\quad \\Delta H = +144.25 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 3 && abs(n - 2.5) < 0.01 && rev == 1"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل طارد للحرارة** (إشارة ΔH سالبة)\n$3H^{+}_{(aq)} + 3OH^{-}_{(aq)} \\to 3H_{2}O_{(l)} \\quad \\Delta H = -173.1 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#FFD2BF",
+   "visible": "R == 3 && abs(n - 3) < 0.01 && rev == 0"
+  },
+  {
+   "type": "text",
+   "text": "**تفاعل ماص للحرارة** (إشارة ΔH موجبة)\n$3H_{2}O_{(l)} \\to 3H^{+}_{(aq)} + 3OH^{-}_{(aq)} \\quad \\Delta H = +173.1 \\text{ KJ}$",
+   "position": [
+    0,
+    5.45,
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9D9FF",
+   "visible": "R == 3 && abs(n - 3) < 0.01 && rev == 1"
+  },
+  {
+   "type": "sphere",
+   "id": "system",
+   "radius": 1.55,
+   "position": [
+    "cx",
+    "cy + 0.45 + 0.35*sin(pi*s)",
+    0
+   ],
+   "color": "#9FB3C8",
+   "opacity": 0.08,
+   "segments": 32,
+   "label": {
+    "text": "النظام",
+    "offset": [
+     1.45,
+     1.1,
+     0
+    ],
+    "color": "#C9D4E2"
+   },
+   "info": "النظام: المواد المتفاعلة نفسها. وما حولها هو الوسط المحيط الذي تنتقل إليه الحرارة أو منه."
+  },
+  {
+   "type": "group",
+   "id": "mol0",
+   "visible": "R == 0",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r0_Ha",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((-1.26 + 0.3079*rev), (-0.9521 + -0.3079*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.3 + -0.0571*rev), (0.2429 + 0.0571*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "sphere",
+     "id": "r0_Hb",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((-0.84 + 0.5521*rev), (-0.2879 + -0.5521*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.3 + -0.0571*rev), (0.2429 + 0.0571*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "sphere",
+     "id": "r0_O1",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((-0.275 + -0.345*rev), (-0.62 + 0.345*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.36 + 0.14*rev), (0.5 + -0.14*rev), s) + 0.35*sin(pi*s)",
+      "lerp((-0.1 + 0.1*rev), (0 + -0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#C0453F",
+     "segments": 20,
+     "info": "ذرة أكسجين (O)"
+    },
+    {
+     "type": "sphere",
+     "id": "r0_O2",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((0.275 + 0.345*rev), (0.62 + -0.345*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.36 + 0.14*rev), (0.5 + -0.14*rev), s) + 0.35*sin(pi*s)",
+      "lerp((-0.1 + 0.1*rev), (0 + -0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#C0453F",
+     "segments": 20,
+     "info": "ذرة أكسجين (O)"
+    },
+    {
+     "type": "sphere",
+     "id": "r0_Hc",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((0.84 + -0.5521*rev), (0.2879 + 0.5521*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.3 + -0.0571*rev), (0.2429 + 0.0571*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "sphere",
+     "id": "r0_Hd",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((1.26 + -0.3079*rev), (0.9521 + 0.3079*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.3 + -0.0571*rev), (0.2429 + 0.0571*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "rod",
+     "from": "r0_Ha",
+     "to": "r0_Hb",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bA",
+     "visible": "bA > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r0_O1",
+     "to": "r0_O2",
+     "radius": 0.05,
+     "order": 2,
+     "color": "#C9D3DE",
+     "opacity": "bA",
+     "visible": "bA > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r0_Hc",
+     "to": "r0_Hd",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bA",
+     "visible": "bA > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r0_O1",
+     "to": "r0_Ha",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r0_O1",
+     "to": "r0_Hb",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r0_O2",
+     "to": "r0_Hc",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r0_O2",
+     "to": "r0_Hd",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mol1",
+   "visible": "R == 1",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r1_Ha",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((-1 + -0.05*rev), (-1.05 + 0.05*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.3 + 0.12*rev), (0.42 + -0.12*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "sphere",
+     "id": "r1_Hb",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((-0.58 + 0.93*rev), (0.35 + -0.93*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.3 + 0.12*rev), (0.42 + -0.12*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "sphere",
+     "id": "r1_I1",
+     "radius": 0.34,
+     "position": [
+      "cx + lerp((0.22 + -0.67*rev), (-0.45 + 0.67*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.42 + 0*rev), (0.42 + 0*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#940094",
+     "segments": 20,
+     "info": "ذرة يود (I)"
+    },
+    {
+     "type": "sphere",
+     "id": "r1_I2",
+     "radius": 0.34,
+     "position": [
+      "cx + lerp((1.02 + -0.07*rev), (0.95 + 0.07*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.42 + 0*rev), (0.42 + 0*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#940094",
+     "segments": 20,
+     "info": "ذرة يود (I)"
+    },
+    {
+     "type": "rod",
+     "from": "r1_Ha",
+     "to": "r1_Hb",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bA",
+     "visible": "bA > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r1_I1",
+     "to": "r1_I2",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bA",
+     "visible": "bA > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r1_Ha",
+     "to": "r1_I1",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r1_Hb",
+     "to": "r1_I2",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mol2",
+   "visible": "R == 2",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r2_N1",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((-1.22 + 0.48*rev), (-0.74 + -0.48*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.35 + 0.21*rev), (0.56 + -0.21*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#4C7BD9",
+     "segments": 20,
+     "info": "ذرة نيتروجين (N)"
+    },
+    {
+     "type": "sphere",
+     "id": "r2_Oa",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((-0.74 + -0.4603*rev), (-1.2003 + 0.4603*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.35 + 0.0146*rev), (0.3646 + -0.0146*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#C0453F",
+     "segments": 20,
+     "info": "ذرة أكسجين (O)"
+    },
+    {
+     "type": "sphere",
+     "id": "r2_Oc",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((-0.26 + -0.0197*rev), (-0.2797 + 0.0197*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.38 + -0.0154*rev), (0.3646 + 0.0154*rev), s) + 0.35*sin(pi*s)",
+      "lerp((-0.15 + 0.15*rev), (0 + -0.15*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#C0453F",
+     "segments": 20,
+     "info": "ذرة أكسجين (O)"
+    },
+    {
+     "type": "sphere",
+     "id": "r2_Od",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((0.26 + 0.0197*rev), (0.2797 + -0.0197*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.38 + -0.0154*rev), (0.3646 + 0.0154*rev), s) + 0.35*sin(pi*s)",
+      "lerp((-0.15 + 0.15*rev), (0 + -0.15*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#C0453F",
+     "segments": 20,
+     "info": "ذرة أكسجين (O)"
+    },
+    {
+     "type": "sphere",
+     "id": "r2_N2",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((0.74 + 0*rev), (0.74 + 0*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.35 + 0.21*rev), (0.56 + -0.21*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#4C7BD9",
+     "segments": 20,
+     "info": "ذرة نيتروجين (N)"
+    },
+    {
+     "type": "sphere",
+     "id": "r2_Ob",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((1.22 + -0.0197*rev), (1.2003 + 0.0197*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.35 + 0.0146*rev), (0.3646 + -0.0146*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0.1 + -0.1*rev), (0 + 0.1*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#C0453F",
+     "segments": 20,
+     "info": "ذرة أكسجين (O)"
+    },
+    {
+     "type": "rod",
+     "from": "r2_Oc",
+     "to": "r2_Od",
+     "radius": 0.05,
+     "order": 2,
+     "color": "#C9D3DE",
+     "opacity": "bA",
+     "visible": "bA > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r2_N1",
+     "to": "r2_Oc",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r2_N2",
+     "to": "r2_Od",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r2_N1",
+     "to": "r2_Oa",
+     "radius": 0.05,
+     "order": 2,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "rod",
+     "from": "r2_N2",
+     "to": "r2_Ob",
+     "radius": 0.05,
+     "order": 2,
+     "color": "#C9D3DE"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "mol3",
+   "visible": "R == 3",
+   "children": [
+    {
+     "type": "sphere",
+     "id": "r3_Hp",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((-0.75 + 0.4179*rev), (-0.3321 + -0.4179*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.35 + -0.1071*rev), (0.2429 + 0.1071*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "sphere",
+     "id": "r3_O",
+     "radius": 0.23,
+     "position": [
+      "cx + lerp((0.3 + -0.3*rev), (0 + 0.3*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.4 + 0.1*rev), (0.5 + -0.1*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#C0453F",
+     "segments": 20,
+     "info": "ذرة أكسجين (O)"
+    },
+    {
+     "type": "sphere",
+     "id": "r3_Hh",
+     "radius": 0.16,
+     "position": [
+      "cx + lerp((0.72 + -0.3879*rev), (0.3321 + 0.3879*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.4 + -0.1571*rev), (0.2429 + 0.1571*rev), s) + 0.35*sin(pi*s)",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "color": "#F2F2F2",
+     "segments": 20,
+     "info": "ذرة هيدروجين (H)"
+    },
+    {
+     "type": "rod",
+     "from": "r3_O",
+     "to": "r3_Hp",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE",
+     "opacity": "bB",
+     "visible": "bB > 0.02"
+    },
+    {
+     "type": "rod",
+     "from": "r3_O",
+     "to": "r3_Hh",
+     "radius": 0.05,
+     "order": 1,
+     "color": "#C9D3DE"
+    },
+    {
+     "type": "text",
+     "text": "+",
+     "position": [
+      "cx + lerp((-0.75 + 0.4179*rev), (-0.3321 + -0.4179*rev), s)*(1 + 0.4*sin(pi*s))",
+      "cy + lerp((0.35 + -0.1071*rev), (0.2429 + 0.1071*rev), s) + 0.35*sin(pi*s) + 0.33",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "size": 1.1,
+     "color": "#FFF6E6",
+     "visible": "bA > 0.5"
+    },
+    {
+     "type": "text",
+     "text": "−",
+     "position": [
+      "cx + lerp((0.3 + -0.3*rev), (0 + 0.3*rev), s)*(1 + 0.4*sin(pi*s)) + 0.2",
+      "cy + lerp((0.4 + 0.1*rev), (0.5 + -0.1*rev), s) + 0.35*sin(pi*s) + 0.38",
+      "lerp((0 + 0*rev), (0 + 0*rev), s)*(1 + 0.4*sin(pi*s))"
+     ],
+     "size": 1.1,
+     "color": "#FFF6E6",
+     "visible": "bA > 0.5"
+    }
+   ]
+  },
+  {
+   "type": "particles",
+   "id": "heat",
+   "count": 70,
+   "shape": "dot",
+   "size": 0.13,
+   "color": {
+    "mix": [
+     "#2D6CDF",
+     "#E8562A"
+    ],
+    "t": "exo"
+   },
+   "position": [
+    "((exo ? (t - (1.8 + 2.6*i/70)) : ((1.8 + 2.6*i/70) - t)) > 0 && (exo ? (t - (1.8 + 2.6*i/70)) : ((1.8 + 2.6*i/70) - t)) < 1.6) ? (-1.85 + 3.7*smoothstep(1.6, 4.4, (1.8 + 2.6*i/70))) + 2.3*(exo ? (t - (1.8 + 2.6*i/70)) : ((1.8 + 2.6*i/70) - t))*cos(tau*rand(i*1.3)) : -100",
+    "(yS + (yE - yS)*smoothstep(0.3, 0.7, smoothstep(1.6, 4.4, (1.8 + 2.6*i/70))) + 0.45) + 2.3*(exo ? (t - (1.8 + 2.6*i/70)) : ((1.8 + 2.6*i/70) - t))*sin(tau*rand(i*1.3))*0.85",
+    "0.9*(exo ? (t - (1.8 + 2.6*i/70)) : ((1.8 + 2.6*i/70) - t))*(rand(i*5.1) - 0.5)"
+   ],
+   "info": "طاقة حرارية تنتقل بين النظام والوسط المحيط: تخرج منه في التفاعل الطارد، وتدخل إليه في التفاعل الماص."
+  },
+  {
+   "type": "text",
+   "text": "الوسط المحيط",
+   "position": [
+    3.2,
+    -3.5,
+    0
+   ],
+   "size": 0.8,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "cylinder",
+   "axis": "x",
+   "radius": 0.09,
+   "height": 4.2,
+   "position": [
+    0,
+    -3.5,
+    0
+   ],
+   "color": "#E6EEF7",
+   "opacity": 0.3,
+   "segments": 16,
+   "info": "ترمومتر في الوسط المحيط: ترتفع قراءته إذا انطلقت الحرارة إليه (طارد)، وتنخفض إذا امتُصت منه (ماص)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "position": [
+    -2.2,
+    -3.5,
+    0
+   ],
+   "color": "#D23B3B"
+  },
+  {
+   "type": "cylinder",
+   "axis": "x",
+   "radius": 0.055,
+   "height": 1,
+   "segments": 12,
+   "position": [
+    "-2.2 + thL/2",
+    -3.5,
+    0
+   ],
+   "scale": [
+    "thL",
+    1,
+    1
+   ],
+   "color": "#E5484D",
+   "emissive": true,
+   "emissiveIntensity": 0.35
+  }
+ ],
+ "readouts": [
+  {
+   "label": "حرارة التفاعل ΔH",
+   "expr": "dH",
+   "unit": "كيلوجول",
+   "digits": 2
+  },
+  {
+   "label": "الحرارة المنتقلة حتى الآن",
+   "expr": "dH*hp",
+   "unit": "كيلوجول",
+   "digits": 2
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E8562A",
+   "label": "حرارة منطلقة (طارد)"
+  },
+  {
+   "color": "#2D6CDF",
+   "label": "حرارة ممتصة (ماص)"
+  },
+  {
+   "color": "#F2F2F2",
+   "label": "H"
+  },
+  {
+   "color": "#C0453F",
+   "label": "O"
+  },
+  {
+   "color": "#4C7BD9",
+   "label": "N"
+  },
+  {
+   "color": "#940094",
+   "label": "I"
+  }
+ ],
+ "steps": [
+  {
+   "title": "تكوين بخار الماء: طارد",
+   "text": "يتفاعل مول من الهيدروجين مع نصف مول من الأكسجين: تتكسر الروابط وتتكون جزيئات الماء، ومستوى النواتج **أدنى** من مستوى المتفاعلات، فتنطلق ٢٤١٫٨ كيلوجول إلى الوسط المحيط (جسيمات برتقالية) ويرتفع الترمومتر. $\\Delta H = -241.8$ كيلوجول.",
+   "params": {
+    "R": 0,
+    "rev": 0,
+    "n": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "dHarrow"
+   ]
+  },
+  {
+   "title": "اعكس التفاعل",
+   "text": "شغّل «اعكس التفاعل»: تفكك مول من بخار الماء إلى هيدروجين وأكسجين يحتاج الكمية نفسها من الحرارة ولكن بإشارة موجبة ($+241.8$)، فالسهم يتجه إلى أعلى والحرارة تُمتص من الوسط المحيط (جسيمات زرقاء)، كما في الشكل (٢-٥).",
+   "params": {
+    "R": 0,
+    "rev": 1,
+    "n": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "مثال الكتاب: مولان من الهيدروجين",
+   "text": "اجعل معامل الضرب n = ٢: تصبح المعادلة $2H_{2(g)} + O_{2(g)} \\to 2H_{2}O_{(g)}$ ويتضاعف السهم، فتكون $\\Delta H = -483.6$ كيلوجول، وهي القيمة في مثال الكتاب. ضرب المعادلة في معامل يضرب حرارة التفاعل فيه.",
+   "params": {
+    "R": 0,
+    "rev": 0,
+    "n": 2
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "dHarrow"
+   ]
+  },
+  {
+   "title": "يوديد الهيدروجين: ماص",
+   "text": "اختر تكوين يوديد الهيدروجين: مستوى النواتج **أعلى** من المتفاعلات، فالتفاعل ماص و$\\Delta H = +25.9$ كيلوجول لكل مول من $HI$ (القيمة كما طُبعت في الكتاب). لاحظ أن التدريجة هنا ١٠ كيلوجول فقط.",
+   "params": {
+    "R": 1,
+    "rev": 0,
+    "n": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "ارسم بنفسك",
+   "text": "اختر احتراق أكسيد النيتريك (سؤال ٥ في تقويم الوحدة): ارسم مخططه في دفترك ثم قارنه بالمشهد ($\\Delta H = -56.5$). ثم اختر التعادل ($H^{+} + OH^{-} \\to H_{2}O$، $-57.7$) وغيّر n واعكس التفاعل ولاحظ السهم وإشارته.",
+   "params": {
+    "R": 2,
+    "rev": 0,
+    "n": 1
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

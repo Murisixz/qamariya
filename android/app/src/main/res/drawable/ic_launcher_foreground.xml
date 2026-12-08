@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Qamariya: a Sana'a stained-glass arch window. SPDX-License-Identifier: GPL-3.0-or-later -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <path android:fillColor="#33FFFFFF" android:pathData="M31.00,78.00 L31.00,52.00 A23.0,23.0 0 0,1 77.00,52.00 L77.00,78.00 Z"/>
+  <path android:fillColor="#E0A030" android:pathData="M54.00,52.00 L35.00,52.00 A19.0,19.0 0 0,1 38.63,40.83 Z"/>
+  <path android:fillColor="#C0453F" android:pathData="M54.00,52.00 L38.63,40.83 A19.0,19.0 0 0,1 48.13,33.93 Z"/>
+  <path android:fillColor="#2FA39A" android:pathData="M54.00,52.00 L48.13,33.93 A19.0,19.0 0 0,1 59.87,33.93 Z"/>
+  <path android:fillColor="#4C7BD9" android:pathData="M54.00,52.00 L59.87,33.93 A19.0,19.0 0 0,1 69.37,40.83 Z"/>
+  <path android:fillColor="#3E9A5E" android:pathData="M54.00,52.00 L69.37,40.83 A19.0,19.0 0 0,1 73.00,52.00 Z"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="1.6" android:pathData="M54.00,52.00 L32.00,52.00"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="1.6" android:pathData="M54.00,52.00 L36.20,39.07"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="1.6" android:pathData="M54.00,52.00 L47.20,31.08"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="1.6" android:pathData="M54.00,52.00 L60.80,31.08"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="1.6" android:pathData="M54.00,52.00 L71.80,39.07"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="1.6" android:pathData="M54.00,52.00 L76.00,52.00"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="2.6" android:pathData="M31.00,78.00 L31.00,52.00 A23.0,23.0 0 0,1 77.00,52.00 L77.00,78.00 Z"/>
+  <path android:strokeColor="#FFF6E6" android:strokeWidth="1.6" android:pathData="M31.00,52.00 L77.00,52.00 M46.30,52.00 L46.30,78.00 M61.70,52.00 L61.70,78.00"/>
+  <path android:fillColor="#FFF6E6" android:pathData="M48.50,52.00 A5.5,5.5 0 0,1 59.50,52.00 Z"/>
+</vector>

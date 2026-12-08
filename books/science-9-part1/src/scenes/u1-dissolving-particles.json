@@ -1,0 +1,574 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "كيف يذوب الملح في الماء؟",
+ "description": "نظرة **مكبَّرة جداً** إلى كأس فيها ماء وبلورة من ملح الطعام (نشاط ٣). الكرات الزرقاء تمثل دقائق **الماء** والبيضاء دقائق **الملح**. تنفصل دقائق الملح عن سطح البلورة واحدة بعد أخرى وتنتشر بين دقائق الماء حتى تتوزع بالتساوي في المحلول كله: هذا هو **الذوبان**. المادة الموجودة بنسبة كبيرة (الماء) هي **المذيب**، والموجودة بنسبة قليلة (الملح) هي **المذاب**. الدقائق مرسومة كرات بسيطة، والشكل ليس بمقياس رسم.",
+ "camera": {
+  "position": [
+   3.3,
+   5.8,
+   14.6
+  ],
+  "target": [
+   0,
+   1.85,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "salt",
+   "label": "كمية الملح (عدد الدقائق)",
+   "min": 9,
+   "max": 27,
+   "step": 9,
+   "value": 27,
+   "unit": "دقيقة"
+  },
+  {
+   "id": "nw",
+   "label": "كمية الماء (عدد الدقائق)",
+   "min": 50,
+   "max": 200,
+   "step": 25,
+   "value": 150,
+   "unit": "دقيقة"
+  },
+  {
+   "id": "speed",
+   "label": "سرعة الذوبان (التحريك)",
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5,
+   "value": 1,
+   "unit": "×"
+  },
+  {
+   "id": "labels",
+   "label": "إظهار الأسماء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "dis": "clamp(floor((t - 0.6)*speed/0.35) + 1, 0, salt)"
+ },
+ "time": {
+  "autoplay": true,
+  "max": "0.6 + salt*0.35/speed + 3"
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "position": [
+    0,
+    2.0,
+    0
+   ],
+   "wireframe": true,
+   "color": "#4C7BD9",
+   "opacity": 0.55,
+   "info": "نظرة مكبَّرة جداً إلى جزء صغير من المحلول."
+  },
+  {
+   "type": "box",
+   "size": [
+    3.98,
+    3.98,
+    3.98
+   ],
+   "position": [
+    0,
+    2.0,
+    0
+   ],
+   "color": "#5DADE2",
+   "opacity": 0.06
+  },
+  {
+   "type": "particles",
+   "id": "water",
+   "count": 200,
+   "shape": "sphere",
+   "size": 0.12,
+   "color": "#5DADE2",
+   "position": [
+    "(-1.8 + 3.6*rand(i + 1)) + 0.16*sin(1.9*t + 6.2832*rand(i + 4))",
+    "i < nw ? (0.2 + 3.6*rand(i + 2)) + (abs((-1.8 + 3.6*rand(i + 1))) < 0.65 && abs((-1.8 + 3.6*rand(i + 3))) < 0.65 && (0.2 + 3.6*rand(i + 2)) < 1.15 ? 1.25 : 0) + 0.16*sin(1.6*t + 6.2832*rand(i + 5)) : -60",
+    "(-1.8 + 3.6*rand(i + 3)) + 0.16*cos(1.7*t + 6.2832*rand(i + 6))"
+   ],
+   "info": "دقائق الماء (المذيب): موجودة بنسبة كبيرة وتتحرك باستمرار."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(-0.340, -0.599, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 1 : (salt == 18 ? 4 : 6))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 1 : (salt == 18 ? 4 : 6))*0.35/speed))*sin(1.8*t + 0.07)",
+    "lerp(0.170, 0.813, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 1 : (salt == 18 ? 4 : 6))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 1 : (salt == 18 ? 4 : 6))*0.35/speed))*sin(1.5*t + 1.07)",
+    "lerp(-0.340, 0.513, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 1 : (salt == 18 ? 4 : 6))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 1 : (salt == 18 ? 4 : 6))*0.35/speed))*cos(1.7*t + 2.07)"
+   ],
+   "info": "دقيقة من الملح (المذاب).",
+   "id": "salt0"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(-0.340, 1.648, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 6 : (salt == 18 ? 15 : 17))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 6 : (salt == 18 ? 15 : 17))*0.35/speed))*sin(1.8*t + 3.42)",
+    "lerp(0.170, 3.675, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 6 : (salt == 18 ? 15 : 17))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 6 : (salt == 18 ? 15 : 17))*0.35/speed))*sin(1.5*t + 4.42)",
+    "lerp(0.000, -1.671, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 6 : (salt == 18 ? 15 : 17))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 6 : (salt == 18 ? 15 : 17))*0.35/speed))*cos(1.7*t + 5.42)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(-0.340, 1.636, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 2 : (salt == 18 ? 5 : 7))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 2 : (salt == 18 ? 5 : 7))*0.35/speed))*sin(1.8*t + 2.44)",
+    "lerp(0.170, 3.335, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 2 : (salt == 18 ? 5 : 7))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 2 : (salt == 18 ? 5 : 7))*0.35/speed))*sin(1.5*t + 3.44)",
+    "lerp(0.340, 1.667, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 2 : (salt == 18 ? 5 : 7))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 2 : (salt == 18 ? 5 : 7))*0.35/speed))*cos(1.7*t + 4.44)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(0.000, -1.680, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 7 : (salt == 18 ? 14 : 16))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 7 : (salt == 18 ? 14 : 16))*0.35/speed))*sin(1.8*t + 0.47)",
+    "lerp(0.170, 3.662, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 7 : (salt == 18 ? 14 : 16))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 7 : (salt == 18 ? 14 : 16))*0.35/speed))*sin(1.5*t + 1.47)",
+    "lerp(-0.340, -0.766, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 7 : (salt == 18 ? 14 : 16))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 7 : (salt == 18 ? 14 : 16))*0.35/speed))*cos(1.7*t + 2.47)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(0.000, 1.604, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 8 : (salt == 18 ? 17 : 25))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 8 : (salt == 18 ? 17 : 25))*0.35/speed))*sin(1.8*t + 5.77)",
+    "lerp(0.170, 0.607, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 8 : (salt == 18 ? 17 : 25))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 8 : (salt == 18 ? 17 : 25))*0.35/speed))*sin(1.5*t + 6.77)",
+    "lerp(0.000, -1.642, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 8 : (salt == 18 ? 17 : 25))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 8 : (salt == 18 ? 17 : 25))*0.35/speed))*cos(1.7*t + 7.77)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(0.000, -0.931, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 5 : (salt == 18 ? 13 : 19))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 5 : (salt == 18 ? 13 : 19))*0.35/speed))*sin(1.8*t + 4.13)",
+    "lerp(0.170, 3.250, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 5 : (salt == 18 ? 13 : 19))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 5 : (salt == 18 ? 13 : 19))*0.35/speed))*sin(1.5*t + 5.13)",
+    "lerp(0.340, 1.685, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 5 : (salt == 18 ? 13 : 19))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 5 : (salt == 18 ? 13 : 19))*0.35/speed))*cos(1.7*t + 6.13)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(0.340, -1.598, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 3 : (salt == 18 ? 7 : 5))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 3 : (salt == 18 ? 7 : 5))*0.35/speed))*sin(1.8*t + 6.25)",
+    "lerp(0.170, 0.651, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 3 : (salt == 18 ? 7 : 5))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 3 : (salt == 18 ? 7 : 5))*0.35/speed))*sin(1.5*t + 7.25)",
+    "lerp(-0.340, -1.698, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 3 : (salt == 18 ? 7 : 5))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 3 : (salt == 18 ? 7 : 5))*0.35/speed))*cos(1.7*t + 8.25)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(0.340, 1.627, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 4 : (salt == 18 ? 12 : 18))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 4 : (salt == 18 ? 12 : 18))*0.35/speed))*sin(1.8*t + 4.02)",
+    "lerp(0.170, 0.493, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 4 : (salt == 18 ? 12 : 18))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 4 : (salt == 18 ? 12 : 18))*0.35/speed))*sin(1.5*t + 5.02)",
+    "lerp(0.000, 1.343, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 4 : (salt == 18 ? 12 : 18))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 4 : (salt == 18 ? 12 : 18))*0.35/speed))*cos(1.7*t + 6.02)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "0 < salt/9",
+   "position": [
+    "lerp(0.340, -0.066, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 6 : 4))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 6 : 4))*0.35/speed))*sin(1.8*t + 3.9)",
+    "lerp(0.170, 2.251, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 6 : 4))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 6 : 4))*0.35/speed))*sin(1.5*t + 4.90)",
+    "lerp(0.340, -1.353, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 6 : 4))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 6 : 4))*0.35/speed))*cos(1.7*t + 5.90)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(-0.340, 1.638, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 2 : 13))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 2 : 13))*0.35/speed))*sin(1.8*t + 0.8)",
+    "lerp(0.510, 2.036, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 2 : 13))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 2 : 13))*0.35/speed))*sin(1.5*t + 1.80)",
+    "lerp(-0.340, -0.052, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 2 : 13))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 2 : 13))*0.35/speed))*cos(1.7*t + 2.80)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(-0.340, 0.191, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 10 : 22))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 10 : 22))*0.35/speed))*sin(1.8*t + 2.99)",
+    "lerp(0.510, 3.633, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 10 : 22))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 10 : 22))*0.35/speed))*sin(1.5*t + 3.99)",
+    "lerp(0.000, 0.117, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 10 : 22))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 10 : 22))*0.35/speed))*cos(1.7*t + 4.99)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(-0.340, 0.369, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 3 : 14))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 3 : 14))*0.35/speed))*sin(1.8*t + 5.63)",
+    "lerp(0.510, 2.091, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 3 : 14))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 3 : 14))*0.35/speed))*sin(1.5*t + 6.63)",
+    "lerp(0.340, 1.251, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 3 : 14))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 3 : 14))*0.35/speed))*cos(1.7*t + 7.63)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(0.000, -1.680, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 11 : 24))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 11 : 24))*0.35/speed))*sin(1.8*t + 3.51)",
+    "lerp(0.510, 2.363, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 11 : 24))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 11 : 24))*0.35/speed))*sin(1.5*t + 4.51)",
+    "lerp(-0.340, 0.387, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 11 : 24))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 11 : 24))*0.35/speed))*cos(1.7*t + 5.51)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(0.000, 0.016, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 16 : 26))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 16 : 26))*0.35/speed))*sin(1.8*t + 4.01)",
+    "lerp(0.510, 0.371, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 16 : 26))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 16 : 26))*0.35/speed))*sin(1.5*t + 5.01)",
+    "lerp(0.000, -1.226, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 16 : 26))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 16 : 26))*0.35/speed))*cos(1.7*t + 6.01)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(0.000, -1.688, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 9 : 23))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 9 : 23))*0.35/speed))*sin(1.8*t + 2.89)",
+    "lerp(0.510, 0.423, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 9 : 23))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 9 : 23))*0.35/speed))*sin(1.5*t + 3.89)",
+    "lerp(0.340, 1.572, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 9 : 23))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 9 : 23))*0.35/speed))*cos(1.7*t + 4.89)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(0.340, -1.668, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 12))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 12))*0.35/speed))*sin(1.8*t + 2.25)",
+    "lerp(0.510, 2.176, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 12))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 12))*0.35/speed))*sin(1.5*t + 3.25)",
+    "lerp(-0.340, -1.599, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 12))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 12))*0.35/speed))*cos(1.7*t + 4.25)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(0.340, 0.996, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 8 : 21))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 8 : 21))*0.35/speed))*sin(1.8*t + 0.07)",
+    "lerp(0.510, 0.315, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 8 : 21))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 8 : 21))*0.35/speed))*sin(1.5*t + 1.07)",
+    "lerp(0.000, -0.037, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 8 : 21))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 8 : 21))*0.35/speed))*cos(1.7*t + 2.07)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "1 < salt/9",
+   "position": [
+    "lerp(0.340, 1.431, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 1 : 15))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 1 : 15))*0.35/speed))*sin(1.8*t + 1.37)",
+    "lerp(0.510, 2.109, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 1 : 15))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 1 : 15))*0.35/speed))*sin(1.5*t + 2.37)",
+    "lerp(0.340, -1.633, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 1 : 15))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 1 : 15))*0.35/speed))*cos(1.7*t + 3.37)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(-0.340, -0.263, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 1))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 1))*0.35/speed))*sin(1.8*t + 1.17)",
+    "lerp(0.850, 3.685, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 1))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 1))*0.35/speed))*sin(1.5*t + 2.17)",
+    "lerp(-0.340, -1.697, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 1))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 1))*0.35/speed))*cos(1.7*t + 3.17)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(-0.340, 1.687, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 8))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 8))*0.35/speed))*sin(1.8*t + 0.57)",
+    "lerp(0.850, 3.494, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 8))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 8))*0.35/speed))*sin(1.5*t + 1.57)",
+    "lerp(0.000, 0.090, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 8))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 8))*0.35/speed))*cos(1.7*t + 2.57)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(-0.340, 0.243, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 0))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 0))*0.35/speed))*sin(1.8*t + 0.34)",
+    "lerp(0.850, 0.607, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 0))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 0))*0.35/speed))*sin(1.5*t + 1.34)",
+    "lerp(0.340, 1.632, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 0))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 0))*0.35/speed))*cos(1.7*t + 2.34)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(0.000, -0.942, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 9))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 9))*0.35/speed))*sin(1.8*t + 4.75)",
+    "lerp(0.850, 1.793, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 9))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 9))*0.35/speed))*sin(1.5*t + 5.75)",
+    "lerp(-0.340, 1.653, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 9))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 9))*0.35/speed))*cos(1.7*t + 6.75)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(0.000, -1.174, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 20))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 20))*0.35/speed))*sin(1.8*t + 6.25)",
+    "lerp(0.850, 1.338, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 20))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 20))*0.35/speed))*sin(1.5*t + 7.25)",
+    "lerp(0.000, -0.597, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 20))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 20))*0.35/speed))*cos(1.7*t + 8.25)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(0.000, 0.365, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 11))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 11))*0.35/speed))*sin(1.8*t + 4.38)",
+    "lerp(0.850, 1.591, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 11))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 11))*0.35/speed))*sin(1.5*t + 5.38)",
+    "lerp(0.340, -0.162, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 11))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 11))*0.35/speed))*cos(1.7*t + 6.38)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(0.340, 0.362, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 2))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 2))*0.35/speed))*sin(1.8*t + 5.22)",
+    "lerp(0.850, 3.358, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 2))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 2))*0.35/speed))*sin(1.5*t + 6.22)",
+    "lerp(-0.340, 1.537, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 2))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 2))*0.35/speed))*cos(1.7*t + 7.22)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(0.340, -0.470, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 10))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 10))*0.35/speed))*sin(1.8*t + 1.32)",
+    "lerp(0.850, 2.551, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 10))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 10))*0.35/speed))*sin(1.5*t + 2.32)",
+    "lerp(0.000, -0.023, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 10))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 10))*0.35/speed))*cos(1.7*t + 3.32)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.15,
+   "color": "#ECF0F1",
+   "visible": "2 < salt/9",
+   "position": [
+    "lerp(0.340, 1.641, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 3))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 3))*0.35/speed))*sin(1.8*t + 5.34)",
+    "lerp(0.850, 1.895, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 3))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 3))*0.35/speed))*sin(1.5*t + 6.34)",
+    "lerp(0.340, 1.207, smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 3))*0.35/speed))) + 0.14*smoothstep(0, 1.6, t - (0.6 + (salt == 9 ? 0 : (salt == 18 ? 0 : 3))*0.35/speed))*cos(1.7*t + 7.34)"
+   ],
+   "info": "دقيقة من الملح (المذاب)."
+  },
+  {
+   "type": "text",
+   "text": "**المذيب:** الماء",
+   "position": [
+    -1.45,
+    4.4,
+    1.6
+   ],
+   "size": 0.9,
+   "color": "#7FC4EE",
+   "visible": "labels"
+  },
+  {
+   "type": "text",
+   "text": "**المذاب:** الملح",
+   "position": [
+    1.45,
+    4.4,
+    1.6
+   ],
+   "size": 0.9,
+   "color": "#FFF6E6",
+   "visible": "labels"
+  },
+  {
+   "type": "text",
+   "text": "بلورة ملح",
+   "position": [
+    0,
+    -0.3,
+    1.2
+   ],
+   "size": 0.8,
+   "color": "#FFF6E6",
+   "visible": "labels && dis < salt"
+  },
+  {
+   "type": "text",
+   "text": "**محلول متجانس**: الملح موزع بالتساوي",
+   "position": [
+    0,
+    -0.35,
+    1.2
+   ],
+   "size": 0.8,
+   "color": "#2FA39A",
+   "visible": "dis >= salt && t > 0.6 + salt*0.35/speed + 1.6"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "دقائق الملح الذائبة",
+   "expr": "dis",
+   "unit": "",
+   "digits": 0
+  },
+  {
+   "label": "دقائق باقية في البلورة",
+   "expr": "salt - dis",
+   "unit": "",
+   "digits": 0
+  },
+  {
+   "label": "نسبة الماء في المحلول",
+   "expr": "100*nw/(nw + salt)",
+   "unit": "%",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#5DADE2",
+   "label": "دقائق الماء (المذيب)"
+  },
+  {
+   "color": "#ECF0F1",
+   "label": "دقائق الملح (المذاب)"
+  }
+ ],
+ "steps": [
+  {
+   "title": "نظرة مكبَّرة",
+   "text": "هذه نظرة مكبَّرة جداً إلى جزء صغير من كأس فيها ماء وبلورة ملح في القاع. الكرات الزرقاء دقائق **الماء**، والبيضاء دقائق **الملح**.",
+   "params": {
+    "salt": 27,
+    "nw": 150,
+    "speed": 1,
+    "labels": 1
+   },
+   "time": 0,
+   "playing": false
+  },
+  {
+   "title": "النشاط (٣): الملح يذوب",
+   "text": "ملعقة صغيرة من الملح في كمية كبيرة من الماء. اضغط تشغيل وشاهد دقائق الملح تنفصل عن سطح البلورة واحدة بعد أخرى وتنتشر بين دقائق الماء حتى **تتوزع بالتساوي**: هذا هو الذوبان، ولهذا «يختفي» الملح.",
+   "params": {
+    "salt": 27,
+    "nw": 150,
+    "speed": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "أيهما المذيب؟",
+   "text": "اقرأ «نسبة الماء في المحلول»: نحو ٨٥٪ في هذا النموذج (وفي كأس حقيقية فيها ملعقة صغيرة من الملح تكون النسبة أكبر من ذلك بكثير). المادة الموجودة بنسبة **كبيرة** هي **المذيب** (الماء)، والموجودة بنسبة **قليلة** هي **المذاب** (الملح). المحلول = مذيب + مذاب.",
+   "params": {
+    "salt": 27,
+    "nw": 150,
+    "speed": 1
+   },
+   "time": 14,
+   "playing": false
+  },
+  {
+   "title": "حرّك أسرع",
+   "text": "اجعل سرعة الذوبان ٣: تنفصل دقائق الملح أسرع، لكن النتيجة واحدة: **مخلوط متجانس** يصعب فيه التمييز بين دقائق المواد المكونة له.",
+   "params": {
+    "salt": 27,
+    "nw": 150,
+    "speed": 3
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "غيّر الكميات",
+   "text": "قلّل الملح إلى ٩ دقائق وزد الماء إلى ٢٠٠: ترتفع نسبة الماء إلى نحو ٩٦٪، ويبقى الماء هو المذيب والملح هو المذاب.",
+   "params": {
+    "salt": 9,
+    "nw": 200,
+    "speed": 1
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

@@ -1,0 +1,532 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "من قذف الحجر إلى المدار",
+ "description": "يُقذف جسم أفقياً من قمة عالية فوق الأرض. كلما زادت سرعة القذف سقط أبعد، لأن سطح الأرض الكروي ينحني تحته، حتى تبلغ السرعة المدارية $ع = \\sqrt{\\frac{ج ك_{أرض}}{نق_{م}}}$ فيدور في مدار دائري. الارتفاعات عن سطح الأرض مكبرة ثلاث مرات للتوضيح، والزمن مختصر جداً.",
+ "camera": {
+  "position": [
+   2.0,
+   6.7,
+   56
+  ],
+  "target": [
+   2.0,
+   5.7,
+   0
+  ],
+  "fov": 12
+ },
+ "environment": {
+  "background": "#0B1120",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "v",
+   "label": "سرعة القذف الأفقية",
+   "min": 1,
+   "max": 9,
+   "step": 0.01,
+   "value": 2,
+   "unit": "كم/ث"
+  },
+  {
+   "id": "h",
+   "label": "الارتفاع عن سطح الأرض",
+   "min": 150,
+   "max": 2000,
+   "step": 50,
+   "value": 200,
+   "unit": "كم"
+  }
+ ],
+ "vars": {
+  "kx": "3",
+  "GM": "6.67e-11*6e24",
+  "RE": "6.4e6",
+  "r0": "RE + h*1000",
+  "vc": "sqrt(GM/r0)",
+  "ecc": "(v*1000/vc)^2 - 1",
+  "pp": "r0*(1 + ecc)",
+  "es": "abs(ecc)",
+  "cimp": "abs(ecc) < 1e-9 ? 2 : (pp/RE - 1)/ecc",
+  "hits": "ecc < 0 && cimp <= 1 && cimp >= -1 ? 1 : 0",
+  "thI": "acos(clamp(cimp, -1, 1))",
+  "thEnd": "hits ? thI : 2*pi",
+  "aa": "ecc < 0 ? r0/(1 + es) : r0/(1 - es)",
+  "nn": "sqrt(GM/aa^3)",
+  "nuI": "pi + thI",
+  "EI": "2*atan2(sqrt(1 - es)*sin(nuI/2), sqrt(1 + es)*cos(nuI/2))",
+  "tIR": "(EI - es*sin(EI) - pi)/nn",
+  "K": "hits ? min(660, max(40, tIR/2.5)) : 660",
+  "tID": "tIR/K",
+  "Td": "2*pi/nn/K",
+  "tr": "(hits ? min(t, tID) : t)*K",
+  "MM": "(ecc < 0 ? pi : 0) + nn*tr",
+  "E0": "MM + 0.85*es*(sin(MM) >= 0 ? 1 : -1)",
+  "E1": "E0 - (E0 - es*sin(E0) - MM)/(1 - es*cos(E0))",
+  "E2": "E1 - (E1 - es*sin(E1) - MM)/(1 - es*cos(E1))",
+  "E3": "E2 - (E2 - es*sin(E2) - MM)/(1 - es*cos(E2))",
+  "E4": "E3 - (E3 - es*sin(E3) - MM)/(1 - es*cos(E3))",
+  "E5": "E4 - (E4 - es*sin(E4) - MM)/(1 - es*cos(E4))",
+  "E6": "E5 - (E5 - es*sin(E5) - MM)/(1 - es*cos(E5))",
+  "nu": "2*atan2(sqrt(1 + es)*sin(E6/2), sqrt(1 - es)*cos(E6/2))",
+  "rs": "aa*(1 - es*cos(E6))",
+  "th": "ecc < 0 ? nu - pi : nu",
+  "spd": "sqrt(max(0, GM*(2/rs - 1/aa)))/1000",
+  "gam": "atan2(ecc*sin(th), 1 + ecc*cos(th))",
+  "rho": "6.4 + kx*(rs/1e6 - 6.4)",
+  "sx": "rho*sin(th)",
+  "sy": "rho*cos(th)",
+  "gd": "atan2(kx*sin(gam)*rs/1e6, cos(gam)*rho)",
+  "vxu": "cos(gd)*cos(th) + sin(gd)*sin(th)",
+  "vyu": "-cos(gd)*sin(th) + sin(gd)*cos(th)",
+  "circ": "abs(v - vc/1000) < 0.05 ? 1 : 0",
+  "hd": "kx*h/1000",
+  "eA": "(0.45)^2 - 1",
+  "eB": "(0.7)^2 - 1",
+  "eC": "(0.88)^2 - 1",
+  "thA": "acos(clamp((r0*(1 + eA)/RE - 1)/eA, -1, 1))",
+  "thB": "acos(clamp((r0*(1 + eB)/RE - 1)/eB, -1, 1))",
+  "thC": "acos(clamp((r0*(1 + eC)/RE - 1)/eC, -1, 1))"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": "hits ? tID + 1.5 : Td",
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "count": 180,
+   "size": 0.25,
+   "color": {
+    "mix": [
+     "#FFF6E6",
+     "#AFC3E0"
+    ],
+    "t": "rand(i + 17)"
+   },
+   "opacity": 0.6,
+   "position": [
+    "(rand(i) - 0.5)*160",
+    "(rand(i + 200) - 0.5)*110",
+    "-40 - rand(i + 400)*40"
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "earth",
+   "radius": 6.4,
+   "segments": 72,
+   "color": "#1F4C8F",
+   "info": "الأرض: نصف قطرها ٦٤٠٠ كم وكتلتها $٦ \\times ١٠^{٢٤}$ كجم.",
+   "roughness": 0.85
+  },
+  {
+   "type": "sphere",
+   "radius": 6.7,
+   "segments": 72,
+   "color": "#9CC8FF",
+   "opacity": 0.13,
+   "info": "الغلاف الجوي: توضع الأقمار الصناعية على ارتفاع لا يقل عن ١٥٠ كم لتكون بعيدة عن مقاومة الهواء."
+  },
+  {
+   "type": "cylinder",
+   "id": "tower",
+   "radius": 0.05,
+   "height": 1,
+   "position": [
+    0,
+    "6.4 + hd/2",
+    0
+   ],
+   "scale": [
+    1,
+    "hd",
+    1
+   ],
+   "color": "#FFF6E6",
+   "info": "قمة عالية يُقذف منها الجسم أفقياً (الارتفاع مرسوم بالمقياس نفسه للأرض)."
+  },
+  {
+   "type": "curve",
+   "x": "(6.4 + kx*((r0*(1 + eA)/(1 + eA*cos(u)))/1e6 - 6.4))*sin(u)",
+   "y": "(6.4 + kx*((r0*(1 + eA)/(1 + eA*cos(u)))/1e6 - 6.4))*cos(u)",
+   "z": "0",
+   "range": [
+    0,
+    "thA"
+   ],
+   "samples": 40,
+   "dashed": true,
+   "color": "#C9D4E2",
+   "width": 1.8,
+   "opacity": 0.85
+  },
+  {
+   "type": "curve",
+   "x": "(6.4 + kx*((r0*(1 + eB)/(1 + eB*cos(u)))/1e6 - 6.4))*sin(u)",
+   "y": "(6.4 + kx*((r0*(1 + eB)/(1 + eB*cos(u)))/1e6 - 6.4))*cos(u)",
+   "z": "0",
+   "range": [
+    0,
+    "thB"
+   ],
+   "samples": 60,
+   "dashed": true,
+   "color": "#C9D4E2",
+   "width": 1.8,
+   "opacity": 0.85
+  },
+  {
+   "type": "curve",
+   "x": "(6.4 + kx*((r0*(1 + eC)/(1 + eC*cos(u)))/1e6 - 6.4))*sin(u)",
+   "y": "(6.4 + kx*((r0*(1 + eC)/(1 + eC*cos(u)))/1e6 - 6.4))*cos(u)",
+   "z": "0",
+   "range": [
+    0,
+    "thC"
+   ],
+   "samples": 80,
+   "dashed": true,
+   "color": "#C9D4E2",
+   "width": 1.8,
+   "opacity": 0.85
+  },
+  {
+   "type": "text",
+   "text": "أ",
+   "position": [
+    "6.75*sin(thA)",
+    "6.75*cos(thA)",
+    0
+   ],
+   "size": 1,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "ب",
+   "position": [
+    "6.75*sin(thB)",
+    "6.75*cos(thB)",
+    0
+   ],
+   "size": 1,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "text",
+   "text": "ج",
+   "position": [
+    "6.75*sin(thC)",
+    "6.75*cos(thC)",
+    0
+   ],
+   "size": 1,
+   "color": "#C9D4E2"
+  },
+  {
+   "type": "curve",
+   "id": "path",
+   "x": "(6.4 + kx*((pp/(1 + ecc*cos(u)))/1e6 - 6.4))*sin(u)",
+   "y": "(6.4 + kx*((pp/(1 + ecc*cos(u)))/1e6 - 6.4))*cos(u)",
+   "z": "0",
+   "range": [
+    0,
+    "thEnd"
+   ],
+   "samples": 180,
+   "color": "#E0A030",
+   "width": 3
+  },
+  {
+   "type": "sphere",
+   "id": "sat",
+   "radius": 0.15,
+   "color": "#FFF6E6",
+   "position": [
+    "sx",
+    "sy",
+    0
+   ],
+   "info": "الجسم المقذوف (القمر الصناعي). يسقط باستمرار نحو الأرض، لكن سطح الأرض ينحني تحته."
+  },
+  {
+   "type": "arrow",
+   "id": "vel",
+   "from": "sat",
+   "to": [
+    "0.26*spd*vxu",
+    "0.26*spd*vyu",
+    0
+   ],
+   "relative": true,
+   "color": "#E0A030",
+   "thickness": 0.06,
+   "headSize": 0.16,
+   "label": "ع",
+   "info": "سرعة الجسم: اتجاهها مماس للمسار."
+  },
+  {
+   "type": "arrow",
+   "id": "grav",
+   "from": "sat",
+   "to": [
+    "-1.5*(r0/rs)^2*sin(th)",
+    "-1.5*(r0/rs)^2*cos(th)",
+    0
+   ],
+   "relative": true,
+   "color": "#C0453F",
+   "thickness": 0.06,
+   "headSize": 0.16,
+   "label": "$ق_{ج}$",
+   "info": "قوة جذب الأرض: تتجه دائماً نحو مركز الأرض."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "sx + 0.35*cos(th)",
+     "sy - 0.35*sin(th)",
+     0
+    ],
+    [
+     "sx + 0.35*cos(th) - 0.35*sin(th)",
+     "sy - 0.35*sin(th) - 0.35*cos(th)",
+     0
+    ],
+    [
+     "sx - 0.35*sin(th)",
+     "sy - 0.35*cos(th)",
+     0
+    ]
+   ],
+   "color": "#FFF6E6",
+   "width": 2,
+   "visible": "circ"
+  },
+  {
+   "type": "text",
+   "text": "يسقط على الأرض",
+   "position": [
+    2.2,
+    8.7,
+    0
+   ],
+   "size": 1.05,
+   "color": "#E07A74",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "hits"
+  },
+  {
+   "type": "text",
+   "text": "مدار دائري",
+   "position": [
+    2.2,
+    8.7,
+    0
+   ],
+   "size": 1.05,
+   "color": "#2FA39A",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "!hits && circ"
+  },
+  {
+   "type": "text",
+   "text": "مدار إهليلجي",
+   "position": [
+    2.2,
+    8.7,
+    0
+   ],
+   "size": 1.05,
+   "color": "#E0A030",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "!hits && !circ"
+  },
+  {
+   "type": "plot",
+   "id": "rangePlot",
+   "position": [
+    2.1,
+    4.05,
+    7.5
+   ],
+   "size": [
+    3.8,
+    1.75
+   ],
+   "x": [
+    1,
+    9
+   ],
+   "y": [
+    0,
+    21000
+   ],
+   "grid": true,
+   "title": "المسافة حتى الارتطام",
+   "xLabel": "ع (كم/ث)",
+   "yLabel": "كم",
+   "functions": [
+    {
+     "expr": "((x*1000/vc)^2 - 1) < 0 && abs((r0*(x*1000/vc)^2/RE - 1)/((x*1000/vc)^2 - 1)) <= 1 ? RE/1000*acos((r0*(x*1000/vc)^2/RE - 1)/((x*1000/vc)^2 - 1)) : 0/0",
+     "color": "#E0A030",
+     "samples": 160
+    }
+   ],
+   "marker": {
+    "x": "v"
+   },
+   "info": "المسافة التي يقطعها الجسم على سطح الأرض قبل أن يرتطم بها، بدلالة سرعة القذف: تزداد بسرعة كلما اقتربت السرعة من السرعة المدارية، ثم لا يرتطم الجسم أبداً."
+  }
+ ],
+ "readouts": [
+  {
+   "label": "السرعة المدارية اللازمة",
+   "expr": "vc/1000",
+   "unit": "كم/ث",
+   "digits": 2
+  },
+  {
+   "label": "زمن الدورة في المدار",
+   "expr": "2*pi*r0/vc/60",
+   "unit": "دقيقة",
+   "digits": 1
+  },
+  {
+   "label": "المسافة حتى الارتطام",
+   "expr": "hits ? RE*thI/1000 : 1/0",
+   "unit": "كم",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#E0A030",
+   "label": "السرعة ع"
+  },
+  {
+   "color": "#C0453F",
+   "label": "قوة الجاذبية"
+  }
+ ],
+ "steps": [
+  {
+   "title": "قذف الحجر",
+   "text": "قذفنا الجسم أفقياً بسرعة ٢ كم/ث من ارتفاع ٢٠٠ كم، فسقط على بعد نحو ٤٢٥ كم. المسارات المنقطة أ، ب، ج لقذفات أسرع: كلما زادت سرعة القذف سقط الجسم أبعد، كما في النشاط (٢). حرّك منزلق السرعة.",
+   "params": {
+    "v": 2,
+    "h": 200
+   },
+   "time": 0,
+   "camera": {
+    "position": [
+     2.0,
+     6.7,
+     56
+    ],
+    "target": [
+     2.0,
+     5.7,
+     0
+    ],
+    "fov": 12
+   }
+  },
+  {
+   "title": "أبعد فأبعد",
+   "text": "عند ٦ كم/ث يقطع الجسم نحو ١٩٤٠ كم قبل أن يرتطم بالأرض. الأرض كروية، فكلما زادت السرعة انحنى سطحها تحت الجسم أكثر أثناء سقوطه.",
+   "params": {
+    "v": 6,
+    "h": 200
+   },
+   "time": 0,
+   "camera": {
+    "position": [
+     2.0,
+     6.7,
+     56
+    ],
+    "target": [
+     2.0,
+     5.7,
+     0
+    ],
+    "fov": 12
+   }
+  },
+  {
+   "title": "مثال (٥) من الكتاب",
+   "text": "على ارتفاع ٢٠٠ كم يكون $نق_{م}$ = ٦٦٠٠ كم، فالسرعة المدارية $ع = \\sqrt{\\frac{ج ك_{أرض}}{نق_{م}}}$ = ٧٧٨٦٫٩ م/ث ≈ ٧٫٧٩ كم/ث. عند هذه السرعة يدور الجسم في مدار دائري ويكمل الدورة في نحو ٨٩ دقيقة.",
+   "params": {
+    "v": 7.79,
+    "h": 200
+   },
+   "time": 0,
+   "camera": {
+    "position": [
+     0,
+     3.0,
+     150
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 12
+   }
+  },
+  {
+   "title": "الجاذبية عمودية على السرعة",
+   "text": "في المدار الدائري تبقى قوة الجاذبية (السهم الأحمر) عمودية على السرعة (السهم الأصفر)، فلا تغير مقدار السرعة بل اتجاهها فقط.",
+   "params": {
+    "v": 7.79,
+    "h": 200
+   },
+   "highlight": [
+    "vel",
+    "grav"
+   ],
+   "camera": {
+    "position": [
+     0,
+     3.0,
+     150
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 12
+   }
+  },
+  {
+   "title": "مدار أعلى",
+   "text": "رفعنا المدار إلى ٦٠٠ كم: السرعة المدارية اللازمة أقل (نحو ٧٫٥٦ كم/ث) وزمن الدورة أطول. فكلما كان القمر الصناعي أقرب إلى الأرض زادت سرعته. جرّب سرعة أكبر قليلاً لترى مداراً إهليلجياً.",
+   "params": {
+    "v": 7.56,
+    "h": 600
+   },
+   "time": 0,
+   "camera": {
+    "position": [
+     0,
+     3.0,
+     185
+    ],
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 12
+   }
+  }
+ ]
+}

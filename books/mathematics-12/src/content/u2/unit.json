@@ -1,0 +1,27 @@
+{
+ "id": "u2",
+ "number": 2,
+ "title": "مبدأ العدّ ومبرهنة ذات الحدين",
+ "titleEn": "The Counting Principle and the Binomial Theorem",
+ "color": "#B5383A",
+ "pages": [
+  47,
+  75
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u2/l1.json"
+  },
+  {
+   "include": "content/u2/l2.json"
+  },
+  {
+   "include": "content/u2/l3.json"
+  },
+  {
+   "include": "content/u2/l4.json"
+  }
+ ],
+ "questions": "content/u2/review.json"
+}

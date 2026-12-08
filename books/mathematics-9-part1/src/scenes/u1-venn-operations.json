@@ -1,0 +1,1215 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "العمليات على المجموعات بأشكال ڤن",
+ "description": "المستطيل هو المجموعة الشاملة ش = {١ ، ٢ ، ٣ ، ٤ ، ٥ ، ٦}، والدائرتان س = {١ ، ٢ ، ٣} (يميناً) و ص = {٣ ، ٤ ، ٥} (يساراً) كما في نشاط الدرس. اختر العملية فتُظلَّل منطقتها باللون الذهبي وتكبر عناصرها: **التقاطع** والاتحاد، و**الفرق** $س / ص$ (عناصر س التي لا تنتمي إلى ص)، و**المتممة** $س' = ش / س$. شغّل «قارن» لترى عبارة مساوية بجانبها، ومنها **قانونا دي مورجان**: $(س \\cup ص)' = س' \\cap ص'$ و $(س \\cap ص)' = س' \\cup ص'$.",
+ "camera": {
+  "position": [
+   0,
+   0,
+   19
+  ],
+  "target": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "op",
+   "label": "العملية",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "س ∩ ص",
+     "value": 1
+    },
+    {
+     "label": "س ∪ ص",
+     "value": 2
+    },
+    {
+     "label": "س / ص",
+     "value": 3
+    },
+    {
+     "label": "ص / س",
+     "value": 4
+    },
+    {
+     "label": "س'",
+     "value": 5
+    },
+    {
+     "label": "ص'",
+     "value": 6
+    },
+    {
+     "label": "(س ∪ ص)'",
+     "value": 7
+    },
+    {
+     "label": "س' ∩ ص'",
+     "value": 8
+    },
+    {
+     "label": "(س ∩ ص)'",
+     "value": 9
+    },
+    {
+     "label": "س' ∪ ص'",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "label": "قارن بعبارة مساوية",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "cd": "op == 1 ? 4 : op == 2 ? 14 : op == 3 ? 8 : op == 4 ? 2 : op == 5 ? 3 : op == 6 ? 9 : op == 7 ? 1 : op == 8 ? 1 : op == 9 ? 11 : 11",
+  "iS": "mod(floor(cd/8), 2)",
+  "iB": "mod(floor(cd/4), 2)",
+  "iP": "mod(floor(cd/2), 2)",
+  "iO": "mod(cd, 2)",
+  "nres": "2*iS + iB + 2*iP + iO",
+  "sc": "compare ? 0.64 : 1"
+ },
+ "time": {
+  "autoplay": false,
+  "loop": 10
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "diagA",
+   "position": [
+    0,
+    "compare ? 2.55 : -0.1",
+    0
+   ],
+   "scale": "sc",
+   "children": [
+    {
+     "type": "surface",
+     "id": "lensA",
+     "x": "lerp(0.95 - sqrt(max(0, 2.4025000000000003 - (1.2247*u)^2)), -0.95 + sqrt(max(0, 2.4025000000000003 - (1.2247*u)^2)), v)",
+     "y": "1.2247*u",
+     "z": "0",
+     "uRange": [
+      -1,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      30,
+      6
+     ],
+     "color": {
+      "mix": [
+       "#2FA39A",
+       "#E3A33B"
+      ],
+      "t": "iB"
+     },
+     "opacity": "iB ? 0.85 : 0.18",
+     "info": "المنطقة المشتركة: عناصر تنتمي إلى س و ص معاً."
+    },
+    {
+     "type": "surface",
+     "id": "sonlyA",
+     "x": "lerp(max(0.95 - sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), -0.95 + sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2))), 0.95 + sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), v)",
+     "y": "1.55*sin(u*pi/2)",
+     "z": "0",
+     "uRange": [
+      -1,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      40,
+      6
+     ],
+     "color": {
+      "mix": [
+       "#4C7BD9",
+       "#E3A33B"
+      ],
+      "t": "iS"
+     },
+     "opacity": "iS ? 0.85 : 0.18",
+     "info": "عناصر س التي لا تنتمي إلى ص."
+    },
+    {
+     "type": "surface",
+     "id": "ponlyA",
+     "x": "lerp(-0.95 - sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), min(-0.95 + sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), 0.95 - sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2))), v)",
+     "y": "1.55*sin(u*pi/2)",
+     "z": "0",
+     "uRange": [
+      -1,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      40,
+      6
+     ],
+     "color": {
+      "mix": [
+       "#3E9A5E",
+       "#E3A33B"
+      ],
+      "t": "iP"
+     },
+     "opacity": "iP ? 0.85 : 0.18",
+     "info": "عناصر ص التي لا تنتمي إلى س."
+    },
+    {
+     "type": "surface",
+     "id": "outA",
+     "x": "lerp((0.95*abs(cos((u*tau))) + sqrt(2.4025000000000003 - 0.9025*sin((u*tau))^2)), min(3.6/max(abs(cos((u*tau))), 0.0001), 2.5/max(abs(sin((u*tau))), 0.0001)), v)*cos((u*tau))",
+     "y": "lerp((0.95*abs(cos((u*tau))) + sqrt(2.4025000000000003 - 0.9025*sin((u*tau))^2)), min(3.6/max(abs(cos((u*tau))), 0.0001), 2.5/max(abs(sin((u*tau))), 0.0001)), v)*sin((u*tau))",
+     "z": "-0.01",
+     "uRange": [
+      0,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      96,
+      4
+     ],
+     "color": {
+      "mix": [
+       "#5B6B85",
+       "#E3A33B"
+      ],
+      "t": "iO"
+     },
+     "opacity": "iO ? 0.8 : 0.12",
+     "info": "خارج س و ص: عناصر ش التي لا تنتمي إلى أي منهما."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.6,
+       -2.5,
+       0.02
+      ],
+      [
+       3.6,
+       -2.5,
+       0.02
+      ],
+      [
+       3.6,
+       2.5,
+       0.02
+      ],
+      [
+       -3.6,
+       2.5,
+       0.02
+      ]
+     ],
+     "closed": true,
+     "color": "#FFF6E6",
+     "width": 2
+    },
+    {
+     "type": "curve",
+     "x": "0.95 + 1.55*cos(u)",
+     "y": "1.55*sin(u)",
+     "z": "0.03",
+     "range": [
+      0,
+      "tau"
+     ],
+     "samples": 90,
+     "color": "#8FB3F0",
+     "width": 2.5
+    },
+    {
+     "type": "curve",
+     "x": "-0.95 + 1.55*cos(u)",
+     "y": "1.55*sin(u)",
+     "z": "0.03",
+     "range": [
+      0,
+      "tau"
+     ],
+     "samples": 90,
+     "color": "#7CC48F",
+     "width": 2.5
+    },
+    {
+     "type": "text",
+     "text": "**ش**",
+     "position": [
+      3.25,
+      2.12,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "**س**",
+     "position": [
+      1.95,
+      1.87,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#8FB3F0"
+    },
+    {
+     "type": "text",
+     "text": "**ص**",
+     "position": [
+      -1.95,
+      1.87,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#7CC48F"
+    },
+    {
+     "type": "sphere",
+     "id": "e1A",
+     "radius": 0.11,
+     "position": [
+      1.55,
+      0.55,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iS"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iS",
+     "scale": "1 + 0.6*iS"
+    },
+    {
+     "type": "text",
+     "text": "**١**",
+     "position": [
+      1.87,
+      0.6000000000000001,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e2A",
+     "radius": 0.11,
+     "position": [
+      1.45,
+      -0.6,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iS"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iS",
+     "scale": "1 + 0.6*iS"
+    },
+    {
+     "type": "text",
+     "text": "**٢**",
+     "position": [
+      1.77,
+      -0.5499999999999999,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e3A",
+     "radius": 0.11,
+     "position": [
+      0.0,
+      0.0,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iB"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iB",
+     "scale": "1 + 0.6*iB"
+    },
+    {
+     "type": "text",
+     "text": "**٣**",
+     "position": [
+      0.32,
+      0.05,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e4A",
+     "radius": 0.11,
+     "position": [
+      -1.55,
+      0.55,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iP"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iP",
+     "scale": "1 + 0.6*iP"
+    },
+    {
+     "type": "text",
+     "text": "**٤**",
+     "position": [
+      -1.23,
+      0.6000000000000001,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e5A",
+     "radius": 0.11,
+     "position": [
+      -1.45,
+      -0.6,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iP"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iP",
+     "scale": "1 + 0.6*iP"
+    },
+    {
+     "type": "text",
+     "text": "**٥**",
+     "position": [
+      -1.13,
+      -0.5499999999999999,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e6A",
+     "radius": 0.11,
+     "position": [
+      2.9,
+      -1.85,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iO"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iO",
+     "scale": "1 + 0.6*iO"
+    },
+    {
+     "type": "text",
+     "text": "**٦**",
+     "position": [
+      3.2199999999999998,
+      -1.8,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "**س ∩ ص = {٣}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 1"
+    },
+    {
+     "type": "text",
+     "text": "**س ∪ ص = {١ ، ٢ ، ٣ ، ٤ ، ٥}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 2"
+    },
+    {
+     "type": "text",
+     "text": "**س / ص = {١ ، ٢}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 3"
+    },
+    {
+     "type": "text",
+     "text": "**ص / س = {٤ ، ٥}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 4"
+    },
+    {
+     "type": "text",
+     "text": "**س' = {٤ ، ٥ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 5"
+    },
+    {
+     "type": "text",
+     "text": "**ص' = {١ ، ٢ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 6"
+    },
+    {
+     "type": "text",
+     "text": "**(س ∪ ص)' = {٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 7"
+    },
+    {
+     "type": "text",
+     "text": "**س' ∩ ص' = {٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 8"
+    },
+    {
+     "type": "text",
+     "text": "**(س ∩ ص)' = {١ ، ٢ ، ٤ ، ٥ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 9"
+    },
+    {
+     "type": "text",
+     "text": "**س' ∪ ص' = {١ ، ٢ ، ٤ ، ٥ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 10"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "diagB",
+   "position": [
+    0,
+    -2.25,
+    0
+   ],
+   "scale": "sc",
+   "children": [
+    {
+     "type": "surface",
+     "id": "lensB",
+     "x": "lerp(0.95 - sqrt(max(0, 2.4025000000000003 - (1.2247*u)^2)), -0.95 + sqrt(max(0, 2.4025000000000003 - (1.2247*u)^2)), v)",
+     "y": "1.2247*u",
+     "z": "0",
+     "uRange": [
+      -1,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      30,
+      6
+     ],
+     "color": {
+      "mix": [
+       "#2FA39A",
+       "#E3A33B"
+      ],
+      "t": "iB"
+     },
+     "opacity": "iB ? 0.85 : 0.18",
+     "info": "المنطقة المشتركة: عناصر تنتمي إلى س و ص معاً."
+    },
+    {
+     "type": "surface",
+     "id": "sonlyB",
+     "x": "lerp(max(0.95 - sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), -0.95 + sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2))), 0.95 + sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), v)",
+     "y": "1.55*sin(u*pi/2)",
+     "z": "0",
+     "uRange": [
+      -1,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      40,
+      6
+     ],
+     "color": {
+      "mix": [
+       "#4C7BD9",
+       "#E3A33B"
+      ],
+      "t": "iS"
+     },
+     "opacity": "iS ? 0.85 : 0.18",
+     "info": "عناصر س التي لا تنتمي إلى ص."
+    },
+    {
+     "type": "surface",
+     "id": "ponlyB",
+     "x": "lerp(-0.95 - sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), min(-0.95 + sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2)), 0.95 - sqrt(max(0, 2.4025000000000003 - (1.55*sin(u*pi/2))^2))), v)",
+     "y": "1.55*sin(u*pi/2)",
+     "z": "0",
+     "uRange": [
+      -1,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      40,
+      6
+     ],
+     "color": {
+      "mix": [
+       "#3E9A5E",
+       "#E3A33B"
+      ],
+      "t": "iP"
+     },
+     "opacity": "iP ? 0.85 : 0.18",
+     "info": "عناصر ص التي لا تنتمي إلى س."
+    },
+    {
+     "type": "surface",
+     "id": "outB",
+     "x": "lerp((0.95*abs(cos((u*tau))) + sqrt(2.4025000000000003 - 0.9025*sin((u*tau))^2)), min(3.6/max(abs(cos((u*tau))), 0.0001), 2.5/max(abs(sin((u*tau))), 0.0001)), v)*cos((u*tau))",
+     "y": "lerp((0.95*abs(cos((u*tau))) + sqrt(2.4025000000000003 - 0.9025*sin((u*tau))^2)), min(3.6/max(abs(cos((u*tau))), 0.0001), 2.5/max(abs(sin((u*tau))), 0.0001)), v)*sin((u*tau))",
+     "z": "-0.01",
+     "uRange": [
+      0,
+      1
+     ],
+     "vRange": [
+      0,
+      1
+     ],
+     "segments": [
+      96,
+      4
+     ],
+     "color": {
+      "mix": [
+       "#5B6B85",
+       "#E3A33B"
+      ],
+      "t": "iO"
+     },
+     "opacity": "iO ? 0.8 : 0.12",
+     "info": "خارج س و ص: عناصر ش التي لا تنتمي إلى أي منهما."
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.6,
+       -2.5,
+       0.02
+      ],
+      [
+       3.6,
+       -2.5,
+       0.02
+      ],
+      [
+       3.6,
+       2.5,
+       0.02
+      ],
+      [
+       -3.6,
+       2.5,
+       0.02
+      ]
+     ],
+     "closed": true,
+     "color": "#FFF6E6",
+     "width": 2
+    },
+    {
+     "type": "curve",
+     "x": "0.95 + 1.55*cos(u)",
+     "y": "1.55*sin(u)",
+     "z": "0.03",
+     "range": [
+      0,
+      "tau"
+     ],
+     "samples": 90,
+     "color": "#8FB3F0",
+     "width": 2.5
+    },
+    {
+     "type": "curve",
+     "x": "-0.95 + 1.55*cos(u)",
+     "y": "1.55*sin(u)",
+     "z": "0.03",
+     "range": [
+      0,
+      "tau"
+     ],
+     "samples": 90,
+     "color": "#7CC48F",
+     "width": 2.5
+    },
+    {
+     "type": "text",
+     "text": "**ش**",
+     "position": [
+      3.25,
+      2.12,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "**س**",
+     "position": [
+      1.95,
+      1.87,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#8FB3F0"
+    },
+    {
+     "type": "text",
+     "text": "**ص**",
+     "position": [
+      -1.95,
+      1.87,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#7CC48F"
+    },
+    {
+     "type": "sphere",
+     "id": "e1B",
+     "radius": 0.11,
+     "position": [
+      1.55,
+      0.55,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iS"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iS",
+     "scale": "1 + 0.6*iS"
+    },
+    {
+     "type": "text",
+     "text": "**١**",
+     "position": [
+      1.87,
+      0.6000000000000001,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e2B",
+     "radius": 0.11,
+     "position": [
+      1.45,
+      -0.6,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iS"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iS",
+     "scale": "1 + 0.6*iS"
+    },
+    {
+     "type": "text",
+     "text": "**٢**",
+     "position": [
+      1.77,
+      -0.5499999999999999,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e3B",
+     "radius": 0.11,
+     "position": [
+      0.0,
+      0.0,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iB"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iB",
+     "scale": "1 + 0.6*iB"
+    },
+    {
+     "type": "text",
+     "text": "**٣**",
+     "position": [
+      0.32,
+      0.05,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e4B",
+     "radius": 0.11,
+     "position": [
+      -1.55,
+      0.55,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iP"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iP",
+     "scale": "1 + 0.6*iP"
+    },
+    {
+     "type": "text",
+     "text": "**٤**",
+     "position": [
+      -1.23,
+      0.6000000000000001,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e5B",
+     "radius": 0.11,
+     "position": [
+      -1.45,
+      -0.6,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iP"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iP",
+     "scale": "1 + 0.6*iP"
+    },
+    {
+     "type": "text",
+     "text": "**٥**",
+     "position": [
+      -1.13,
+      -0.5499999999999999,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "sphere",
+     "id": "e6B",
+     "radius": 0.11,
+     "position": [
+      2.9,
+      -1.85,
+      0.06
+     ],
+     "color": {
+      "mix": [
+       "#FFF6E6",
+       "#FFE08A"
+      ],
+      "t": "iO"
+     },
+     "emissive": true,
+     "emissiveIntensity": "0.2 + 0.6*iO",
+     "scale": "1 + 0.6*iO"
+    },
+    {
+     "type": "text",
+     "text": "**٦**",
+     "position": [
+      3.2199999999999998,
+      -1.8,
+      0.08
+     ],
+     "size": 1.05,
+     "color": "#FFF6E6"
+    },
+    {
+     "type": "text",
+     "text": "**ص ∩ س = {٣}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 1"
+    },
+    {
+     "type": "text",
+     "text": "**ص ∪ س = {١ ، ٢ ، ٣ ، ٤ ، ٥}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 2"
+    },
+    {
+     "type": "text",
+     "text": "**س ∩ ص' = {١ ، ٢}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 3"
+    },
+    {
+     "type": "text",
+     "text": "**ص ∩ س' = {٤ ، ٥}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 4"
+    },
+    {
+     "type": "text",
+     "text": "**ش / س = {٤ ، ٥ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 5"
+    },
+    {
+     "type": "text",
+     "text": "**ش / ص = {١ ، ٢ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 6"
+    },
+    {
+     "type": "text",
+     "text": "**س' ∩ ص' = {٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 7"
+    },
+    {
+     "type": "text",
+     "text": "**(س ∪ ص)' = {٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 8"
+    },
+    {
+     "type": "text",
+     "text": "**س' ∪ ص' = {١ ، ٢ ، ٤ ، ٥ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 9"
+    },
+    {
+     "type": "text",
+     "text": "**(س ∩ ص)' = {١ ، ٢ ، ٤ ، ٥ ، ٦}**",
+     "position": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": 1.1,
+     "color": "#FFE08A",
+     "visible": "op == 10"
+    }
+   ],
+   "visible": "compare"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "عدد عناصر الناتج",
+   "expr": "nres",
+   "digits": 0
+  },
+  {
+   "label": "عدد عناصر متممة الناتج",
+   "expr": "6 - nres",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#4C7BD9",
+   "label": "س"
+  },
+  {
+   "color": "#3E9A5E",
+   "label": "ص"
+  },
+  {
+   "color": "#E3A33B",
+   "label": "الناتج"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مجموعات النشاط",
+   "text": "المستطيل هو ش = {١ ، ٢ ، ٣ ، ٤ ، ٥ ، ٦}، وفيه س = {١ ، ٢ ، ٣} و ص = {٣ ، ٤ ، ٥}. العنصر ٣ في المنطقة المشتركة، فـ س ∩ ص = {٣}.",
+   "params": {
+    "op": 1,
+    "compare": 0
+   },
+   "highlight": [
+    "e3A"
+   ]
+  },
+  {
+   "title": "الفرق",
+   "text": "$س / ص$: عناصر س التي **لا تنتمي** إلى ص، أي {١ ، ٢}. جرّب $ص / س$: الناتج {٤ ، ٥}، فالفرق ليس إبدالياً.",
+   "params": {
+    "op": 3,
+    "compare": 0
+   },
+   "highlight": [
+    "sonlyA"
+   ]
+  },
+  {
+   "title": "المتممة",
+   "text": "$س' = ش / س$: كل ما في المستطيل **خارج** دائرة س، أي {٤ ، ٥ ، ٦} كما في (جـ) من النشاط.",
+   "params": {
+    "op": 5,
+    "compare": 0
+   },
+   "highlight": [
+    "outA",
+    "ponlyA"
+   ]
+  },
+  {
+   "title": "قانون دي مورجان (١)",
+   "text": "ظلّلنا $(س \\cup ص)'$ في الأعلى و $س' \\cap ص'$ في الأسفل: المنطقة نفسها والناتج نفسه {٦}، كما في (ز) و(هـ) من النشاط.",
+   "params": {
+    "op": 7,
+    "compare": 1
+   },
+   "highlight": [
+    "outA",
+    "outB"
+   ]
+  },
+  {
+   "title": "قانون دي مورجان (٢)",
+   "text": "(س ∩ ص)' = س' ∪ ص' = {١ ، ٢ ، ٤ ، ٥ ، ٦}، كما في (ح) و(و) من النشاط: كل شيء ما عدا المنطقة المشتركة.",
+   "params": {
+    "op": 9,
+    "compare": 1
+   },
+   "highlight": [
+    "lensA",
+    "lensB"
+   ]
+  }
+ ]
+}

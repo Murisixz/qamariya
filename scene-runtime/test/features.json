@@ -1,0 +1,193 @@
+{
+  "format": "qscene",
+  "version": 1,
+  "title": "اختبار ميزات المحرك",
+  "description": "مشهد لفحص المحرك بعد أي تعديل: كاميرا متعامدة، تمييز مجموعة، تكرار بعدد ثابت، أبعاد متغيرة، جسيمات داخل جسم شفاف، رموز ونصوص.",
+  "camera": {
+    "type": "orthographic",
+    "position": [
+      0,
+      4,
+      14
+    ],
+    "target": [
+      0,
+      1.4,
+      0
+    ],
+    "zoom": 0.55
+  },
+  "environment": {
+    "background": "#0E1626",
+    "grid": 12
+  },
+  "params": [
+    {
+      "id": "k",
+      "label": "المعامل",
+      "min": 1,
+      "max": 3,
+      "step": 0.5,
+      "value": 2
+    }
+  ],
+  "vars": {
+    "w": "1 + 0.5*k*abs(sin(t))"
+  },
+  "legend": [
+    {
+      "color": "#E3A33B",
+      "label": "مجموعة مميّزة"
+    },
+    {
+      "color": "#7FD1FF",
+      "label": "جسيمات"
+    },
+    {
+      "color": "#D2524F",
+      "label": "صندوق متغير"
+    }
+  ],
+  "objects": [
+    {
+      "type": "group",
+      "id": "g",
+      "position": [
+        -3,
+        0.5,
+        0
+      ],
+      "children": [
+        {
+          "type": "repeat",
+          "count": 4,
+          "template": {
+            "type": "sphere",
+            "radius": 0.35,
+            "position": [
+              0,
+              "i*0.9",
+              0
+            ],
+            "color": "#3F7BD9"
+          }
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "id": "grow",
+      "size": [
+        "w",
+        1,
+        1
+      ],
+      "position": [
+        0,
+        0.5,
+        0
+      ],
+      "color": "#D2524F",
+      "label": "$30^\\circ$"
+    },
+    {
+      "type": "box",
+      "size": 2,
+      "position": [
+        3,
+        1,
+        0
+      ],
+      "color": "#9fb3c8",
+      "opacity": 0.35
+    },
+    {
+      "type": "particles",
+      "count": 60,
+      "position": [
+        "3 + 0.8*sin(i*1.7 + t)",
+        "1 + 0.8*cos(i*2.3)",
+        "0.8*sin(i*0.9)"
+      ],
+      "size": 0.12,
+      "color": "#7FD1FF"
+    },
+    {
+      "type": "text",
+      "text": "Δس = ٥ م",
+      "position": [
+        0,
+        2.6,
+        0
+      ]
+    },
+    {
+      "type": "curve",
+      "id": "c",
+      "x": "u",
+      "y": "3.4 + 0.3*sin(3*u + t)",
+      "range": [
+        -4,
+        4
+      ],
+      "color": "#2BB3A3"
+    },
+    {
+      "type": "particles",
+      "shape": "sphere",
+      "count": 8,
+      "position": [
+        "-1.5 + i*0.45",
+        4.4,
+        0
+      ],
+      "size": 0.16,
+      "color": {
+        "mix": [
+          "#2BB3A3",
+          "#D2524F"
+        ],
+        "t": "i/(n-1)"
+      }
+    }
+  ],
+  "readouts": [
+    {
+      "label": "العرض",
+      "expr": "w",
+      "unit": "م",
+      "digits": 2
+    },
+    {
+      "label": "المعامل",
+      "expr": "k",
+      "digits": 1
+    },
+    {
+      "label": "الزمن",
+      "expr": "t",
+      "unit": "ث",
+      "digits": 1
+    },
+    {
+      "label": "شحنة",
+      "expr": "1.6e-19",
+      "unit": "C",
+      "digits": 2
+    }
+  ],
+  "steps": [
+    {
+      "title": "تمييز مجموعة",
+      "text": "المجموعة والمنحنى مميّزان بالزعفراني.",
+      "highlight": [
+        "g",
+        "c"
+      ]
+    },
+    {
+      "title": "بلا تمييز",
+      "text": "يعود كل شيء إلى لونه."
+    }
+  ]
+}

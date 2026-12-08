@@ -1,0 +1,908 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "الطلاء الكهربي وقانونا فارادي",
+ "description": "**الطلاء بالفضة**: شوكة نحاسية (كاثود) وعمود فضة (أنود) في محلول نترات الفضة. اختر شدة التيار وزمن مروره، فتمر كمية كهرباء $Q = I \\times t$ كولوم، أي $Q \\div 96500$ فارادي (١ فارادي = مول من الإلكترونات = ٩٦٥٠٠ كولوم). **قانون فارادي الأول**: الكتلة المترسبة تتناسب طردياً مع كمية الكهرباء. **القانون الثاني**: في خلايا متصلة على التوالي تتناسب الكتل المترسبة مع الكتل المكافئة (الفضة ١٠٨، النحاس ٣١٫٧٥). تُعرض العملية مسرّعة في ست ثوانٍ، والأيونات رمزية وليست بمقياس رسم.",
+ "camera": {
+  "position": [
+   0,
+   3.6,
+   16.2
+  ],
+  "target": [
+   0,
+   2.35,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "I",
+   "label": "شدة التيار",
+   "min": 0.5,
+   "max": 10,
+   "step": 0.5,
+   "value": 5,
+   "unit": "أمبير"
+  },
+  {
+   "id": "ts",
+   "label": "زمن مرور التيار",
+   "min": 0,
+   "max": 10000,
+   "step": 5,
+   "value": 1930,
+   "unit": "ث"
+  },
+  {
+   "id": "series",
+   "label": "خلية نحاس ثانية على التوالي",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "run": "t < 6.0 ? 1 : 0",
+  "Q": "I*ts*clamp(t/6.0, 0, 1)",
+  "Fd": "Q/96500",
+  "mAg": "108*Fd",
+  "mCu": "31.75*Fd",
+  "Qx": "max(1000, 1.1*I*ts)"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 6.5
+ },
+ "objects": [
+  {
+   "type": "cylinder",
+   "radius": 1.0,
+   "height": 2.4,
+   "position": [
+    -1.75,
+    1.2,
+    0
+   ],
+   "open": true,
+   "color": "#DCEBFA",
+   "opacity": 0.15,
+   "doubleSided": true
+  },
+  {
+   "type": "disc",
+   "radius": 1.0,
+   "position": [
+    -1.75,
+    0.01,
+    0
+   ],
+   "axis": "y",
+   "color": "#DCEBFA",
+   "opacity": 0.2
+  },
+  {
+   "type": "torus",
+   "radius": 1.0,
+   "tube": 0.022,
+   "position": [
+    -1.75,
+    2.4,
+    0
+   ],
+   "axis": "y",
+   "color": "#DCEBFA",
+   "opacity": 0.5
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.95,
+   "height": 1.96,
+   "position": [
+    -1.75,
+    1.01,
+    0
+   ],
+   "color": "#CFE3F2",
+   "opacity": 0.2,
+   "info": "محلول نترات الفضة $AgNO_{3}$: فيه أيونات $Ag^{+}$ و$NO_{3}^{-}$."
+  },
+  {
+   "type": "group",
+   "id": "fork",
+   "position": [
+    -2.3,
+    1.65,
+    0
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      1.25,
+      0.05
+     ],
+     "position": [
+      0,
+      0.62,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#B87333",
+       "#E6E6E6"
+      ],
+      "t": "min(1, mAg/3)"
+     },
+     "metalness": 0.6,
+     "roughness": 0.3
+    },
+    {
+     "type": "box",
+     "size": [
+      0.46,
+      0.1,
+      0.06
+     ],
+     "position": [
+      0,
+      -0.02,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#B87333",
+       "#E6E6E6"
+      ],
+      "t": "min(1, mAg/3)"
+     },
+     "metalness": 0.6,
+     "roughness": 0.3
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.028,
+     "height": 0.9,
+     "position": [
+      -0.18,
+      -0.5,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#B87333",
+       "#E6E6E6"
+      ],
+      "t": "min(1, mAg/3)"
+     },
+     "metalness": 0.6,
+     "roughness": 0.3
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.028,
+     "height": 0.9,
+     "position": [
+      -0.06,
+      -0.5,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#B87333",
+       "#E6E6E6"
+      ],
+      "t": "min(1, mAg/3)"
+     },
+     "metalness": 0.6,
+     "roughness": 0.3
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.028,
+     "height": 0.9,
+     "position": [
+      0.06,
+      -0.5,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#B87333",
+       "#E6E6E6"
+      ],
+      "t": "min(1, mAg/3)"
+     },
+     "metalness": 0.6,
+     "roughness": 0.3
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.028,
+     "height": 0.9,
+     "position": [
+      0.18,
+      -0.5,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#B87333",
+       "#E6E6E6"
+      ],
+      "t": "min(1, mAg/3)"
+     },
+     "metalness": 0.6,
+     "roughness": 0.3
+    }
+   ],
+   "info": "شوكة من النحاس متصلة بالقطب السالب للبطارية: الكاثود. تترسب عليها الفضة: $Ag^{+} + e^{-} \\to Ag$."
+  },
+  {
+   "type": "box",
+   "id": "agplate",
+   "size": [
+    0.16,
+    2.2,
+    0.6
+   ],
+   "position": [
+    -1.2,
+    1.7,
+    0
+   ],
+   "color": "#DADDE2",
+   "metalness": 0.6,
+   "roughness": 0.3,
+   "scale": [
+    "1 - 0.55*min(1, mAg/120)",
+    1,
+    1
+   ],
+   "info": "عمود من الفضة متصل بالقطب الموجب: الأنود. يذوب: $Ag \\to Ag^{+} + e^{-}$."
+  },
+  {
+   "type": "particles",
+   "count": 12,
+   "shape": "sphere",
+   "size": 0.075,
+   "color": "#D9D9D9",
+   "position": [
+    "lerp(-1.3, -2.2, fract(rand(i + 10) + 0.06*I*t*run))",
+    "0.45 + 1.3*rand(i + 11) + 0.15*sin(3.1*fract(rand(i + 10) + 0.06*I*t*run) + i)",
+    "0.7*(rand(i + 12) - 0.5)"
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 8,
+   "shape": "sphere",
+   "size": 0.09,
+   "color": "#E37BA8",
+   "position": [
+    "-1.75 + 1.5*(rand(i + 20) - 0.5) + 0.05*sin(2*t + i)",
+    "0.35 + 1.45*rand(i + 21) + 0.05*cos(1.7*t + 2*i)",
+    "1.2*(rand(i + 22) - 0.5)"
+   ]
+  },
+  {
+   "type": "box",
+   "id": "battery",
+   "size": [
+    0.9,
+    0.5,
+    0.45
+   ],
+   "position": [
+    0,
+    3.95,
+    0
+   ],
+   "color": "#2F5D8A",
+   "info": "البطارية: مصدر التيار المستمر."
+  },
+  {
+   "type": "text",
+   "text": "**−**",
+   "position": [
+    -0.3,
+    3.97,
+    0.26
+   ],
+   "size": 0.85,
+   "color": "#BFD4FF"
+  },
+  {
+   "type": "text",
+   "text": "**+**",
+   "position": [
+    0.3,
+    3.97,
+    0.26
+   ],
+   "size": 0.85,
+   "color": "#FFC2BC"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -0.45,
+    3.95,
+    0
+   ],
+   "to": [
+    -2.3,
+    3.95,
+    0
+   ],
+   "radius": 0.03,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -2.3,
+    3.95,
+    0
+   ],
+   "to": [
+    -2.3,
+    2.92,
+    0
+   ],
+   "radius": 0.03,
+   "color": "#AEB7C4"
+  },
+  {
+   "type": "particles",
+   "count": 9,
+   "shape": "sphere",
+   "size": 0.05,
+   "color": "#FFD23F",
+   "emissive": true,
+   "position": [
+    "-0.45 + -1.85*clamp(((2.88*(fract(i/9 + 0.1 + 0.03*I*t*run))) - 0)/1.85, 0, 1)",
+    "3.95 + -1.03*clamp(((2.88*(fract(i/9 + 0.1 + 0.03*I*t*run))) - 1.85)/1.03, 0, 1)",
+    "0.04"
+   ]
+  },
+  {
+   "type": "rod",
+   "from": [
+    -1.2,
+    2.8,
+    0
+   ],
+   "to": [
+    -1.2,
+    3.25,
+    0
+   ],
+   "radius": 0.03,
+   "color": "#AEB7C4",
+   "visible": "series == 0"
+  },
+  {
+   "type": "rod",
+   "from": [
+    -1.2,
+    3.25,
+    0
+   ],
+   "to": [
+    0.45,
+    3.25,
+    0
+   ],
+   "radius": 0.03,
+   "color": "#AEB7C4",
+   "visible": "series == 0"
+  },
+  {
+   "type": "rod",
+   "from": [
+    0.45,
+    3.25,
+    0
+   ],
+   "to": [
+    0.45,
+    3.7,
+    0
+   ],
+   "radius": 0.03,
+   "color": "#AEB7C4",
+   "visible": "series == 0"
+  },
+  {
+   "type": "particles",
+   "count": 10,
+   "shape": "sphere",
+   "size": 0.05,
+   "color": "#FFD23F",
+   "emissive": true,
+   "position": [
+    "-1.2 + 1.65*clamp(((2.55*(fract(i/10 + 0.7 + 0.03*I*t*run))) - 0.45)/1.65, 0, 1)",
+    "2.8 + 0.45*clamp(((2.55*(fract(i/10 + 0.7 + 0.03*I*t*run))) - 0)/0.45, 0, 1) + 0.45*clamp(((2.55*(fract(i/10 + 0.7 + 0.03*I*t*run))) - 2.1)/0.45, 0, 1)",
+    "0.04"
+   ],
+   "visible": "series == 0"
+  },
+  {
+   "type": "text",
+   "text": "**الكاثود:** $Ag^{+} + e^{-} \\to Ag$",
+   "position": [
+    -1.75,
+    -0.35,
+    0
+   ],
+   "size": 0.64,
+   "color": "#B9CCFF"
+  },
+  {
+   "type": "text",
+   "text": "**الأنود:** $Ag \\to Ag^{+} + e^{-}$",
+   "position": [
+    -1.75,
+    -0.75,
+    0
+   ],
+   "size": 0.64,
+   "color": "#FFB4AE"
+  },
+  {
+   "type": "text",
+   "text": "الكتلة المكافئة: **١٠٨**",
+   "position": [
+    -1.75,
+    -1.17,
+    0
+   ],
+   "size": 0.62,
+   "color": "#E3A33B"
+  },
+  {
+   "type": "group",
+   "id": "cellB",
+   "visible": "series",
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 1.0,
+     "height": 2.4,
+     "position": [
+      1.75,
+      1.2,
+      0
+     ],
+     "open": true,
+     "color": "#DCEBFA",
+     "opacity": 0.15,
+     "doubleSided": true
+    },
+    {
+     "type": "disc",
+     "radius": 1.0,
+     "position": [
+      1.75,
+      0.01,
+      0
+     ],
+     "axis": "y",
+     "color": "#DCEBFA",
+     "opacity": 0.2
+    },
+    {
+     "type": "torus",
+     "radius": 1.0,
+     "tube": 0.022,
+     "position": [
+      1.75,
+      2.4,
+      0
+     ],
+     "axis": "y",
+     "color": "#DCEBFA",
+     "opacity": 0.5
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.95,
+     "height": 1.96,
+     "position": [
+      1.75,
+      1.01,
+      0
+     ],
+     "color": "#3D7FE0",
+     "opacity": 0.36,
+     "info": "محلول كبريتات النحاس $CuSO_{4}$: فيه أيونات $Cu^{2+}$ و$SO_{4}^{2-}$."
+    },
+    {
+     "type": "box",
+     "id": "cucath",
+     "size": [
+      0.16,
+      2.2,
+      0.6
+     ],
+     "position": [
+      1.2,
+      1.7,
+      0
+     ],
+     "color": "#B87333",
+     "metalness": 0.5,
+     "roughness": 0.35,
+     "scale": [
+      "1 + 1.2*min(1, mCu/40)",
+      1,
+      1
+     ],
+     "info": "كاثود من النحاس: يترسب عليه النحاس $Cu^{2+} + 2e^{-} \\to Cu$."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.16,
+      2.2,
+      0.6
+     ],
+     "position": [
+      2.3,
+      1.7,
+      0
+     ],
+     "color": "#B87333",
+     "metalness": 0.5,
+     "roughness": 0.35,
+     "scale": [
+      "1 - 0.55*min(1, mCu/40)",
+      1,
+      1
+     ],
+     "info": "أنود من النحاس: يذوب $Cu \\to Cu^{2+} + 2e^{-}$."
+    },
+    {
+     "type": "particles",
+     "count": 10,
+     "shape": "sphere",
+     "size": 0.08,
+     "color": "#2F6FD6",
+     "position": [
+      "lerp(2.2, 1.3, fract(rand(i + 30) + 0.06*I*t*run))",
+      "0.45 + 1.3*rand(i + 31) + 0.15*sin(3.1*fract(rand(i + 30) + 0.06*I*t*run) + i)",
+      "0.7*(rand(i + 32) - 0.5)"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 8,
+     "shape": "sphere",
+     "size": 0.1,
+     "color": "#B5C832",
+     "position": [
+      "1.75 + 1.5*(rand(i + 40) - 0.5) + 0.05*sin(2*t + i)",
+      "0.35 + 1.45*rand(i + 41) + 0.05*cos(1.7*t + 2*i)",
+      "1.2*(rand(i + 42) - 0.5)"
+     ]
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.2,
+      2.8,
+      0
+     ],
+     "to": [
+      -1.2,
+      3.25,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#AEB7C4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      -1.2,
+      3.25,
+      0
+     ],
+     "to": [
+      1.2,
+      3.25,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#AEB7C4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      1.2,
+      3.25,
+      0
+     ],
+     "to": [
+      1.2,
+      2.8,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#AEB7C4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.3,
+      2.8,
+      0
+     ],
+     "to": [
+      2.3,
+      3.95,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#AEB7C4"
+    },
+    {
+     "type": "rod",
+     "from": [
+      2.3,
+      3.95,
+      0
+     ],
+     "to": [
+      0.45,
+      3.95,
+      0
+     ],
+     "radius": 0.03,
+     "color": "#AEB7C4"
+    },
+    {
+     "type": "particles",
+     "count": 10,
+     "shape": "sphere",
+     "size": 0.05,
+     "color": "#FFD23F",
+     "emissive": true,
+     "position": [
+      "-1.2 + 2.4*clamp(((3.3*(fract(i/10 + 0.3 + 0.03*I*t*run))) - 0.45)/2.4, 0, 1)",
+      "2.8 + 0.45*clamp(((3.3*(fract(i/10 + 0.3 + 0.03*I*t*run))) - 0)/0.45, 0, 1) + -0.45*clamp(((3.3*(fract(i/10 + 0.3 + 0.03*I*t*run))) - 2.85)/0.45, 0, 1)",
+      "0.04"
+     ]
+    },
+    {
+     "type": "particles",
+     "count": 9,
+     "shape": "sphere",
+     "size": 0.05,
+     "color": "#FFD23F",
+     "emissive": true,
+     "position": [
+      "2.3 + -1.85*clamp(((3*(fract(i/9 + 0.5 + 0.03*I*t*run))) - 1.15)/1.85, 0, 1)",
+      "2.8 + 1.15*clamp(((3*(fract(i/9 + 0.5 + 0.03*I*t*run))) - 0)/1.15, 0, 1)",
+      "0.04"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "**الكاثود:** $Cu^{2+} + 2e^{-} \\to Cu$",
+     "position": [
+      1.75,
+      -0.35,
+      0
+     ],
+     "size": 0.64,
+     "color": "#B9CCFF"
+    },
+    {
+     "type": "text",
+     "text": "**الأنود:** $Cu \\to Cu^{2+} + 2e^{-}$",
+     "position": [
+      1.75,
+      -0.75,
+      0
+     ],
+     "size": 0.64,
+     "color": "#FFB4AE"
+    },
+    {
+     "type": "text",
+     "text": "الكتلة المكافئة: **٣١٫٧٥**",
+     "position": [
+      1.75,
+      -1.17,
+      0
+     ],
+     "size": 0.62,
+     "color": "#E3A33B"
+    }
+   ]
+  },
+  {
+   "type": "plot",
+   "id": "plot",
+   "position": [
+    0,
+    5.3,
+    0
+   ],
+   "size": [
+    4.4,
+    1.3
+   ],
+   "x": [
+    0,
+    "Qx"
+   ],
+   "y": [
+    0,
+    "Qx*108/96500"
+   ],
+   "functions": [
+    {
+     "expr": "108*x/96500",
+     "color": "#E6E6E6",
+     "width": 2.5
+    },
+    {
+     "expr": "31.75*x/96500",
+     "color": "#D9874A",
+     "width": 2.5
+    }
+   ],
+   "marker": {
+    "x": "Q"
+   },
+   "xLabel": "كمية الكهرباء (كولوم)",
+   "yLabel": "الكتلة (جم)",
+   "info": "الكتلة المترسبة تتناسب طردياً مع كمية الكهرباء (قانون فارادي الأول)، وميل خط الفضة أكبر لأن كتلتها المكافئة أكبر (القانون الثاني)."
+  },
+  {
+   "type": "text",
+   "text": "**فضة**",
+   "position": [
+    1.15,
+    5.62,
+    0.05
+   ],
+   "size": 0.62,
+   "color": "#E6E6E6"
+  },
+  {
+   "type": "text",
+   "text": "**نحاس**",
+   "position": [
+    1.85,
+    4.95,
+    0.05
+   ],
+   "size": 0.62,
+   "color": "#D9874A",
+   "visible": "series"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "كمية الكهرباء",
+   "expr": "Q",
+   "unit": "كولوم",
+   "digits": 0
+  },
+  {
+   "label": "عدد الفارادات",
+   "expr": "Fd",
+   "unit": "فارادي",
+   "digits": 4
+  },
+  {
+   "label": "كتلة الفضة",
+   "expr": "mAg",
+   "unit": "جم",
+   "digits": 2
+  },
+  {
+   "label": "كتلة النحاس",
+   "expr": "series ? mCu : 0",
+   "unit": "جم",
+   "digits": 2
+  }
+ ],
+ "legend": [
+  {
+   "color": "#FFD23F",
+   "label": "إلكترون"
+  },
+  {
+   "color": "#D9D9D9",
+   "label": "Ag⁺"
+  },
+  {
+   "color": "#E37BA8",
+   "label": "NO₃⁻"
+  },
+  {
+   "color": "#2F6FD6",
+   "label": "Cu²⁺"
+  },
+  {
+   "color": "#B5C832",
+   "label": "SO₄²⁻"
+  }
+ ],
+ "steps": [
+  {
+   "title": "طلاء شوكة بالفضة",
+   "text": "الشوكة **كاثود** متصل بالقطب السالب، وعمود الفضة **أنود** متصل بالقطب الموجب، في محلول نترات الفضة. تنتقل أيونات $Ag^{+}$ إلى الشوكة فتُغطى بطبقة فضة، ويذوب عمود الفضة.",
+   "params": {
+    "I": 5,
+    "ts": 1930,
+    "series": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "fork"
+   ]
+  },
+  {
+   "title": "قانون فارادي الأول",
+   "text": "٥ أمبير × ١٩٣٠ ث = ٩٦٥٠ كولوم = ٠٫١ فارادي ترسب **١٠٫٨ جم** فضة. ضاعف الزمن إلى ٣٨٦٠ ث فتتضاعف الكتلة إلى ٢١٫٦ جم: الكتلة تتناسب طردياً مع كمية الكهرباء.",
+   "params": {
+    "I": 5,
+    "ts": 1930,
+    "series": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "plot"
+   ]
+  },
+  {
+   "title": "الفارادي",
+   "text": "١ فارادي = $1.6 \\times 10^{-19} \\times 6.02 \\times 10^{23}$ ≈ ٩٦٥٠٠ كولوم = مول من الإلكترونات. ١٠ أمبير × ٩٦٥٠ ث = ٩٦٥٠٠ كولوم ترسب **١٠٨ جم** من الفضة (مول واحد).",
+   "params": {
+    "I": 10,
+    "ts": 9650,
+    "series": 0
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "مثال (١) من الكتاب",
+   "text": "في خلية كبريتات النحاس: ٥ أمبير × ٤٨٢٥ ث = ٢٤١٢٥ كولوم = ٢٤١٢٥ ÷ ٩٦٥٠٠ = ٠٫٢٥ فارادي، وكتلة النحاس = ٠٫٢٥ × ٦٣٫٥٤ ÷ ٢ ≈ **٧٫٩ جم** (يحسب المشهد بالكتلة الذرية ٦٣٫٥ فيعطي ٧٫٩٤ جم).",
+   "params": {
+    "I": 5,
+    "ts": 4825,
+    "series": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "cucath"
+   ]
+  },
+  {
+   "title": "مثال (٢): خليتان على التوالي",
+   "text": "تمر الكمية نفسها من الكهرباء في الخليتين. ترسب ٢٫٢٧ جم نحاس، فكتلة الفضة = ٢٫٢٧ × ١٠٨ ÷ ٣١٫٧٥ = **٧٫٧٢ جم**: الكتل تتناسب مع الكتل المكافئة (قانون فارادي الثاني).",
+   "params": {
+    "I": 5,
+    "ts": 1380,
+    "series": 1
+   },
+   "time": 0,
+   "playing": true
+  }
+ ]
+}

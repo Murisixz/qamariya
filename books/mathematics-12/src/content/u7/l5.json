@@ -1,0 +1,551 @@
+{
+ "id": "u7l5",
+ "title": "تكامل الدوال الكسرية",
+ "titleEn": "Integration of Rational Functions",
+ "pages": [
+  246,
+  249
+ ],
+ "keyTerms": [
+  "الدالة الكسرية",
+  "الكسور الجزئية",
+  "خوارزمية القسمة"
+ ],
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "**تدريب**",
+   "page": 246
+  },
+  {
+   "type": "paragraph",
+   "text": "أوجد $\\int \\frac{س \\, ءس}{س^{٢} - ٥}$ .",
+   "page": 246
+  },
+  {
+   "type": "paragraph",
+   "text": "لا شك أنك قد توصّلت للحل وهو $\\frac{١}{٢} لو \\lvert س^{٢} - ٥ \\rvert + ث$ ، ونلاحظ هنا أن الدالة الكسرية قد احتوت على بسط هو عبارة عن مشتقة المقام نفسه (وقد يكون مضروباً في عدد حقيقي).",
+   "page": 246
+  },
+  {
+   "type": "paragraph",
+   "text": "في هذا البند سوف تتعرف على تكامل دوال كسرية (لا يكون بسطها هو مشتقة المقام) مختلفة.",
+   "page": 246
+  },
+  {
+   "type": "paragraph",
+   "text": "**أولاً:** إذا كانت درجة البسط أصغر من درجة المقام، والمقام يحلل إلى حاصل ضرب عوامله الأولية من الدرجة الأولى (غير مكررة).",
+   "page": 246
+  },
+  {
+   "type": "paragraph",
+   "text": "نضع الكسر $\\frac{هـ(س)}{ق(س)}$ بالصورة:",
+   "page": 246
+  },
+  {
+   "type": "equation",
+   "tex": "\\frac{هـ(س)}{ق(س)} = \\frac{هـ(س)}{(س - م_{١})(س - م_{٢}) \\cdots (س - م_{ن})}",
+   "page": 246
+  },
+  {
+   "type": "paragraph",
+   "text": "ونقوم بتجزئة المقام في الطرف الأيسر إلى صورة مجموع كسور جزئية كالتالي:",
+   "page": 246
+  },
+  {
+   "type": "equation",
+   "tex": "\\frac{هـ(س)}{ق(س)} = \\frac{أ_{١}}{س - م_{١}} + \\frac{أ_{٢}}{س - م_{٢}} + \\cdots + \\frac{أ_{ن}}{س - م_{ن}}",
+   "page": 246
+  },
+  {
+   "type": "paragraph",
+   "text": "ثم نوجد قيم الثوابت $أ_{١} ، أ_{٢} ، \\ldots ، أ_{ن}$ وبالتالي يمكننا أن نجري التكامل على النحو الآتي:",
+   "page": 246
+  },
+  {
+   "type": "equation",
+   "tex": "\\int \\frac{هـ(س)}{ق(س)} \\, ءس = \\int \\frac{أ_{١}}{س - م_{١}} \\, ءس + \\int \\frac{أ_{٢}}{س - م_{٢}} \\, ءس + \\cdots + \\int \\frac{أ_{ن}}{س - م_{ن}} \\, ءس",
+   "page": 246
+  },
+  {
+   "type": "example",
+   "title": "مثال (٧ − ٢٦)",
+   "problem": "أوجد $\\int \\frac{س^{٢}}{(س^{٢} - ١)(س - ٢)} \\, ءس$ .",
+   "solution": [
+    {
+     "type": "equation",
+     "tex": "\\because \\int \\frac{س^{٢}}{(س - ١)(س + ١)(س - ٢)} \\, ءس",
+     "page": 246
+    },
+    {
+     "type": "paragraph",
+     "text": "نجزّئ المقام على الصورة:",
+     "page": 246
+    },
+    {
+     "type": "equation",
+     "tex": "\\frac{س^{٢}}{(س - ١)(س + ١)(س - ٢)} = \\frac{أ}{س - ١} + \\frac{ب}{س + ١} + \\frac{جـ}{س - ٢}",
+     "page": 246,
+     "label": "(١)"
+    },
+    {
+     "type": "paragraph",
+     "text": "نوحّد مقامات الطرف الأيسر كما يلي:",
+     "page": 246
+    },
+    {
+     "type": "equation",
+     "tex": "\\frac{س^{٢}}{(س - ١)(س + ١)(س - ٢)} = \\frac{أ (س + ١)(س - ٢) + ب (س - ١)(س - ٢) + جـ (س - ١)(س + ١)}{(س - ١)(س + ١)(س - ٢)}",
+     "page": 247
+    },
+    {
+     "type": "equation",
+     "tex": "= \\frac{أ (س^{٢} - س - ٢) + ب (س^{٢} - ٣ س + ٢) + جـ (س^{٢} - ١)}{(س - ١)(س + ١)(س - ٢)}",
+     "page": 247
+    },
+    {
+     "type": "equation",
+     "tex": "\\frac{س^{٢}}{(س - ١)(س + ١)(س - ٢)} = \\frac{(أ + ب + جـ) س^{٢} + (-أ - ٣ ب) س + (-٢ أ + ٢ ب - جـ)}{(س - ١)(س + ١)(س - ٢)}",
+     "page": 247
+    },
+    {
+     "type": "paragraph",
+     "text": "وبمساواة بسطي الكسرين نحصل على العلاقة التالية:",
+     "page": 247
+    },
+    {
+     "type": "equation",
+     "tex": "(أ + ب + جـ) س^{٢} + (-أ - ٣ ب) س + (-٢ أ + ٢ ب - جـ) = س^{٢}",
+     "page": 247,
+     "label": "(*)"
+    },
+    {
+     "type": "paragraph",
+     "text": "وبمقارنة معاملات الحدود متساوية القوى في العلاقة (*) نجد أن:",
+     "page": 247
+    },
+    {
+     "type": "equation",
+     "tex": "أ + ب + جـ = ١",
+     "page": 247,
+     "label": "(٢)"
+    },
+    {
+     "type": "equation",
+     "tex": "-أ - ٣ ب = ٠",
+     "page": 247,
+     "label": "(٣)"
+    },
+    {
+     "type": "equation",
+     "tex": "-٢ أ + ٢ ب - جـ = ٠",
+     "page": 247,
+     "label": "(٤)"
+    },
+    {
+     "type": "paragraph",
+     "text": "بحل المعادلات الثلاث نجد أن:",
+     "page": 247
+    },
+    {
+     "type": "equation",
+     "tex": "أ = \\frac{-١}{٢} \\; ، \\; ب = \\frac{١}{٦} \\; ، \\; جـ = \\frac{٤}{٣}",
+     "page": 247
+    },
+    {
+     "type": "paragraph",
+     "text": "بالتعويض عن قيم $أ ، ب ، جـ$ والمكاملة في (١) نجد أن:",
+     "page": 247
+    },
+    {
+     "type": "equation",
+     "tex": "\\int \\frac{س^{٢} \\, ءس}{(س - ١)(س + ١)(س - ٢)} = \\int \\frac{-\\frac{١}{٢} \\, ءس}{س - ١} + \\int \\frac{\\frac{١}{٦} \\, ءس}{س + ١} + \\int \\frac{\\frac{٤}{٣} \\, ءس}{س - ٢}",
+     "page": 247
+    },
+    {
+     "type": "equation",
+     "tex": "= -\\frac{١}{٢} لو \\lvert س - ١ \\rvert + \\frac{١}{٦} لو \\lvert س + ١ \\rvert + \\frac{٤}{٣} لو \\lvert س - ٢ \\rvert + ث",
+     "page": 247
+    }
+   ],
+   "page": 246,
+   "answer": "$-\\frac{١}{٢} لو \\lvert س - ١ \\rvert + \\frac{١}{٦} لو \\lvert س + ١ \\rvert + \\frac{٤}{٣} لو \\lvert س - ٢ \\rvert + ث$"
+  },
+  {
+   "type": "callout",
+   "variant": "note",
+   "page": 247,
+   "title": "ملاحظة",
+   "text": "يمكن الحصول على قيم الثوابت، وذلك بالتعويض عن قيم $س$ بأصفار المقام في العلاقة (*)."
+  },
+  {
+   "type": "paragraph",
+   "text": "**ثانياً:** إذا كانت درجة البسط أكبر من أو تساوي درجة المقام، في مثل هذه الحالة نلجأ إلى خوارزمية القسمة، فنحصل على كثيرة حدود مضافاً إليها دالة كسرية ويتم تكاملها كما في أولاً:",
+   "page": 248
+  },
+  {
+   "type": "example",
+   "title": "مثال (٧ − ٢٧)",
+   "problem": "احسب $\\int \\frac{س^{٣}}{س^{٢} - ٤} \\, ءس$ .",
+   "solution": [
+    {
+     "type": "paragraph",
+     "text": "درجة البسط أكبر من درجة المقام إذن نقسم البسط على المقام.",
+     "page": 248
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\frac{س^{٣}}{س^{٢} - ٤} = س + \\frac{٤ س}{س^{٢} - ٤}",
+     "page": 248
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\int \\frac{س^{٣} \\, ءس}{س^{٢} - ٤} = \\int س \\, ءس + ٤ \\int \\frac{س}{س^{٢} - ٤} \\, ءس",
+     "page": 248
+    },
+    {
+     "type": "equation",
+     "tex": "= \\frac{س^{٢}}{٢} + ٢ لو \\lvert س^{٢} - ٤ \\rvert + ث",
+     "page": 248
+    }
+   ],
+   "page": 248,
+   "answer": "$\\frac{س^{٢}}{٢} + ٢ لو \\lvert س^{٢} - ٤ \\rvert + ث$"
+  }
+ ],
+ "questions": [
+  {
+   "id": "u7l5-q01",
+   "type": "open",
+   "stem": "تدريب: أوجد $\\int \\frac{س \\, ءس}{س^{٢} - ٥}$ .",
+   "explanation": "البسط نصف مشتقة المقام، والحل مذكور في الكتاب بعد التدريب مباشرة.",
+   "difficulty": 1,
+   "page": 246,
+   "source": {
+    "kind": "book",
+    "ref": "تدريب — بداية البند (٧ − ٥)"
+   },
+   "modelAnswer": "نضع $ع = س^{٢} - ٥ \\Rightarrow ءع = ٢ س \\, ءس$\n$\\int \\frac{س \\, ءس}{س^{٢} - ٥} = \\frac{١}{٢} \\int \\frac{ءع}{ع} = \\frac{١}{٢} لو \\lvert س^{٢} - ٥ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q02",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س \\, ءس}{س^{٢} - ٣ س - ٤}$",
+   "explanation": "نحلّل المقام ثم نجزّئ الكسر.",
+   "difficulty": 2,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ١"
+   },
+   "modelAnswer": "$س^{٢} - ٣ س - ٤ = (س - ٤)(س + ١)$ ، $\\frac{س}{(س - ٤)(س + ١)} = \\frac{أ}{س - ٤} + \\frac{ب}{س + ١}$\nبالتعويض بأصفار المقام: $س = ٤ \\Rightarrow أ = \\frac{٤}{٥}$ ، $س = -١ \\Rightarrow ب = \\frac{-١}{-٥} = \\frac{١}{٥}$\n$\\therefore \\int \\frac{س \\, ءس}{س^{٢} - ٣ س - ٤} = \\frac{٤}{٥} لو \\lvert س - ٤ \\rvert + \\frac{١}{٥} لو \\lvert س + ١ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q03",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{ءس}{(س + ١)(س - ٣)}$",
+   "explanation": "كسور جزئية بعاملين خطيين.",
+   "difficulty": 1,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٢"
+   },
+   "modelAnswer": "$\\frac{١}{(س + ١)(س - ٣)} = \\frac{أ}{س + ١} + \\frac{ب}{س - ٣}$ ، $أ = \\frac{١}{-٤}$ ، $ب = \\frac{١}{٤}$\n$\\therefore \\int \\frac{ءس}{(س + ١)(س - ٣)} = -\\frac{١}{٤} لو \\lvert س + ١ \\rvert + \\frac{١}{٤} لو \\lvert س - ٣ \\rvert + ث = \\frac{١}{٤} لو \\left\\lvert \\frac{س - ٣}{س + ١} \\right\\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q04",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{ءس}{١ - س^{٢}}$",
+   "explanation": "انتبه: $\\int \\frac{ءس}{١ - س} = -لو \\lvert ١ - س \\rvert$.",
+   "difficulty": 2,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٣"
+   },
+   "modelAnswer": "$\\frac{١}{١ - س^{٢}} = \\frac{١}{(١ - س)(١ + س)} = \\frac{\\frac{١}{٢}}{١ - س} + \\frac{\\frac{١}{٢}}{١ + س}$\n$\\therefore \\int \\frac{ءس}{١ - س^{٢}} = -\\frac{١}{٢} لو \\lvert ١ - س \\rvert + \\frac{١}{٢} لو \\lvert ١ + س \\rvert + ث = \\frac{١}{٢} لو \\left\\lvert \\frac{١ + س}{١ - س} \\right\\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q05",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{ءس}{س^{٢} - ٩}$",
+   "explanation": "فرق بين مربعين ثم كسور جزئية.",
+   "difficulty": 1,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٤"
+   },
+   "modelAnswer": "$\\frac{١}{(س - ٣)(س + ٣)} = \\frac{\\frac{١}{٦}}{س - ٣} - \\frac{\\frac{١}{٦}}{س + ٣}$\n$\\therefore \\int \\frac{ءس}{س^{٢} - ٩} = \\frac{١}{٦} لو \\lvert س - ٣ \\rvert - \\frac{١}{٦} لو \\lvert س + ٣ \\rvert + ث = \\frac{١}{٦} لو \\left\\lvert \\frac{س - ٣}{س + ٣} \\right\\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q06",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س + ٢}{س (س - ٢)} \\, ءس$",
+   "explanation": "التعويض بأصفار المقام (الملاحظة بعد مثال (٧ − ٢٦)).",
+   "difficulty": 1,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٥"
+   },
+   "modelAnswer": "$\\frac{س + ٢}{س (س - ٢)} = \\frac{أ}{س} + \\frac{ب}{س - ٢}$ ، $س = ٠ \\Rightarrow أ = \\frac{٢}{-٢} = -١$ ، $س = ٢ \\Rightarrow ب = \\frac{٤}{٢} = ٢$\n$\\therefore \\int \\frac{س + ٢}{س (س - ٢)} \\, ءس = -لو \\lvert س \\rvert + ٢ لو \\lvert س - ٢ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q07",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س + ١}{س (س + ٢)(س - ٢)} \\, ءس$",
+   "explanation": "ثلاثة عوامل خطية مختلفة.",
+   "difficulty": 2,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٦"
+   },
+   "modelAnswer": "$\\frac{س + ١}{س (س + ٢)(س - ٢)} = \\frac{أ}{س} + \\frac{ب}{س + ٢} + \\frac{جـ}{س - ٢}$\n$س = ٠ \\Rightarrow أ = \\frac{١}{(٢)(-٢)} = -\\frac{١}{٤}$ ، $س = -٢ \\Rightarrow ب = \\frac{-١}{(-٢)(-٤)} = -\\frac{١}{٨}$ ، $س = ٢ \\Rightarrow جـ = \\frac{٣}{(٢)(٤)} = \\frac{٣}{٨}$\n$\\therefore = -\\frac{١}{٤} لو \\lvert س \\rvert - \\frac{١}{٨} لو \\lvert س + ٢ \\rvert + \\frac{٣}{٨} لو \\lvert س - ٢ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q08",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س^{٢}}{س^{٢} - ١} \\, ءس$",
+   "explanation": "الحالة (ثانياً): نقسم أولاً.",
+   "difficulty": 2,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٧"
+   },
+   "modelAnswer": "درجة البسط = درجة المقام، نقسم: $\\frac{س^{٢}}{س^{٢} - ١} = ١ + \\frac{١}{س^{٢} - ١}$\n$\\frac{١}{(س - ١)(س + ١)} = \\frac{\\frac{١}{٢}}{س - ١} - \\frac{\\frac{١}{٢}}{س + ١}$\n$\\therefore \\int \\frac{س^{٢}}{س^{٢} - ١} \\, ءس = س + \\frac{١}{٢} لو \\left\\lvert \\frac{س - ١}{س + ١} \\right\\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q09",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س^{٢} - ١}{(س - ٢)(س - ٣)} \\, ءس$",
+   "explanation": "قسمة ثم كسور جزئية.",
+   "difficulty": 2,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٨"
+   },
+   "modelAnswer": "$(س - ٢)(س - ٣) = س^{٢} - ٥ س + ٦$ ، بالقسمة: $\\frac{س^{٢} - ١}{س^{٢} - ٥ س + ٦} = ١ + \\frac{٥ س - ٧}{(س - ٢)(س - ٣)}$\n$\\frac{٥ س - ٧}{(س - ٢)(س - ٣)} = \\frac{أ}{س - ٢} + \\frac{ب}{س - ٣}$ ، $أ = \\frac{٣}{-١} = -٣$ ، $ب = \\frac{٨}{١} = ٨$\n$\\therefore = س - ٣ لو \\lvert س - ٢ \\rvert + ٨ لو \\lvert س - ٣ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q10",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س^{٢} + ١}{س^{٢} - ١} \\, ءس$",
+   "explanation": "قسمة ثم كسور جزئية.",
+   "difficulty": 2,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ٩"
+   },
+   "modelAnswer": "$\\frac{س^{٢} + ١}{س^{٢} - ١} = ١ + \\frac{٢}{س^{٢} - ١} = ١ + \\frac{١}{س - ١} - \\frac{١}{س + ١}$\n$\\therefore \\int \\frac{س^{٢} + ١}{س^{٢} - ١} \\, ءس = س + لو \\left\\lvert \\frac{س - ١}{س + ١} \\right\\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q11",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{٢ س + ١}{س^{٢} - س} \\, ءس$",
+   "explanation": "البسط ليس مشتقة المقام ($٢ س - ١$)، لذا نجزّئ.",
+   "difficulty": 1,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ١٠"
+   },
+   "modelAnswer": "$\\frac{٢ س + ١}{س (س - ١)} = \\frac{أ}{س} + \\frac{ب}{س - ١}$ ، $أ = \\frac{١}{-١} = -١$ ، $ب = \\frac{٣}{١} = ٣$\n$\\therefore = -لو \\lvert س \\rvert + ٣ لو \\lvert س - ١ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q12",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{٣ س^{٢} + ٢ س + ١}{س (س - ١)(س + ١)} \\, ءس$",
+   "explanation": "ثلاثة عوامل خطية.",
+   "difficulty": 2,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ١١"
+   },
+   "modelAnswer": "$= \\frac{أ}{س} + \\frac{ب}{س - ١} + \\frac{جـ}{س + ١}$ ، $أ = \\frac{١}{(-١)(١)} = -١$ ، $ب = \\frac{٦}{(١)(٢)} = ٣$ ، $جـ = \\frac{٢}{(-١)(-٢)} = ١$\n$\\therefore = -لو \\lvert س \\rvert + ٣ لو \\lvert س - ١ \\rvert + لو \\lvert س + ١ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q13",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س^{٤} - ٣ س^{٢} - ٣ س - ٢}{س^{٣} - س^{٢} - ٢ س} \\, ءس$",
+   "explanation": "درجة البسط (٤) أكبر من درجة المقام (٣): قسمة ثم كسور جزئية.",
+   "difficulty": 3,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ١٢"
+   },
+   "modelAnswer": "بالقسمة: $س^{٤} - ٣ س^{٢} - ٣ س - ٢ = (س + ١)(س^{٣} - س^{٢} - ٢ س) + (-س - ٢)$\n$\\therefore \\frac{س^{٤} - ٣ س^{٢} - ٣ س - ٢}{س^{٣} - س^{٢} - ٢ س} = س + ١ + \\frac{-س - ٢}{س (س - ٢)(س + ١)}$\n$\\frac{-س - ٢}{س (س - ٢)(س + ١)} = \\frac{أ}{س} + \\frac{ب}{س - ٢} + \\frac{جـ}{س + ١}$ ، $أ = \\frac{-٢}{(-٢)(١)} = ١$ ، $ب = \\frac{-٤}{(٢)(٣)} = -\\frac{٢}{٣}$ ، $جـ = \\frac{-١}{(-١)(-٣)} = -\\frac{١}{٣}$\n$\\therefore = \\frac{س^{٢}}{٢} + س + لو \\lvert س \\rvert - \\frac{٢}{٣} لو \\lvert س - ٢ \\rvert - \\frac{١}{٣} لو \\lvert س + ١ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q14",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{س + ٢}{س (س^{٢} - ٢)} \\, ءس$",
+   "explanation": "المقام يتحلل بعوامل فيها جذور.",
+   "difficulty": 3,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ١٣"
+   },
+   "modelAnswer": "$س^{٢} - ٢ = (س - \\sqrt{٢})(س + \\sqrt{٢})$ ، $\\frac{س + ٢}{س (س - \\sqrt{٢})(س + \\sqrt{٢})} = \\frac{أ}{س} + \\frac{ب}{س - \\sqrt{٢}} + \\frac{جـ}{س + \\sqrt{٢}}$\n$أ = \\frac{٢}{-٢} = -١$ ، $ب = \\frac{\\sqrt{٢} + ٢}{\\sqrt{٢} \\times ٢ \\sqrt{٢}} = \\frac{٢ + \\sqrt{٢}}{٤}$ ، $جـ = \\frac{٢ - \\sqrt{٢}}{(-\\sqrt{٢})(-٢ \\sqrt{٢})} = \\frac{٢ - \\sqrt{٢}}{٤}$\n$\\therefore = -لو \\lvert س \\rvert + \\frac{٢ + \\sqrt{٢}}{٤} لو \\lvert س - \\sqrt{٢} \\rvert + \\frac{٢ - \\sqrt{٢}}{٤} لو \\lvert س + \\sqrt{٢} \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q15",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{قتا^{٢} س}{١ - ظتا^{٢} س} \\, ءس$",
+   "explanation": "تعويض يحوّل التكامل إلى دالة كسرية.",
+   "difficulty": 3,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ١٤"
+   },
+   "modelAnswer": "نضع $ع = ظتا س \\Rightarrow ءع = -قتا^{٢} س \\, ءس$\n$\\int \\frac{قتا^{٢} س}{١ - ظتا^{٢} س} \\, ءس = -\\int \\frac{ءع}{١ - ع^{٢}} = -\\frac{١}{٢} لو \\left\\lvert \\frac{١ + ع}{١ - ع} \\right\\rvert + ث$ (التمرين [٣])\n$= \\frac{١}{٢} لو \\left\\lvert \\frac{١ - ظتا س}{١ + ظتا س} \\right\\rvert + ث$"
+  },
+  {
+   "id": "u7l5-q16",
+   "type": "open",
+   "stem": "احسب: $\\int \\frac{هـ^{س}}{١ - هـ^{٢ س}} \\, ءس$",
+   "explanation": "تعويض ثم كسور جزئية.",
+   "difficulty": 3,
+   "page": 249,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل (٧ − ٥) — السؤال ١٥"
+   },
+   "modelAnswer": "نضع $ع = هـ^{س} \\Rightarrow ءع = هـ^{س} \\, ءس$\n$\\int \\frac{هـ^{س}}{١ - هـ^{٢ س}} \\, ءس = \\int \\frac{ءع}{١ - ع^{٢}} = \\frac{١}{٢} لو \\left\\lvert \\frac{١ + ع}{١ - ع} \\right\\rvert + ث = \\frac{١}{٢} لو \\left\\lvert \\frac{١ + هـ^{س}}{١ - هـ^{س}} \\right\\rvert + ث$"
+  },
+  {
+   "id": "u7l5-g01",
+   "type": "mcq",
+   "stem": "الصورة الصحيحة لتجزئة $\\frac{٣ س + ١}{(س - ١)(س + ٢)}$ إلى كسور جزئية هي:",
+   "explanation": "درجة البسط أصغر من درجة المقام، والمقام حاصل ضرب عاملين خطيين غير مكررين، فلكل عامل كسر بثابت في بسطه.",
+   "difficulty": 1,
+   "page": 246,
+   "source": {
+    "kind": "generated"
+   },
+   "choices": [
+    "$\\frac{أ}{س - ١} + \\frac{ب}{س + ٢}$",
+    "$\\frac{أ س + ب}{(س - ١)(س + ٢)}$",
+    "$\\frac{أ}{(س - ١)^{٢}} + \\frac{ب}{س + ٢}$",
+    "$أ + \\frac{ب}{س - ١}$"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "u7l5-g02",
+   "type": "numeric",
+   "stem": "إذا كان $\\frac{٣ س + ١}{(س - ١)(س + ٢)} = \\frac{أ}{س - ١} + \\frac{ب}{س + ٢}$ ، فما قيمة $أ$ ؟",
+   "explanation": "نعوّض $س = ١$ (صفر العامل $س - ١$): $أ = \\frac{٣ + ١}{١ + ٢} = \\frac{٤}{٣} \\approx ١٫٣٣٣$ (و$ب = \\frac{-٥}{-٣} = \\frac{٥}{٣}$).",
+   "difficulty": 2,
+   "page": 247,
+   "source": {
+    "kind": "generated"
+   },
+   "value": 1.3333333333333333,
+   "tolerance": 0.01
+  },
+  {
+   "id": "u7l5-g03",
+   "type": "mcq",
+   "stem": "$\\int \\frac{ءس}{س (س + ١)} = $",
+   "explanation": "$\\frac{١}{س (س + ١)} = \\frac{١}{س} - \\frac{١}{س + ١}$ ، فالتكامل $لو \\lvert س \\rvert - لو \\lvert س + ١ \\rvert + ث$.",
+   "difficulty": 2,
+   "page": 247,
+   "source": {
+    "kind": "generated"
+   },
+   "choices": [
+    "$لو \\left\\lvert \\frac{س}{س + ١} \\right\\rvert + ث$",
+    "$لو \\lvert س (س + ١) \\rvert + ث$",
+    "$لو \\left\\lvert \\frac{س + ١}{س} \\right\\rvert + ث$",
+    "$\\frac{-١}{س (س + ١)} + ث$"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "u7l5-g04",
+   "type": "truefalse",
+   "stem": "لحساب $\\int \\frac{س^{٣} + ١}{س^{٢} - ١} \\, ءس$ نبدأ بقسمة البسط على المقام.",
+   "explanation": "درجة البسط (٣) أكبر من درجة المقام (٢)، وهذه هي الحالة (ثانياً).",
+   "difficulty": 1,
+   "page": 248,
+   "source": {
+    "kind": "generated"
+   },
+   "answer": true
+  },
+  {
+   "id": "u7l5-g05",
+   "type": "truefalse",
+   "stem": "$\\int \\frac{٢ س}{س^{٢} - ٩} \\, ءس$ يحتاج إلى تجزئة الكسر إلى كسور جزئية ولا يمكن حسابه مباشرة.",
+   "explanation": "البسط $٢ س$ هو مشتقة المقام، فالتكامل مباشرة $لو \\lvert س^{٢} - ٩ \\rvert + ث$ كما في التدريب أول البند.",
+   "difficulty": 2,
+   "page": 246,
+   "source": {
+    "kind": "generated"
+   },
+   "answer": false,
+   "correction": "يمكن حسابه مباشرة: $\\int \\frac{٢ س}{س^{٢} - ٩} \\, ءس = لو \\lvert س^{٢} - ٩ \\rvert + ث$"
+  },
+  {
+   "id": "u7l5-g06",
+   "type": "numeric",
+   "stem": "احسب $\\int_{٢}^{٣} \\frac{ءس}{س^{٢} - س}$ (اكتب الناتج عدداً عشرياً مقرّباً).",
+   "explanation": "$\\frac{١}{س (س - ١)} = \\frac{١}{س - ١} - \\frac{١}{س}$ ، فالتكامل $\\left[لو \\left\\lvert \\frac{س - ١}{س} \\right\\rvert\\right]_{٢}^{٣} = لو \\frac{٢}{٣} - لو \\frac{١}{٢} = لو \\frac{٤}{٣} \\approx ٠٫٢٨٨$",
+   "difficulty": 3,
+   "page": 247,
+   "source": {
+    "kind": "generated"
+   },
+   "value": 0.28768207245178085,
+   "tolerance": 0.01
+  },
+  {
+   "id": "u7l5-g07",
+   "type": "mcq",
+   "stem": "ناتج قسمة $\\frac{س^{٣}}{س^{٢} - ٤}$ هو:",
+   "explanation": "$س^{٣} = س (س^{٢} - ٤) + ٤ س$ كما في مثال (٧ − ٢٧).",
+   "difficulty": 2,
+   "page": 248,
+   "source": {
+    "kind": "generated"
+   },
+   "choices": [
+    "$س + \\frac{٤ س}{س^{٢} - ٤}$",
+    "$س - \\frac{٤ س}{س^{٢} - ٤}$",
+    "$س + \\frac{٤}{س^{٢} - ٤}$",
+    "$س^{٢} + \\frac{٤ س}{س^{٢} - ٤}$"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "u7l5-g08",
+   "type": "fill",
+   "stem": "في مثال (٧ − ٢٦)، بالتعويض $س = ٢$ في العلاقة (*) نجد أن $٤ = ٣ جـ$ ، أي أن $جـ = $ ____ .",
+   "explanation": "عند $س = ٢$ ينعدم حدّا $أ$ و$ب$ ويبقى $جـ (٢^{٢} - ١) = ٣ جـ = ٢^{٢} = ٤$.",
+   "difficulty": 2,
+   "page": 247,
+   "source": {
+    "kind": "generated"
+   },
+   "accept": [
+    [
+     "٤/٣",
+     "4/3",
+     "١٫٣٣",
+     "1.33",
+     "1.333"
+    ]
+   ]
+  }
+ ]
+}

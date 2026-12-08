@@ -1,0 +1,499 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "النجم والكوكب والقمر",
+ "description": "في مركز المجموعة الشمسية **الشمس**: نجم يشع الضوء والحرارة من ذاته. **الأرض** كوكب معتم يدور حول الشمس، نصفه المواجه للشمس مضيء ونصفه الآخر مظلم. **القمر** تابع يدور حول الأرض ويعكس ضوء الشمس، لذلك يتغير الجزء المضيء الذي نراه منه (أطواره). والقمر الصناعي تابع من صنع الإنسان يدور حول الأرض متأثراً بجاذبيتها. في الرسم تستغرق السنة ٣٦ ثانية، والأحجام والمسافات **ليست بمقياس رسم** (الشمس أكبر من الأرض بنحو ١٠٩ مرات في القطر، وتبعد عنها ١٥٠ مليون كم).",
+ "camera": {
+  "position": [
+   0,
+   8.2,
+   11.6
+  ],
+  "target": [
+   0,
+   -0.5,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#05070F",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "rays",
+   "label": "إظهار مسار الضوء",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "names",
+   "label": "إظهار الأسماء والتعريفات",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "sat",
+   "label": "إظهار قمر صناعي",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "TE": "36",
+  "TM": "TE/13",
+  "TS": "1.3",
+  "aE": "6.2832*t/TE",
+  "ex": "2.3*cos(aE)",
+  "ez": "-2.3*sin(aE)",
+  "aM": "6.2832*t/TM",
+  "mx": "ex + 0.72*cos(aM)",
+  "mz": "ez - 0.72*sin(aM)",
+  "aS": "6.2832*t/TS",
+  "sx": "ex + 0.5*cos(aS)",
+  "sy": "0.5*0.35*sin(aS)",
+  "sz": "ez - 0.5*sin(aS)*0.94",
+  "elong": "acos(clamp((-ex*(mx - ex) - ez*(mz - ez))/(2.3*0.72), -1, 1))",
+  "lit": "100*(1 - cos(elong))/2",
+  "day": "365.25*fract(t/TE)"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 36
+ },
+ "objects": [
+  {
+   "type": "particles",
+   "count": 60,
+   "shape": "dot",
+   "size": 0.12,
+   "color": "#FFFFFF",
+   "opacity": 0.7,
+   "position": [
+    "40*sin(3.1416*rand(i + 1))*cos(6.2832*rand(i + 2))",
+    "-10 + 40*cos(3.1416*rand(i + 1))*0.6",
+    "-25 + 15*sin(3.1416*rand(i + 1))*sin(6.2832*rand(i + 2))"
+   ]
+  },
+  {
+   "type": "sphere",
+   "id": "sun",
+   "radius": 0.62,
+   "color": "#FDB813",
+   "emissive": true,
+   "emissiveIntensity": 1.0,
+   "info": "الشمس: نجم، كتلة غازية ملتهبة تشع الضوء والحرارة من ذاتها، وهي النجم الوحيد في مجموعتنا الشمسية."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.82,
+   "color": "#FDB813",
+   "opacity": 0.18
+  },
+  {
+   "type": "torus",
+   "radius": 2.3,
+   "tube": 0.012,
+   "axis": "y",
+   "color": "#4C6A99",
+   "opacity": 0.6
+  },
+  {
+   "type": "torus",
+   "radius": 0.72,
+   "tube": 0.008,
+   "axis": "y",
+   "position": [
+    "ex",
+    0,
+    "ez"
+   ],
+   "color": "#6F7F99",
+   "opacity": 0.55
+  },
+  {
+   "type": "group",
+   "id": "earth",
+   "position": [
+    "ex",
+    0,
+    "ez"
+   ],
+   "rotation": [
+    0,
+    "6.2832*t/1.5",
+    0
+   ],
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 0.3,
+     "color": "#2E86DE",
+     "info": "الأرض: كوكب، جسم معتم يدور حول الشمس ويعكس ضوءها."
+    },
+    {
+     "type": "sphere",
+     "radius": 0.12,
+     "scale": [
+      1,
+      1,
+      0.35
+     ],
+     "position": [
+      0.1,
+      0.14,
+      0.23
+     ],
+     "rotation": [
+      0,
+      0.4,
+      0
+     ],
+     "color": "#27AE60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.1,
+     "scale": [
+      0.35,
+      1,
+      1
+     ],
+     "position": [
+      -0.25,
+      -0.04,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0.4,
+      0
+     ],
+     "color": "#27AE60"
+    },
+    {
+     "type": "sphere",
+     "radius": 0.08,
+     "scale": [
+      1,
+      1,
+      0.35
+     ],
+     "position": [
+      0.04,
+      -0.17,
+      -0.23
+     ],
+     "color": "#27AE60"
+    }
+   ]
+  },
+  {
+   "type": "surface",
+   "x": "0.35*sin(u)*cos(v)",
+   "y": "0.35*cos(u)",
+   "z": "0.35*sin(u)*sin(v)",
+   "uRange": [
+    0,
+    3.1416
+   ],
+   "vRange": [
+    -1.5708,
+    1.5708
+   ],
+   "segments": [
+    24,
+    16
+   ],
+   "position": [
+    "ex",
+    0,
+    "ez"
+   ],
+   "rotation": [
+    0,
+    "aE",
+    0
+   ],
+   "color": "#070B16",
+   "opacity": 0.82
+  },
+  {
+   "type": "sphere",
+   "id": "moon",
+   "radius": 0.1,
+   "position": [
+    "mx",
+    0,
+    "mz"
+   ],
+   "color": "#BDC3C7",
+   "info": "القمر: تابع طبيعي يدور حول الأرض، لا يشع ضوءاً بل يعكس ضوء الشمس."
+  },
+  {
+   "type": "surface",
+   "x": "0.106*sin(u)*cos(v)",
+   "y": "0.106*cos(u)",
+   "z": "0.106*sin(u)*sin(v)",
+   "uRange": [
+    0,
+    3.1416
+   ],
+   "vRange": [
+    -1.5708,
+    1.5708
+   ],
+   "segments": [
+    24,
+    16
+   ],
+   "position": [
+    "mx",
+    0,
+    "mz"
+   ],
+   "rotation": [
+    0,
+    "atan2(-mz, mx)",
+    0
+   ],
+   "color": "#070B16",
+   "opacity": 0.82
+  },
+  {
+   "type": "group",
+   "id": "satellite",
+   "visible": "sat",
+   "position": [
+    "sx",
+    "sy",
+    "sz"
+   ],
+   "rotation": [
+    0,
+    "aS",
+    0
+   ],
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "color": "#ECF0F1",
+     "info": "قمر صناعي: تابع من صنع الإنسان يدور حول الأرض متأثراً بجاذبيتها."
+    },
+    {
+     "type": "box",
+     "size": [
+      0.02,
+      0.05,
+      0.22
+     ],
+     "position": [
+      0,
+      0,
+      0.15
+     ],
+     "color": "#1F4E99"
+    },
+    {
+     "type": "box",
+     "size": [
+      0.02,
+      0.05,
+      0.22
+     ],
+     "position": [
+      0,
+      0,
+      -0.15
+     ],
+     "color": "#1F4E99"
+    }
+   ]
+  },
+  {
+   "type": "trail",
+   "target": "satellite",
+   "length": 40,
+   "color": "#9FB3C8",
+   "width": 1.5,
+   "visible": "sat"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "ex*0.75/2.3",
+    0,
+    "ez*0.75/2.3"
+   ],
+   "to": [
+    "ex*(1 - 0.36/2.3)",
+    0,
+    "ez*(1 - 0.36/2.3)"
+   ],
+   "color": "#FFE38A",
+   "thickness": 0.018,
+   "headSize": 0.1,
+   "visible": "rays"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "mx*0.75/hypot(mx, mz)",
+    0.12,
+    "mz*0.75/hypot(mx, mz)"
+   ],
+   "to": [
+    "mx*(1 - 0.14/hypot(mx, mz))",
+    0.04,
+    "mz*(1 - 0.14/hypot(mx, mz))"
+   ],
+   "color": "#FFE38A",
+   "thickness": 0.012,
+   "headSize": 0.07,
+   "visible": "rays",
+   "opacity": 0.8
+  },
+  {
+   "type": "arrow",
+   "from": [
+    "mx + 0.13*(ex - mx)/0.72",
+    0,
+    "mz + 0.13*(ez - mz)/0.72"
+   ],
+   "to": [
+    "ex + 0.34*(mx - ex)/0.72",
+    0,
+    "ez + 0.34*(mz - ez)/0.72"
+   ],
+   "color": "#9FE3FF",
+   "thickness": 0.014,
+   "headSize": 0.08,
+   "visible": "rays"
+  },
+  {
+   "type": "text",
+   "text": "**نجم**: يشع الضوء بذاته",
+   "position": [
+    0,
+    -1.05,
+    0.3
+   ],
+   "size": 0.85,
+   "color": "#FDB813",
+   "visible": "names"
+  },
+  {
+   "type": "text",
+   "text": "**كوكب**: يدور حول النجم",
+   "position": [
+    "ex",
+    0.7,
+    "ez - 0.15"
+   ],
+   "size": 0.8,
+   "color": "#7FC4EE",
+   "visible": "names"
+  },
+  {
+   "type": "text",
+   "text": "**قمر**",
+   "position": [
+    "mx",
+    -0.24,
+    "mz + 0.12"
+   ],
+   "size": 0.75,
+   "color": "#D5DBDF",
+   "visible": "names"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "اليوم من السنة",
+   "expr": "day",
+   "unit": "",
+   "digits": 0
+  },
+  {
+   "label": "الجزء المضيء من القمر كما يُرى من الأرض",
+   "expr": "lit",
+   "unit": "%",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#FDB813",
+   "label": "نجم (الشمس)"
+  },
+  {
+   "color": "#2E86DE",
+   "label": "كوكب (الأرض)"
+  },
+  {
+   "color": "#BDC3C7",
+   "label": "قمر: تابع يدور حول الكوكب"
+  }
+ ],
+ "steps": [
+  {
+   "title": "مركز المجموعة الشمسية",
+   "text": "في المركز **الشمس**: كتلة غازية ملتهبة يشع منها الضوء والحرارة **من ذاتها**، فهي **نجم**، وهي النجم الوحيد في مجموعتنا الشمسية.",
+   "params": {
+    "rays": 0,
+    "names": 1,
+    "sat": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "sun"
+   ]
+  },
+  {
+   "title": "الأرض كوكب",
+   "text": "الأرض **كوكب**: جسم معتم يدور حول الشمس ولا يشع ضوءاً. يضيء نصفها المواجه للشمس، ويبقى نصفها الآخر مظلماً (ليل). أشعة الشمس الصفراء تبين مصدر الضوء.",
+   "params": {
+    "rays": 1,
+    "names": 1,
+    "sat": 0
+   },
+   "playing": true,
+   "highlight": [
+    "earth"
+   ]
+  },
+  {
+   "title": "القمر يعكس ضوء الشمس",
+   "text": "**القمر** تابع يدور حول الأرض. يصله ضوء الشمس فيعكسه إلينا (السهم الأزرق الفاتح)، ولذلك يتغير الجزء المضيء الذي نراه منه في أثناء دورانه: راقب العداد، فهو صفر تقريباً حين يكون القمر بين الأرض والشمس.",
+   "params": {
+    "rays": 1,
+    "names": 1,
+    "sat": 0
+   },
+   "playing": true,
+   "highlight": [
+    "moon"
+   ]
+  },
+  {
+   "title": "قمر طبيعي وقمر صناعي",
+   "text": "القمر الطبيعي من خلق الله، والقمر الصناعي من صنع الإنسان، وكلاهما **يدور حول الأرض** متأثراً بجاذبيتها. والكوكب يدور حول النجم، والقمر يدور حول الكوكب.",
+   "params": {
+    "rays": 0,
+    "names": 1,
+    "sat": 1
+   },
+   "playing": true,
+   "highlight": [
+    "satellite"
+   ]
+  }
+ ]
+}

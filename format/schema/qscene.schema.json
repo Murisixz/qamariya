@@ -1,0 +1,1577 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qamariya.github.io/format/schema/qscene.schema.json",
+  "title": "QScene — declarative interactive 3D scene",
+  "description": "See format/SPEC.md §8. Numeric properties accept numbers or expression strings.",
+  "type": "object",
+  "required": [
+    "format",
+    "objects"
+  ],
+  "properties": {
+    "format": {
+      "const": "qscene"
+    },
+    "version": {
+      "type": "integer"
+    },
+    "title": {
+      "type": "string",
+      "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+    },
+    "description": {
+      "type": "string",
+      "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "fov": {
+          "type": "number"
+        },
+        "zoom": {
+          "type": "number"
+        },
+        "type": {
+          "enum": [
+            "perspective",
+            "orthographic"
+          ]
+        },
+        "autoRotate": {
+          "type": "boolean"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "grid": {
+          "type": [
+            "boolean",
+            "number"
+          ]
+        },
+        "axes": {
+          "type": [
+            "boolean",
+            "number"
+          ]
+        },
+        "light": {
+          "enum": [
+            "studio",
+            "soft",
+            "night"
+          ]
+        },
+        "fog": {
+          "type": [
+            "boolean",
+            "number"
+          ]
+        }
+      }
+    },
+    "params": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "allOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+              },
+              {
+                "not": {
+                  "enum": [
+                    "t",
+                    "dt",
+                    "pi",
+                    "e",
+                    "tau",
+                    "deg"
+                  ]
+                }
+              }
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "slider",
+              "toggle",
+              "choice"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "vars": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "string"
+        ],
+        "description": "Number or QScene expression."
+      },
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "t",
+            "dt",
+            "pi",
+            "e",
+            "tau",
+            "deg"
+          ]
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "autoplay": {
+          "type": "boolean"
+        },
+        "speed": {
+          "type": "number"
+        },
+        "loop": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Number or QScene expression."
+        },
+        "max": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Number or QScene expression."
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "readouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "expr": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Number or QScene expression."
+          },
+          "unit": {
+            "type": "string"
+          },
+          "digits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visible": {
+            "type": [
+              "boolean",
+              "string",
+              "number"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "expr"
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "camera": {
+            "type": "object",
+            "properties": {
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "target": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "fov": {
+                "type": "number"
+              },
+              "zoom": {
+                "type": "number"
+              },
+              "type": {
+                "enum": [
+                  "perspective",
+                  "orthographic"
+                ]
+              },
+              "autoRotate": {
+                "type": "boolean"
+              }
+            }
+          },
+          "highlight": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "time": {
+            "type": "number"
+          },
+          "playing": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    "legend": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "color",
+          "label"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "object": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Number or QScene expression."
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Number or QScene expression."
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Number or QScene expression."
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        },
+        "color": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mix": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "t": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                }
+              },
+              "required": [
+                "mix",
+                "t"
+              ]
+            }
+          ]
+        },
+        "opacity": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Number or QScene expression."
+        },
+        "emissive": {
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "wireframe": {
+          "type": "boolean"
+        },
+        "visible": {
+          "type": [
+            "boolean",
+            "string",
+            "number"
+          ]
+        },
+        "label": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "description": "Number or QScene expression."
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          ]
+        },
+        "info": {
+          "type": "string",
+          "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "box"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "box"
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "sphere"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "sphere"
+              },
+              "radius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "cylinder"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "cylinder"
+              },
+              "radius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "radiusTop": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "radiusBottom": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "axis": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "cone"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "cone"
+              },
+              "radius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "axis": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "torus"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "torus"
+              },
+              "radius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "tube": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "arc": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "axis": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "plane"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "plane"
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "axis": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "doubleSided": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "disc"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "disc"
+              },
+              "radius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "axis": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ring"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "ring"
+              },
+              "innerRadius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "outerRadius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "axis": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "arrow"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "arrow"
+              },
+              "from": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "string"
+                      ],
+                      "description": "Number or QScene expression."
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "to": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "string"
+                      ],
+                      "description": "Number or QScene expression."
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "dir": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "length": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "relative": {
+                "type": "boolean"
+              },
+              "scale": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "thickness": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "headSize": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "line"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "line"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "description": "Number or QScene expression."
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "minItems": 2
+              },
+              "dashed": {
+                "type": "boolean"
+              },
+              "width": {
+                "type": "number"
+              },
+              "closed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "points"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "curve"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "curve"
+              },
+              "x": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "y": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "z": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "range": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "samples": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "width": {
+                "type": "number"
+              },
+              "dashed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tube"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "tube"
+              },
+              "x": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "y": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "z": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "range": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "samples": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "radius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "surface"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "surface"
+              },
+              "x": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "y": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "z": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "uRange": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "vRange": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "segments": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 160
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 160
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                ]
+              },
+              "doubleSided": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "rod"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "rod"
+              },
+              "from": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "string"
+                      ],
+                      "description": "Number or QScene expression."
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "to": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "string"
+                      ],
+                      "description": "Number or QScene expression."
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "radius": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "order": {
+                "enum": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "trail"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "trail"
+              },
+              "target": {
+                "type": "string"
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "width": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "target"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "particles"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "particles"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "size": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "Number or QScene expression."
+              },
+              "shape": {
+                "enum": [
+                  "dot",
+                  "sphere"
+                ]
+              }
+            },
+            "required": [
+              "count"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "repeat"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "repeat"
+              },
+              "count": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "var": {
+                "type": "string"
+              },
+              "template": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/object"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/object"
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "count",
+              "template"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "text"
+              },
+              "text": {
+                "type": "string",
+                "description": "Rich text: **bold**, ==highlight==, $QMath$, \\n."
+              },
+              "size": {
+                "type": "number"
+              },
+              "background": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "plot"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "plot"
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "x": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "y": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "description": "Number or QScene expression."
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "functions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "expr": {
+                      "type": "string"
+                    },
+                    "color": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "dashed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "expr"
+                  ]
+                }
+              },
+              "xLabel": {
+                "type": "string"
+              },
+              "yLabel": {
+                "type": "string"
+              },
+              "marker": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "description": "Number or QScene expression."
+                  }
+                }
+              },
+              "grid": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "model"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "model"
+              },
+              "src": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+$",
+                "description": "Path inside the package, relative to its root."
+              },
+              "animation": {
+                "type": [
+                  "string",
+                  "boolean"
+                ]
+              }
+            },
+            "required": [
+              "src"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "group"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "group"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

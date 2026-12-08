@@ -1,0 +1,42 @@
+{
+ "id": "u6",
+ "number": 6,
+ "title": "التفاضل",
+ "titleEn": "Differentiation",
+ "color": "#2E7D4F",
+ "pages": [
+  156,
+  211
+ ],
+ "objectives": [],
+ "lessons": [
+  {
+   "include": "content/u6/l1.json"
+  },
+  {
+   "include": "content/u6/l2.json"
+  },
+  {
+   "include": "content/u6/l3.json"
+  },
+  {
+   "include": "content/u6/l4.json"
+  },
+  {
+   "include": "content/u6/l5.json"
+  },
+  {
+   "include": "content/u6/l6.json"
+  },
+  {
+   "include": "content/u6/l7.json"
+  },
+  {
+   "include": "content/u6/l8.json"
+  },
+  {
+   "include": "content/u6/l9.json"
+  }
+ ],
+ "questions": "content/u6/review.json"
+}

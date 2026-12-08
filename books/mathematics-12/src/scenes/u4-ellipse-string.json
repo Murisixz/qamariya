@@ -1,0 +1,907 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "رسم القطع الناقص بالخيط",
+ "description": "خيط طوله ٢أ ثُبّت طرفاه بدبوسين في البؤرتين و١ ، و٢. إذا شددناه بقلم عند ن وحرّكنا القلم، رسم القطع الناقص؛ لأن $|ن و_{١}| + |ن و_{٢}| = ٢أ$ دائماً (تعريف (٤-٣)). البؤرتان $(\\pm جـ ، ٠)$ حيث $جـ = \\sqrt{أ^{٢} - ب^{٢}}$ ، والتخالف المركزي $ى = \\frac{جـ}{أ} < ١$ . فعّل الدليلين $س = \\pm \\frac{أ}{ى}$ لترى أن نسبة بُعد ن عن البؤرة إلى بُعدها عن الدليل المرافق تساوي ى. اختر الوضع الرأسي (٤-٦) لتنتقل البؤرتان إلى محور الصادات. وحدة مربعات الشبكة ١، وإذا زادت ب على أ اعتُبرت مساوية لها.",
+ "camera": {
+  "position": [
+   0,
+   -3.6,
+   17.4
+  ],
+  "target": [
+   0,
+   -0.25,
+   0
+  ],
+  "fov": 45
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "a",
+   "label": "أ (نصف المحور الأكبر)",
+   "min": 1,
+   "max": 6,
+   "step": 0.05,
+   "value": 5
+  },
+  {
+   "id": "b",
+   "label": "ب (نصف المحور الأصغر)",
+   "min": 0.5,
+   "max": 6,
+   "step": 0.05,
+   "value": 4
+  },
+  {
+   "id": "orient",
+   "label": "الوضع",
+   "type": "choice",
+   "options": [
+    {
+     "label": "أفقي (٤-٥)",
+     "value": 0
+    },
+    {
+     "label": "رأسي (٤-٦)",
+     "value": 1
+    }
+   ],
+   "value": 0
+  },
+  {
+   "id": "theta",
+   "label": "موضع ن",
+   "min": 0,
+   "max": 360,
+   "step": 1,
+   "value": 50,
+   "unit": "°"
+  },
+  {
+   "id": "anim",
+   "label": "تحريك القلم ورسم المسار",
+   "type": "toggle",
+   "value": 1
+  },
+  {
+   "id": "dir",
+   "label": "الدليلان",
+   "type": "toggle",
+   "value": 0
+  }
+ ],
+ "vars": {
+  "k": "0.38",
+  "bb": "min(b, a)",
+  "c": "sqrt(max(0, a^2 - bb^2))",
+  "ec": "c/a",
+  "thd": "anim ? mod(t*45, 360) : theta",
+  "th": "thd*deg",
+  "vr": "orient",
+  "Px": "vr ? bb*cos(th) : a*cos(th)",
+  "Py": "vr ? a*sin(th) : bb*sin(th)",
+  "F1x": "vr ? 0 : c",
+  "F1y": "vr ? c : 0",
+  "d1": "sqrt((Px - F1x)^2 + (Py - F1y)^2)",
+  "d2": "sqrt((Px + F1x)^2 + (Py + F1y)^2)",
+  "D": "ec > 0.001 ? a/ec : 1000",
+  "dDir": "vr ? abs(D - Py) : abs(D - Px)",
+  "thEnd": "anim ? th : tau"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 8
+ },
+ "objects": [
+  {
+   "type": "repeat",
+   "count": 19,
+   "var": "g",
+   "template": [
+    {
+     "type": "line",
+     "points": [
+      [
+       "(g - 9)*0.38",
+       -3.42,
+       -0.02
+      ],
+      [
+       "(g - 9)*0.38",
+       3.42,
+       -0.02
+      ]
+     ],
+     "color": "#1C2A42",
+     "width": 1
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       -3.42,
+       "(g - 9)*0.38",
+       -0.02
+      ],
+      [
+       3.42,
+       "(g - 9)*0.38",
+       -0.02
+      ]
+     ],
+     "color": "#1C2A42",
+     "width": 1
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "from": [
+    -3.42,
+    0,
+    0
+   ],
+   "to": [
+    3.572,
+    0,
+    0
+   ],
+   "color": "#8A9BB3",
+   "thickness": 0.02,
+   "headSize": 0.15
+  },
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    -3.42,
+    0
+   ],
+   "to": [
+    0,
+    3.572,
+    0
+   ],
+   "color": "#8A9BB3",
+   "thickness": 0.02,
+   "headSize": 0.15
+  },
+  {
+   "type": "text",
+   "text": "س",
+   "position": [
+    3.3,
+    0.24,
+    0
+   ],
+   "size": 0.9,
+   "color": "#8A9BB3"
+  },
+  {
+   "type": "text",
+   "text": "ص",
+   "position": [
+    0.3,
+    3.5340000000000003,
+    0
+   ],
+   "size": 0.9,
+   "color": "#8A9BB3"
+  },
+  {
+   "type": "text",
+   "text": "٨-",
+   "position": [
+    -3.04,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٨-",
+   "position": [
+    -0.22,
+    -3.04,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٦-",
+   "position": [
+    -2.2800000000000002,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٦-",
+   "position": [
+    -0.22,
+    -2.2800000000000002,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤-",
+   "position": [
+    -1.52,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤-",
+   "position": [
+    -0.22,
+    -1.52,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢-",
+   "position": [
+    -0.76,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢-",
+   "position": [
+    -0.22,
+    -0.76,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    0.76,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -0.22,
+    0.76,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    1.52,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -0.22,
+    1.52,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    2.2800000000000002,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -0.22,
+    2.2800000000000002,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    3.04,
+    -0.2,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    -0.22,
+    3.04,
+    0
+   ],
+   "size": 0.65,
+   "color": "#6F819C"
+  },
+  {
+   "type": "line",
+   "id": "major",
+   "points": [
+    [
+     "vr ? 0 : -a*k",
+     "vr ? -a*k : 0",
+     0.01
+    ],
+    [
+     "vr ? 0 : a*k",
+     "vr ? a*k : 0",
+     0.01
+    ]
+   ],
+   "color": "#A97FD0",
+   "width": 4,
+   "info": "المحور الأكبر هـ١ هـ٢ وطوله ٢أ."
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "vr ? -bb*k : 0",
+     "vr ? 0 : -bb*k",
+     0.01
+    ],
+    [
+     "vr ? bb*k : 0",
+     "vr ? 0 : bb*k",
+     0.01
+    ]
+   ],
+   "color": "#A97FD0",
+   "width": 1.6
+  },
+  {
+   "type": "curve",
+   "x": "k*(vr ? bb*cos(u) : a*cos(u))",
+   "y": "k*(vr ? a*sin(u) : bb*sin(u))",
+   "z": 0.02,
+   "range": [
+    0,
+    "tau"
+   ],
+   "samples": 160,
+   "width": 2,
+   "color": "#1E88E5",
+   "opacity": 0.3,
+   "visible": "anim"
+  },
+  {
+   "type": "curve",
+   "id": "ellipse",
+   "x": "k*(vr ? bb*cos(u*thEnd) : a*cos(u*thEnd))",
+   "y": "k*(vr ? a*sin(u*thEnd) : bb*sin(u*thEnd))",
+   "z": 0.03,
+   "range": [
+    0,
+    1
+   ],
+   "samples": 160,
+   "width": 4,
+   "color": "#1E88E5"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "vr ? -9*k : D*k",
+     "vr ? D*k : -9*k",
+     0.02
+    ],
+    [
+     "vr ? 9*k : D*k",
+     "vr ? D*k : 9*k",
+     0.02
+    ]
+   ],
+   "dashed": true,
+   "color": "#F28C28",
+   "width": 3,
+   "visible": "dir && ec > 0.001"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "vr ? -9*k : -D*k",
+     "vr ? -D*k : -9*k",
+     0.02
+    ],
+    [
+     "vr ? 9*k : -D*k",
+     "vr ? -D*k : 9*k",
+     0.02
+    ]
+   ],
+   "dashed": true,
+   "color": "#F28C28",
+   "width": 3,
+   "visible": "dir && ec > 0.001"
+  },
+  {
+   "type": "text",
+   "text": "$س = \\frac{أ}{ى}$",
+   "position": [
+    "D*k - 0.4",
+    -2.888,
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#F28C28",
+   "visible": "dir && !vr && ec > 0.001"
+  },
+  {
+   "type": "text",
+   "text": "$س = - \\frac{أ}{ى}$",
+   "position": [
+    "-D*k + 0.45",
+    -2.888,
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#F28C28",
+   "visible": "dir && !vr && ec > 0.001"
+  },
+  {
+   "type": "text",
+   "text": "$ص = \\frac{أ}{ى}$",
+   "position": [
+    2.584,
+    "D*k + 0.25",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#F28C28",
+   "visible": "dir && vr && ec > 0.001"
+  },
+  {
+   "type": "text",
+   "text": "$ص = - \\frac{أ}{ى}$",
+   "position": [
+    2.584,
+    "-D*k - 0.25",
+    0.05
+   ],
+   "size": 0.85,
+   "color": "#F28C28",
+   "visible": "dir && vr && ec > 0.001"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     "Px*k",
+     "Py*k",
+     0.04
+    ],
+    [
+     "vr ? Px*k : D*k",
+     "vr ? D*k : Py*k",
+     0.04
+    ]
+   ],
+   "dashed": true,
+   "color": "#F28C28",
+   "width": 2.2,
+   "visible": "dir && ec > 0.001"
+  },
+  {
+   "type": "sphere",
+   "id": "F1",
+   "radius": 0.08,
+   "position": [
+    "F1x*k",
+    "F1y*k",
+    0.03
+   ],
+   "color": "#D9342B",
+   "info": "البؤرة و١: يُثبَّت فيها طرف الخيط بدبوس."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "F1x*k",
+    "F1y*k",
+    0
+   ],
+   "to": [
+    "F1x*k",
+    "F1y*k",
+    0.43
+   ],
+   "radius": 0.022,
+   "color": "#C9D3E0"
+  },
+  {
+   "type": "text",
+   "text": "و١",
+   "position": [
+    "F1x*k + (vr ? 0.3 : 0)",
+    "F1y*k + (vr ? 0 : -0.28)",
+    0
+   ],
+   "size": 0.95,
+   "color": "#FF8A80"
+  },
+  {
+   "type": "sphere",
+   "id": "F2",
+   "radius": 0.08,
+   "position": [
+    "-F1x*k",
+    "-F1y*k",
+    0.03
+   ],
+   "color": "#D9342B",
+   "info": "البؤرة و٢: يُثبَّت فيها طرف الخيط بدبوس."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "-F1x*k",
+    "-F1y*k",
+    0
+   ],
+   "to": [
+    "-F1x*k",
+    "-F1y*k",
+    0.43
+   ],
+   "radius": 0.022,
+   "color": "#C9D3E0"
+  },
+  {
+   "type": "text",
+   "text": "و٢",
+   "position": [
+    "-F1x*k + (vr ? 0.3 : 0)",
+    "-F1y*k + (vr ? 0 : -0.28)",
+    0
+   ],
+   "size": 0.95,
+   "color": "#FF8A80"
+  },
+  {
+   "type": "tube",
+   "id": "string",
+   "x": "u < 1 ? lerp(F1x*k, Px*k, u) : lerp(Px*k, -F1x*k, u - 1)",
+   "y": "u < 1 ? lerp(F1y*k, Py*k, u) : lerp(Py*k, -F1y*k, u - 1)",
+   "z": "0.35",
+   "range": [
+    0,
+    2
+   ],
+   "samples": 40,
+   "radius": 0.022,
+   "color": "#C08A5B",
+   "info": "خيط طوله ٢أ مثبت طرفاه في البؤرتين: إذا شددناه بقلم عند ن ورسمنا، رسم القلم القطع الناقص."
+  },
+  {
+   "type": "rod",
+   "from": [
+    "Px*k",
+    "Py*k",
+    0
+   ],
+   "to": [
+    "Px*k",
+    "Py*k",
+    0.39999999999999997
+   ],
+   "radius": 0.03,
+   "color": "#E3A33B"
+  },
+  {
+   "type": "sphere",
+   "id": "pointD",
+   "radius": 0.09,
+   "position": [
+    "Px*k",
+    "Py*k",
+    0.35
+   ],
+   "color": "#FFF6E6",
+   "info": "النقطة ن (القلم): مجموع بُعديها عن البؤرتين ٢أ دائماً."
+  },
+  {
+   "type": "text",
+   "text": "ن",
+   "position": [
+    "Px*k*1.12 + 0.12*cos(th)",
+    "Py*k*1.12 + 0.12*sin(th)",
+    0.35
+   ],
+   "size": 1.05,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? 0 : a)*k",
+    "(vr ? a : 0)*k",
+    0.03
+   ],
+   "color": "#A97FD0"
+  },
+  {
+   "type": "text",
+   "text": "هـ١",
+   "position": [
+    "(vr ? 0 : a)*k + ((vr ? 0 : a) > 0 ? 0.28 : ((vr ? 0 : a) < 0 ? -0.3 : 0.25))",
+    "(vr ? a : 0)*k + ((vr ? a : 0) > 0 ? 0.25 : ((vr ? a : 0) < 0 ? -0.25 : 0.22))",
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9B3E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? 0 : -a)*k",
+    "(vr ? -a : 0)*k",
+    0.03
+   ],
+   "color": "#A97FD0"
+  },
+  {
+   "type": "text",
+   "text": "هـ٢",
+   "position": [
+    "(vr ? 0 : -a)*k + ((vr ? 0 : -a) > 0 ? 0.28 : ((vr ? 0 : -a) < 0 ? -0.3 : 0.25))",
+    "(vr ? -a : 0)*k + ((vr ? -a : 0) > 0 ? 0.25 : ((vr ? -a : 0) < 0 ? -0.25 : 0.22))",
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9B3E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? bb : 0)*k",
+    "(vr ? 0 : bb)*k",
+    0.03
+   ],
+   "color": "#A97FD0"
+  },
+  {
+   "type": "text",
+   "text": "ع١",
+   "position": [
+    "(vr ? bb : 0)*k + ((vr ? bb : 0) > 0 ? 0.28 : ((vr ? bb : 0) < 0 ? -0.3 : 0.25))",
+    "(vr ? 0 : bb)*k + ((vr ? 0 : bb) > 0 ? 0.25 : ((vr ? 0 : bb) < 0 ? -0.25 : 0.22))",
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9B3E6"
+  },
+  {
+   "type": "sphere",
+   "radius": 0.055,
+   "position": [
+    "(vr ? -bb : 0)*k",
+    "(vr ? 0 : -bb)*k",
+    0.03
+   ],
+   "color": "#A97FD0"
+  },
+  {
+   "type": "text",
+   "text": "ع٢",
+   "position": [
+    "(vr ? -bb : 0)*k + ((vr ? -bb : 0) > 0 ? 0.28 : ((vr ? -bb : 0) < 0 ? -0.3 : 0.25))",
+    "(vr ? 0 : -bb)*k + ((vr ? 0 : -bb) > 0 ? 0.25 : ((vr ? 0 : -bb) < 0 ? -0.25 : 0.22))",
+    0
+   ],
+   "size": 0.85,
+   "color": "#C9B3E6"
+  },
+  {
+   "type": "text",
+   "text": "$\\frac{س^{٢}}{أ^{٢}} + \\frac{ص^{٢}}{ب^{٢}} = ١$",
+   "position": [
+    -1.9760000000000002,
+    3.1159999999999997,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "!vr"
+  },
+  {
+   "type": "text",
+   "text": "$\\frac{س^{٢}}{ب^{٢}} + \\frac{ص^{٢}}{أ^{٢}} = ١$",
+   "position": [
+    -1.9760000000000002,
+    3.1159999999999997,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "vr"
+  },
+  {
+   "type": "text",
+   "text": "ب = أ : دائرة",
+   "position": [
+    1.7479999999999998,
+    3.1159999999999997,
+    0.1
+   ],
+   "size": 0.95,
+   "color": "#FFFFFF",
+   "background": "rgba(30,136,229,0.85)",
+   "visible": "b >= a"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "|ن و١|",
+   "expr": "d1",
+   "digits": 3
+  },
+  {
+   "label": "|ن و٢|",
+   "expr": "d2",
+   "digits": 3
+  },
+  {
+   "label": "|ن و١| + |ن و٢|",
+   "expr": "d1 + d2",
+   "digits": 3
+  },
+  {
+   "label": "جـ",
+   "expr": "c",
+   "digits": 3
+  },
+  {
+   "label": "ى = جـ ÷ أ",
+   "expr": "ec",
+   "digits": 3
+  },
+  {
+   "label": "|ن و١| ÷ بُعد ن عن الدليل",
+   "expr": "dir && ec > 0.001 ? d1/dDir : 0/0",
+   "digits": 3
+  }
+ ],
+ "legend": [
+  {
+   "color": "#1E88E5",
+   "label": "القطع"
+  },
+  {
+   "color": "#D9342B",
+   "label": "البؤرتان"
+  },
+  {
+   "color": "#C08A5B",
+   "label": "الخيط"
+  },
+  {
+   "color": "#F28C28",
+   "label": "الدليلان"
+  }
+ ],
+ "steps": [
+  {
+   "title": "طول الخيط ثابت",
+   "params": {
+    "a": 5,
+    "b": 4,
+    "orient": 0,
+    "anim": 1,
+    "dir": 0
+   },
+   "highlight": [
+    "string"
+   ],
+   "text": "القلم ن يشد الخيط ويدور فيرسم القطع. راقب القراءات: $|ن و_{١}|$ و $|ن و_{٢}|$ تتغيران، لكن مجموعهما يبقى ١٠ = ٢أ مهما تحركت ن."
+  },
+  {
+   "title": "مثال (٤-٦) من الكتاب",
+   "params": {
+    "a": 5,
+    "b": 4,
+    "orient": 0,
+    "anim": 0,
+    "theta": 60,
+    "dir": 1
+   },
+   "text": "$١٦س^{٢} + ٢٥ص^{٢} = ٤٠٠$ أي $\\frac{س^{٢}}{٢٥} + \\frac{ص^{٢}}{١٦} = ١$ : $أ = ٥$ ، $ب = ٤$ ، $جـ = ٣$ ، $ى = \\frac{٣}{٥}$ ، البؤرتان $(\\pm ٣ ، ٠)$ والرأسان $(\\pm ٥ ، ٠)$ والدليلان $س = \\pm \\frac{٢٥}{٣}$ . لاحظ أن آخر قراءة تساوي ى أيضاً."
+  },
+  {
+   "title": "مثال (٤-٧) من الكتاب",
+   "params": {
+    "a": 4,
+    "b": 3,
+    "orient": 1,
+    "anim": 0,
+    "theta": 30,
+    "dir": 0
+   },
+   "text": "$١٦س^{٢} + ٩ص^{٢} = ١٤٤$ أي $\\frac{س^{٢}}{٩} + \\frac{ص^{٢}}{١٦} = ١$ : قطع رأسي، $أ = ٤$ ، $ب = ٣$ ، $جـ = \\sqrt{٧} \\approx ٢٫٦٤٦$ ، $ى = \\frac{\\sqrt{٧}}{٤} \\approx ٠٫٦٦١$ ، البؤرتان $(٠ ، \\pm \\sqrt{٧})$ والرأسان $(٠ ، \\pm ٤)$ ."
+  },
+  {
+   "title": "التخالف المركزي",
+   "params": {
+    "a": 5,
+    "b": 1.5,
+    "orient": 0,
+    "anim": 1,
+    "dir": 0
+   },
+   "text": "هنا ى قريب من ١ والقطع مفلطح. حرّك منزلق ب نحو ٥: يقترب ى من الصفر وتقترب البؤرتان من المركز، وعند $ب = أ$ تنطبق البؤرتان ويصبح القطع دائرة."
+  },
+  {
+   "title": "مدار الأرض: مثال (٤-١٣)",
+   "params": {
+    "a": 5,
+    "b": 4.999277,
+    "orient": 0,
+    "anim": 1,
+    "dir": 0
+   },
+   "text": "مدار الأرض قطع ناقص الشمس في إحدى بؤرتيه، وتخالفه $ى = \\frac{٢٥٤٣١٣٠}{١٤٩٥٩٥٨٧٠} \\approx ٠٫٠١٧$ (القراءة). البؤرتان شبه منطبقتين والمدار يكاد يكون دائرة."
+  }
+ ]
+}

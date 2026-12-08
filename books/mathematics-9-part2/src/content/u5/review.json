@@ -1,0 +1,815 @@
+{
+ "questions": [
+  {
+   "id": "u5-r01a",
+   "type": "open",
+   "lesson": "u5l1",
+   "stem": "حدد في الشكل (٥ – ٩٠): ثلاثة أنصاف أقطار.",
+   "image": "crop:63:0.154,0.16,0.357,0.316",
+   "modelAnswer": "أي ثلاثة من: $\\overline{م أ}$ ، $\\overline{م ب}$ ، $\\overline{م جـ}$ ، $\\overline{م ء}$ ، $\\overline{م هـ}$ .",
+   "explanation": "نصف القطر قطعة مستقيمة تصل المركز م بنقطة على الدائرة، وفي الشكل خمس نقاط على الدائرة: أ ، ب ، جـ ، ء ، هـ .",
+   "difficulty": 1,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١ (أ)"
+   }
+  },
+  {
+   "id": "u5-r01b",
+   "type": "open",
+   "lesson": "u5l1",
+   "stem": "حدد في الشكل (٥ – ٩٠): قطرين.",
+   "image": "crop:63:0.154,0.16,0.357,0.316",
+   "modelAnswer": "$\\overline{أ ب}$ ، $\\overline{ء جـ}$ .",
+   "explanation": "القطر وتر يمر بالمركز م ؛ القطعتان أ ب و ء جـ تمران بالمركز. أما م هـ فهو نصف قطر فقط.",
+   "difficulty": 1,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١ (ب)"
+   }
+  },
+  {
+   "id": "u5-r01c",
+   "type": "open",
+   "lesson": "u5l1",
+   "stem": "حدد في الشكل (٥ – ٩٠): نصفي دائرة.",
+   "image": "crop:63:0.154,0.16,0.357,0.316",
+   "modelAnswer": "القطر $\\overline{أ ب}$ يقسم الدائرة إلى نصفي دائرة: $\\overarc{أ ء ب}$ و $\\overarc{أ جـ ب}$ (ويمكن أيضاً: $\\overarc{ء أ جـ}$ و $\\overarc{ء ب جـ}$ اللذان يحددهما القطر ء جـ).",
+   "explanation": "نصف الدائرة هو القوس الذي يحده طرفا قطر.",
+   "difficulty": 2,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١ (جـ)"
+   }
+  },
+  {
+   "id": "u5-r01d",
+   "type": "open",
+   "lesson": "u5l4",
+   "stem": "حدد في الشكل (٥ – ٩٠): أربعة أقواس.",
+   "image": "crop:63:0.154,0.16,0.357,0.316",
+   "modelAnswer": "أي أربعة من الأقواس: $\\overarc{أ ء}$ ، $\\overarc{ء ب}$ ، $\\overarc{ب هـ}$ ، $\\overarc{هـ جـ}$ ، $\\overarc{جـ أ}$ (أو أقواس أكبر مثل $\\overarc{أ ء ب}$).",
+   "explanation": "القوس جزء من الدائرة محصور بين نقطتين عليها.",
+   "difficulty": 1,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١ (ء)"
+   }
+  },
+  {
+   "id": "u5-r02",
+   "type": "numeric",
+   "lesson": "u5l2",
+   "stem": "$\\overline{أ ب}$ وتر في دائرة طوله ٢٤سم ، وبعده عن المركز ٥سم ، $\\overline{جـ ء}$ وتر آخر في الدائرة بعده عن المركز ١٢سم ، احسب طول $\\overline{جـ ء}$ .",
+   "value": 10,
+   "tolerance": 0.001,
+   "unit": "سم",
+   "explanation": "العمود من المركز على الوتر ينصفه: نق² = ١٢² + ٥² = ١٦٩ فـ نق = ١٣ سم . ونصف الوتر جـ ء = √(١٣² − ١٢²) = √٢٥ = ٥ سم ، إذن |جـ ء| = ١٠ سم .",
+   "difficulty": 2,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5-r03",
+   "type": "open",
+   "lesson": "u5l2",
+   "stem": "$\\overline{أ ب}$ ، $\\overline{أ جـ}$ وتران في الدائرة م ، $ق(\\measuredangle ب أ جـ) = ٤٥^\\circ$ ، ء ، هـ منتصفا $\\overline{أ ب}$ ، $\\overline{أ جـ}$ على الترتيب. رسم $\\overline{ء م}$ فقطع $\\overline{أ جـ}$ في و ، أثبت أن: $\\lvert م هـ \\rvert = \\lvert هـ و \\rvert$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**البرهان:**",
+     "page": 63
+    },
+    {
+     "type": "equation",
+     "tex": "\\because ء \\text{ منتصف } \\overline{أ ب} \\qquad \\therefore \\overline{م ء} \\perp \\overline{أ ب} \\quad \\text{(عكس مبرهنة ٥ – ١)}",
+     "page": 63
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle أ ء و : ق(\\measuredangle أ ء و) = ٩٠^\\circ \\text{ ، } ق(\\measuredangle ء أ و) = ٤٥^\\circ \\qquad \\therefore ق(\\measuredangle أ و ء) = ٤٥^\\circ",
+     "page": 63
+    },
+    {
+     "type": "equation",
+     "tex": "\\because هـ \\text{ منتصف } \\overline{أ جـ} \\qquad \\therefore \\overline{م هـ} \\perp \\overline{أ جـ} \\qquad \\therefore ق(\\measuredangle م هـ و) = ٩٠^\\circ",
+     "page": 63
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle م هـ و : ق(\\measuredangle م و هـ) = ق(\\measuredangle أ و ء) = ٤٥^\\circ \\qquad \\therefore ق(\\measuredangle هـ م و) = ٤٥^\\circ",
+     "page": 63
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle م هـ و \\text{ متساوي الساقين} \\qquad \\therefore \\lvert م هـ \\rvert = \\lvert هـ و \\rvert \\qquad \\text{وهو المطلوب .}",
+     "page": 63
+    }
+   ],
+   "explanation": "القطعة الواصلة من المركز إلى منتصف الوتر عمودية عليه؛ فنحصل على مثلثين قائمين في كل منهما زاوية ٤٥°.",
+   "difficulty": 3,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5-r04a",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩١): م مركز الدائرة، $ق(\\measuredangle ص م س) = ٤٠^\\circ$ ، $\\overline{م ص} \\parallel \\overline{ع س}$ ، أوجد $ق(\\measuredangle ص ع س)$ .",
+   "image": "crop:63:0.162,0.503,0.373,0.661",
+   "value": 20,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية المحيطية ص ع س والزاوية المركزية ص م س تقابلان القوس س ص نفسه، فقياسها نصف قياس المركزية: ½ × ٤٠° = ٢٠°.",
+   "difficulty": 2,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5-r04b",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩١): م مركز الدائرة، $ق(\\measuredangle ص م س) = ٤٠^\\circ$ ، $\\overline{م ص} \\parallel \\overline{ع س}$ ، أوجد $ق(\\measuredangle س ص ع)$ .",
+   "image": "crop:63:0.162,0.503,0.373,0.661",
+   "value": 50,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "في المثلث م ص س : |م ص| = |م س| فـ ق(∡ م ص س) = (١٨٠° − ٤٠°) ÷ ٢ = ٧٠°. و م ص ∥ ع س فـ ق(∡ م ص ع) = ق(∡ ص ع س) = ٢٠° (بالتبادل). إذن ق(∡ س ص ع) = ٧٠° − ٢٠° = ٥٠°.",
+   "difficulty": 3,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5-r05a",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩٢): س ص ع مثلث فيه $\\lvert س ص \\rvert = \\lvert س ع \\rvert$ . $\\overline{ص ع}$ قطر الدائرة (م). أوجد $ق(\\measuredangle س ص ع)$ .",
+   "image": "crop:63:0.145,0.69,0.408,0.857",
+   "value": 45,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية ص س ع مرسومة في نصف دائرة فهي قائمة، والمثلث متساوي الساقين، فكل من زاويتي القاعدة = (١٨٠° − ٩٠°) ÷ ٢ = ٤٥°.",
+   "difficulty": 2,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5-r05b",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩٢): س ص ع مثلث فيه $\\lvert س ص \\rvert = \\lvert س ع \\rvert$ . $\\overline{ص ع}$ قطر الدائرة (م). أوجد $ق(\\measuredangle س ع ص)$ .",
+   "image": "crop:63:0.145,0.69,0.408,0.857",
+   "value": 45,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "زاويتا القاعدة في المثلث المتساوي الساقين متساويتان: ق(∡ س ع ص) = ق(∡ س ص ع) = ٤٥°.",
+   "difficulty": 1,
+   "page": 63,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٥"
+   }
+  },
+  {
+   "id": "u5-r06a",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩٣): م مركز الدائرة، $ق(\\measuredangle أ م ب) = ٩٠^\\circ$ . أوجد قيمة س بالدرجات.",
+   "image": "crop:64:0.157,0.087,0.325,0.198",
+   "value": 45,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية س محيطية تقابل القوس أ ب نفسه الذي تقابله الزاوية المركزية أ م ب ، فـ س = ½ × ٩٠° = ٤٥°.",
+   "difficulty": 2,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٦"
+   }
+  },
+  {
+   "id": "u5-r06b",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩٣): م مركز الدائرة، $ق(\\measuredangle أ م ب) = ٩٠^\\circ$ . أوجد قيمة ص بالدرجات.",
+   "image": "crop:64:0.157,0.087,0.325,0.198",
+   "value": 40,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "لتكن هـ نقطة تقاطع الوترين، ء رأس الزاوية العلوي الأيسر. الزاوية المحيطية أ ء ب تقابل القوس أ ب فقياسها ٤٥°. والزاوية ٨٥° خارجة عن المثلث ب هـ ء ، فتساوي مجموع الزاويتين الداخليتين البعيدتين: ٨٥° = ص + ٤٥° ، إذن ص = ٤٠°.",
+   "difficulty": 3,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٦"
+   }
+  },
+  {
+   "id": "u5-r07",
+   "type": "open",
+   "lesson": "u5l7",
+   "stem": "اثبت أن الزاويتين المتقابلتين في الشكل الرباعي الدائري متكاملتان.",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "**المعطيات:** أ ب جـ ء شكل رباعي دائري، م مركز الدائرة.\n**المطلوب:** $ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = ١٨٠^\\circ$\n**العمل:** نرسم $\\overline{م ب}$ ، $\\overline{م ء}$ .\n**البرهان:**",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب أ ء) = \\frac{١}{٢} ق(\\measuredangle ب م ء) \\text{ ، } ق(\\measuredangle ب جـ ء) = \\frac{١}{٢} ق(\\measuredangle ب م ء \\text{ المنعكسة})",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = \\frac{١}{٢} \\times ٣٦٠^\\circ = ١٨٠^\\circ",
+     "page": 64
+    },
+    {
+     "type": "paragraph",
+     "text": "وبما أن مجموع قياسات زوايا الشكل الرباعي ٣٦٠° فإن الزاويتين الأخريين متكاملتان أيضاً. وهو المطلوب.",
+     "page": 64
+    }
+   ],
+   "explanation": "هذا برهان المبرهنة (٥ – ٨): الزاوية المحيطية نصف المركزية المشتركة معها في القوس، والزاويتان المركزيتان حول م مجموعهما ٣٦٠°.",
+   "difficulty": 2,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٧"
+   }
+  },
+  {
+   "id": "u5-r08",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩٤): م مركز الدائرة، أوجد $ق(\\measuredangle أ م ب)$ .",
+   "image": "crop:64:0.12,0.26,0.314,0.385",
+   "value": 120,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية المحيطية ١٢٠° تقابل القوس الكبير أ ب ، فقياسه ٢ × ١٢٠° = ٢٤٠°، والقوس الصغير أ ب = ٣٦٠° − ٢٤٠° = ١٢٠°، والزاوية المركزية أ م ب المقابلة له قياسها ١٢٠°.",
+   "difficulty": 3,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٨"
+   }
+  },
+  {
+   "id": "u5-r09a",
+   "type": "open",
+   "lesson": "u5l9",
+   "stem": "في الشكل (٥ – ٩٥): م ، ن دائرتان متقاطعتان في أ ، ب . $\\overline{أ س}$ قطر في الدائرة م ، $\\overline{أ ص}$ قطر في الدائرة ن ، مد $\\overline{أ ب}$ على استقامته إلى النقطة ع . فإذا كان: $\\overline{ع س}$ مماساً للدائرة م ، $\\overline{ع ص}$ مماساً للدائرة ن . وإذا كان $\\overline{م ن}$ يقطع $\\overline{أ ب}$ في جـ ، $ق(\\measuredangle س أ ب) = ق(\\measuredangle ص أ ب)$ ، أثبت أن: الشكل ع س أ ص رباعي دائري.",
+   "image": "crop:64:0.115,0.411,0.438,0.601",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\overline{ع س} \\text{ مماس عند س ، } \\overline{أ س} \\text{ قطر} \\qquad \\therefore ق(\\measuredangle أ س ع) = ٩٠^\\circ \\quad \\text{(مبرهنة ٥ – ١٠)}",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{ع ص} \\text{ مماس عند ص ، } \\overline{أ ص} \\text{ قطر} \\qquad \\therefore ق(\\measuredangle أ ص ع) = ٩٠^\\circ",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ س ع) + ق(\\measuredangle أ ص ع) = ١٨٠^\\circ",
+     "page": 64
+    },
+    {
+     "type": "paragraph",
+     "text": "الزاويتان س ، ص متقابلتان في الشكل ع س أ ص ومتكاملتان، إذن الشكل رباعي دائري (عكس المبرهنة ٥ – ٨). وهو المطلوب.",
+     "page": 64
+    }
+   ],
+   "explanation": "المماس عمودي على القطر المار بنقطة التماس.",
+   "difficulty": 2,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٩ (أ)"
+   }
+  },
+  {
+   "id": "u5-r09b",
+   "type": "open",
+   "lesson": "u5l9",
+   "stem": "في الشكل (٥ – ٩٥): م ، ن دائرتان متقاطعتان في أ ، ب . $\\overline{أ س}$ قطر في الدائرة م ، $\\overline{أ ص}$ قطر في الدائرة ن ، مد $\\overline{أ ب}$ على استقامته إلى النقطة ع . فإذا كان: $\\overline{ع س}$ مماساً للدائرة م ، $\\overline{ع ص}$ مماساً للدائرة ن . وإذا كان $\\overline{م ن}$ يقطع $\\overline{أ ب}$ في جـ ، $ق(\\measuredangle س أ ب) = ق(\\measuredangle ص أ ب)$ ، أثبت أن: النقاط س ، ب ، ص على استقامة واحدة.",
+   "image": "crop:64:0.115,0.411,0.438,0.601",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "نصل $\\overline{ب س}$ ، $\\overline{ب ص}$ .",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle أ ب س) = ٩٠^\\circ \\quad \\text{(محيطية في نصف الدائرة م لأن } \\overline{أ س} \\text{ قطر)}",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle أ ب ص) = ٩٠^\\circ \\quad \\text{(محيطية في نصف الدائرة ن لأن } \\overline{أ ص} \\text{ قطر)}",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle س ب ص) = ٩٠^\\circ + ٩٠^\\circ = ١٨٠^\\circ",
+     "page": 64
+    },
+    {
+     "type": "paragraph",
+     "text": "إذن الزاوية س ب ص مستقيمة، والنقاط س ، ب ، ص على استقامة واحدة. وهو المطلوب.",
+     "page": 64
+    }
+   ],
+   "explanation": "لم نحتج في البرهانين إلى المعطيين الأخيرين (نقطة جـ وتساوي الزاويتين).",
+   "difficulty": 3,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ٩ (ب)"
+   }
+  },
+  {
+   "id": "u5-r10",
+   "type": "open",
+   "lesson": "u5l7",
+   "stem": "أ ب جـ ء شكل رباعي مرسوم داخل دائرة، فإذا كان $\\overline{أ جـ}$ ينصف كلاً من الزاويتين أ ، جـ ، فأثبت أن $\\overline{أ جـ}$ قطر في الدائرة.",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "نفرض $ق(\\measuredangle ب أ جـ) = ق(\\measuredangle ء أ جـ) = س$ و $ق(\\measuredangle ب جـ أ) = ق(\\measuredangle ء جـ أ) = ص$ .",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle ب أ ء) + ق(\\measuredangle ب جـ ء) = ١٨٠^\\circ \\quad \\text{(مبرهنة ٥ – ٨)} \\qquad \\therefore ٢ س + ٢ ص = ١٨٠^\\circ \\qquad \\therefore س + ص = ٩٠^\\circ",
+     "page": 64
+    },
+    {
+     "type": "equation",
+     "tex": "\\text{في } \\triangle أ ب جـ : ق(\\measuredangle أ ب جـ) = ١٨٠^\\circ - (س + ص) = ٩٠^\\circ",
+     "page": 64
+    },
+    {
+     "type": "paragraph",
+     "text": "الزاوية المحيطية أ ب جـ قائمة فهي مرسومة في نصف دائرة، إذن الوتر $\\overline{أ جـ}$ قطر في الدائرة. وهو المطلوب.",
+     "page": 64
+    }
+   ],
+   "explanation": "الزاوية المحيطية القائمة تقابل قطراً (قوساً قياسه ١٨٠°).",
+   "difficulty": 3,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١٠"
+   }
+  },
+  {
+   "id": "u5-r11a",
+   "type": "numeric",
+   "lesson": "u5l8",
+   "stem": "أ ب جـ مثلث مرسوم في دائرة فيه: $ق(\\measuredangle أ) = ٤٠^\\circ$ ، $ق(\\measuredangle جـ) = ٨٠^\\circ$ ، رسم $\\overleftrightarrow{س ء}$ مماساً للدائرة ومارّاً بالنقطة أ بحيث $\\overrightarrow{أ س}$ ، $\\overrightarrow{أ ء}$ في جهتين مختلفتين من $\\overline{أ جـ}$ ، عينت النقطة ن على $\\overrightarrow{أ س}$ بحيث $\\lvert أ ن \\rvert = \\lvert أ جـ \\rvert$ . المطلوب: أوجد $ق(\\measuredangle جـ أ ن)$ .",
+   "value": 60,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "ق(∡ ب) = ١٨٠° − (٤٠° + ٨٠°) = ٦٠°. والزاوية بين المماس أ س والوتر أ جـ تساوي الزاوية المحيطية المقابلة للوتر أ جـ من الجهة الأخرى، أي ∡ ب (مبرهنة ٥ – ١٢)، فـ ق(∡ جـ أ ن) = ٦٠°. (على اعتبار أن س في الجهة المقابلة لـ ب من أ جـ ، وهو ما يجعل الجزء (ب) صحيحاً.)",
+   "difficulty": 3,
+   "page": 64,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١١ (أ)"
+   }
+  },
+  {
+   "id": "u5-r11b",
+   "type": "open",
+   "lesson": "u5l8",
+   "stem": "أ ب جـ مثلث مرسوم في دائرة فيه: $ق(\\measuredangle أ) = ٤٠^\\circ$ ، $ق(\\measuredangle جـ) = ٨٠^\\circ$ ، رسم $\\overleftrightarrow{س ء}$ مماساً للدائرة ومارّاً بالنقطة أ بحيث $\\overrightarrow{أ س}$ ، $\\overrightarrow{أ ء}$ في جهتين مختلفتين من $\\overline{أ جـ}$ ، عينت النقطة ن على $\\overrightarrow{أ س}$ بحيث $\\lvert أ ن \\rvert = \\lvert أ جـ \\rvert$ . المطلوب: برهن أن $\\overline{جـ ن}$ مماساً للدائرة.",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\lvert أ ن \\rvert = \\lvert أ جـ \\rvert \\text{ ، } ق(\\measuredangle جـ أ ن) = ٦٠^\\circ \\qquad \\therefore \\triangle أ جـ ن \\text{ متساوي الأضلاع}",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ جـ ن) = ٦٠^\\circ = ق(\\measuredangle أ ب جـ)",
+     "page": 65
+    },
+    {
+     "type": "paragraph",
+     "text": "المستقيم جـ ن مرسوم من نهاية الوتر $\\overline{جـ أ}$ ويصنع معه زاوية تساوي الزاوية المحيطية المقابلة للوتر من الجهة الأخرى، إذن $\\overline{جـ ن}$ مماس للدائرة (نتيجة (٣) للمبرهنة ٥ – ١٢). وهو المطلوب.",
+     "page": 65
+    }
+   ],
+   "explanation": "المثلث المتساوي الساقين الذي فيه زاوية ٦٠° متساوي الأضلاع.",
+   "difficulty": 3,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١١ (ب)"
+   }
+  },
+  {
+   "id": "u5-r12a",
+   "type": "open",
+   "lesson": "u5l9",
+   "stem": "م ، ن دائرتان متماستان من الداخل في النقطة أ ، فإذا كان نصف قطر الدائرة م يساوى قطر الدائرة ن ، كان $\\overline{ب جـ}$ قطراً في الدائرة (م) ويمس الدائرة ن عند م وكان $\\overline{أ جـ}$ يقطع الدائرة ن في ء ، أثبت أن: $ق(\\measuredangle ب أ جـ) = ٩٠^\\circ$ .",
+   "modelAnswer": "الزاوية ب أ جـ محيطية في الدائرة م مرسومة على القطر ب جـ (في نصف دائرة)، إذن ق(∡ ب أ جـ) = ٩٠°. وهو المطلوب.",
+   "explanation": "الزاوية المحيطية المرسومة في نصف دائرة قائمة.",
+   "difficulty": 1,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١٢ (أ)"
+   }
+  },
+  {
+   "id": "u5-r12b",
+   "type": "open",
+   "lesson": "u5l9",
+   "stem": "م ، ن دائرتان متماستان من الداخل في النقطة أ ، فإذا كان نصف قطر الدائرة م يساوى قطر الدائرة ن ، كان $\\overline{ب جـ}$ قطراً في الدائرة (م) ويمس الدائرة ن عند م وكان $\\overline{أ جـ}$ يقطع الدائرة ن في ء ، أثبت أن: $\\overline{م أ}$ ينصف $\\measuredangle$ ب أ جـ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "نقطة التماس أ تقع على خط المركزين (مبرهنة ٥ – ١٣)، و $\\lvert م ن \\rvert = \\lvert ن أ \\rvert$ ، فـ $\\overline{م أ}$ قطر في الدائرة ن يمر بالنقطة م .",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{ب جـ} \\text{ يمس الدائرة ن عند م} \\qquad \\therefore \\overline{م أ} \\perp \\overline{ب جـ} \\quad \\text{(مبرهنة ٥ – ١٠)}",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "\\triangle أ م ب \\text{ ، } \\triangle أ م جـ : \\lvert م ب \\rvert = \\lvert م جـ \\rvert \\text{ ، } ق(\\measuredangle أ م ب) = ق(\\measuredangle أ م جـ) = ٩٠^\\circ \\text{ ، } \\overline{م أ} \\text{ مشترك}",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore \\triangle أ م ب \\cong \\triangle أ م جـ \\qquad \\therefore ق(\\measuredangle ب أ م) = ق(\\measuredangle جـ أ م)",
+     "page": 65
+    },
+    {
+     "type": "paragraph",
+     "text": "إذن $\\overline{م أ}$ ينصف $\\measuredangle$ ب أ جـ (وقياس كل من الزاويتين ٤٥°). وهو المطلوب.",
+     "page": 65
+    }
+   ],
+   "explanation": "لأن نصف قطر م يساوي قطر ن ، فالدائرة ن تمر بالمركز م ، ويكون م أ قطراً فيها عمودياً على المماس ب جـ .",
+   "difficulty": 3,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١٢ (ب)"
+   }
+  },
+  {
+   "id": "u5-r12c",
+   "type": "open",
+   "lesson": "u5l9",
+   "stem": "م ، ن دائرتان متماستان من الداخل في النقطة أ ، فإذا كان نصف قطر الدائرة م يساوى قطر الدائرة ن ، كان $\\overline{ب جـ}$ قطراً في الدائرة (م) ويمس الدائرة ن عند م وكان $\\overline{أ جـ}$ يقطع الدائرة ن في ء ، أثبت أن: $ق(\\measuredangle أ م ء) = ٤٥^\\circ$ .",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\overline{م أ} \\text{ قطر في الدائرة ن} \\qquad \\therefore ق(\\measuredangle أ ء م) = ٩٠^\\circ \\quad \\text{(محيطية في نصف دائرة)}",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle م أ ء) = ق(\\measuredangle م أ جـ) = ٤٥^\\circ \\quad \\text{(من الجزء ب)}",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle أ م ء) = ١٨٠^\\circ - (٩٠^\\circ + ٤٥^\\circ) = ٤٥^\\circ \\qquad \\text{وهو المطلوب .}",
+     "page": 65
+    }
+   ],
+   "explanation": "النقطة ء على الدائرة ن التي قطرها م أ ، فالزاوية أ ء م قائمة.",
+   "difficulty": 3,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١٢ (جـ)"
+   }
+  },
+  {
+   "id": "u5-r13",
+   "type": "open",
+   "lesson": "u5l9",
+   "stem": "م ، ن دائرتان متماستان من الخارج في أ . رسم $\\overleftrightarrow{ب جـ}$ ماراً بالنقطة أ ويقطع م في ب ، ويقطع ن في جـ ، أثبت أن: القطر $\\overline{ب ص} \\parallel$ القطر $\\overline{جـ س}$ .",
+   "modelAnswer": [
+    {
+     "type": "paragraph",
+     "text": "$\\overline{ب ص}$ قطر في الدائرة م فهو يمر بالمركز م ، و $\\overline{جـ س}$ قطر في الدائرة ن فهو يمر بالمركز ن . ونقطة التماس أ على خط المركزين م ن .",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert م ب \\rvert = \\lvert م أ \\rvert \\qquad \\therefore ق(\\measuredangle م ب أ) = ق(\\measuredangle م أ ب)",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert ن جـ \\rvert = \\lvert ن أ \\rvert \\qquad \\therefore ق(\\measuredangle ن جـ أ) = ق(\\measuredangle ن أ جـ)",
+     "page": 65
+    },
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle م أ ب) = ق(\\measuredangle ن أ جـ) \\quad \\text{(بالتقابل بالرأس)} \\qquad \\therefore ق(\\measuredangle م ب أ) = ق(\\measuredangle ن جـ أ)",
+     "page": 65
+    },
+    {
+     "type": "paragraph",
+     "text": "وهما متبادلتان بالنسبة للقاطع $\\overleftrightarrow{ب جـ}$ ، إذن $\\overline{ب م} \\parallel \\overline{جـ ن}$ ، أي القطر $\\overline{ب ص} \\parallel$ القطر $\\overline{جـ س}$ . وهو المطلوب.",
+     "page": 65
+    }
+   ],
+   "explanation": "هذا هو المثال (١) في الدرس (٥ – ٩) بصيغة أخرى.",
+   "difficulty": 2,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "تمارين ومسائل عامة — السؤال ١٣"
+   }
+  },
+  {
+   "id": "u5-r14a",
+   "type": "multi",
+   "lesson": "u5l5",
+   "stem": "ضع دائرة حول رقم الإجابة الصحيحة: تستخدم العلاقة $\\frac{\\text{طول القوس}}{\\text{محيط الدائرة}} = \\frac{س^\\circ}{٣٦٠^\\circ}$ عند حساب:",
+   "choices": [
+    "مساحة القطاع الدائري.",
+    "طول قوس القطاع الدائري الصغير.",
+    "طول قوس القطاع الدائري الكبير."
+   ],
+   "shuffle": false,
+   "answer": [
+    1,
+    2
+   ],
+   "explanation": "العلاقة تعطي طول القوس لأي قطاع، حيث س قياس الزاوية المركزية لذلك القطاع: للقطاع الصغير نأخذ زاويته، وللكبير نأخذ ٣٦٠° ناقص زاوية الصغير (كما في المثال (٢) من الدرس ٥ – ٥). أما مساحة القطاع فتُحسب بالعلاقة: مساحة القطاع ÷ مساحة الدائرة = س° ÷ ٣٦٠°. (يطلب الكتاب إجابة واحدة، والإجابتان ٢ و٣ صحيحتان كلتاهما.)",
+   "difficulty": 2,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ١ (أ)"
+   }
+  },
+  {
+   "id": "u5-r14b",
+   "type": "mcq",
+   "lesson": "u5l6",
+   "stem": "ضع دائرة حول رقم الإجابة الصحيحة: قياس الزاوية المحيطية يساوي:",
+   "choices": [
+    "ضعف قياس قوسها المقطوع.",
+    "قياس قوسها المقطوع.",
+    "نصف قياس قوسها المقطوع."
+   ],
+   "shuffle": false,
+   "answer": 2,
+   "explanation": "مبرهنة (٥ – ٥): قياس الزاوية المحيطية يساوي نصف قياس القوس المقابل لها.",
+   "difficulty": 1,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ١ (ب)"
+   }
+  },
+  {
+   "id": "u5-r14c",
+   "type": "mcq",
+   "lesson": "u5l6",
+   "stem": "ضع دائرة حول رقم الإجابة الصحيحة: قياس الزاوية المركزية يساوي:",
+   "choices": [
+    "ضعف قياس الزاوية المحيطية المشتركة معها بالقوس.",
+    "نصف قياس الزاوية المحيطية المشتركة معها بالقوس.",
+    "قياس الزاوية المحيطية المشتركة معها بالقوس."
+   ],
+   "shuffle": false,
+   "answer": 0,
+   "explanation": "المحيطية نصف المركزية المشتركة معها في القوس، إذن المركزية ضعف المحيطية.",
+   "difficulty": 1,
+   "page": 65,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ١ (جـ)"
+   }
+  },
+  {
+   "id": "u5-r14d",
+   "type": "mcq",
+   "lesson": "u5l6",
+   "stem": "ضع دائرة حول رقم الإجابة الصحيحة: الزاوية المحيطية المرسومة في نصف دائرة تكون:",
+   "choices": [
+    "زاوية منفرجة.",
+    "زاوية حادة.",
+    "زاوية قائمة."
+   ],
+   "shuffle": false,
+   "answer": 2,
+   "explanation": "تقابل قوساً قياسه ١٨٠° فقياسها ٩٠°.",
+   "difficulty": 1,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ١ (ء)"
+   }
+  },
+  {
+   "id": "u5-r14e",
+   "type": "mcq",
+   "lesson": "u5l4",
+   "stem": "ضع دائرة حول رقم الإجابة الصحيحة: الزاوية المركزية المقابلة لقوس = ١٨٠°:",
+   "choices": [
+    "زاوية قائمة.",
+    "زاوية مستقيمة.",
+    "زاوية حادة."
+   ],
+   "shuffle": false,
+   "answer": 1,
+   "explanation": "قياس الزاوية المركزية يساوي قياس القوس المقابل لها: ١٨٠°، فهي زاوية مستقيمة (ضلعاها قطر).",
+   "difficulty": 1,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ١ (هـ)"
+   }
+  },
+  {
+   "id": "u5-r14f",
+   "type": "mcq",
+   "lesson": "u5l6",
+   "stem": "ضع دائرة حول رقم الإجابة الصحيحة: الزاويتان المحيطيتان المرسومتان في قوس واحد من الدائرة تكونان:",
+   "choices": [
+    "متطابقتان.",
+    "متكاملتان.",
+    "متتامتان."
+   ],
+   "shuffle": false,
+   "answer": 0,
+   "explanation": "الزوايا المحيطية المرسومة في قطعة دائرية واحدة (على قوس واحد) متساوية في القياس.",
+   "difficulty": 1,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ١ (و)"
+   }
+  },
+  {
+   "id": "u5-r15",
+   "type": "numeric",
+   "lesson": "u5l2",
+   "stem": "$\\overline{أ ب}$ وتر في الدائرة م ، نقطة ء منتصف $\\overline{أ ب}$ . $ق(\\measuredangle م أ ء) = ٢٥^\\circ$ . أوجد $ق(\\measuredangle أ م ء)$ .",
+   "value": 65,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "القطعة من المركز إلى منتصف الوتر عمودية عليه، فـ ق(∡ م ء أ) = ٩٠° ، و ق(∡ أ م ء) = ١٨٠° − (٩٠° + ٢٥°) = ٦٥°.",
+   "difficulty": 2,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ٢"
+   }
+  },
+  {
+   "id": "u5-r16a",
+   "type": "numeric",
+   "lesson": "u5l6",
+   "stem": "في الشكل (٥ – ٩٦): م مركز الدائرة، أوجد قيمة س .",
+   "image": "crop:66:0.149,0.449,0.329,0.575",
+   "value": 70,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الزاوية المحيطية س والزاوية المركزية ١٤٠° تقابلان القوس السفلي نفسه، فـ س = ½ × ١٤٠° = ٧٠°.",
+   "difficulty": 2,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5-r16b",
+   "type": "numeric",
+   "lesson": "u5l7",
+   "stem": "في الشكل (٥ – ٩٦): م مركز الدائرة، أوجد قيمة ص .",
+   "image": "crop:66:0.149,0.449,0.329,0.575",
+   "value": 110,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "الشكل الرباعي الذي رأساه العلوي والسفلي س ، ص رباعي دائري، فالزاويتان المتقابلتان متكاملتان: ص = ١٨٠° − ٧٠° = ١١٠° (أو: ص تقابل القوس العلوي ٣٦٠° − ١٤٠° = ٢٢٠°، فـ ص = ١١٠°).",
+   "difficulty": 2,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ٣"
+   }
+  },
+  {
+   "id": "u5-r17",
+   "type": "numeric",
+   "lesson": "u5l7",
+   "stem": "أ ب جـ ء شكل رباعي دائري، $\\overline{أ ب}$ قطر في الدائرة. $ق(\\measuredangle ب أ جـ) = ٣٥^\\circ$ . أوجد $ق(\\measuredangle أ ء جـ)$ .",
+   "value": 125,
+   "tolerance": 0.001,
+   "unit": "°",
+   "explanation": "ق(∡ أ جـ ب) = ٩٠° (محيطية في نصف دائرة) فـ ق(∡ أ ب جـ) = ١٨٠° − (٩٠° + ٣٥°) = ٥٥°. والزاويتان ب ، ء متقابلتان في الرباعي الدائري: ق(∡ أ ء جـ) = ١٨٠° − ٥٥° = ١٢٥°.",
+   "difficulty": 2,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ٤"
+   }
+  },
+  {
+   "id": "u5-r18a",
+   "type": "open",
+   "lesson": "u5l9",
+   "stem": "م ، ن دائرتان متقاطعتان في أ ، ب ، فإذا كانت س نقطة على محيط (م) ، ورسم منها مماس يقطع امتداد $\\overline{ب أ}$ في النقطة ع وكان $\\overline{م ن}$ يقطع $\\overline{أ ب}$ في ء . المطلوب: أثبت أن الشكل س م ء ع رباعي دائري.",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "\\overline{ع س} \\text{ مماس للدائرة م عند س} \\qquad \\therefore ق(\\measuredangle م س ع) = ٩٠^\\circ \\quad \\text{(مبرهنة ٥ – ١٠)}",
+     "page": 66
+    },
+    {
+     "type": "equation",
+     "tex": "\\overline{م ن} \\perp \\overline{أ ب} \\quad \\text{(مبرهنة ٥ – ١٤)} \\qquad \\therefore ق(\\measuredangle م ء ع) = ٩٠^\\circ",
+     "page": 66
+    },
+    {
+     "type": "equation",
+     "tex": "\\therefore ق(\\measuredangle م س ع) + ق(\\measuredangle م ء ع) = ١٨٠^\\circ",
+     "page": 66
+    },
+    {
+     "type": "paragraph",
+     "text": "الزاويتان س ، ء متقابلتان في الشكل س م ء ع ومتكاملتان، إذن الشكل رباعي دائري. وهو المطلوب.",
+     "page": 66
+    }
+   ],
+   "explanation": "زاويتان قائمتان متقابلتان: الأولى بين المماس ونصف القطر، والثانية بين خط المركزين والوتر المشترك.",
+   "difficulty": 2,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ٥ (أ)"
+   }
+  },
+  {
+   "id": "u5-r18b",
+   "type": "open",
+   "lesson": "u5l6",
+   "stem": "م ، ن دائرتان متقاطعتان في أ ، ب ، فإذا كانت س نقطة على محيط (م) ، ورسم منها مماس يقطع امتداد $\\overline{ب أ}$ في النقطة ع وكان $\\overline{م ن}$ يقطع $\\overline{أ ب}$ في ء . المطلوب: إذا كان $ق(\\measuredangle أ ب س) = ٣٠^\\circ$ ، فأثبت أن $\\triangle$ أ م س متساوي الأضلاع.",
+   "modelAnswer": [
+    {
+     "type": "equation",
+     "tex": "ق(\\measuredangle أ م س) = ٢ ق(\\measuredangle أ ب س) = ٢ \\times ٣٠^\\circ = ٦٠^\\circ \\quad \\text{(المركزية ضعف المحيطية المشتركة معها في القوس أ س)}",
+     "page": 66
+    },
+    {
+     "type": "equation",
+     "tex": "\\lvert م أ \\rvert = \\lvert م س \\rvert = \\text{نق} \\qquad \\therefore ق(\\measuredangle م أ س) = ق(\\measuredangle م س أ) = \\frac{١٨٠^\\circ - ٦٠^\\circ}{٢} = ٦٠^\\circ",
+     "page": 66
+    },
+    {
+     "type": "paragraph",
+     "text": "زوايا المثلث أ م س كلها ٦٠°، إذن $\\triangle$ أ م س متساوي الأضلاع. وهو المطلوب.",
+     "page": 66
+    }
+   ],
+   "explanation": "النقاط أ ، ب ، س على الدائرة م ، فالزاوية أ ب س محيطية فيها.",
+   "difficulty": 2,
+   "page": 66,
+   "source": {
+    "kind": "book",
+    "ref": "اختبار الوحدة — السؤال ٥ (ب)"
+   }
+  }
+ ]
+}

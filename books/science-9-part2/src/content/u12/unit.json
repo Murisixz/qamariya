@@ -1,0 +1,30 @@
+{
+ "id": "u12",
+ "number": 12,
+ "title": "الضغط في المواد الصلبة والموائع",
+ "titleEn": "Pressure in Solids and Fluids",
+ "color": "#1F7A7A",
+ "pages": [
+  78,
+  95
+ ],
+ "objectives": [
+  "ما الضغط؟",
+  "كيف ينشأ الضغط؟",
+  "كيف نثبت عملياً أن للمواد الصلبة وللموائع ضغط؟",
+  "للضغط تطبيقات عديدة في حياتنا، اذكر بعضها مع توضيح مبدأ عملها."
+ ],
+ "image": "crop:78:0.113,0.323,0.871,0.667",
+ "lessons": [
+  {
+   "include": "content/u12/l1.json"
+  },
+  {
+   "include": "content/u12/l2.json"
+  },
+  {
+   "include": "content/u12/l3.json"
+  }
+ ],
+ "questions": "content/u12/review.json"
+}

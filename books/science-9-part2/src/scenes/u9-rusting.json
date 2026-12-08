@@ -1,0 +1,1122 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "متى يصدأ الحديد؟",
+ "description": "ستة أنابيب اختبار في كل منها مسمار حديد أو قطعة ألومنيوم في ظروف مختلفة. حرّك منزلق «عدد الأيام» وراقب أين يظهر **الصدأ** (البقع البنية المحمرة): يصدأ الحديد ببطء في درجة الحرارة العادية عندما يتعرض **للأكسجين والماء معاً**، وتسرّع **الأملاح** صدأه، ويحميه **الدهان** ما دام سليماً، أما **الألومنيوم** فتتكون على سطحه طبقة رقيقة من أكسيده تقي بقية المعدن من التآكل. النسبة المعروضة هي الجزء من سطح المسمار الذي غطّاه الصدأ، وسرعة الصدأ في المشهد تقريبية للتوضيح.",
+ "camera": {
+  "position": [
+   0,
+   1.3,
+   17.5
+  ],
+  "target": [
+   0,
+   0.8,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "days",
+   "label": "عدد الأيام",
+   "min": 0,
+   "max": 10,
+   "step": 0.5,
+   "value": 0,
+   "unit": "يوم"
+  },
+  {
+   "id": "scratch",
+   "label": "اخدش دهان المسمار (٥)",
+   "type": "toggle",
+   "value": 0
+  },
+  {
+   "id": "checks",
+   "label": "أظهر الأكسجين والماء",
+   "type": "toggle",
+   "value": 1
+  }
+ ],
+ "vars": {
+  "R3": "1 - exp(-0.3*days)",
+  "R4": "1 - exp(-0.9*days)",
+  "R5": "scratch ? 1 - exp(-0.3*days) : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "loop": 20,
+  "speed": 1
+ },
+ "objects": [
+  {
+   "type": "box",
+   "size": [
+    5.3,
+    0.16,
+    0.8
+   ],
+   "position": [
+    0,
+    1.67,
+    0
+   ],
+   "color": "#6B4E3A"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube1",
+   "radius": 0.3,
+   "height": 2.1,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    1.95,
+    2.8,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22,
+   "info": "**هواء جاف**: مادة مجففة (الحبيبات البيضاء) تمتص الرطوبة، والسدادة تمنع دخول بخار الماء: يوجد أكسجين ولا يوجد ماء."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    1.95,
+    1.77,
+    0
+   ],
+   "scale": [
+    1,
+    0.25,
+    1
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22
+  },
+  {
+   "type": "particles",
+   "count": 26,
+   "shape": "sphere",
+   "size": 0.045,
+   "color": "#FFF6E6",
+   "position": [
+    "1.95 + 0.42*(rand(i*3 + 1) - 0.5)",
+    "1.75 + 0.06 + 0.16*rand(i*3 + 2)",
+    "0.42*(rand(i*3 + 3) - 0.5)"
+   ]
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.32,
+   "height": 0.25,
+   "position": [
+    1.95,
+    3.83,
+    0
+   ],
+   "color": "#7A5A44"
+  },
+  {
+   "type": "group",
+   "id": "nail1",
+   "position": [
+    1.95,
+    1.75,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.045,
+     "height": 1.55,
+     "position": [
+      0,
+      0.95,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6,
+     "roughness": 0.35
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 0.05,
+     "position": [
+      0,
+      1.74,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.045,
+     "height": 0.14,
+     "position": [
+      0,
+      0.11,
+      0
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "(١) هواء جاف",
+   "position": [
+    1.95,
+    1.37,
+    0.3
+   ],
+   "size": 0.76,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أكسجين ✓",
+   "position": [
+    1.95,
+    1.0899999999999999,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "text",
+   "text": "ماء ✗",
+   "position": [
+    1.95,
+    0.85,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#E8837F",
+   "visible": "checks"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube2",
+   "radius": 0.3,
+   "height": 2.1,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    0,
+    2.8,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22,
+   "info": "**ماء مغلي وطبقة زيت**: الغليان يطرد الهواء الذائب في الماء، والزيت يمنع وصول الهواء إليه: يوجد ماء ولا يوجد أكسجين."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    0,
+    1.77,
+    0
+   ],
+   "scale": [
+    1,
+    0.25,
+    1
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.27,
+   "height": 1.7,
+   "position": [
+    0,
+    2.62,
+    0
+   ],
+   "color": "#5FA8D8",
+   "opacity": 0.42
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.27,
+   "height": 0.16,
+   "position": [
+    0,
+    3.5500000000000003,
+    0
+   ],
+   "color": "#E0B040",
+   "opacity": 0.8
+  },
+  {
+   "type": "group",
+   "id": "nail2",
+   "position": [
+    0,
+    1.75,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.045,
+     "height": 1.55,
+     "position": [
+      0,
+      0.95,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6,
+     "roughness": 0.35
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 0.05,
+     "position": [
+      0,
+      1.74,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.045,
+     "height": 0.14,
+     "position": [
+      0,
+      0.11,
+      0
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "(٢) ماء مغلي وزيت",
+   "position": [
+    0,
+    1.37,
+    0.3
+   ],
+   "size": 0.76,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أكسجين ✗",
+   "position": [
+    0,
+    1.0899999999999999,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#E8837F",
+   "visible": "checks"
+  },
+  {
+   "type": "text",
+   "text": "ماء ✓",
+   "position": [
+    0,
+    0.85,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube3",
+   "radius": 0.3,
+   "height": 2.1,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    -1.95,
+    2.8,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22,
+   "info": "**ماء وهواء**: المسمار نصفه في الماء ونصفه في الهواء الرطب: يوجد أكسجين وماء معاً."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    -1.95,
+    1.77,
+    0
+   ],
+   "scale": [
+    1,
+    0.25,
+    1
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.27,
+   "height": 0.9,
+   "position": [
+    -1.95,
+    2.22,
+    0
+   ],
+   "color": "#5FA8D8",
+   "opacity": 0.42
+  },
+  {
+   "type": "group",
+   "id": "nail3",
+   "position": [
+    -1.95,
+    1.75,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.045,
+     "height": 1.55,
+     "position": [
+      0,
+      0.95,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#8C939C",
+       "#8B4A23"
+      ],
+      "t": "0.8*R3"
+     },
+     "metalness": 0.6,
+     "roughness": 0.35
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 0.05,
+     "position": [
+      0,
+      1.74,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.045,
+     "height": 0.14,
+     "position": [
+      0,
+      0.11,
+      0
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#8C939C",
+       "#8B4A23"
+      ],
+      "t": "0.8*R3"
+     },
+     "metalness": 0.6
+    },
+    {
+     "type": "repeat",
+     "count": 30,
+     "var": "k",
+     "template": {
+      "type": "sphere",
+      "radius": 0.034,
+      "segments": 6,
+      "position": [
+       "0.05*cos(6.283*rand(k*3 + 38))",
+       "0.25 + 1.4*rand(k*3 + 37)",
+       "0.05*sin(6.283*rand(k*3 + 38))"
+      ],
+      "color": "#9A4E22",
+      "visible": "rand(k*3 + 39) < R3"
+     }
+    }
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 10,
+   "size": 0.04,
+   "color": "#9A4E22",
+   "position": [
+    "-1.95 + 0.38*(rand(i*7 + 37) - 0.5)",
+    "i < 10*R3 - 3 ? 1.75 + 0.08 + 0.75*(1 - fract(0.08*t + rand(i*7 + 38))) : -60",
+    "0.38*(rand(i*7 + 39) - 0.5)"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "(٣) ماء وهواء",
+   "position": [
+    -1.95,
+    1.37,
+    0.3
+   ],
+   "size": 0.76,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أكسجين ✓",
+   "position": [
+    -1.95,
+    1.0899999999999999,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "text",
+   "text": "ماء ✓",
+   "position": [
+    -1.95,
+    0.85,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "box",
+   "size": [
+    5.3,
+    0.16,
+    0.8
+   ],
+   "position": [
+    0,
+    -1.9300000000000002,
+    0
+   ],
+   "color": "#6B4E3A"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube4",
+   "radius": 0.3,
+   "height": 2.1,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    1.95,
+    -0.8,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22,
+   "info": "**ماء مالح**: الأملاح الذائبة تسرّع صدأ الحديد."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    1.95,
+    -1.83,
+    0
+   ],
+   "scale": [
+    1,
+    0.25,
+    1
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.27,
+   "height": 0.9,
+   "position": [
+    1.95,
+    -1.3800000000000001,
+    0
+   ],
+   "color": "#7FC4D8",
+   "opacity": 0.42
+  },
+  {
+   "type": "particles",
+   "count": 14,
+   "size": 0.035,
+   "color": "#FFFFFF",
+   "position": [
+    "1.95 + 0.4*(rand(i*5 + 1) - 0.5)",
+    "-1.85 + 0.1 + 0.7*rand(i*5 + 2)",
+    "0.4*(rand(i*5 + 3) - 0.5)"
+   ]
+  },
+  {
+   "type": "group",
+   "id": "nail4",
+   "position": [
+    1.95,
+    -1.85,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.045,
+     "height": 1.55,
+     "position": [
+      0,
+      0.95,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#8C939C",
+       "#8B4A23"
+      ],
+      "t": "0.8*R4"
+     },
+     "metalness": 0.6,
+     "roughness": 0.35
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 0.05,
+     "position": [
+      0,
+      1.74,
+      0
+     ],
+     "color": "#8C939C",
+     "metalness": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.045,
+     "height": 0.14,
+     "position": [
+      0,
+      0.11,
+      0
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": {
+      "mix": [
+       "#8C939C",
+       "#8B4A23"
+      ],
+      "t": "0.8*R4"
+     },
+     "metalness": 0.6
+    },
+    {
+     "type": "repeat",
+     "count": 30,
+     "var": "k",
+     "template": {
+      "type": "sphere",
+      "radius": 0.034,
+      "segments": 6,
+      "position": [
+       "0.05*cos(6.283*rand(k*3 + 55))",
+       "0.25 + 1.4*rand(k*3 + 54)",
+       "0.05*sin(6.283*rand(k*3 + 55))"
+      ],
+      "color": "#9A4E22",
+      "visible": "rand(k*3 + 56) < R4"
+     }
+    }
+   ]
+  },
+  {
+   "type": "particles",
+   "count": 10,
+   "size": 0.04,
+   "color": "#9A4E22",
+   "position": [
+    "1.95 + 0.38*(rand(i*7 + 54) - 0.5)",
+    "i < 10*R4 - 3 ? -1.85 + 0.08 + 0.75*(1 - fract(0.08*t + rand(i*7 + 55))) : -60",
+    "0.38*(rand(i*7 + 56) - 0.5)"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "(٤) ماء مالح",
+   "position": [
+    1.95,
+    -2.23,
+    0.3
+   ],
+   "size": 0.76,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أكسجين ✓",
+   "position": [
+    1.95,
+    -2.5100000000000002,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "text",
+   "text": "ماء ✓",
+   "position": [
+    1.95,
+    -2.75,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube5",
+   "radius": 0.3,
+   "height": 2.1,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    0,
+    -0.8,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22,
+   "info": "**مسمار مدهون**: طبقة الدهان تعزل الحديد عن الهواء والماء."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    0,
+    -1.83,
+    0
+   ],
+   "scale": [
+    1,
+    0.25,
+    1
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.27,
+   "height": 0.9,
+   "position": [
+    0,
+    -1.3800000000000001,
+    0
+   ],
+   "color": "#5FA8D8",
+   "opacity": 0.42
+  },
+  {
+   "type": "group",
+   "id": "nail5",
+   "position": [
+    0,
+    -1.85,
+    0
+   ],
+   "children": [
+    {
+     "type": "cylinder",
+     "radius": 0.045,
+     "height": 1.55,
+     "position": [
+      0,
+      0.95,
+      0
+     ],
+     "color": "#4C7BD9",
+     "metalness": 0.6,
+     "roughness": 0.35
+    },
+    {
+     "type": "cylinder",
+     "radius": 0.12,
+     "height": 0.05,
+     "position": [
+      0,
+      1.74,
+      0
+     ],
+     "color": "#4C7BD9",
+     "metalness": 0.6
+    },
+    {
+     "type": "cone",
+     "radius": 0.045,
+     "height": 0.14,
+     "position": [
+      0,
+      0.11,
+      0
+     ],
+     "rotation": [
+      3.1416,
+      0,
+      0
+     ],
+     "color": "#4C7BD9",
+     "metalness": 0.6
+    },
+    {
+     "type": "box",
+     "size": [
+      0.03,
+      1.25,
+      0.01
+     ],
+     "position": [
+      0,
+      0.95,
+      0.046
+     ],
+     "color": "#C9D3DE",
+     "visible": "scratch"
+    },
+    {
+     "type": "repeat",
+     "count": 12,
+     "var": "k",
+     "template": {
+      "type": "sphere",
+      "radius": 0.026,
+      "segments": 6,
+      "position": [
+       0,
+       "0.35 + 1.2*rand(k*3 + 71)",
+       0.05
+      ],
+      "color": "#9A4E22",
+      "visible": "scratch && rand(k*3 + 73) < R5"
+     }
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "(٥) مسمار مدهون",
+   "position": [
+    0,
+    -2.23,
+    0.3
+   ],
+   "size": 0.76,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أكسجين ✓",
+   "position": [
+    0,
+    -2.5100000000000002,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "text",
+   "text": "ماء ✓",
+   "position": [
+    0,
+    -2.75,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "cylinder",
+   "id": "tube6",
+   "radius": 0.3,
+   "height": 2.1,
+   "open": true,
+   "doubleSided": true,
+   "position": [
+    -1.95,
+    -0.8,
+    0
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22,
+   "info": "**الألومنيوم**: تتكون على سطحه طبقة رقيقة من أكسيده تقي بقية المعدن من التآكل."
+  },
+  {
+   "type": "sphere",
+   "radius": 0.3,
+   "position": [
+    -1.95,
+    -1.83,
+    0
+   ],
+   "scale": [
+    1,
+    0.25,
+    1
+   ],
+   "color": "#CFE8F2",
+   "opacity": 0.22
+  },
+  {
+   "type": "cylinder",
+   "radius": 0.27,
+   "height": 0.9,
+   "position": [
+    -1.95,
+    -1.3800000000000001,
+    0
+   ],
+   "color": "#5FA8D8",
+   "opacity": 0.42
+  },
+  {
+   "type": "box",
+   "id": "alum",
+   "size": [
+    0.22,
+    1.5,
+    0.03
+   ],
+   "position": [
+    -1.95,
+    -0.9000000000000001,
+    0
+   ],
+   "color": {
+    "mix": [
+     "#E6ECF2",
+     "#9AA2AC"
+    ],
+    "t": "1 - exp(-3*days)"
+   },
+   "metalness": 0.7,
+   "roughness": 0.2
+  },
+  {
+   "type": "text",
+   "text": "(٦) ألومنيوم",
+   "position": [
+    -1.95,
+    -2.23,
+    0.3
+   ],
+   "size": 0.76,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "text",
+   "text": "أكسجين ✓",
+   "position": [
+    -1.95,
+    -2.5100000000000002,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "text",
+   "text": "ماء ✓",
+   "position": [
+    -1.95,
+    -2.75,
+    0.3
+   ],
+   "size": 0.68,
+   "color": "#5FC48A",
+   "visible": "checks"
+  },
+  {
+   "type": "text",
+   "text": "طبقة أكسيد\nرقيقة تحميه",
+   "position": [
+    -1.95,
+    0.09999999999999987,
+    0.35
+   ],
+   "size": 0.72,
+   "color": "#FFF6E6",
+   "background": "rgba(14,22,38,0.8)",
+   "visible": "days > 0.4"
+  },
+  {
+   "type": "text",
+   "text": "$\\text{حديد} + \\text{أكسجين} + \\text{ماء} \\rightarrow \\text{صدأ}$",
+   "position": [
+    0,
+    4.4,
+    0
+   ],
+   "size": 1.0,
+   "color": "#E0A030"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "الصدأ على سطح (٣)",
+   "expr": "100*R3",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "label": "الصدأ على سطح (٤)",
+   "expr": "100*R4",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "label": "الصدأ على سطح (٥)",
+   "expr": "100*R5",
+   "unit": "%",
+   "digits": 0
+  }
+ ],
+ "legend": [
+  {
+   "color": "#9A4E22",
+   "label": "صدأ"
+  },
+  {
+   "color": "#5FA8D8",
+   "label": "ماء"
+  },
+  {
+   "color": "#E0B040",
+   "label": "زيت"
+  }
+ ],
+ "steps": [
+  {
+   "title": "ستة أنابيب",
+   "text": "في كل أنبوب مسمار حديد في ظروف مختلفة: (١) هواء جاف، (٢) ماء مغلي عليه طبقة زيت فلا يصله الهواء، (٣) ماء وهواء، (٤) ماء مالح، (٥) مسمار مدهون، (٦) قطعة ألومنيوم. لاحظ تحت كل أنبوب: هل فيه أكسجين؟ هل فيه ماء؟",
+   "params": {
+    "days": 0,
+    "scratch": 0,
+    "checks": 1
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "نشاط (١): بعد يومين أو ثلاثة",
+   "text": "حرّك «عدد الأيام» إلى **٢٫٥**: تظهر بقع الصدأ البنية المحمرة على المسمارين (٣) و(٤) فقط، أما (١) بلا ماء و(٢) بلا أكسجين فلا يصدآن. إذن يحتاج الصدأ إلى **الأكسجين والماء معاً**.",
+   "params": {
+    "days": 2.5,
+    "scratch": 0,
+    "checks": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "nail3",
+    "nail4"
+   ]
+  },
+  {
+   "title": "الماء المالح أسرع",
+   "text": "قارن نسبتي سطح المسمار المغطى بالصدأ في (٣) و(٤): الأملاح تسرّع الصدأ. لذلك تتلف الآليات الحديدية في المناطق الساحلية أسرع، حيث الرطوبة ورذاذ الأملاح (اختبر نفسك س٣ ب).",
+   "params": {
+    "days": 3,
+    "scratch": 0,
+    "checks": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "nail4"
+   ]
+  },
+  {
+   "title": "الدهان يحمي",
+   "text": "المسمار المدهون (٥) لا يصدأ لأن الدهان يعزل الحديد عن الهواء والماء. شغّل «اخدش دهان المسمار»: يبدأ الصدأ عند الخدش فقط. لذلك نعيد دهان الأبواب الحديدية كلما تقشر.",
+   "params": {
+    "days": 5,
+    "scratch": 1,
+    "checks": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "nail5"
+   ]
+  },
+  {
+   "title": "الألومنيوم",
+   "text": "يبهت سطح الألومنيوم (٦) قليلاً في اليوم الأول ثم لا يتغير: تتكون عليه طبقة رقيقة من أكسيده **تقي بقية المعدن من التآكل**، أما صدأ الحديد فيتقشر ويستمر.",
+   "params": {
+    "days": 5,
+    "scratch": 0,
+    "checks": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "alum"
+   ]
+  }
+ ]
+}

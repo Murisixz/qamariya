@@ -1,0 +1,910 @@
+{
+ "format": "qscene",
+ "version": 1,
+ "title": "مضادات الحموضة في المعدة",
+ "description": "معدة **تخطيطية** فيها حمض الهيدروكلوريك ($HCl$) وورقة دليل عالمي يتغير لونها حسب قيمة pH. أضف **أقراصاً فوارة** من كربونات الكالسيوم (مثل LIMEY) أو **حليب الماغنسيا** (هيدروكسيد الماغنيسيوم)، وقارن: كلاهما يعادل الحمض فيرتفع pH إلى نحو ٧، لكن القرص وحده يطلق غاز $CO_{2}$:\n$CaCO_{3} + 2HCl \\longrightarrow CaCl_{2} + CO_{2} + H_{2}O$\n$Mg(OH)_{2} + 2HCl \\longrightarrow MgCl_{2} + 2H_{2}O$\n**ملاحظة:** الكميات توضيحية: الجرعة الواحدة هي ما يكفي لمعادلة الحمض الزائد، وافترضنا أن القرص فيه ١ غ من $CaCO_{3}$ (٠٫٠١ مول) فيطلق ٠٫٠١ مول من $CO_{2}$ (نحو ٢٤٠ مل). يبقى pH منخفضاً حتى يقترب الحمض من النفاد ثم يقفز إلى ٧.",
+ "camera": {
+  "position": [
+   0,
+   1.6,
+   17.2
+  ],
+  "target": [
+   0,
+   0.95,
+   0
+  ],
+  "fov": 40
+ },
+ "environment": {
+  "background": "#0E1626",
+  "grid": false
+ },
+ "params": [
+  {
+   "id": "med",
+   "label": "الدواء",
+   "type": "choice",
+   "value": 1,
+   "options": [
+    {
+     "label": "حليب الماغنسيا",
+     "value": 0
+    },
+    {
+     "label": "أقراص فوارة (كربونات الكالسيوم)",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "label": "الجرعة",
+   "min": 0,
+   "max": 2,
+   "step": 0.25,
+   "value": 0,
+   "unit": "جرعة"
+  }
+ ],
+ "vars": {
+  "p": "med == 1 ? clamp((t - 1)/6, 0, 1) : clamp((t - 1)/4, 0, 1)",
+  "de": "d*p",
+  "acid": "max(0, 1 - de)",
+  "pH": "de < 0.999 ? 2 - log10(1 - de) : (de <= 1.0005 ? 7 : (med == 0 ? 7 + 2.5*min(de - 1, 1) : 7 + 1.2*min(de - 1, 1)))",
+  "gasml": "med == 1 ? 240*min(de, 1) : 0",
+  "g": "gasml/240",
+  "rem": "max(0, d - min(de, 1))",
+  "burp": "med == 1 && gasml > 180 ? 1 : 0"
+ },
+ "time": {
+  "autoplay": true,
+  "max": 12
+ },
+ "objects": [
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    0,
+    1.2,
+    0
+   ],
+   "scale": [
+    2.1,
+    1.45,
+    1.05
+   ],
+   "color": "#E27D8C",
+   "opacity": 0.38,
+   "emissive": true,
+   "emissiveIntensity": 0.3,
+   "id": "stomach",
+   "info": "المعدة (رسم تخطيطي): تفرز حمض الهيدروكلوريك HCl للمساعدة على الهضم، وزيادته تسبب الحموضة."
+  },
+  {
+   "type": "rod",
+   "from": [
+    1.2,
+    2.45,
+    0
+   ],
+   "to": [
+    1.5,
+    4.1,
+    0
+   ],
+   "radius": 0.24,
+   "color": "#E27D8C",
+   "opacity": 0.38,
+   "emissive": true,
+   "emissiveIntensity": 0.3
+  },
+  {
+   "type": "rod",
+   "from": [
+    -1.95,
+    0.85,
+    0
+   ],
+   "to": [
+    -2.55,
+    0.05,
+    0
+   ],
+   "radius": 0.2,
+   "color": "#E27D8C",
+   "opacity": 0.38,
+   "emissive": true,
+   "emissiveIntensity": 0.3
+  },
+  {
+   "type": "text",
+   "text": "المعدة",
+   "position": [
+    -1.55,
+    2.75,
+    0
+   ],
+   "size": 0.8,
+   "color": "#F2B8B8"
+  },
+  {
+   "type": "text",
+   "text": "المريء",
+   "position": [
+    2.15,
+    3.75,
+    0
+   ],
+   "size": 0.75,
+   "color": "#F2B8B8"
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    0,
+    0.62,
+    0
+   ],
+   "scale": [
+    1.75,
+    0.8,
+    0.9
+   ],
+   "color": {
+    "mix": [
+     "#E53935",
+     "#FB8C00"
+    ],
+    "t": "clamp((pH - 2)/2, 0, 1)"
+   },
+   "opacity": 0.75,
+   "visible": "pH < 4",
+   "id": "liquid",
+   "info": "سائل المعدة مع ورقة الدليل العالمي: يتغير لونه حسب قيمة pH."
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    0,
+    0.62,
+    0
+   ],
+   "scale": [
+    1.75,
+    0.8,
+    0.9
+   ],
+   "color": {
+    "mix": [
+     "#FB8C00",
+     "#C0CA33"
+    ],
+    "t": "clamp((pH - 4)/2, 0, 1)"
+   },
+   "opacity": 0.75,
+   "visible": "pH >= 4 && pH < 6"
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    0,
+    0.62,
+    0
+   ],
+   "scale": [
+    1.75,
+    0.8,
+    0.9
+   ],
+   "color": {
+    "mix": [
+     "#C0CA33",
+     "#43A047"
+    ],
+    "t": "clamp((pH - 6)/1, 0, 1)"
+   },
+   "opacity": 0.75,
+   "visible": "pH >= 6 && pH < 7"
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    0,
+    0.62,
+    0
+   ],
+   "scale": [
+    1.75,
+    0.8,
+    0.9
+   ],
+   "color": {
+    "mix": [
+     "#43A047",
+     "#00897B"
+    ],
+    "t": "clamp((pH - 7)/1.5, 0, 1)"
+   },
+   "opacity": 0.75,
+   "visible": "pH >= 7 && pH < 8.5"
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    0,
+    0.62,
+    0
+   ],
+   "scale": [
+    1.75,
+    0.8,
+    0.9
+   ],
+   "color": {
+    "mix": [
+     "#00897B",
+     "#1E88E5"
+    ],
+    "t": "clamp((pH - 8.5)/1.5, 0, 1)"
+   },
+   "opacity": 0.75,
+   "visible": "pH >= 8.5"
+  },
+  {
+   "type": "sphere",
+   "radius": 1,
+   "position": [
+    0.35,
+    2.2,
+    0
+   ],
+   "scale": [
+    "max(0.001, 0.95*g)",
+    "max(0.001, 0.32*g)",
+    "max(0.001, 0.6*g)"
+   ],
+   "color": "#DDE6F0",
+   "opacity": 0.55,
+   "visible": "g > 0.01",
+   "id": "gas",
+   "info": "جيب غاز ثاني أكسيد الكربون المتجمع أعلى المعدة."
+  },
+  {
+   "type": "text",
+   "text": "غاز $CO_{2}$",
+   "position": [
+    -0.75,
+    2.25,
+    0.8
+   ],
+   "size": 0.7,
+   "color": "#DDE6F0",
+   "visible": "g > 0.3"
+  },
+  {
+   "type": "cylinder",
+   "radius": 1,
+   "height": 0.1,
+   "id": "tablet",
+   "position": [
+    0.2,
+    "lerp(3.9, -0.02, clamp(t, 0, 1))",
+    0.35
+   ],
+   "rotation": [
+    0.35,
+    0,
+    0
+   ],
+   "scale": [
+    "max(0.001, 0.32*sqrt(rem))",
+    1,
+    "max(0.001, 0.32*sqrt(rem))"
+   ],
+   "color": "#F5F5F0",
+   "visible": "med == 1 && d > 0 && rem > 0.003",
+   "info": "قرص فوار من كربونات الكالسيوم CaCO₃ (مثل أقراص LIMEY)."
+  },
+  {
+   "type": "particles",
+   "id": "bubbles",
+   "count": 50,
+   "size": 0.06,
+   "color": "#E6F0FA",
+   "opacity": 0.9,
+   "visible": "med == 1 && d > 0 && t > 1 && de < 1 && p < 1",
+   "position": [
+    "0.2 + 0.3*(2*rand(i) - 1) + 0.06*sin(5*t + i)",
+    "0.05 + 1.3*fract(0.7*t + rand(i + 7))",
+    "0.35 + 0.3*(2*rand(i + 3) - 1)"
+   ],
+   "info": "فقاعات غاز ثاني أكسيد الكربون: فوران القرص."
+  },
+  {
+   "type": "particles",
+   "count": 16,
+   "size": 0.07,
+   "color": "#E6F0FA",
+   "opacity": 0.8,
+   "visible": "burp == 1",
+   "position": [
+    "1.2 + 0.3*fract(0.8*t + rand(i)) + 0.08*sin(4*t + i)",
+    "2.45 + 1.65*fract(0.8*t + rand(i))",
+    "0.12*(2*rand(i + 5) - 1)"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "تجشؤ!",
+   "position": [
+    2.25,
+    4.35,
+    0.3
+   ],
+   "size": 1.0,
+   "color": "#FFE89A",
+   "visible": "burp == 1",
+   "id": "burptext"
+  },
+  {
+   "type": "rod",
+   "from": [
+    1.47,
+    3.95,
+    0.05
+   ],
+   "to": [
+    1.15,
+    1.35,
+    0.05
+   ],
+   "radius": 0.07,
+   "color": "#FAFAF5",
+   "visible": "med == 0 && d > 0 && t < 1.4"
+  },
+  {
+   "type": "particles",
+   "id": "milk",
+   "count": 40,
+   "size": 0.16,
+   "color": "#FAFAF5",
+   "opacity": 0.75,
+   "visible": "med == 0 && d > 0 && p < 0.97",
+   "position": [
+    "1.1 - 2.3*rand(i)*clamp(t/2.5, 0, 1)",
+    "1.2 - 0.95*rand(i + 5)*clamp(t/2.5, 0, 1) + 0.05*sin(2*t + i)",
+    "0.6*(2*rand(i + 9) - 1)*clamp(t/2.5, 0, 1)"
+   ],
+   "info": "حليب الماغنسيا: معلق هيدروكسيد الماغنيسيوم Mg(OH)₂ وهو قاعدة."
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    -2.47,
+    -1,
+    0
+   ],
+   "color": "#C62828"
+  },
+  {
+   "type": "text",
+   "text": "١",
+   "position": [
+    -2.47,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    -2.09,
+    -1,
+    0
+   ],
+   "color": "#E53935"
+  },
+  {
+   "type": "text",
+   "text": "٢",
+   "position": [
+    -2.09,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    -1.71,
+    -1,
+    0
+   ],
+   "color": "#F4511E"
+  },
+  {
+   "type": "text",
+   "text": "٣",
+   "position": [
+    -1.71,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    -1.33,
+    -1,
+    0
+   ],
+   "color": "#FB8C00"
+  },
+  {
+   "type": "text",
+   "text": "٤",
+   "position": [
+    -1.33,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    -0.95,
+    -1,
+    0
+   ],
+   "color": "#FDD835"
+  },
+  {
+   "type": "text",
+   "text": "٥",
+   "position": [
+    -0.95,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#0E1626"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    -0.57,
+    -1,
+    0
+   ],
+   "color": "#C0CA33"
+  },
+  {
+   "type": "text",
+   "text": "٦",
+   "position": [
+    -0.57,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#0E1626"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    -0.19,
+    -1,
+    0
+   ],
+   "color": "#43A047"
+  },
+  {
+   "type": "text",
+   "text": "٧",
+   "position": [
+    -0.19,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    0.19,
+    -1,
+    0
+   ],
+   "color": "#00897B"
+  },
+  {
+   "type": "text",
+   "text": "٨",
+   "position": [
+    0.19,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    0.57,
+    -1,
+    0
+   ],
+   "color": "#1E88E5"
+  },
+  {
+   "type": "text",
+   "text": "٩",
+   "position": [
+    0.57,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    0.95,
+    -1,
+    0
+   ],
+   "color": "#3949AB"
+  },
+  {
+   "type": "text",
+   "text": "١٠",
+   "position": [
+    0.95,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    1.33,
+    -1,
+    0
+   ],
+   "color": "#5E35B1"
+  },
+  {
+   "type": "text",
+   "text": "١١",
+   "position": [
+    1.33,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    1.71,
+    -1,
+    0
+   ],
+   "color": "#7B1FA2"
+  },
+  {
+   "type": "text",
+   "text": "١٢",
+   "position": [
+    1.71,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    2.09,
+    -1,
+    0
+   ],
+   "color": "#8E24AA"
+  },
+  {
+   "type": "text",
+   "text": "١٣",
+   "position": [
+    2.09,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "box",
+   "size": [
+    0.35,
+    0.34,
+    0.1
+   ],
+   "position": [
+    2.47,
+    -1,
+    0
+   ],
+   "color": "#4A148C"
+  },
+  {
+   "type": "text",
+   "text": "١٤",
+   "position": [
+    2.47,
+    -1,
+    0.08
+   ],
+   "size": 0.5,
+   "color": "#FFF6E6"
+  },
+  {
+   "type": "cone",
+   "radius": 0.11,
+   "height": 0.24,
+   "rotation": [
+    3.14159,
+    0,
+    0
+   ],
+   "position": [
+    "-2.47 + (clamp(pH, 1, 14) - 1)*0.38",
+    -0.6599999999999999,
+    0.05
+   ],
+   "color": "#FFF6E6",
+   "id": "marker",
+   "info": "قيمة pH الحالية على مقياس الدليل العالمي."
+  },
+  {
+   "type": "text",
+   "text": "حمضي",
+   "position": [
+    -1.9,
+    -1.38,
+    0
+   ],
+   "size": 0.65,
+   "color": "#FF8A70"
+  },
+  {
+   "type": "text",
+   "text": "متعادل",
+   "position": [
+    -0.19,
+    -1.38,
+    0
+   ],
+   "size": 0.65,
+   "color": "#7BD389"
+  },
+  {
+   "type": "text",
+   "text": "قاعدي",
+   "position": [
+    1.9,
+    -1.38,
+    0
+   ],
+   "size": 0.65,
+   "color": "#8FB0FF"
+  },
+  {
+   "type": "text",
+   "text": "مقياس الدليل العالمي (pH)",
+   "position": [
+    0,
+    -1.72,
+    0
+   ],
+   "size": 0.65,
+   "color": "#8A97A8"
+  },
+  {
+   "type": "text",
+   "text": "$CaCO_{3} + 2HCl \\longrightarrow CaCl_{2} + CO_{2} + H_{2}O$",
+   "position": [
+    0,
+    -2.4,
+    0.2
+   ],
+   "size": 0.8,
+   "color": "#E3A33B",
+   "visible": "med == 1"
+  },
+  {
+   "type": "text",
+   "text": "$Mg(OH)_{2} + 2HCl \\longrightarrow MgCl_{2} + 2H_{2}O$",
+   "position": [
+    0,
+    -2.4,
+    0.2
+   ],
+   "size": 0.8,
+   "color": "#E3A33B",
+   "visible": "med == 0"
+  }
+ ],
+ "readouts": [
+  {
+   "label": "pH المعدة",
+   "expr": "pH",
+   "digits": 1
+  },
+  {
+   "label": "الحمض المتبقي",
+   "expr": "100*acid",
+   "unit": "٪",
+   "digits": 0
+  },
+  {
+   "label": "غاز CO₂ المتكون",
+   "expr": "gasml",
+   "unit": "مل",
+   "digits": 0
+  }
+ ],
+ "steps": [
+  {
+   "title": "معدة حمضية",
+   "text": "تفرز المعدة **حمض الهيدروكلوريك** $HCl$، وعند زيادة الحموضة تكون قيمة pH نحو ٢: لون الدليل العالمي **أحمر** والوسط حمضي. اختر الدواء والجرعة.",
+   "params": {
+    "med": 1,
+    "d": 0
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "liquid",
+    "marker"
+   ]
+  },
+  {
+   "title": "قرص فوار (نشاط ٢)",
+   "text": "الأقراص الفوارة كربونات كالسيوم: يحدث **فوران** وتتصاعد فقاعات $CO_{2}$ حتى يختفي القرص، ويصبح لون الدليل أخضر (pH = ٧):\n$CaCO_{3} + 2HCl \\longrightarrow CaCl_{2} + CO_{2} + H_{2}O$\nقرص فيه ١ غ من كربونات الكالسيوم (٠٫٠١ مول) يطلق ٠٫٠١ مول من الغاز، أي نحو ٢٤٠ مل.",
+   "params": {
+    "med": 1,
+    "d": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "tablet",
+    "bubbles"
+   ]
+  },
+  {
+   "title": "نصف جرعة لا يكفي",
+   "text": "بنصف جرعة يتعادل نصف الحمض فقط: الحمض المتبقي ٥٠٪، و pH = ٢ − log(٠٫٥) ≈ ٢٫٣، أي يبقى الوسط حمضياً. لا يقترب pH من ٧ إلا عندما يكاد الحمض ينفد.",
+   "params": {
+    "med": 1,
+    "d": 0.5
+   },
+   "time": 0,
+   "playing": true
+  },
+  {
+   "title": "حليب الماغنسيا",
+   "text": "بالجرعة نفسها من حليب الماغنسيا يتعادل الحمض أيضاً ويصبح pH = ٧، لكن **لا يتكون غاز**؛ فالناتج ملح كلوريد الماغنيسيوم وماء فقط:\n$Mg(OH)_{2} + 2HCl \\longrightarrow MgCl_{2} + 2H_{2}O$",
+   "params": {
+    "med": 0,
+    "d": 1
+   },
+   "time": 0,
+   "playing": true,
+   "highlight": [
+    "milk"
+   ]
+  },
+  {
+   "title": "لماذا تتجشأ؟",
+   "text": "مع الأقراص الفوارة يتجمع غاز $CO_{2}$ (نحو ٢٤٠ مل) أعلى المعدة ثم يخرج عبر المريء: **تجشؤ!** ولا يحدث ذلك مع حليب الماغنسيا. بدّل بين الدواءين وقارن قراءة الغاز.",
+   "params": {
+    "med": 1,
+    "d": 1
+   },
+   "time": 8,
+   "playing": true,
+   "highlight": [
+    "gas",
+    "burptext"
+   ]
+  }
+ ]
+}

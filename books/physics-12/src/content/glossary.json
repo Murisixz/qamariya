@@ -1,0 +1,865 @@
+[
+ {
+  "term": "امتصاص",
+  "en": "Absorption",
+  "lesson": "u5l2",
+  "page": 121
+ },
+ {
+  "term": "دوائر التيار المتردد",
+  "en": "AC circuits",
+  "lesson": "u2l4",
+  "page": 41
+ },
+ {
+  "term": "العدد الكمي السمتي",
+  "en": "Azimuthal quantum number",
+  "lesson": "u5l8",
+  "page": 142
+ },
+ {
+  "term": "كمية التحرك الزاوي",
+  "en": "Angular momentum",
+  "definition": "عبارة عن حاصل ضرب عزم القصور الذاتي الدوراني في السرعة الزاوية وتساوي ($ك ع \\times نق$). حيث (ك) هي كتلة الجسم و(ع) سرعته الخطية و(نق) نصف قطر الدوران.",
+  "lesson": "u1l6",
+  "page": 24
+ },
+ {
+  "term": "جرس إنذار",
+  "en": "Alarm bell",
+  "lesson": "u6l5",
+  "page": 158
+ },
+ {
+  "term": "جسيمات ألفا",
+  "en": "Alpha particles",
+  "lesson": "u7l2",
+  "page": 178
+ },
+ {
+  "term": "معامل التكبير",
+  "en": "Amplification",
+  "lesson": "u3l6",
+  "page": 77
+ },
+ {
+  "term": "مجرة المرأة المسلسلة",
+  "en": "Andromeda galaxy",
+  "lesson": "u9l3",
+  "page": 206
+ },
+ {
+  "term": "آنود (المصعد)",
+  "en": "Anode",
+  "lesson": "u4l1",
+  "page": 89
+ },
+ {
+  "term": "دائرة هوائي",
+  "en": "Antenna circuit",
+  "lesson": "u4l5",
+  "page": 97
+ },
+ {
+  "term": "الطيف الذري",
+  "en": "Atomic spectrum",
+  "lesson": "u5l2",
+  "page": 119
+ },
+ {
+  "term": "دائرة السماعة",
+  "en": "Audio circuit",
+  "lesson": "u4l6",
+  "page": 99
+ },
+ {
+  "term": "موجات مسموعة",
+  "en": "Audio waves",
+  "lesson": "u4l5",
+  "page": 97
+ },
+ {
+  "term": "سلسلة بالمر",
+  "en": "Balmer series",
+  "lesson": "u5l3",
+  "page": 122
+ },
+ {
+  "term": "قاعدة",
+  "en": "Base",
+  "lesson": "u3l5",
+  "page": 73
+ },
+ {
+  "term": "جسيمات بيتا",
+  "en": "Beta particles",
+  "lesson": "u7l2",
+  "page": 178
+ },
+ {
+  "term": "نظرية الانفجار العظيم",
+  "en": "Big Bang theory",
+  "definition": "هذه النظرية تصف بداية الكون بأنه نتيجة لانفجار عظيم، وأن هذا الانفجار حدث عندما كانت المادة والطاقة مجتمعتين تكوّنان شيئاً واحداً هو عبارة عن كتلة على شكل كرة يبلغ قطرها قدر عشر مرات قطر الشمس تقريباً الذي يبلغ نحو (١٣٩٢٠٠٠) كيلو متر.",
+  "lesson": "u9l1",
+  "page": 202
+ },
+ {
+  "term": "طاقة الكتلة الحيوية",
+  "en": "Biomass Energy",
+  "lesson": "u8l4",
+  "page": 194
+ },
+ {
+  "term": "الثقب الأسود",
+  "en": "Black Hole",
+  "lesson": "u9l4",
+  "page": 209
+ },
+ {
+  "term": "إشعاع الجسم الأسود",
+  "en": "Black body radiation",
+  "lesson": "u5l5",
+  "page": 125
+ },
+ {
+  "term": "سلسلة براكيت",
+  "en": "Brackett series",
+  "lesson": "u5l8",
+  "page": 133
+ },
+ {
+  "term": "المفاعلة السعوية",
+  "en": "Capacitive reactance",
+  "lesson": "u2l5",
+  "page": 45
+ },
+ {
+  "term": "التيار الحامل",
+  "en": "Carrier current",
+  "lesson": "u4l5",
+  "page": 98
+ },
+ {
+  "term": "كاثود (المهبط)",
+  "en": "Cathode",
+  "lesson": "u4l1",
+  "page": 89
+ },
+ {
+  "term": "أنبوبة أشعة الكاثود",
+  "en": "Cathode rays tube",
+  "lesson": "u4l2",
+  "page": 91
+ },
+ {
+  "term": "التفاعل المتسلسل",
+  "en": "Chain reaction",
+  "lesson": "u7l5",
+  "page": 183
+ },
+ {
+  "term": "طيف الأشعة السينية المميزة",
+  "en": "Characteristic X-rays lines",
+  "lesson": "u6l6",
+  "page": 160
+ },
+ {
+  "term": "التكبير بالباعث المشترك",
+  "en": "Common Emitter Amplification",
+  "lesson": "u3l6",
+  "page": 79
+ },
+ {
+  "term": "التكبير بالقاعدة المشتركة",
+  "en": "Common Base Amplification",
+  "lesson": "u3l6",
+  "page": 76
+ },
+ {
+  "term": "مواد موصلة",
+  "en": "Conductors",
+  "page": 213
+ },
+ {
+  "term": "أضواء ملونة",
+  "en": "Coloured lights",
+  "lesson": "u4l9",
+  "page": 108
+ },
+ {
+  "term": "الطيف المتصل",
+  "en": "Continuous spectrum",
+  "lesson": "u5l2",
+  "page": 118
+ },
+ {
+  "term": "طيف الأشعة السينية المتصل",
+  "en": "Continuous X-rays spectrum",
+  "lesson": "u6l6",
+  "page": 160
+ },
+ {
+  "term": "الملفات الحارفة",
+  "en": "Deflection coils",
+  "lesson": "u4l7",
+  "page": 102
+ },
+ {
+  "term": "الإشعاع المنتشر",
+  "en": "Diffuse Radiation",
+  "definition": "هو الجزء من الإشعاع الشمسي المشتت في الجو بسبب الانعكاسات والانكسارات التي تحدث له، والذي يسقط على سطح ما من جميع الاتجاهات وتزداد كمية الأشعة المنتشرة بزيادة الغيوم والغبار في الجو.",
+  "lesson": "u8l3",
+  "page": 193
+ },
+ {
+  "term": "الإشعاع المباشر",
+  "en": "Direct Radiation",
+  "definition": "وهو الإشعاع الذي يصدر من الشمس ولم يتعرض لأي تغيير في اتجاه مساره سوى بعض مايحدث له من انكسار في الغلاف الجوي.",
+  "lesson": "u8l3",
+  "page": 193
+ },
+ {
+  "term": "التوصيل الكهربائي في الغازات",
+  "en": "Electric Conduction in gases",
+  "lesson": "u4l1",
+  "page": 89
+ },
+ {
+  "term": "مولد التيار الكهربائي",
+  "en": "Electric Generator",
+  "lesson": "u2l2",
+  "page": 34
+ },
+ {
+  "term": "بندقية الإلكترونات",
+  "en": "Electron gun",
+  "lesson": "u4l2",
+  "page": 91
+ },
+ {
+  "term": "الأجهزة الإلكترونية",
+  "en": "Electronic Devices",
+  "page": 214
+ },
+ {
+  "term": "إلكترون فولت (أ.ف)",
+  "en": "Electron Volt",
+  "lesson": "u5l6",
+  "page": 126
+ },
+ {
+  "term": "المجرات الإهليلجية",
+  "en": "Elliptical Galaxies",
+  "lesson": "u9l3",
+  "page": 205
+ },
+ {
+  "term": "انبعاث",
+  "en": "Emission",
+  "page": 214
+ },
+ {
+  "term": "الباعث",
+  "en": "Emitter",
+  "lesson": "u3l5",
+  "page": 73
+ },
+ {
+  "term": "سرعة الإفلات",
+  "en": "Escape velocity",
+  "lesson": "u1l4",
+  "page": 19
+ },
+ {
+  "term": "إثارة",
+  "en": "Excitation",
+  "lesson": "u5l2",
+  "page": 118
+ },
+ {
+  "term": "الكون الممتد",
+  "en": "Extended Universe",
+  "lesson": "u9l2",
+  "page": 203
+ },
+ {
+  "term": "مرشح",
+  "en": "Filter",
+  "lesson": "u4l9",
+  "page": 107
+ },
+ {
+  "term": "النقاط الفلوريسية",
+  "en": "Fluorescent points",
+  "lesson": "u4l9",
+  "page": 107
+ },
+ {
+  "term": "المدارات المحرمة",
+  "en": "Forbidden orbitals",
+  "lesson": "u5l7",
+  "page": 128
+ },
+ {
+  "term": "التوصيل الأمامي",
+  "en": "Forward bias conduction",
+  "lesson": "u3l3",
+  "page": 71
+ },
+ {
+  "term": "مجرة",
+  "en": "Galaxy",
+  "definition": "إن الأشكال التي تشاهدها تسمى مجرات وهي تعتبر تجمعاً هائلاً لمجموعات من النجوم، وكل مجموعة هائلة من النجوم تنتظم مع بعضها لتكوِّن ما يسمى بالمجرة Galaxy، وأعدادها لا تحصى وأحجامها ضخمة وتحتوي على ملايين النجوم، وتتباعد عن بعضها في فراغ كبير لا يحوي نجوماً بل كميات قليلة من ذرات غاز الهيدروجين.",
+  "lesson": "u9l3",
+  "page": 204
+ },
+ {
+  "term": "أشعة جاما",
+  "en": "Gamma Rays",
+  "lesson": "u7l2",
+  "page": 179
+ },
+ {
+  "term": "كشاف جيجر",
+  "en": "Geiger counter tube",
+  "lesson": "u7l3",
+  "page": 181
+ },
+ {
+  "term": "عمر النصف",
+  "en": "Half-life",
+  "lesson": "u7l3",
+  "page": 181
+ },
+ {
+  "term": "الأميتر الحراري",
+  "en": "Hot-wire Ammeter",
+  "lesson": "u2l3",
+  "page": 39
+ },
+ {
+  "term": "طيف ذرة الهيدروجين",
+  "en": "Hydrogen atomic spectrum",
+  "lesson": "u5l3",
+  "page": 121
+ },
+ {
+  "term": "القنبلة الهيدروجينية",
+  "en": "Hydrogen bomb",
+  "lesson": "u7l5",
+  "page": 183
+ },
+ {
+  "term": "معاوقة",
+  "en": "Impedance",
+  "lesson": "u2l8",
+  "page": 50
+ },
+ {
+  "term": "أشباه الموصلات غير النقية",
+  "en": "Impure Semiconductors",
+  "definition": "يقصد بأشباه الموصلات غير النقية، بأنها أشباه موصلات نقية مطعمة بنسبة ضئيلة من أحد عناصر المجموعة الخامسة (عناصر تكافؤها خماسي) مثل عنصر الفوسفور (P) أو الزرنيخ (As)، أو الانتيمون (Sb)، أو من أحد عناصر المجموعة الثالثة (عناصر تكافؤها ثلاثي) مثل عنصر البورون (B) أو عنصر الألومنيوم (Al) أو الانديوم (In) أو عنصر الجاليوم (Ga).",
+  "lesson": "u3l2",
+  "page": 66
+ },
+ {
+  "term": "مستحث",
+  "en": "Induced",
+  "lesson": "u6l7",
+  "page": 166
+ },
+ {
+  "term": "ملف حثي",
+  "en": "Induction Coil",
+  "lesson": "u2l6",
+  "page": 46
+ },
+ {
+  "term": "الأشعة تحت الحمراء",
+  "en": "Infrared Rays",
+  "page": 214
+ },
+ {
+  "term": "تأين الغازات",
+  "en": "Ionization of gases",
+  "lesson": "u4l1",
+  "page": 89
+ },
+ {
+  "term": "المجرات غير المنتظمة",
+  "en": "Irregular Galaxies",
+  "lesson": "u9l3",
+  "page": 205
+ },
+ {
+  "term": "دائرة متكاملة",
+  "en": "Integrated Circuit",
+  "lesson": "u3l6",
+  "page": 80
+ },
+ {
+  "term": "الطاقة الحركية",
+  "en": "Kinetic Energy",
+  "lesson": "u6l3",
+  "page": 153
+ },
+ {
+  "term": "حياة النجوم",
+  "en": "Life of stars",
+  "lesson": "u9l4",
+  "page": 208
+ },
+ {
+  "term": "السنة الضوئية",
+  "en": "Light year",
+  "definition": "وحيث أن المسافات بين النجوم من الصعب معرفتها باستخدام الوحدة الفلكية أيضاً، فقد استخدمت وحدة أخرى تسمى بوحدة السنة الضوئية التي تقاس بها المسافات بين النجوم، وذلك نسبة إلى سرعة الضوء التي تبلغ (٣٠٠,٠٠٠) كم/ث، إذ يقطع الضوء مسافة $٣ \\times ١٠^{٥}$ كم في ثانية واحدة، وبذلك فإن السنة الضوئية عبارة عن ٩,٤٦٠,٨٠٠,٠٠٠,٠٠٠ كم.",
+  "lesson": "u9l5",
+  "page": 210
+ },
+ {
+  "term": "شدة الإضاءة",
+  "en": "Light Intensity",
+  "lesson": "u6l3",
+  "page": 150
+ },
+ {
+  "term": "الأطياف الخطية",
+  "en": "Line Spectra",
+  "lesson": "u5l2",
+  "page": 118
+ },
+ {
+  "term": "سلسلة ليمان",
+  "en": "Lyman series",
+  "lesson": "u5l8",
+  "page": 138
+ },
+ {
+  "term": "مستوى طاقة مستقر",
+  "en": "Metastable state",
+  "lesson": "u6l7",
+  "page": 165
+ },
+ {
+  "term": "سطح معدني",
+  "en": "Metallic surface",
+  "lesson": "u6l1",
+  "page": 147
+ },
+ {
+  "term": "دائرة الميكرفون",
+  "en": "Microphone",
+  "lesson": "u4l5",
+  "page": 97
+ },
+ {
+  "term": "مجرة درب التبانة",
+  "en": "Milky way galaxy",
+  "lesson": "u9l3",
+  "page": 205
+ },
+ {
+  "term": "التيار المعدل",
+  "en": "Modified current",
+  "lesson": "u4l5",
+  "page": 97
+ },
+ {
+  "term": "جزيء",
+  "en": "Molecule",
+  "page": 215
+ },
+ {
+  "term": "العزم (كمية التحرك)",
+  "en": "Momentum",
+  "lesson": "u1l1",
+  "page": 12
+ },
+ {
+  "term": "ضوء وحيد اللون",
+  "en": "Monochromatic light",
+  "lesson": "u6l7",
+  "page": 168
+ },
+ {
+  "term": "رديء التوصيل",
+  "en": "Non-conductor",
+  "page": 215
+ },
+ {
+  "term": "الطاقة غير المتجددة",
+  "en": "Non-renewable energy",
+  "lesson": "u8l1",
+  "page": 188
+ },
+ {
+  "term": "بلورة سالبة (مانحة)",
+  "en": "N-type semiconductor",
+  "lesson": "u3l2",
+  "page": 67
+ },
+ {
+  "term": "طاقة الربط النووي",
+  "en": "Nuclear binding energy",
+  "definition": "الطاقة المكافئة لفارق الكتلة بين مجموع كتل مكونات النواة منفردة وكتلة النواة مجتمعة، وهي الطاقة التي تربط بين مكونات النواة، وتحسب من العلاقة: طاقة الربط النووية $= \\Delta ك \\times ع_{ض}^{٢}$.",
+  "lesson": "u7l4",
+  "page": 182
+ },
+ {
+  "term": "الانشطار النووي",
+  "en": "Nuclear fission",
+  "definition": "هو عملية انقسام نواة ثقيلة إلى نواتين خفيفتين مجموع عددهما الذري أقل من العدد الذري للنواة الأم وينطلق عدد من النيوترونات. ويصاحب ذلك تحرر كمية كبيرة جداً من الطاقة النووية وجسيمات أولية أخرى مختلفة.",
+  "lesson": "u7l4",
+  "page": 183
+ },
+ {
+  "term": "العدد الكتلي النووي",
+  "en": "Nuclear mass number",
+  "lesson": "u7l1",
+  "page": 176
+ },
+ {
+  "term": "الفيزياء النووية",
+  "en": "Nuclear physics",
+  "page": 215
+ },
+ {
+  "term": "التفاعل النووي",
+  "en": "Nuclear reaction",
+  "page": 215
+ },
+ {
+  "term": "نظرية الكم القديمة (التقليدية)",
+  "en": "Old Quantum mechanics",
+  "lesson": "u5l7",
+  "page": 127
+ },
+ {
+  "term": "إثارة ضوئية",
+  "en": "Optical excitation",
+  "lesson": "u6l8",
+  "page": 170
+ },
+ {
+  "term": "ضخ ضوئي (كشاف ضوئي)",
+  "en": "Optical pumping",
+  "lesson": "u6l8",
+  "page": 170
+ },
+ {
+  "term": "مصادر ضوئية",
+  "en": "Optical sources",
+  "lesson": "u5l2",
+  "page": 119
+ },
+ {
+  "term": "دائرة مهتزة",
+  "en": "Oscillating circuit",
+  "lesson": "u2l10",
+  "page": 54
+ },
+ {
+  "term": "نظرية الكون النابض",
+  "en": "Oscillating universe theory",
+  "lesson": "u9l2",
+  "page": 203
+ },
+ {
+  "term": "كاشف الذبذبات (اسيلوسكوب)",
+  "en": "Oscilloscope",
+  "lesson": "u4l3",
+  "page": 92
+ },
+ {
+  "term": "سلسلة باشن",
+  "en": "Paschen series",
+  "lesson": "u5l8",
+  "page": 133
+ },
+ {
+  "term": "سلسلة بفوند",
+  "en": "Pfund series",
+  "lesson": "u5l8",
+  "page": 133
+ },
+ {
+  "term": "تكميم بلانك للطاقة",
+  "en": "Planck's quantization of energy",
+  "lesson": "u5l6",
+  "page": 126
+ },
+ {
+  "term": "طور",
+  "en": "Phase",
+  "lesson": "u2l4",
+  "page": 43
+ },
+ {
+  "term": "إلكترون ضوئي",
+  "en": "Photoelectron",
+  "definition": "وتسمى الإلكترونات المنبعثة بهذه الطريقة بالإلكترونات الضوئية (Photoelectrons).",
+  "lesson": "u6l1",
+  "page": 147
+ },
+ {
+  "term": "الخلايا الكهروضوئية",
+  "en": "Photoelectric cells",
+  "lesson": "u6l2",
+  "page": 148
+ },
+ {
+  "term": "باعث إلكترونات ضوئية",
+  "en": "Photoelectric electron emitter",
+  "lesson": "u6l2",
+  "page": 148
+ },
+ {
+  "term": "فوتون",
+  "en": "Photon",
+  "lesson": "u6l4",
+  "page": 154
+ },
+ {
+  "term": "الوصلة الثنائية من نوع (P-N)",
+  "en": "P-N Junction",
+  "definition": "تعرف البلورتان الملتحمتان من نوعين مختلفين من أشباه الموصلات باسم الوصلة الثنائية P-N Junction.",
+  "lesson": "u3l3",
+  "page": 69
+ },
+ {
+  "term": "التركيب البلوري",
+  "en": "Polyatomic structure",
+  "lesson": "u3l1",
+  "page": 65
+ },
+ {
+  "term": "العدد الكمي الرئيس",
+  "en": "Principal Quantum number",
+  "lesson": "u5l7",
+  "page": 131
+ },
+ {
+  "term": "استيطان عكسي",
+  "en": "Population inversion",
+  "lesson": "u6l7",
+  "page": 169
+ },
+ {
+  "term": "المقذوفات",
+  "en": "Projectiles",
+  "lesson": "u1l7",
+  "page": 25
+ },
+ {
+  "term": "الفجوة الموجبة",
+  "en": "Positive hole",
+  "lesson": "u3l2",
+  "page": 68
+ },
+ {
+  "term": "بلورة من النوع الموجب (بلورة مستقبلة)",
+  "en": "P-Type semiconductor",
+  "lesson": "u3l2",
+  "page": 68
+ },
+ {
+  "term": "الجهد الحاجز",
+  "en": "Potential barrier",
+  "lesson": "u3l3",
+  "page": 69
+ },
+ {
+  "term": "أشباه موصلات نقية",
+  "en": "Pure semiconductors",
+  "lesson": "u3l1",
+  "page": 64
+ },
+ {
+  "term": "كمات",
+  "en": "Quanta",
+  "lesson": "u5l6",
+  "page": 126
+ },
+ {
+  "term": "ميكانيكا الكم",
+  "en": "Quantum mechanics",
+  "page": 216
+ },
+ {
+  "term": "نظرية الكم",
+  "en": "Quantum theory",
+  "lesson": "u6l4",
+  "page": 154
+ },
+ {
+  "term": "رادار",
+  "en": "Radar",
+  "lesson": "u4l4",
+  "page": 94
+ },
+ {
+  "term": "النشاط الإشعاعي",
+  "en": "Radioactivity",
+  "lesson": "u7l2",
+  "page": 177
+ },
+ {
+  "term": "التحلل الإشعاعي",
+  "en": "Radioactive decay",
+  "lesson": "u7l3",
+  "page": 181
+ },
+ {
+  "term": "إشعاع",
+  "en": "Radiation",
+  "page": 216
+ },
+ {
+  "term": "الطاقة الإشعاعية",
+  "en": "Radiation Energy",
+  "lesson": "u5l6",
+  "page": 126
+ },
+ {
+  "term": "الموجات الراديوية",
+  "en": "Radio Waves",
+  "lesson": "u4l5",
+  "page": 97
+ },
+ {
+  "term": "العملاق الأحمر",
+  "en": "Red Giant",
+  "lesson": "u9l4",
+  "page": 208
+ },
+ {
+  "term": "مفتاح عاكس (مزدوج)",
+  "en": "Reversing Switch",
+  "page": 216
+ },
+ {
+  "term": "طاقة متجددة",
+  "en": "Renewable Energy",
+  "lesson": "u8l1",
+  "page": 188
+ },
+ {
+  "term": "صواريخ ذاتية الدفع",
+  "en": "Rocket propulsion",
+  "lesson": "u1l3",
+  "page": 16
+ },
+ {
+  "term": "ليزر الياقوت",
+  "en": "Ruby laser",
+  "lesson": "u6l8",
+  "page": 169
+ },
+ {
+  "term": "وصلة الساندويش",
+  "en": "Sandwich junction",
+  "lesson": "u3l5",
+  "page": 73
+ },
+ {
+  "term": "أشباه الموصلات",
+  "en": "Semiconductors",
+  "definition": "فهي المواد التي تسلك سلوك الموصلات في ظروف معينة وسلوك العازلات في ظروف أخرى.",
+  "lesson": "u3l1",
+  "page": 64
+ },
+ {
+  "term": "الانبعاث الإلكتروني الثانوي",
+  "en": "Secondary electron emission",
+  "lesson": "u4l1",
+  "page": 90
+ },
+ {
+  "term": "طيف",
+  "en": "Spectrum",
+  "lesson": "u5l2",
+  "page": 119
+ },
+ {
+  "term": "سلاسل الطيف",
+  "en": "Spectral series",
+  "lesson": "u5l3",
+  "page": 121
+ },
+ {
+  "term": "المطياف",
+  "en": "Spectroscope",
+  "lesson": "u5l2",
+  "page": 120
+ },
+ {
+  "term": "الطاقة الشمسية",
+  "en": "Solar Energy",
+  "lesson": "u8l2",
+  "page": 189
+ },
+ {
+  "term": "المجرة الحلزونية",
+  "en": "Spiral Galaxies",
+  "lesson": "u9l3",
+  "page": 205
+ },
+ {
+  "term": "نظرية التجديد المستمر",
+  "en": "Steady state theory",
+  "lesson": "u9l2",
+  "page": 203
+ },
+ {
+  "term": "دائرة المسح",
+  "en": "Survey circuit",
+  "lesson": "u4l3",
+  "page": 93
+ },
+ {
+  "term": "النجم الساطع",
+  "en": "Supernova star",
+  "lesson": "u9l4",
+  "page": 209
+ },
+ {
+  "term": "التصادم في بعدين",
+  "en": "Two-Dimensional collisions",
+  "lesson": "u1l2",
+  "page": 12
+ },
+ {
+  "term": "دائرة الرنين (التوليف)",
+  "en": "Tuning circuit",
+  "lesson": "u2l9",
+  "page": 53
+ },
+ {
+  "term": "الكون",
+  "en": "Universe",
+  "lesson": "u9l1",
+  "page": 201
+ },
+ {
+  "term": "الفيزياء الكونية",
+  "en": "Universe physics",
+  "page": 217
+ },
+ {
+  "term": "الطول الموجي",
+  "en": "Wavelength",
+  "page": 217
+ },
+ {
+  "term": "القزم الأبيض",
+  "en": "White dwarf",
+  "lesson": "u9l4",
+  "page": 208
+ },
+ {
+  "term": "دالة الشغل",
+  "en": "Work function",
+  "lesson": "u6l3",
+  "page": 153
+ }
+]
